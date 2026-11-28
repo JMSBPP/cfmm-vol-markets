@@ -66,7 +66,7 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 
     modifier LiveSocket(Context memory ctx, ReactiveContext memory _reactiveContext, uint256 time) {
 	vm.warp(time);
-
+	ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
 	deployCodeTo(socket, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
 	_;
     }
@@ -80,9 +80,14 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 	LiveSocket(ctx, defaultReactiveContext(ctx, socket), INIT_TIMESTAMP)
     {
 	        vm.warp(vm.getBlockTimestamp() + TEN_SECONDS_TIME_DELTA);
+		VolatilityOracleTest(algebraIntegralVarianceRef).initialize(
+								    VolatilityOracleTest.InitializeParams(
+													  uint32(IWindow(ctx.controlContext.sys).windowDelta(IWindow.WindowDeltaType.Seconds)),
+								    TickMath.getTickAtSqrtPrice(DEFAULT_INIT_PRICE)));
+
+		
 	        uint256 windowIdx = 0;
-		int80 expectedPrevTick2Accum;
-		do {
+	        do {
 		    ctx = shock(ctx);
 		    uint256 currentTime =  vm.getBlockTimestamp();
 		    uint256 nextTime = vm.getBlockTimestamp()+TEN_SECONDS_TIME_DELTA;
@@ -106,45 +111,13 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
     }
     
     function test__fuzz__ObserverTracksAlgebraIntegralVolatilityPluginForRealizedVariance (FuzzInputsCommon memory args) external {
+
 	Context memory ctx = globalContext;
 	ctx = setMarket(args);
-	VolatilityOracleTest(algebraIntegralVarianceRef).initialize(
-								    VolatilityOracleTest.InitializeParams(
-										     IStateObserver(ctx.controlContext.observer).windowDelta(IStateObserver.WindowDeltaType.Seconds),
-								    TickMath.getTickAtSqrtPrice(DEFAULT_INIT_PRICE)));
 	test(
 	     this.ObserverTracksAlgebraIntegralVolatilityPluginForRealizedVariance,
 	     ctx
 	);
     }
-    /* 	// ==============================PRE-CONDITIONS ================================ */
-    /* 	uint256 windowIdx = 0; */
-    /* 	int80 expectedPrevTick2Accum; */
-    /* 	do { */
-    /* 	    int256 tickSeed = vm.randomInt(); */
-    /* 	    int24 tickOnRun = SafeCastLib.toInt24(bound(int256(tickSeed),int256(MIN_TICK),int256(MAX_TICK))); */
-    /* 	    ITick(realizedVarianceImpl).set_tick(tickOnRun); */
-    /* 	    int24 stepTickAvg =  ITickAverage(realizedVarianceImpl).read_tick_average(); */
-    /* 	    console2.log("stepTickAvg:", stepTickAvg); */
-    /* 	    int24 stepTick = ITick(realizedVarianceImpl).read_tick(); */
-    /* 	    console2.log("runningTick:", stepTick); */
-    /* 	    // It should set the prevTick2Acc to the tickCalldata squared delta with TickAvg. */
-    /* 	    expectedPrevTick2Accum += int80(tick2Delta(stepTickAvg,stepTick)); */
-    /* 	    int80 storedPrevTick2Accum = SafeCastLib.toInt80(int256(uint256(vm.load(realizedVarianceImpl, bytes32(uint256(TICK_REALIZED_VARIANCE_SLOT) + 1))))); */
-    /* 	    assertEq(storedPrevTick2Accum,expectedPrevTick2Accum); */
-
-    /* 	    windowIdx++; */
-
-    /* 	    uint88 storedStepTickRealizedVariance = ITickRealizedVariance(realizedVarianceImpl).read_tick_realizedVariance(); */
-    /* 	    if (windowIdx == windowLenCalldata) { */
-    /* 		// It should set the tickRealizedVol to prevTick2Acc over windowIdx */
-    /* 		uint88 expectedWindowTickRealizedVariance = SafeCastLib.toUint88(uint256(int256(expectedPrevTick2Accum)/int256(windowLenCalldata))); */
-    /* 		assertEq(storedStepTickRealizedVariance,expectedWindowTickRealizedVariance); */
-    /* 	    } else { */
-    /* 		uint88 expectedStepTickRealizedVariance = SafeCastLib.toUint88(uint256(int256(expectedPrevTick2Accum)/int256(windowIdx))); */
-    /* 		assertEq(storedStepTickRealizedVariance,expectedStepTickRealizedVariance); */
-    /* 	    } */
-    /* 	} while (windowIdx < maxIdxPick); */
-    /* } */
 }
 

@@ -254,8 +254,7 @@ contract ExecFrameTest is BaseTest ,ReactiveEnv  {
 	uint256 INIT_TIMESTAMP = NOV_28_26;
 	uint256 TEN_SECONDS_TIME_DELTA = 10;
 	vm.warp(INIT_TIMESTAMP);
-	console2.log("Final Window Len",ctx.args.windowLen);	   
-       ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+	ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
        deployCodeTo(execFrame, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
        vm.warp(vm.getBlockTimestamp() + TEN_SECONDS_TIME_DELTA);
  

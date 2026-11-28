@@ -25,12 +25,12 @@ contract VolMarketsStateTestAndScript is Script, Test ,LiveContext {
 
     function init() public {
 	vm.broadcast(vm.envUint("TESTNET_PRIVATE_KEY"));
-	ITick(globalContext().io).set_tick(INIT_TICK);
+	ITick(liveGlobalContext().io).set_tick(INIT_TICK);
     }
 
     function disturb() public {
 	vm.broadcast(vm.envUint("TESTNET_PRIVATE_KEY"));
-	ITick(globalContext().io).set_tick(SOME_TICK);
+	ITick(liveGlobalContext().io).set_tick(SOME_TICK);
 
     }
     function test__live__unit__WhenDisturbWithDelayObserverTracksDelay() public {
@@ -39,16 +39,16 @@ contract VolMarketsStateTestAndScript is Script, Test ,LiveContext {
 	uint256 windowLenSeed = vm.randomUint();
 	uint256 windowCalldata = bound(windowLenSeed,2,5);
 	uint256 windowIdx = 0;
-	uint24 currentTickSpacing = ITickSpacing(globalContext().io).read_tick_spacing();
+	uint24 currentTickSpacing = ITickSpacing(liveGlobalContext().io).read_tick_spacing();
 	do {
-	    int24 prevTick = ITick(globalContext().io).read_tick();
+	    int24 prevTick = ITick(liveGlobalContext().io).read_tick();
 	    int256 tickSeed = vm.randomInt();
 	    int24 tickCalldata = int24(bound(tickSeed,int256(usableMin(int24(currentTickSpacing))), int256(usableMax(int24(currentTickSpacing)))));
 	    vm.assume(tickCalldata != prevTick);	    
-	    ITick(globalContext().io).set_tick(tickCalldata);
+	    ITick(liveGlobalContext().io).set_tick(tickCalldata);
 	    liveSleep(fixedSecondsDelay);
 	    waitOnCallback();
-	    assertGt(IStateObserver(controlContext().observer).windowDelta(IStateObserver.WindowDeltaType.Seconds), fixedSecondsDelay);
+	    assertGt(IStateObserver(liveControlContext().observer).windowDelta(IStateObserver.WindowDeltaType.Seconds), fixedSecondsDelay);
 	    windowIdx++;
 	} while(windowIdx<= windowCalldata);
     }
@@ -72,13 +72,13 @@ contract VolMarketsStateTestAndScript is Script, Test ,LiveContext {
 	uint256 windowLenSeed = vm.randomUint();
 	uint256 windowCalldata = bound(windowLenSeed,2,5);
 	uint256 windowIdx = 0;
-	uint24 currentTickSpacing = ITickSpacing(globalContext().io).read_tick_spacing();
+	uint24 currentTickSpacing = ITickSpacing(liveGlobalContext().io).read_tick_spacing();
 	do {
-	    int24 prevTick = ITick(globalContext().io).read_tick();
+	    int24 prevTick = ITick(liveGlobalContext().io).read_tick();
 	    int256 tickSeed = vm.randomInt();
 	    int24 tickCalldata = int24(bound(tickSeed,int256(usableMin(int24(currentTickSpacing))), int256(usableMax(int24(currentTickSpacing)))));
 	    vm.assume(tickCalldata != prevTick);	    
-	    ITick(globalContext().io).set_tick(tickCalldata);
+	    ITick(liveGlobalContext().io).set_tick(tickCalldata);
 	    windowIdx++;
 	} while(windowIdx<= windowCalldata);
 	vm.stopBroadcast();
