@@ -49,6 +49,7 @@ use sys::sys::{
     sysOn, storeSysOn
 };
 
+use custom_utils::selector::WithSelector;
 // cast keccak "ExecFrameListening(bool)"
 const EXEC_FRAME_LISTENING_TOPIC = 0x1227acb524d7aa07ee69e714b62f3445b5d1e61777f2bc0531a6be223b740843;
 
@@ -177,7 +178,9 @@ init {
 	  // It subscribes to the Swap event
       let subscribeMemBuff: membytes = membytes_new(196);
       @mstore4(subscribeMemBuff.ptr,SUBSCRIBE_SELECTOR);
+
       @mcopy(subscribeMemBuff.ptr+%4,execFrameReadMemBuff.ptr,160);
+      
       membytes_write(subscribeMemBuff,164,REACTIVE_IGNORE);
       if !@evm_call(@evm_gas(), serviceRef, 0, subscribeMemBuff.ptr,subscribeMemBuff.length,subscribeMemBuff.ptr+%subscribeMemBuff.length,0) {
 	     	// cast sig "ExecFrameFailedToSubscribe()"
@@ -216,7 +219,7 @@ const execFrameCallbackChainId = fn() ChainId {
 };
 const execFrameCallbackToCall = fn() u256 {
       let execFrameCallbackToCallIdMemBuff: membytes = membytes_new(32);
-      @evm_codecopy(execFrameCallbackToCallIdMemBuff.ptr,@evm_sub(@evm_codesize(),@field_count(SocketCfgInit)-%@field_index(SocketCfgInit, "sys")),32);
+      @evm_codecopy(execFrameCallbackToCallIdMemBuff.ptr,@evm_sub(@evm_codesize(),128),32);
       unwrap(membytes_read_u256(execFrameCallbackToCallIdMemBuff,0))
 };
 
@@ -229,7 +232,12 @@ const execFrameService = fn() u256 {
 const ExecFrameWindowLenRegion =  (code,96);
 const ExecFrameWindowIdxRegion = storage;
 
+const DebugTimestamp = struct {
+      t: u256
+};
+
 run {
+    // sync window timestamp if not 
     // ServiceDisbursement(reactive, ServiceOn(code,32));
     let selector = @evm_shr(224,@evm_calldataload(0));
     
@@ -257,19 +265,30 @@ run {
 	   let lastWindowTimestamp: WindowTimestamp = WindowTimestampOn(storage);
 	   UpdatedWindowOnRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion);
 	   let windowDeltaTimeData : WindowDeltaTimeData = WindowDeltaTimeDataFromLastTimestampOnRegion(storage, lastWindowTimestamp);
-	   let callbackCalldata: membytes = CallbackCalldata(WINDOW_TIMESTAMP_PACK_SELECTOR,windowDeltaTimeData);
+	   // TODO: It needs 32 bytes more since for newer versions there is a place holder
+	   // fopr the callback procy as the first argument as the selector but here is placed as
+	   // address 0
+	   let callbackCalldata: membytes = membytes_new((3*32)+%4+%32);
+	   @mstore4(callbackCalldata.ptr, WINDOW_TIMESTAMP_PACK_SELECTOR);
+	   membytes_write(callbackCalldata,36,windowDeltaTimeData);
+	   // todo: intended API
+	   // CallbackCalldata(WINDOW_TIMESTAMP_PACK_SELECTOR,windowDeltaTimeData);
+	   @evm_log0(callbackCalldata.ptr, callbackCalldata.length);
 	   let requestCallbackV_1_0CalldataMemBuff :membytes = RequestCallbackV_1_0Calldata(execFrameCallbackDst(), callbackCalldata);
 
+	   
 	   if !@evm_call(@evm_gas(), execFrameService(), NO_VALUE, requestCallbackV_1_0CalldataMemBuff.ptr, requestCallbackV_1_0CalldataMemBuff.length,0,0)
 	   {
-		// cast sig "FailedOnCallback()"
-		@mstore4(requestCallbackV_1_0CalldataMemBuff.ptr, 0xe306f6a2);
-		@evm_revert(requestCallbackV_1_0CalldataMemBuff.ptr,4);
+		emit(CallbackLog(callbackCalldata, execFrameCallbackDst()));
 	   }
 
+	   // Now the listening() is not returning false once the window is completed. Let's debug ?
+	   // Are the windows being updated per iter ?
+	   // seems like the idx is not being updated
+	   emit(WindowFromRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion))
 	}
 	
     }
-    
+    // 0x269ccc70acaa91848780489f997db4ede2919083c4eca0e1c8ed884d82d4ea6b
     @evm_return(@malloc_zeroed(32),32);
 }

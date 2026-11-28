@@ -12,6 +12,8 @@ bytes32 constant WINDOW_SLOT = 0x11a586e09432f3d1b89c99706d3b8f3173c77004ae593e7
 
 interface IWindow {
     error InvalidWindowRuntimeConstructor();
+    error InvalidWindowIdx();
+    event WindowDeltaTimeData(uint256,uint256,uint256);
     function set_window(uint256) external;
 }
 

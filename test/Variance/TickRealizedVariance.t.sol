@@ -8,7 +8,6 @@ import {IStateObserver} from "@test/sys/Observer.t.sol";
 import {IWindow} from "@test/Window.t.sol";
 import {MIN_TICK,MAX_TICK,ITick,normTickVal} from "@test/Tick.t.sol";
 
-import {TickMath} from "v4-core/libraries/TickMath.sol";
 import {Deployers} from "v4-core-test/utils/Deployers.sol";
 import {HookDeployer} from "@helpers/UniswapV4/HookDeployer.sol";
 import {console2} from "forge-std/console2.sol";
@@ -38,7 +37,6 @@ interface ISys {
     function windowDelta(WindowDeltaType) external returns (uint32);
 }
 
-uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
 
 // cast keccak vol-markets.TickMoments.tickRealizedVariance
 bytes32 constant TICK_REALIZED_VARIANCE_SLOT = 0x4d7dc81a011157c981c6066adcb913eb647dbd449622e803670aaa8e71abc7f1;

@@ -8,7 +8,6 @@ import {HookDeployer} from "@helpers/UniswapV4/HookDeployer.sol";
 import {ISemiFungiblePositionManager}
 from "panoptic-v2-core/contracts/interfaces/ISemiFungiblePositionManager.sol";
 import {SwapMath} from "v4-core/libraries/SwapMath.sol";
-import {TickMath} from "v4-core/libraries/TickMath.sol";
 
 import {
     IControllerSetter
@@ -16,7 +15,6 @@ import {
 
 uint24 constant LOCKED_TICK_SPACING = 60;
 uint256 constant LOCKED_WINDOW_LEN = 5;
-uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
 uint8 constant DEFAULT_VEGOID = 2;
 uint256 constant CALL = 0;
 uint256 constant SHORT = 0;

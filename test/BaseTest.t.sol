@@ -24,6 +24,7 @@ import {PoolKey as PoolKeyPeriphery} from "v4-periphery/lens/ReservesLens.sol";
 import {Currency as CurrencyPeriphery} from "v4-periphery/PositionDescriptor.sol";
 import {IHooks as IHooksPeriphery} from "v4-periphery/libraries/PathKey.sol";
 import {PoolIdLibrary} from "v4-periphery/lens/ReservesLens.sol";
+import {TickMath} from "v4-core/libraries/TickMath.sol";
 
 
 import {NoFeeVarianceClaimBuilderPermissions} from "@helpers/Permissions.sol";
@@ -35,6 +36,7 @@ import {IWindow} from "./Window.t.sol";
 
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 
+uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
 
 function  emptyMarketKey() pure returns (PoolKey memory marketKey) {
     marketKey = PoolKey(Currency.wrap(address(0x00)),Currency.wrap(address(0x00)),uint24(0),int24(0),IHooks(address(0x00)));
@@ -163,6 +165,12 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 
 	}
 
+	modifier InitializedMarket (Context memory ctx) {
+	    	int24 initTick = TickMath.getTickAtSqrtPrice(DEFAULT_INIT_PRICE);
+		ITick(ctx.io).set_tick(initTick);
+	    _;
+	}
+ 
 	modifier FullContext (Context memory ctx) {
 	    IMarketBuilder(ctx.io).setPair(underlying,numeraire,true);
 	    IEnv(ctx.io).setPoolManager(ctx.poolManager);

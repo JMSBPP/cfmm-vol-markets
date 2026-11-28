@@ -79,7 +79,7 @@ init {
 run {
    let selector = @evm_shr(224, @evm_calldataload(0));
    if selector == WINDOW_TIMESTAMP_PACK_SELECTOR {
-      ServiceDisbursement(callback, ServiceOn(code,32));
+      // ServiceDisbursement(callback, ServiceOn(code,32));
       emit(WindowDeltaTimeDataFrom(calldata));
       storeWindowDelta(storage, @evm_calldataload(36));
       @evm_return(@malloc_uninit(32),32);

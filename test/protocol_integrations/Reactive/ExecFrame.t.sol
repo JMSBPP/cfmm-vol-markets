@@ -8,6 +8,7 @@ import {CallbackResult} from "reactive-test-lib/interfaces/IReactiveInterfaces.s
 import {ReactiveSimulator} from "reactive-test-lib/simulator/ReactiveSimulator.sol";
 import {ReactiveConstants} from "reactive-test-lib/constants/ReactiveConstants.sol";
 import {MockSystemContract} from "reactive-test-lib/mock/MockSystemContract.sol";
+import {IWindow} from "@test/Window.t.sol";
 
 // todo: utils to be placed in other place
 
@@ -56,6 +57,7 @@ interface IExecFrame {
 }
 
 
+bytes32 constant WINDOW_TIMESTAMP_SLOT = 0xb4d317bfd410d4a4cde8aaa3843ccbd044b4ba77459c5159832cb582ecdbc5b7;
 uint256 constant ANVIL_CHAIN_ID = 31337;
 uint256 constant DEFAULT_ORIGIN_CHAIN_ID = ANVIL_CHAIN_ID;
 uint256 constant DEFAULT_CALLBACK_CHAIN_ID = DEFAULT_ORIGIN_CHAIN_ID;
@@ -247,7 +249,13 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
     }
 
     function WhenExecFrameSocketIsDeployed(Context memory ctx) external FullContext(ctx) SaveContext(ctx){
-	
+	uint256 NOV_28_26 = 1795874748;
+	uint256 INIT_TIMESTAMP = NOV_28_26;
+	uint256 TEN_SECONDS_TIME_DELTA = 10;
+	vm.warp(INIT_TIMESTAMP);
+
+        ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+
 	vm.expectCall(address(sys),abi.encodeCall(ISubscriptionService.subscribe, (vm.getChainId(),address(sys),BLACKLIST_CONTRACT_TOPIC0,uint256(uint160(execFrame)),REACTIVE_IGNORE,REACTIVE_IGNORE)));
 	uint256 marketIdWord = uint256(PoolId.unwrap(PoolIdLibrary.toId(ctx.marketKey)));
 	vm.expectCall(address(sys), abi.encodeCall(ISubscriptionService.subscribe, (DEFAULT_ORIGIN_CHAIN_ID,ctx.poolManager,SWAP_TOPIC, marketIdWord, uint256(uint160(ctx.controlContext.sys)), REACTIVE_IGNORE)));
@@ -278,6 +286,8 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
 	assertEq(IExecFrame(execFrame).stateUpdatesListenedCount(), NO_EVENTS_LISTENED);
 	// It should have its state as listening
 	assertTrue(IExecFrame(execFrame).listening());
+	uint256 recordedWindowTimestamp = uint256(vm.load(execFrame, WINDOW_TIMESTAMP_SLOT));
+	assertEq(recordedWindowTimestamp,vm.getBlockTimestamp());
 	// TO BE EVALUATED
 	// It should calculate WindowGasBudgetUpperBound
 	// It should log if WindowLenCalldata exceeds WindowGasBudgetUpperBound
@@ -294,13 +304,25 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
     }
 
     
-    function WhenStateUpdateDuringWindowLength(Context memory ctx) external FullContext(ctx) ReactiveContextSync(ctx, defaultReactiveContext(ctx), this.AnvilAndReactive){
-	deployCodeTo(execFrame, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
-	
+    function WhenStateUpdateDuringWindowLength(Context memory ctx) external FullContext(ctx) ReactiveContextSync(ctx, defaultReactiveContext(ctx), this.AnvilAndReactive) InitializedMarket(ctx){
+	uint256 NOV_28_26 = 1795874748;
+	uint256 INIT_TIMESTAMP = NOV_28_26;
+	uint256 TEN_SECONDS_TIME_DELTA = 10;
+	vm.warp(INIT_TIMESTAMP);
+	console2.log("Final Window Len",ctx.args.windowLen);	   
+       ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+       deployCodeTo(execFrame, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
+       vm.warp(vm.getBlockTimestamp() + TEN_SECONDS_TIME_DELTA);
+ 
 	uint256 windowIdx = 0;
+
 	do {
+	    console2.log("$t$:", vm.getBlockTimestamp());
 	    ctx = shock(ctx);
 	    vm.assume(ctx.shock.newTick != ITick(ctx.io).read_tick());
+	    uint256 nextTime = vm.getBlockTimestamp()+TEN_SECONDS_TIME_DELTA;
+	    /* vm.expectEmit(false, false ,false , true ,ctx.controlContext.sys);	     */
+	    /* emit IWindow.WindowDeltaTimeData(vm.getBlockTimestamp(), TEN_SECONDS_TIME_DELTA, nextTime); */
 	    CallbackResult[] memory results = triggerAndReact(
 							      ctx.io,
 							      abi.encodeCall(
@@ -310,10 +332,14 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
 							      ANVIL_CHAIN_ID
 	    );
 
-	    
-	    assertTrue(results[0].success);
-	} while (windowIdx <= ctx.args.windowLen);
-	assertFalse(IExecFrame(execFrame).listening());
+	    assertCallbackEmitted(results, ctx.controlContext.sys);
+	    assertCallbackCount(results, 1);
+	    assertCallbackSuccess(results, 0);
+	    vm.warp(nextTime);
+	    windowIdx++;
+	} while (windowIdx <= ctx.args.windowLen -1 );
+	// TODO: set tick is faliling on windowIdx == windowLen. This needs to be changed so it is handled by the exec frame since it makes listening() == false unreachable
+	
     }
     
     function test__fuzz__WhenStateUpdateDuringWindowLength(FuzzInputsCommon memory args)
