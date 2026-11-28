@@ -3,12 +3,13 @@ pragma solidity >=0.8.26;
 
 import  "@test/BaseTest.t.sol";
 import {IWindow, WINDOW_SLOT} from "@test/Window.t.sol";
-import {ReactiveTest} from "reactive-test-lib/base/ReactiveTest.sol";
+import {ReactiveEnv} from "@test/protocol_integrations/Reactive/ReactiveEnv.t.sol";
 import {CallbackResult} from "reactive-test-lib/interfaces/IReactiveInterfaces.sol";
 import {ReactiveSimulator} from "reactive-test-lib/simulator/ReactiveSimulator.sol";
 import {ReactiveConstants} from "reactive-test-lib/constants/ReactiveConstants.sol";
 import {MockSystemContract} from "reactive-test-lib/mock/MockSystemContract.sol";
 import {IWindow} from "@test/Window.t.sol";
+import {ISys} from "@test/sys/sys.t.sol";
 
 // todo: utils to be placed in other place
 
@@ -58,54 +59,16 @@ interface IExecFrame {
 
 
 bytes32 constant WINDOW_TIMESTAMP_SLOT = 0xb4d317bfd410d4a4cde8aaa3843ccbd044b4ba77459c5159832cb582ecdbc5b7;
-uint256 constant ANVIL_CHAIN_ID = 31337;
+
 uint256 constant DEFAULT_ORIGIN_CHAIN_ID = ANVIL_CHAIN_ID;
 uint256 constant DEFAULT_CALLBACK_CHAIN_ID = DEFAULT_ORIGIN_CHAIN_ID;
 uint256 constant NO_EVENTS_LISTENED = 0;
 
-// cast keccak "Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"
-uint256 constant SWAP_TOPIC = 0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f;
 
 
 uint256 constant BLACKLIST_CONTRACT_TOPIC0 = 0x930136576d6bd679046e0c2e6212ce4cacec0401db71e9a27f906d2bab5e08f3;
 
-address constant SYSTEM = 0x8888888888888888888888888888888888888888;
 
-
-
-contract SocketCfgHelper is PlankTestBase {
-    struct SocketCfg {
-	uint256 originChainId;
-	address poolManager;
-	uint256 swapTopic; // to be renamed
-	bytes32 marketId;
-        address sys; // to be remamed
-        uint256 windowLen;
-	address service;
-	uint256 callbackChainId;
-    }
-
-
-     function encodeSocketCfg (SocketCfg memory socketCfg) internal returns(bytes memory res) {
-	 res =  abi.encode(socketCfg.originChainId, socketCfg.poolManager, socketCfg.swapTopic, socketCfg.marketId, socketCfg.sys, socketCfg.windowLen, socketCfg.service, socketCfg.callbackChainId);
-     }	
-    function socketCode(SocketCfg memory socketCfg) internal returns (bytes memory res){
-	res = bytes.concat(compilePlank("src/ExecFrame/ExecFrame.plk"), encodeSocketCfg(socketCfg));
-    }	
-
- function defaultSocketCfgFromCtx (Context memory ctx) internal returns(SocketCfg memory socketCfg) {
-     socketCfg = SocketCfg(DEFAULT_ORIGIN_CHAIN_ID, ctx.poolManager, SWAP_TOPIC,PoolId.unwrap(PoolIdLibrary.toId(ctx.marketKey)),ctx.controlContext.sys,ctx.args.windowLen, SYSTEM, DEFAULT_CALLBACK_CHAIN_ID);
-    }
-
-    function chainIdParametrizedSocketCfgFromAllCtx(Context memory ctx, uint256 _chainId) internal returns(SocketCfg memory socketCfg) {
-	socketCfg = SocketCfg(_chainId, ctx.poolManager, SWAP_TOPIC,PoolId.unwrap(PoolIdLibrary.toId(ctx.marketKey)),ctx.controlContext.sys,ctx.args.windowLen, SYSTEM, DEFAULT_CALLBACK_CHAIN_ID);
-    }
-
-    function serviceContractParametrizedSocketCfgFromCtx(Context memory ctx, address service) internal returns(SocketCfg memory socketCfg) {
-	socketCfg = SocketCfg(DEFAULT_ORIGIN_CHAIN_ID, ctx.poolManager, SWAP_TOPIC,PoolId.unwrap(PoolIdLibrary.toId(ctx.marketKey)),ctx.controlContext.sys,ctx.args.windowLen, service, DEFAULT_CALLBACK_CHAIN_ID);
-    }
-
-}
 
 
 function expectedCallbackChainIdOnExecFrameBytecode(address src)
@@ -197,8 +160,9 @@ function expectedOriginChainIdOnExecFrameBytecode(address src)
     }
 }
 
+import {ReactiveEnv} from "@test/protocol_integrations/Reactive/ReactiveEnv.t.sol";
 
-contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
+contract ExecFrameTest is BaseTest ,ReactiveEnv  {
 
     address execFrame = makeAddr("ExecFrame");
     uint256 constant REACTIVE_IGNORE = 0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad;
@@ -218,32 +182,9 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
     uint256 constant ZERO_WINDOW_IDX = 0;
 
 
-    function AnvilAndReactive(Context memory ctx, ReactiveContext memory _reactiveContext) external returns(uint256){
-	registerChain(ctx.poolManager, ANVIL_CHAIN_ID);
-	registerChain(ctx.io, ANVIL_CHAIN_ID);
-	registerChain(ctx.controlContext.sys, ANVIL_CHAIN_ID);
-	registerChain(ctx.controlContext.observer, ANVIL_CHAIN_ID);
-	registerChain(_reactiveContext.callback, ANVIL_CHAIN_ID);
-	registerChain(_reactiveContext.reactive, ReactiveConstants.REACTIVE_CHAIN_ID);
-	registerChain(_reactiveContext.service, ReactiveConstants.REACTIVE_CHAIN_ID);
-    }
-
-    struct ReactiveContext {
-	address reactive;
-	address service;
-	address callback;
-    }
-	
-    function defaultReactiveContext(Context memory ctx) internal returns(ReactiveContext memory _reactiveContext) { _reactiveContext = ReactiveContext ({reactive: execFrame,service: address(sys),callback: ctx.controlContext.sys }); }
     
-    modifier ReactiveContextSync (Context memory ctx, ReactiveContext memory _reactiveContext,function (Context memory, ReactiveContext memory) external returns (uint256) chainIdsDispatcher) {
-	chainIdsDispatcher(ctx, _reactiveContext);
-	_;
-    }
-    
-    function setUp() public override(BaseTest, ReactiveTest) {
-	BaseTest.setUp();
-	ReactiveTest.setUp();
+    function setUp() public override(BaseTest ,ReactiveEnv) {
+	ReactiveEnv.setUp();
 	deployCodeTo(underlying, compilePlank("src/utils/Token/Transfer.plk"));
 	deployCodeTo(numeraire, compilePlank("src/utils/Token/Transfer.plk"));
     }
@@ -304,7 +245,11 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
     }
 
     
-    function WhenStateUpdateDuringWindowLength(Context memory ctx) external FullContext(ctx) ReactiveContextSync(ctx, defaultReactiveContext(ctx), this.AnvilAndReactive) InitializedMarket(ctx){
+    function WhenStateUpdateDuringWindowLength(Context memory ctx) external
+	FullContext(ctx)
+	ReactiveContextSync(ctx, defaultReactiveContext(ctx, execFrame), this.AnvilAndReactive)
+	InitializedMarket(ctx){
+	
 	uint256 NOV_28_26 = 1795874748;
 	uint256 INIT_TIMESTAMP = NOV_28_26;
 	uint256 TEN_SECONDS_TIME_DELTA = 10;
@@ -320,6 +265,7 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
 	    console2.log("$t$:", vm.getBlockTimestamp());
 	    ctx = shock(ctx);
 	    vm.assume(ctx.shock.newTick != ITick(ctx.io).read_tick());
+	    uint256 currentTime =  vm.getBlockTimestamp();
 	    uint256 nextTime = vm.getBlockTimestamp()+TEN_SECONDS_TIME_DELTA;
 	    /* vm.expectEmit(false, false ,false , true ,ctx.controlContext.sys);	     */
 	    /* emit IWindow.WindowDeltaTimeData(vm.getBlockTimestamp(), TEN_SECONDS_TIME_DELTA, nextTime); */
@@ -335,6 +281,9 @@ contract ExecFrameTest is BaseTest ,ReactiveTest, SocketCfgHelper {
 	    assertCallbackEmitted(results, ctx.controlContext.sys);
 	    assertCallbackCount(results, 1);
 	    assertCallbackSuccess(results, 0);
+	    uint256 windowDeltaTime = IWindow(ctx.controlContext.sys).windowDelta(IWindow.WindowDeltaType.Seconds);
+	    assertEq(windowDeltaTime, TEN_SECONDS_TIME_DELTA);
+	    assertEq(windowDeltaTime, nextTime - currentTime);
 	    vm.warp(nextTime);
 	    windowIdx++;
 	} while (windowIdx <= ctx.args.windowLen -1 );

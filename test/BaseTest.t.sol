@@ -121,6 +121,11 @@ function endWindowCycleIfDone(Context memory ctx) pure {
 }
 
 
+uint256 constant ANVIL_CHAIN_ID = 31337;
+address constant SYSTEM = 0x8888888888888888888888888888888888888888;
+// cast keccak "Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"
+uint256 constant SWAP_TOPIC = 0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f;
+
 contract BaseTest is PlankTestBase, Deployers, HookDeployer {
         address main = makeAddr("cfmm-vol-markets.main");
 	address system = makeAddr("cfmm-vol-markets.sys");

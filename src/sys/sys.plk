@@ -81,7 +81,7 @@ run {
    if selector == WINDOW_TIMESTAMP_PACK_SELECTOR {
       // ServiceDisbursement(callback, ServiceOn(code,32));
       emit(WindowDeltaTimeDataFrom(calldata));
-      storeWindowDelta(storage, @evm_calldataload(36));
+      storeWindowDelta(storage, @evm_calldataload(68));
       @evm_return(@malloc_uninit(32),32);
    }
 
