@@ -1,5 +1,8 @@
 use std::core::uint::{u88,try_cast_uint};
 use std::option::unwrap;
+use std::membytes::{
+    membytes_new, membytes, membytes_write
+};
 use TickMoments::TickAverage::{TickAverage, prospectTickAverage};
 use std::constructor::return_runtime;
 
@@ -13,8 +16,7 @@ run {@evm_stop();}
 
 // cast keccak vol-markets.TickMoments.tickRealizedVariance
 const TICK_REALIZED_VARIANCE_SLOT = 0x4d7dc81a011157c981c6066adcb913eb647dbd449622e803670aaa8e71abc7f1;
-// cast keccak vol-markets.TickMoments.AccTickTickAverage2AccSlot
-const ACC_TICK_TICK_AVERAGE_2_ACC_SLOT = 0xb467e02caadbeaf1f2aed36f0d90663f25b5af2b7dcb29ed3d55b74e6c0010e1;
+
 // cast sig "read_tick_realizedVariance()"
 const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x885d665b;
 
@@ -22,8 +24,7 @@ const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x885d665b;
 const RealizedVariance = fn(comptime over: type) type {
       if over == Tick {
       	 struct {
-	 	val: TickRealizedVarianceValue,
- 	 	acc: Tick2TickAvgAcc
+	 	val: TickRealizedVarianceValue
 	 }
       }
       else {
@@ -32,7 +33,10 @@ const RealizedVariance = fn(comptime over: type) type {
 };
 
 const TickRealizedVarianceValue = u88;
-
+const ZeroTickRealizedVarianceValue = fn () u88 {unwrap(try_cast_uint(0,TickRealizedVarianceValue))};
+const TickRealizedVarianceValueFromWord = fn (w: u256) TickRealizedVarianceValue {
+      unwrap(try_cast_uint(w,u88))
+};
 
 const CalculatedTickRealizedVarianceValue = fn ( self : RealizedVariance(Tick) ,windowIdx: u256) TickRealizedVarianceValue {
       if @evm_eq(windowIdx, 0) { ZeroTickRealizedVarianceValue() }
@@ -46,10 +50,6 @@ const CalculatedTickRealizedVarianceValue = fn ( self : RealizedVariance(Tick) ,
       }
 };
 
-const ZeroTickRealizedVarianceValue = fn () u88 {unwrap(try_cast_uint(0,u88))};
-const TickRealizedVarianceValueFromWord = fn (w: u256) TickRealizedVarianceValue {
-      unwrap(try_cast_uint(w,u88))
-};
 
 const Tick2TickAvgAcc = u256;
 
@@ -73,24 +73,27 @@ const AccTick2TickAvgAcc = fn (t2t1:Tick2TickAvgAcc,t2t2:Tick2TickAvgAcc) Tick2T
 // =========================== INPUT: TickRealizedVol =================================
 
 
-const ReturnRealizedVariance = fn (comptime over: type) never {
-      if over == Tick {
-      	 let retBuff: u256 = @malloc_uninit(32);
-     	  @mstore32(retBuff,@evm_sload(TICK_REALIZED_VARIANCE_SLOT));
-      	  @evm_return(retBuff,32);
-     }
-
-     else {
-     	 @evm_return(@malloc_zeroed(32),32);
-     }     
+const ReturnTickRealizedVariance = fn (self :RealizedVariance(Tick)) never {
+      let retBuff: membytes = membytes_new(32);
+      membytes_write(retBuff,0,self);
+      @evm_return(retBuff.ptr,retBuff.length);
 };
 
-const StoreTickRealizedVarianceOn = fn (self:RealizedVariance(Tick), on: type) void {
+
+const StoreTickRealizedVarianceOn = fn (self: RealizedVariance(Tick), on: type) void {
       if on == storage {
-      	  @evm_sstore(TICK_REALIZED_VARIANCE_SLOT, TickRealizedVarianceValueWord(TickRealizedVolTickRealizedVarianceValue(self)));
-      	  @evm_sstore(@evm_add(TICK_REALIZED_VARIANCE_SLOT, 1), TickRealizedVolTick2TickAvgAcc(self));
-      }
+      	    @evm_sstore(TICK_REALIZED_VARIANCE_SLOT, TickRealizedVarianceValueWord(TickRealizedVolTickRealizedVarianceValue(self)));
+	}
 };
+ 
+const TickRealizedVarianceFromWord = fn( W: u256) RealizedVariance(Tick) {
+      RealizedVariance(Tick) { val: unwrap(try_cast_uint(W, TickRealizedVarianceValue))}   
+};
+
+const TickRealizedVarianceOn = fn (region: type) RealizedVariance(Tick) {
+      TickRealizedVarianceFromWord(@evm_sload(TICK_REALIZED_VARIANCE_SLOT))
+};
+
 
 const TickRealizedVolTick2TickAvgAcc = fn(tickRealizedVol:RealizedVariance(Tick)) Tick2TickAvgAcc {
       @get_field(tickRealizedVol, "acc")          
@@ -107,32 +110,7 @@ const TickRealizedVarianceValueWord = fn ( tickRealizedVarianceValue: TickRealiz
 
 // ============================ OUTPUT: TickRealizedVol =================================
 
-const NullTickRealizedVariance = fn () RealizedVariance(Tick) {
-      RealizedVariance(Tick) {val: ZeroTickRealizedVarianceValue (), acc: UninitLastTick2TickAvgAcc ()}      
-};
 
-const UpdatedTickRealizedVarianceOn = fn (on: type, windowIdx: u256) RealizedVariance(Tick) {
-      let mut resUpdatedTickRealizedVarianceOn: RealizedVariance(Tick) = NullTickRealizedVariance();
-      if on == storage {
-      	 let stepTick2TickAvgAcc: Tick2TickAvgAcc = StepTick2TickAvgAcc(AvgTickOn(storage), TickOn(storage));
-	 let lastTick2TickAvgAcc: Tick2TickAvgAcc = LastTick2TickAvgAcc(storage);
-	 if EqTick2TickAvgAcc( UninitLastTick2TickAvgAcc(), lastTick2TickAvgAcc) {
-	    resUpdatedTickRealizedVarianceOn = @set_field(resUpdatedTickRealizedVarianceOn, "acc",stepTick2TickAvgAcc);
-	 }
-
-	 else if NeqTick2TickAvgAcc(UninitLastTick2TickAvgAcc(), lastTick2TickAvgAcc) {
-	      resUpdatedTickRealizedVarianceOn = @set_field(resUpdatedTickRealizedVarianceOn, "acc",AccTick2TickAvgAcc(lastTick2TickAvgAcc, stepTick2TickAvgAcc));
-	 }
-	 resUpdatedTickRealizedVarianceOn = @set_field(
-	 	resUpdatedTickRealizedVarianceOn,
-		"val",
-		CalculatedTickRealizedVarianceValue(resUpdatedTickRealizedVarianceOn, windowIdx)
-	 );
-	 
-      }
-
-      resUpdatedTickRealizedVarianceOn
-};
 
 
 
