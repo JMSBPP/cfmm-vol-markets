@@ -3,6 +3,10 @@ use std::constructor::return_runtime;
 use custom_utils::cfmm_types::Tick::{
     Tick, toUpdateTick, TickFrom, TickWord, READ_TICK_SELECTOR
 };
+
+use std::option::{
+    unwrap
+};
 use Utilization::Utilization::Utilization;
 use ProtocolSync::AlignCalldata::AlignCalldata;
 use custom_utils::cfmm_types::Market::MarketKeyMemoryOnExt;
@@ -13,18 +17,22 @@ use custom_utils::cfmm_types::TickDistance::{
     TickDistance, ExposureAndDirectionAwareTickDistance
 };
 use Exposure::Exposure::ArbitraryExposure;
-
+use Variance::RealizedVariance::{
+    RealizedVariance ,StoreTickRealizedVarianceOn, ReturnTickRealizedVariance, TickRealizedVarianceOn,
+    TickRealizedVarianceFromWord
+};
 
 use custom_utils::more_regions::storage;
 use custom_utils::eth::NO_VALUE;
 
 use std::membytes::{
-    membytes_new, membytes, membytes_write
+    membytes_new, membytes, membytes_write, membytes_read_u256
 };
 use custom_utils::protocol_integrations::UniswapV4Consumer::{
     uniswap, consumer, UNLOCK_CALLBACK_SELECTOR,
     UNISWAP_V4_SWAP_SELECTOR,UNLOCK_SELECTOR
 };
+
 
 use custom_utils::protocol_integrations::AlgebraIntegral::{
     algebra
@@ -222,7 +230,7 @@ const InitializeTickRealizedVolatilityObserver = fn(protocol: type, tickShock : 
       membytes_write(initializeTickRealizedVolatilityObserverMemBuff,36,TickWord(AfterTick(tickShock)));
       if !@evm_delegatecall(@evm_gas(), algebraRef, initializeTickRealizedVolatilityObserverMemBuff.ptr, initializeTickRealizedVolatilityObserverMemBuff.length,0,0) {
       // TODO: This is tmp since the oracle does need to fail when the initialization is already done
-      	 UpdateTickRealizedVolatilityObserver(algebra, tickShock);
+      	 UpdateTickRealizedVolatilityObserver(algebra, tickShock, storage);
       	 // cast sig "FailedOnInitializingTickRealizedVolatilityObserver()"
     	 // @mstore4(initializeTickRealizedVolatilityObserverMemBuff.ptr, 0x8d81035f);
 	 // @evm_revert(initializeTickRealizedVolatilityObserverMemBuff.ptr,4);
@@ -231,7 +239,7 @@ const InitializeTickRealizedVolatilityObserver = fn(protocol: type, tickShock : 
                   
 };
 
-const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: TickShock ) void {
+const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: TickShock, region: type) void {
       let algebraRef: u256 = AlgebraVolatilityRefFrom(storage);
       let updateTickRealizedVolatilityObserverMemBuff: membytes = membytes_new((32*2) + 4);
       @mstore4(updateTickRealizedVolatilityObserverMemBuff.ptr, ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR);
@@ -241,7 +249,21 @@ const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: Tick
       	 // cast sig "FailedOnInitializingTickRealizedVolatilityObserver()"
     	 @mstore4(updateTickRealizedVolatilityObserverMemBuff.ptr, 0x8d81035f);
 	 @evm_revert(updateTickRealizedVolatilityObserverMemBuff.ptr,4);
-      }      
+      }
+
+      // todo: This is the part parametrized by region, this needs refactoring
+      let readTickRealizedVarianceMemBuff: membytes = membytes_new(36);
+      @mstore4(readTickRealizedVarianceMemBuff.ptr,ALGEBRA_VOLATILTIY_REF_GET_AVERAGE_VOLATILITY_SELECTOR);
+
+      if!@evm_delegatecall(@evm_gas(), algebraRef,readTickRealizedVarianceMemBuff.ptr,4,readTickRealizedVarianceMemBuff.ptr+%4,32) {
+	 	// TODO: A FALLBACK calcualtion method can be evaluated here
+		// cast sig "FailedToReadTickRealizedVariance()"
+	    @mstore4(readTickRealizedVarianceMemBuff.ptr, 0x483a2e93);
+	    @evm_revert(readTickRealizedVarianceMemBuff.ptr,4);
+	 }
+
+	 let updatedTickRealizedVariance :RealizedVariance(Tick) = TickRealizedVarianceFromWord(unwrap(membytes_read_u256(readTickRealizedVarianceMemBuff,4)));
+	 StoreTickRealizedVarianceOn(updatedTickRealizedVariance, storage);
 };
 
 
@@ -274,22 +296,13 @@ run {
 	    InitializeTickRealizedVolatilityObserver(algebra, shock)
 	 }
 	 UpdatedTick(ObservedStateFromTickShock(shock));
-	 UpdateTickRealizedVolatilityObserver(algebra, shock);
+	 UpdateTickRealizedVolatilityObserver(algebra, shock, storage);
 	 @evm_return(@malloc_uninit(0), 0);
     }
 
     else if selector == READ_TICK_REALIZED_VARIANCE_SELECTOR {
-         let algebraRef: u256 = AlgebraVolatilityRefFrom(storage);
-    	 let readTickRealizedVarianceMemBuff: membytes = membytes_new(36);
-	 @mstore4(readTickRealizedVarianceMemBuff.ptr, ALGEBRA_VOLATILTIY_REF_GET_AVERAGE_VOLATILITY_SELECTOR);
-	 if !@evm_delegatecall(@evm_gas(), algebraRef, readTickRealizedVarianceMemBuff.ptr,4,readTickRealizedVarianceMemBuff.ptr+%4, 32) {
-	    // TODO: A FALLBACK calcualtion method can be evaluated here
-	    // cast sig "FailedToReadTickRealizedVariance()"
-	    @mstore4(readTickRealizedVarianceMemBuff.ptr, 0x483a2e93);
-	    @evm_revert(readTickRealizedVarianceMemBuff.ptr,4);
-	 }
-    	 @evm_return(readTickRealizedVarianceMemBuff.ptr+%4, 32);
-    }
+    	 ReturnTickRealizedVariance (TickRealizedVarianceOn(storage));
+     }
     
     else {
       	 @evm_return(@malloc_uninit(0), 0);
