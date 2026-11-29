@@ -21,7 +21,7 @@ import {IWindow} from "@test/Window.t.sol";
 
 import {console2} from "forge-std/console2.sol";
 import {CommonBase} from "forge-std/Base.sol";
-import {ControlContext} from "@test/ExecFrame/ExecFrame.t.sol";
+import {ControlContext} from "@test/protocol_integrations/Reactive/ExecFrame.t.sol";
 
 interface ISysSetter{
     function setSys(address) external;
@@ -36,7 +36,7 @@ uint256 constant MIN_WINDOW_LEN = 1;
 contract LiveContext is CommonBase {
     bool marketKeySet;
     
-    function globalContext() internal returns (Context memory ctx) {
+    function liveGlobalContext() internal returns (Context memory ctx) {
 	string memory json = vm.readFile(
 					 "./foundry-scripts/out/deploy/global-context.json"
 	);
@@ -70,7 +70,7 @@ contract LiveContext is CommonBase {
 	}
     }
 
-    function controlContext() internal returns (ControlContext memory ctx) {
+    function liveControlContext() internal returns (ControlContext memory ctx) {
 	string memory json = vm.readFile(
 					 "./foundry-scripts/out/deploy/control-context.json"
 	);
@@ -102,9 +102,9 @@ contract VolMarketsDeploy is Script, PlankTestBase, LiveContext {
     
 
     function deployAndSetMarket() public {
-	Context memory ctx = globalContext();
-	ControlContext memory control_ctx = controlContext();
-	console2.log("pmAddress",globalContext().poolManager);
+	Context memory ctx = liveGlobalContext();
+	ControlContext memory control_ctx = liveControlContext();
+	console2.log("pmAddress",liveGlobalContext().poolManager);
 	
 	vm.startBroadcast(vm.envUint("TESTNET_PRIVATE_KEY"));
 	IEnv(ctx.io).setPoolManager(ctx.poolManager);

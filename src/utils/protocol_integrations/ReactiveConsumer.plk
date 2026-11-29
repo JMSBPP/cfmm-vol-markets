@@ -1,3 +1,39 @@
+
+use std::membytes::{
+    membytes, membytes_read_u256, membytes_new, membytes_write
+};
+
+use std::option::{
+    Option, unwrap
+};
+use std::regions::{
+    memory, bytes
+};
+
+
+use std::abi::abi_encode;
+
+use std::slice::{
+    Slice, new, slice_arity
+};
+
+use custom_utils::chain::{
+    ChainId, NullChainId
+};
+
+
+use std::core::addr::{
+    addr, addr_from_u256
+};
+
+use std::core::uint::{
+    u64, try_cast_uint, u160
+};
+
+use custom_utils::unmerged_std::event::indexed;
+
+use custom_utils::selector::WithSelector;
+
 const LASNA_CHAIN_ID = 5318007;
 const REACTIVE_CHAIN_ID = 1597;
 const SYSTEM = 0x8888888888888888888888888888888888888888;
@@ -9,4 +45,91 @@ const REACT_SELECTOR = 0x0d152c2c;
 const DEBT_SELECTOR = 0x9b6c56ec; 
 
 
+// cast sig requestCallbackV_1_0(requestCallbackV_1_0(ISystemContract.CallbackConfiguration_V_1_0))
+const REQUEST_CALLBACK_V_1_0_SELECTOR = 0x6407b0c1;
+// cast sig requestCallback(ISystemContract.CallbackVersion,bytes)
+const REQUEST_CALLBACK_SELECTOR = 0x734aae8c;
+
+
 const BLACKLIST_CONTRACT_TOPIC0 = 0x930136576d6bd679046e0c2e6212ce4cacec0401db71e9a27f906d2bab5e08f3;
+
+const CallbackGasLimitU64 = fn () u64 {
+      unwrap(try_cast_uint(CALLBACK_GAS_LIMIT, u64))
+};
+
+const CALLBACK_GAS_LIMIT = 1000000;
+
+const ServiceOn = fn(region: type, offset: u256) u256 {
+      let serviceOnMemBuff: membytes = membytes_new(32);
+      @evm_codecopy(serviceOnMemBuff.ptr,@evm_codesize()-%offset,32);
+      unwrap(membytes_read_u256(serviceOnMemBuff,serviceOnMemBuff.ptr))
+};
+
+
+// This type allows to place the addrss 0 forr the calldata on the callback function since this is a requirement
+
+const CallbackCalldata = fn (selector :u256,data: $D) membytes {
+     let mut callbackCalldataMemBuff: membytes = membytes_new(4);
+     @mstore4(callbackCalldataMemBuff.ptr, selector);
+     // if @is_struct(D) {
+     	// todo: to be parametrized
+     	callbackCalldataMemBuff = membytes_new((3*32)+%4);
+     // }
+     membytes_write(callbackCalldataMemBuff,36,data);
+     callbackCalldataMemBuff
+};
+
+
+const CallbackDst = struct {
+      callbackChainId :ChainId,
+      toCall: u256
+};
+
+const CallbackChainId = fn (src : CallbackDst) ChainId {
+      @get_field(src, "callbackChainId")
+};
+
+const CallbackToCall = fn (src : CallbackDst) u256 {
+      @get_field(src, "toCall")
+};
+
+const UnsetCallbackDst = fn() CallbackDst { CallbackDst {callbackChainId: NullChainId(), toCall: 0}};
+
+
+const RequestCallbackV_1_0Data = struct {
+      callbackDst :CallbackDst,
+      gasLimit :u64,
+      callbackData :membytes
+};
+
+
+const RequestCallbackV_1_0Calldata = fn ( dst: $Dst, callbackData: membytes) membytes {
+      let payload: membytes =  abi_encode( RequestCallbackV_1_0Data {
+						callbackDst : dst,
+                                                gasLimit : CallbackGasLimitU64(),
+      						callbackData : callbackData
+						});
+      let finalMemBuff: membytes = membytes_new(WithSelector(payload.length));
+      @mstore4(finalMemBuff.ptr, REQUEST_CALLBACK_V_1_0_SELECTOR);
+      @mcopy(finalMemBuff.ptr+%4,payload.ptr,payload.length);
+      finalMemBuff
+      
+};
+
+
+const Callback = struct indexed (("chain_id", "_contract", "gas_limit" )) {	
+       chain_id : ChainId,
+       _contract: addr,
+       gas_limit: u64,
+       payload :  bytes(memory)
+};
+
+const CallbackLog = fn (D: membytes, dst :CallbackDst) Callback {
+      Callback {
+      	       chain_id: CallbackChainId(dst),
+	       _contract: addr_from_u256(CallbackToCall(dst)),
+	       gas_limit: CallbackGasLimitU64(),
+	       payload: D
+      }     
+};
+

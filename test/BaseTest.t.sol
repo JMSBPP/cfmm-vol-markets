@@ -24,6 +24,7 @@ import {PoolKey as PoolKeyPeriphery} from "v4-periphery/lens/ReservesLens.sol";
 import {Currency as CurrencyPeriphery} from "v4-periphery/PositionDescriptor.sol";
 import {IHooks as IHooksPeriphery} from "v4-periphery/libraries/PathKey.sol";
 import {PoolIdLibrary} from "v4-periphery/lens/ReservesLens.sol";
+import {TickMath} from "v4-core/libraries/TickMath.sol";
 
 
 import {NoFeeVarianceClaimBuilderPermissions} from "@helpers/Permissions.sol";
@@ -35,6 +36,7 @@ import {IWindow} from "./Window.t.sol";
 
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 
+uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
 
 function  emptyMarketKey() pure returns (PoolKey memory marketKey) {
     marketKey = PoolKey(Currency.wrap(address(0x00)),Currency.wrap(address(0x00)),uint24(0),int24(0),IHooks(address(0x00)));
@@ -68,6 +70,8 @@ interface ISysSetter{
 
 interface IStateObserverSetter {
     function setStateObserver(address) external;
+    function setSys(address) external;
+    function getSys() external;
 }
 
 struct FuzzInputsCommon { uint256 windowIdx;uint256 windowLen;uint24 tickSpacing; uint24 premiumRate;}
@@ -80,6 +84,11 @@ function emptyTickDisturbance () pure returns(TickDisturbance memory resTickDist
     resTickDisturbance = TickDisturbance(int24(0),int24(0));
 }
 
+struct ControlContext {
+    address sys;
+    address observer;
+}
+
 struct Context {
     address io;
     address poolManager;
@@ -87,14 +96,19 @@ struct Context {
     address positionManager;
     address target;
     bool doneIterating;
+    ControlContext controlContext;
     FuzzInputsCommon args;
     TickDisturbance shock;
     PoolKey marketKey;
     PoolKeyPeriphery marketKeyPeriphery;
 }
-    
+
+function emptyControlContext () pure returns (ControlContext memory controlCtx){
+    controlCtx = ControlContext(address(0x00), address(0x00));
+}
+
 function empty () pure returns (Context memory ctx) {
-    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyArgs(),emptyTickDisturbance(),emptyMarketKey(),emptyMarketKeyPeriphery ());
+    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),emptyMarketKey(),emptyMarketKeyPeriphery ());
 }
 
 
@@ -109,16 +123,39 @@ function endWindowCycleIfDone(Context memory ctx) pure {
 }
 
 
+uint256 constant ANVIL_CHAIN_ID = 31337;
+address constant SYSTEM = 0x8888888888888888888888888888888888888888;
+// cast keccak "Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"
+uint256 constant SWAP_TOPIC = 0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f;
+
 contract BaseTest is PlankTestBase, Deployers, HookDeployer {
         address main = makeAddr("cfmm-vol-markets.main");
+	address system = makeAddr("cfmm-vol-markets.sys");
+	address stateObserver = makeAddr("cfmm-vol-markets.stateObserver");
 	address poolManager;
 	address positionManager;
 	address poolManagerLens;
 	address underlying = makeAddr("cfmm.vol-markets.underlying");
 	address numeraire =  makeAddr("cfmm.vol-markets.numeraire");
+	
 	Context globalContext;
+	ControlContext controlContext;
 
+	function initControlContext () public returns(ControlContext memory _controlCtx) {
+	    deployCodeTo(system, compilePlank("src/sys/sys.plk"));
+	    deployCodeTo(stateObserver, compilePlank("src/sys/observer.plk"));
+	    _controlCtx = ControlContext(system, stateObserver);
+	    ISysSetter(globalContext.io).setSys(_controlCtx.sys);
+	    IStateObserverSetter(_controlCtx.sys).setStateObserver(_controlCtx.observer);
+	    IStateObserverSetter(_controlCtx.observer).setSys(_controlCtx.sys);
+	    IEnv(_controlCtx.sys).setIO(globalContext.io);
+	    IEnv(_controlCtx.sys).setPoolManager(globalContext.poolManager);
+	    IEnv(_controlCtx.sys).setPositionManager(globalContext.positionManager);
+	    
+	}
+	
 	modifier TickAlignmentContext (Context memory ctx) {
+	    
 	    IEnv(ctx.target).setIO(ctx.io);
 	    _;
 	}
@@ -136,6 +173,12 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 
 	}
 
+	modifier InitializedMarket (Context memory ctx) {
+	    	int24 initTick = TickMath.getTickAtSqrtPrice(DEFAULT_INIT_PRICE);
+		ITick(ctx.io).set_tick(initTick);
+	    _;
+	}
+ 
 	modifier FullContext (Context memory ctx) {
 	    IMarketBuilder(ctx.io).setPair(underlying,numeraire,true);
 	    IEnv(ctx.io).setPoolManager(ctx.poolManager);
@@ -144,21 +187,37 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    PoolKeyPeriphery memory marketKeyPeriphery = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKeyPeriphery));
 	    globalContext.marketKey = marketKey;
             globalContext.marketKeyPeriphery = marketKeyPeriphery;
-
 	    _;
 	}
 
         function setMarket (FuzzInputsCommon memory args) internal returns (Context memory ctx){
+	            ctx = globalContext;
 	            ctx.args.windowLen = bound(args.windowLen, 1, 5);
 		    IWindow(ctx.io).set_window(ctx.args.windowLen);
 		    ctx.args.tickSpacing = uint24(bound(args.tickSpacing, 60, MAX_TICK_SPACING));
 		    ITickSpacing(ctx.io).set_tick_spacing(ctx.args.tickSpacing);
 		    IWindow(ctx.io).set_window(ctx.args.windowLen);
+		    ctx.marketKey.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());
 	}
 
 	error FailedToDeployUniswapV4Hook();
 	function setUp() public virtual {
-	    Context memory globalContextInitialized = initContextIntegrations();
+	   initContextIntegrations();
+	    globalContext.controlContext = initControlContext();
+
+	   
+	}
+
+        modifier SaveContext(Context memory ctx) {
+	    address[] memory contextToPersist = new address[](7);
+	    contextToPersist[0] = ctx.io;
+	    contextToPersist[1] = ctx.poolManager;
+	    contextToPersist[2] = ctx.positionManager;
+	    // todo: We can eventually need to persist the token addresses on the marketKey
+	    contextToPersist[3] = ctx.controlContext.sys;
+	    contextToPersist[4] = ctx.controlContext.observer;
+	    vm.makePersistent(contextToPersist);
+	    _;
 	}
 
 	function deployUniswapV4Hook(string memory path) internal returns(address hookDeployed) {
@@ -179,6 +238,48 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    int24 newTick = normTickVal(tickOnRun, ITickSpacing(ctx.io).read_tick_spacing());
 	    int24 prevTick =  ITick(ctx.io).read_tick();
 	    resCtx.shock = TickDisturbance(prevTick,newTick);
+    }
+
+    ///@dev error to supply
+    error RevertWithFailureStatus(bool status);
+    error DifferentialTestAssertionFailed();
+
+    // slot where HEVM stores a bool representing whether or not an assertion has failed
+    bytes32 HEVM_FAILED_SLOT = bytes32("failed");
+
+    // hash of the bytes surfaced by `revert RevertWithFailureStatus(false)`
+    bytes32 PASSING_HASH = keccak256(
+        abi.encodeWithSelector(RevertWithFailureStatus.selector, false)
+    );
+
+    ///@dev reverts after function body with HEVM failure status, which clears all state changes
+    ///     but still surfaces assertion failure status.
+    modifier stateless() {
+        _;
+        revert RevertWithFailureStatus(readHevmFailureSlot());
+    }
+
+    ///@dev revert if the supplied bytes do not match the expected "passing" revert bytes
+    function assertPass(bytes memory reason) internal view {
+        // hash the reason and compare to the hash of the passing revert bytes
+        if (keccak256(reason) != PASSING_HASH) {
+            revert DifferentialTestAssertionFailed();
+        }
+    }
+
+    ///@dev read the failure slot of the HEVM using the vm.load cheatcode
+    ///     Returns true if there was an assertion failure. recorded.
+    function readHevmFailureSlot() internal view returns (bool) {
+        return vm.load(address(vm), HEVM_FAILED_SLOT) == bytes32(uint256(1));
+    }
+
+    function test(function(Context memory) external fn, Context memory context)
+        internal
+    {
+        try fn(context) { }
+        catch (bytes memory reason) {
+            assertPass(reason);
+        }
     }
        
 }

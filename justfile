@@ -4,6 +4,11 @@ set dotenv-load
 # the repo-root `.env` (gitignored) so forge / later shells can `source .env`.
 export ANVIL_RPC_URL := "http://127.0.0.1:8545"
 
+start:
+	npm ci --ignore-scripts
+	git submodule sync --recursive -- lib/
+	git submodule update --init --recursive --checkout --force
+	forge install
 
 npm-ci:
     npm ci --ignore-scripts
@@ -490,7 +495,7 @@ run-app:
     exec bash scripts/RunApp.sh . "{{app-bytecode-dir}}"
 
 test-current:
-	forge clean && forge test --match-contract TickRealizedVariance -vvvv
+	forge clean && forge test --match-test test__fuzz__ObserverTracksAlgebraIntegralVolatilityPluginForRealizedVariance --fuzz-runs 1 -vvvv
 
 
 get-funds:
