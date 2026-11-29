@@ -14,13 +14,34 @@ use custom_utils::cfmm_types::TickDistance::{
 };
 use Exposure::Exposure::ArbitraryExposure;
 
+
 use custom_utils::more_regions::storage;
+use custom_utils::eth::NO_VALUE;
+
 use std::membytes::{
     membytes_new, membytes, membytes_write
 };
 use custom_utils::protocol_integrations::UniswapV4Consumer::{
     uniswap, consumer, UNLOCK_CALLBACK_SELECTOR,
     UNISWAP_V4_SWAP_SELECTOR,UNLOCK_SELECTOR
+};
+
+use custom_utils::protocol_integrations::AlgebraIntegral::{
+    algebra
+};
+
+use custom_utils::protocol_integrations::AlgebraVolatilityRef::{
+    AlgebraVolatilityRefFrom, setAlgebraVolatilityOn, ALGEBRA_VOLATILITY_REF_INITIALIZE_SELECTOR,
+    ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR, ALGEBRA_VOLATILTIY_REF_GET_AVERAGE_VOLATILITY_SELECTOR    
+};
+
+use TickMoments::Window:: {
+    WindowIsBeingInitializedOnExt
+};
+
+
+use sys::sys::{
+    sysOn, ReturnSys, storeSysOn, SET_SYS_SELECTOR, SYS_SELECTOR
 };
 // cast keccak cfmm-vol-markets.stateObserver
 const STATE_OBSERVER_SLOT = 0x0f482e7bdc26bef81b9cec5110006f4afcd2a8b9268081af498177f525dfbf26;
@@ -51,6 +72,7 @@ const TickUpdate = fn (selector: u256, protocol: type) bool {
 
 // TODO: Once swap is performend on TickUpdate, observer is the Uniswap Hook, BUT his selector
 // is NOT AFTER_SWAP_SELECTOR but we import AFTER_SWAP_SELECTOR from the UniswapV4Consumer and make our own alias ON_TICK_UPDDATE = AFTER_SWAP_SELECTOR, the Observer takes the selector and that makes him set the T on ObservedState(Tick)
+
 const ObservedState = fn (comptime T: type) type {
       if T == Tick {
       	 struct {
@@ -190,22 +212,85 @@ const UpdatedObservedTick = fn (origin: type, dst: type, alignCalldata: AlignCal
       UpdatedObservedTickOnProtocol(origin, dst, TickShockFromAlignCalldata(alignCalldata))
 };
 
+
+const InitializeTickRealizedVolatilityObserver = fn(protocol: type, tickShock : TickShock) void {
+      let algebraRef :u256 = setAlgebraVolatilityOn(storage);
+      // (32*2) + 4
+      let initializeTickRealizedVolatilityObserverMemBuff: membytes = membytes_new((32*2) + 4);
+      @mstore4(initializeTickRealizedVolatilityObserverMemBuff.ptr, ALGEBRA_VOLATILITY_REF_INITIALIZE_SELECTOR);
+      membytes_write(initializeTickRealizedVolatilityObserverMemBuff,4,@evm_timestamp());
+      membytes_write(initializeTickRealizedVolatilityObserverMemBuff,36,TickWord(AfterTick(tickShock)));
+      if !@evm_delegatecall(@evm_gas(), algebraRef, initializeTickRealizedVolatilityObserverMemBuff.ptr, initializeTickRealizedVolatilityObserverMemBuff.length,0,0) {
+      // TODO: This is tmp since the oracle does need to fail when the initialization is already done
+      	 UpdateTickRealizedVolatilityObserver(algebra, tickShock);
+      	 // cast sig "FailedOnInitializingTickRealizedVolatilityObserver()"
+    	 // @mstore4(initializeTickRealizedVolatilityObserverMemBuff.ptr, 0x8d81035f);
+	 // @evm_revert(initializeTickRealizedVolatilityObserverMemBuff.ptr,4);
+      }
+      // CHECKPOINT DELEGATE CALL TO THE ALGEBRA REF ON INITIALIZE                 
+                  
+};
+
+const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: TickShock ) void {
+      let algebraRef: u256 = AlgebraVolatilityRefFrom(storage);
+      let updateTickRealizedVolatilityObserverMemBuff: membytes = membytes_new((32*2) + 4);
+      @mstore4(updateTickRealizedVolatilityObserverMemBuff.ptr, ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR);
+      membytes_write(updateTickRealizedVolatilityObserverMemBuff,4,@evm_timestamp());
+      membytes_write(updateTickRealizedVolatilityObserverMemBuff,36,TickWord(AfterTick(tickShock)));
+      if !@evm_delegatecall(@evm_gas(), algebraRef, updateTickRealizedVolatilityObserverMemBuff.ptr, updateTickRealizedVolatilityObserverMemBuff.length,0,0) {
+      	 // cast sig "FailedOnInitializingTickRealizedVolatilityObserver()"
+    	 @mstore4(updateTickRealizedVolatilityObserverMemBuff.ptr, 0x8d81035f);
+	 @evm_revert(updateTickRealizedVolatilityObserverMemBuff.ptr,4);
+      }      
+};
+
+
 init {
     return_runtime();
 }
-
+// cast sig "readTickRealizedVariance()"
+const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x01c12d46;
 run {
     let selector = @evm_shr(224, @evm_calldataload(0));
+    
     if selector == READ_TICK_SELECTOR {
       	 let retBuff: u256 = @malloc_uninit(32);
 	 @mstore32(retBuff, @evm_sload(OBSERVED_TICK_SLOT));
 	 @evm_return(retBuff, 32);
     }
+
+    else if selector == SET_SYS_SELECTOR {
+    	 storeSysOn(storage, @evm_calldataload(4));    	 
+    	 @evm_return(@malloc_uninit(0), 0);
+    }
+    else if selector == SYS_SELECTOR {
+    	 ReturnSys(sysOn(storage));
+    } 
     else if selector == UPDATE_TICK_SELECTOR {
-      	 let shock: TickShock = TickShockOn(calldata);
+    	 // This is received from sys. Thus we can query it
+	 let shock: TickShock = TickShockOn(calldata);
+	 if WindowIsBeingInitializedOnExt(sysOn(storage)) {
+	    // from now the state machine
+	    InitializeTickRealizedVolatilityObserver(algebra, shock)
+	 }
 	 UpdatedTick(ObservedStateFromTickShock(shock));
+	 UpdateTickRealizedVolatilityObserver(algebra, shock);
 	 @evm_return(@malloc_uninit(0), 0);
     }
+
+    else if selector == READ_TICK_REALIZED_VARIANCE_SELECTOR {
+         let algebraRef: u256 = AlgebraVolatilityRefFrom(storage);
+    	 let readTickRealizedVarianceMemBuff: membytes = membytes_new(36);
+	 @mstore4(readTickRealizedVarianceMemBuff.ptr, ALGEBRA_VOLATILTIY_REF_GET_AVERAGE_VOLATILITY_SELECTOR);
+	 if !@evm_delegatecall(@evm_gas(), algebraRef, readTickRealizedVarianceMemBuff.ptr,4,readTickRealizedVarianceMemBuff.ptr+%4, 32) {
+	    // TODO: A FALLBACK calcualtion method can be evaluated here
+	    // cast sig "FailedToReadTickRealizedVariance()"
+	    @mstore4(readTickRealizedVarianceMemBuff.ptr, 0x483a2e93);
+	    @evm_revert(readTickRealizedVarianceMemBuff.ptr,4);
+	 }
+    	 @evm_return(readTickRealizedVarianceMemBuff.ptr+%4, 32);
+    }
+    
     else {
       	 @evm_return(@malloc_uninit(0), 0);
     }

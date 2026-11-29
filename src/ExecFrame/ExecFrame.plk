@@ -41,7 +41,7 @@ use TickMoments::Window::{
     WindowTimestamp, WindowDeltaTimeDataFromLastTimestampOnRegion,
     WindowDeltaTimeData, WindowDeltaTimeMemory, WindowDeltaTimeMemoryFromData,
     WindowDeltaTimeTupleFromData, WindowIdx, WindowIdxFromRegion, WindowFromRegions,
-    WindowNotFinished
+    WindowNotFinished, WindowV2
 };
 
 
@@ -263,14 +263,15 @@ run {
 
 	if subscribedEventId == SWAP_TOPIC {
 	   let lastWindowTimestamp: WindowTimestamp = WindowTimestampOn(storage);
-	   UpdatedWindowOnRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion);
+	   let updatedWindow :WindowV2 = UpdatedWindowOnRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion);
 	   let windowDeltaTimeData : WindowDeltaTimeData = WindowDeltaTimeDataFromLastTimestampOnRegion(storage, lastWindowTimestamp);
 	   // TODO: It needs 32 bytes more since for newer versions there is a place holder
 	   // fopr the callback procy as the first argument as the selector but here is placed as
 	   // address 0
-	   let callbackCalldata: membytes = membytes_new((3*32)+%4+%32);
+	   let callbackCalldata: membytes = membytes_new((3*32)+%4+%32+%(2*32));
 	   @mstore4(callbackCalldata.ptr, WINDOW_TIMESTAMP_PACK_SELECTOR);
 	   membytes_write(callbackCalldata,36,windowDeltaTimeData);
+	   membytes_write(callbackCalldata,132,updatedWindow);
 	   // todo: intended API
 	   // CallbackCalldata(WINDOW_TIMESTAMP_PACK_SELECTOR,windowDeltaTimeData);
 	   @evm_log0(callbackCalldata.ptr, callbackCalldata.length);

@@ -1,13 +1,17 @@
 use custom_utils::more_regions::storage;
 
 use std::core::uint::_type_of;
-use std::membytes::{membytes,membytes_from_ptr,membytes_read_u256 ,membytes_new};
+use std::membytes::{
+    membytes,membytes_from_ptr,membytes_read_u256 ,membytes_new, membytes_write
+};
+
 use std::option::{unwrap,Some, Option};
 use std::regions::{calldata,memory, code};
 use std::mem::unsafe_mem_write;
 use std::slice::{Slice, get, new};
 use std::core::ops::greater_equals;
 use std::error::{comptime_assert, require};
+use custom_utils::eth::NO_VALUE;
 
 const WindowLen = u256;
 const WindowIdx = u256;
@@ -20,6 +24,15 @@ const NullWindow = fn() WindowV2 {WindowV2 {len:ZeroWindowLen(), idx: ZeroWindow
 const WindowV2 = struct {
       len: WindowLen,
       idx: WindowIdx
+};
+
+
+// note: This is tmp since is unsafe
+const WindowFromRaw = fn (len: WindowLen, idx: WindowIdx) WindowV2{
+      WindowV2 {
+      	       len: len,
+	       idx: idx
+      }     
 };
 
 const WindowLenOnWindow = fn (self: WindowV2)  WindowLen {
@@ -37,12 +50,26 @@ const WINDOW_SLOT = 0x11a586e09432f3d1b89c99706d3b8f3173c77004ae593e7e676b5ed839
 
 // cast keccak vol-markets.TickMoments.WindowIdx
 const WINDOW_IDX_SLOT = 0x62e59816d3fa59f018766f653c6e52080b2faaad0607aab8443bce3bd30b9beb;
+
+// cast keccak vol-markets.TickMoments.WindowLen
+
+const WINDOW_LEN_SLOT = 0xaf29b1d5d7c93e886248c45b240c2d77097d4b26430474b9e753eb9470275298;
+
+
 // cast keccak vol-markets.TickMoments.WindowTimestamp
 const WINDOW_TIMESTAMP_SLOT = 0xb4d317bfd410d4a4cde8aaa3843ccbd044b4ba77459c5159832cb582ecdbc5b7;
+
+
 
 // cast keccak vol-markets.TickMoments.WindowTimestampDelta
 const WINDOW_TIMESTAMP_DELTA_SLOT = 0x347efc401acde3e22e7fa67cbd28a71bd5596105f135e6b9cd8fa1cbc8dcc46d;
 
+// cast keccak vol-markets.TickMoments.WindowDelta
+const WINDOW_DELTA_SLOT = 0xccc37775927366fea2cff98096ede6329f2a5742c929bcd0f0a0c94a4ff2337d;
+
+const WindowDeltaOn = fn(region: type) u256 {
+      @evm_sload(WINDOW_DELTA_SLOT)
+};
 
 // cast sig "set_window(uint256)"
 const SET_WINDOW_SELECTOR = 0xdd7afeac;
@@ -57,17 +84,42 @@ const GET_WINDOW_LEN_SELECTOR = 0x37331179;
 // cast sig "windowDelta(uint8)"
 const WINDOW_DELTA_SELECTOR = 0xba4c7805;
 
-const storeWindowDelta = fn (region: type, windowDeltaVal: u256) void {
+
+const storeWindowLen = fn (region : type, val: u256) void {
+      @evm_sstore(WINDOW_LEN_SLOT, val);
+};
+
+
+const storeWindowDeltaTime = fn (region: type, windowDeltaVal: u256) void {
       @evm_sstore(WINDOW_TIMESTAMP_DELTA_SLOT, windowDeltaVal);
 };
 
-const SECONDS_FLAG = 1;
-const EVENT_COUNT = 0;
+const storeWindowDelta = fn(region: type, windowDeltaVal: u256) void {
+      @evm_sstore(WINDOW_DELTA_SLOT, windowDeltaVal)
+};
 
-const WindowDeltaFrom = fn (region: type) u256 {
+
+
+const SECONDS_FLAG = 1;
+const EVENT_COUNT_FLAG = 0;
+
+const WindowDeltaTimeFrom = fn (region: type) u256 {
       @evm_sload(WINDOW_TIMESTAMP_DELTA_SLOT)
 };
 
+const WindowDeltaData = struct {
+      len: WindowLen,
+      diff: u256,
+      idx: WindowIdx
+};
+
+const WindowDeltaDataFrom =  fn(region: type, offset: u256) WindowDeltaData {
+      WindowDeltaData {
+      		      len: @evm_calldataload(offset),
+		      diff: WindowDelta(WindowFromRaw(@evm_calldataload(offset),@evm_calldataload(offset+%32))),
+		      idx: @evm_calldataload(offset+%32)
+      }            
+};    
 
 const LOW_128_MASK = 0xffffffffffffffffffffffffffffffff;
 
@@ -118,16 +170,29 @@ const WindowDeltaTimeData = struct {
       currentTimestamp :WindowTimestamp
 };
 
-const WindowDeltaTimeDataFrom = fn (region: type ) WindowDeltaTimeData {
+
+const WindowDeltaTimeDataFrom = fn (region: type , offset: u256) WindowDeltaTimeData {
       if region == calldata {
       	 WindowDeltaTimeData {
-	 	lastTimestamp: @evm_calldataload(4),
-		timeDiff: @evm_calldataload(36),
-		currentTimestamp: @evm_calldataload(68)
+	 	lastTimestamp: @evm_calldataload(offset),
+		timeDiff: @evm_calldataload(offset+%32),
+		currentTimestamp: @evm_calldataload(offset+%64)
 	 }
       }
 };
 
+const WindowIsBeingInitializedOnExt = fn(src: u256) bool {
+      let windowBeingInitializedQueryMemBuff: membytes = membytes_new(68);
+      @mstore4(windowBeingInitializedQueryMemBuff.ptr, WINDOW_DELTA_SELECTOR);
+      membytes_write(windowBeingInitializedQueryMemBuff,4,EVENT_COUNT_FLAG);
+      if !@evm_call(@evm_gas(),src, NO_VALUE,windowBeingInitializedQueryMemBuff.ptr, 36,windowBeingInitializedQueryMemBuff.ptr+%36, 32) {
+      	 // cast sig "FailedToQueryWindowIsBeingInitializedOnExt()"
+      	 @mstore4(windowBeingInitializedQueryMemBuff.ptr, 0x7122b49e);
+	 @evm_revert(windowBeingInitializedQueryMemBuff.ptr,4);
+      }
+      let eventCount: u256 = unwrap(membytes_read_u256(windowBeingInitializedQueryMemBuff,36));
+      eventCount == 0
+};
 
 
 const WindowFromRegions = fn(windowLenRegion: $WLR, windowIdxRegion: $WIR) WindowV2 {
@@ -202,6 +267,10 @@ const WindowLenFromRegion = fn(region: type) WindowLen {
 };
 const NoWindowDelta = fn () u256 {0};
 const WindowDelta = fn (W:WindowV2) u256 { @evm_sub(W.len,W.idx)};
+
+const WindowLenOn = fn(region: type) WindowLen {
+      @evm_sload(WINDOW_LEN_SLOT)
+};
 
 const InvalidWindowLen = struct{};
 

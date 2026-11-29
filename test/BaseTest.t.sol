@@ -70,6 +70,8 @@ interface ISysSetter{
 
 interface IStateObserverSetter {
     function setStateObserver(address) external;
+    function setSys(address) external;
+    function getSys() external;
 }
 
 struct FuzzInputsCommon { uint256 windowIdx;uint256 windowLen;uint24 tickSpacing; uint24 premiumRate;}
@@ -145,6 +147,7 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    _controlCtx = ControlContext(system, stateObserver);
 	    ISysSetter(globalContext.io).setSys(_controlCtx.sys);
 	    IStateObserverSetter(_controlCtx.sys).setStateObserver(_controlCtx.observer);
+	    IStateObserverSetter(_controlCtx.observer).setSys(_controlCtx.sys);
 	    IEnv(_controlCtx.sys).setIO(globalContext.io);
 	    IEnv(_controlCtx.sys).setPoolManager(globalContext.poolManager);
 	    IEnv(_controlCtx.sys).setPositionManager(globalContext.positionManager);

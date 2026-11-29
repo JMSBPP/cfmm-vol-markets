@@ -29,7 +29,9 @@ use ProtocolSync::AlignTickTransition::{
 };
 use TickMoments::Window::{
     WINDOW_TIMESTAMP_PACK_SELECTOR, WindowDeltaTimeDataFrom, WINDOW_DELTA_SELECTOR,
-    storeWindowDelta, WindowDeltaFrom, SECONDS_FLAG
+    storeWindowDelta, WindowDeltaTimeFrom, SECONDS_FLAG, EVENT_COUNT_FLAG,
+    WindowDeltaDataFrom, storeWindowDeltaTime, storeWindowLen, WindowDelta,
+    WindowFromRaw, WindowDeltaOn, WindowLenOn
 };
 
 use std::regions::{
@@ -43,8 +45,10 @@ use custom_utils::unmerged_std::event::emit;
 
 // cast keccak cfmm-vol-markets.sys
 const SYS_SLOT = 0x25cd2f7050d3b4d459754f688c5a5b2d8717a842a98f324f962eaf9f1355cd04;
-// cast sel "setSys(address)"
+// cast sig "setSys(address)"
 const SET_SYS_SELECTOR  = 0x38396dae;
+// cast sig "getSys()"
+const SYS_SELECTOR = 0x122406cf;
 
 const storeSysOn = fn (region : type, sysRef: u256) void {
      if region == storage {
@@ -61,6 +65,11 @@ const sysOn = fn (region: type) u256 {
       resSys
 };
 
+const ReturnSys = fn (_sys:u256) never {
+      let retSysMemBuff: membytes = membytes_new(32);
+      membytes_write(retSysMemBuff,0,_sys);
+      @evm_return(retSysMemBuff.ptr,retSysMemBuff.length);
+};
 
 const sys = struct {};
 
@@ -79,9 +88,16 @@ init {
 run {
    let selector = @evm_shr(224, @evm_calldataload(0));
    if selector == WINDOW_TIMESTAMP_PACK_SELECTOR {
+      
       // ServiceDisbursement(callback, ServiceOn(code,32));
-      emit(WindowDeltaTimeDataFrom(calldata));
-      storeWindowDelta(storage, @evm_calldataload(68));
+      emit(WindowDeltaTimeDataFrom(calldata, 36));
+      emit(WindowDeltaDataFrom(calldata,132));
+      storeWindowDeltaTime(storage, @evm_calldataload(68));
+      storeWindowLen(storage, @evm_calldataload(132));
+      storeWindowDelta( storage,
+	WindowDelta(WindowFromRaw(@evm_calldataload(132), @evm_calldataload(164)))
+      );
+      
       @evm_return(@malloc_uninit(32),32);
    }
 
@@ -89,9 +105,24 @@ run {
    	let mut windowDeltaToReturn: u256 = 0;
 	let windowDeltaMemBuff: membytes = membytes_new(32);
    	if @evm_calldataload(4) == SECONDS_FLAG {
-	   windowDeltaToReturn = WindowDeltaFrom(storage);
+	   windowDeltaToReturn = WindowDeltaTimeFrom(storage);
 	}
-	membytes_write(windowDeltaMemBuff,0,windowDeltaToReturn);
+
+	else if @evm_calldataload(4) == EVENT_COUNT_FLAG {
+	     // ON the first reaction this is still true altough the oracle 
+	     if WindowLenOn(storage) == WindowDeltaOn(storage) {
+	     	membytes_write(windowDeltaMemBuff,0,@bool_to_u256(false));
+	     }
+	     
+	     else {
+	     	  membytes_write(windowDeltaMemBuff,0,@bool_to_u256(true));
+	     	  
+	     }
+	     
+	     @evm_return(windowDeltaMemBuff.ptr,32)
+	     
+	}
+	membytes_write(windowDeltaMemBuff,0,windowDeltaToReturn); 
 	@evm_return(windowDeltaMemBuff.ptr,windowDeltaMemBuff.length);
    }
    
