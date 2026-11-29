@@ -1,0 +1,77 @@
+use custom_utils::cfmm_types::Tick::{
+    AbsDiffTick, AccTick, AvgTickOn, Tick, TickOn, PrevTickOn, TickWord
+};
+
+use Variance::TickVariance::{
+    TickVarianceValue, ZeroTickVarianceValue, TickVarianceValueWord,
+    TickVarianceValueFromWord, NotImplementedTickVarianceValue
+};
+
+use custom_utils::numerics::bps::bps;
+
+use std::constructor::return_runtime;
+init {return_runtime();}
+
+// cast keccak vol-markets.TickMoments.tickInputVariance
+const TICK_INPUT_VARIANCE_SLOT = 0x6b827ad632ecf60331e85cc2c782328bb7e165faecae8cd25e09902e0888bebb;
+
+
+// \( \sigma \, (T - t) \equiv \int_{t}^{T} f (\cdot )\, d\tau\)
+// CLAIM: All variance types have a time reference
+
+// One can not simply say a  x % volatility/variance. It needs to land such value to a time span
+// That is the role of windows, Thus we must include window on the type
+
+use TickMoments::Window::{
+    WindowV2, SomeWindowTimestampToWindow, WindowTimestamp,
+    NotImplementedWindowTimestamp, NotImplementedWindowV2
+};
+
+const InputVariance = fn (comptime over: type) type {
+      if over == Tick {
+      	 struct {
+	 	val: TickVarianceValue,
+		span: WindowV2
+	 }
+      }
+      else {
+      	   @compile_error("over/src not supported for RealizedVariance");
+      }
+};
+
+const NotImplementedTickInputVariance = fn () InputVariance(Tick) {
+      InputVariance(Tick) {
+      			  val:NotImplementedTickVarianceValue(),
+			  span: NotImplementedWindowV2()
+      }
+};
+
+// We need to express "3-days ATM variance of 20 bps"
+
+
+// bps -> TickVarianceValue
+// TODO: Domain related type name 
+const BpsToTickVarianceValue = fn(v:bps) TickVarianceValue {
+      // NOTE: tmp cmp placeholder
+      NotImplementedTickVarianceValue()
+};
+
+const TimePeriod = cbytes;
+
+// 3-days --> WindowTimestamp
+// TODO: Domain related type name 
+const TimePeriodToWindowTimestamp = fn ( t :TimePeriod) WindowTimestamp {
+      NotImplementedWindowTimestamp()
+};
+
+const VarianceOrder = struct {
+      contractLength : TimePeriod,
+      target : bps
+};
+
+// If SomeWindowTimestampToWindow::  WindowTimestamp -> WindowV2
+// Then bps x WindowTimestamp -> InputVariance
+// TODO: Domain related type name 
+const SomeInputVarianceConstructor = fn (varianceOrder :VarianceOrder) InputVariance(Tick) {
+      NotImplementedTickInputVariance()      
+};
