@@ -1,0 +1,14 @@
+use std::core::uint::{
+    u88, try_cast_uint
+};
+
+use std::option::unwrap;
+
+const TickVarianceValue = u88;
+const ZeroTickVarianceValue = fn () u88 {unwrap(try_cast_uint(0,TickVarianceValue))};
+const TickVarianceValueWord = fn ( tickVarianceValue: TickVarianceValue) u256 {
+      unwrap(try_cast_uint(tickVarianceValue,u256)) 
+};
+const TickVarianceValueFromWord = fn (w: u256) TickVarianceValue {
+      unwrap(try_cast_uint(w,u88))
+};
