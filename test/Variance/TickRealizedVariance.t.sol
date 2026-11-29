@@ -80,12 +80,6 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 	LiveSocket(ctx, defaultReactiveContext(ctx, socket), INIT_TIMESTAMP)
     {
 	        vm.warp(vm.getBlockTimestamp() + TEN_SECONDS_TIME_DELTA);
-		VolatilityOracleTest(algebraIntegralVarianceRef).initialize(
-								    VolatilityOracleTest.InitializeParams(
-													  uint32(IWindow(ctx.controlContext.sys).windowDelta(IWindow.WindowDeltaType.Seconds)),
-								    TickMath.getTickAtSqrtPrice(DEFAULT_INIT_PRICE)));
-		
-
 	        uint256 windowIdx = 0;
 	        do {
 		    ctx = shock(ctx);
@@ -94,7 +88,14 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 		    vm.assume(ctx.shock.newTick != currentTick);
 		    uint256 nextTime = vm.getBlockTimestamp()+TEN_SECONDS_TIME_DELTA;
 		    vm.warp(nextTime);
+		    if (windowIdx == 0) {
+					VolatilityOracleTest(algebraIntegralVarianceRef).initialize(
+								    VolatilityOracleTest.InitializeParams(
+													  uint32(vm.getBlockTimestamp()),
+													  ctx.shock.newTick));
 
+			
+		    }
 		      CallbackResult[] memory results = triggerAndReact(
 							      ctx.io,
 							      abi.encodeCall(

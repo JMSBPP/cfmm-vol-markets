@@ -39,8 +39,8 @@ use custom_utils::protocol_integrations::AlgebraIntegral::{
 };
 
 use custom_utils::protocol_integrations::AlgebraVolatilityRef::{
-    AlgebraVolatilityRefFrom, setAlgebraVolatilityOn, ALGEBRA_VOLATILITY_REF_INITIALIZE_SELECTOR,
-    ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR, ALGEBRA_VOLATILTIY_REF_GET_AVERAGE_VOLATILITY_SELECTOR    
+    AlgebraVolatilityRefFrom, setAlgebraVolatilityOn,storeAlgebraVolatilityOn ,
+    ALGEBRA_VOLATILITY_REF_INITIALIZE_SELECTOR, ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR, ALGEBRA_VOLATILTIY_REF_GET_AVERAGE_VOLATILITY_SELECTOR    
 };
 
 use TickMoments::Window:: {
@@ -224,6 +224,7 @@ const UpdatedObservedTick = fn (origin: type, dst: type, alignCalldata: AlignCal
 const InitializeTickRealizedVolatilityObserver = fn(protocol: type, tickShock : TickShock) void {
       let algebraRef :u256 = setAlgebraVolatilityOn(storage);
       // (32*2) + 4
+      storeAlgebraVolatilityOn(storage, algebraRef);
       let initializeTickRealizedVolatilityObserverMemBuff: membytes = membytes_new((32*2) + 4);
       @mstore4(initializeTickRealizedVolatilityObserverMemBuff.ptr, ALGEBRA_VOLATILITY_REF_INITIALIZE_SELECTOR);
       membytes_write(initializeTickRealizedVolatilityObserverMemBuff,4,@evm_timestamp());
@@ -243,7 +244,12 @@ const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: Tick
       let algebraRef: u256 = AlgebraVolatilityRefFrom(storage);
       let updateTickRealizedVolatilityObserverMemBuff: membytes = membytes_new((32*2) + 4);
       @mstore4(updateTickRealizedVolatilityObserverMemBuff.ptr, ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR);
-      membytes_write(updateTickRealizedVolatilityObserverMemBuff,4,@evm_timestamp());
+      let queryPastTimeStamp: membytes = membytes_new(36);
+      // cast sig "time()"
+      @mstore4(queryPastTimeStamp.ptr, 0x16ada547);
+      @evm_delegatecall(@evm_gas(),algebraRef, queryPastTimeStamp.ptr, 4, queryPastTimeStamp.ptr+%4,32);
+      let lastTimestamp: u256 = @mload32(queryPastTimeStamp.ptr+%4);
+      membytes_write(updateTickRealizedVolatilityObserverMemBuff,4,@evm_timestamp() - lastTimestamp);
       membytes_write(updateTickRealizedVolatilityObserverMemBuff,36,TickWord(AfterTick(tickShock)));
       if !@evm_delegatecall(@evm_gas(), algebraRef, updateTickRealizedVolatilityObserverMemBuff.ptr, updateTickRealizedVolatilityObserverMemBuff.length,0,0) {
       	 // cast sig "FailedOnInitializingTickRealizedVolatilityObserver()"
