@@ -44,7 +44,7 @@ use custom_utils::protocol_integrations::AlgebraVolatilityRef::{
 };
 
 use TickMoments::Window:: {
-    WindowIsBeingInitializedOnExt
+    WindowIsBeingInitializedOnExt, storeWindowTimeStampOn, WindowTimestampOn
 };
 
 
@@ -58,6 +58,9 @@ const SET_STATE_OBSERVER_SELECTOR  = 0x689eb85e;
 
 // cast sig "stateObserver()"
 const STATE_OBSERVER_SELECTOR = 0x7802a03c;
+
+// cast sig "syncStateObserverWrtSys()"
+const SYNC_STATE_OBSERVER_WRT_SYS = 0xc9c8270a;
 
 ///////////////////////////////////////////
 // // cast sig "updateTick(int24,int24)" //
@@ -244,12 +247,7 @@ const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: Tick
       let algebraRef: u256 = AlgebraVolatilityRefFrom(storage);
       let updateTickRealizedVolatilityObserverMemBuff: membytes = membytes_new((32*2) + 4);
       @mstore4(updateTickRealizedVolatilityObserverMemBuff.ptr, ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR);
-      let queryPastTimeStamp: membytes = membytes_new(36);
-      // cast sig "time()"
-      @mstore4(queryPastTimeStamp.ptr, 0x16ada547);
-      @evm_delegatecall(@evm_gas(),algebraRef, queryPastTimeStamp.ptr, 4, queryPastTimeStamp.ptr+%4,32);
-      let lastTimestamp: u256 = @mload32(queryPastTimeStamp.ptr+%4);
-      membytes_write(updateTickRealizedVolatilityObserverMemBuff,4,@evm_timestamp() - lastTimestamp);
+      membytes_write(updateTickRealizedVolatilityObserverMemBuff,4,@evm_timestamp() - WindowTimestampOn(storage));
       membytes_write(updateTickRealizedVolatilityObserverMemBuff,36,TickWord(AfterTick(tickShock)));
       if !@evm_delegatecall(@evm_gas(), algebraRef, updateTickRealizedVolatilityObserverMemBuff.ptr, updateTickRealizedVolatilityObserverMemBuff.length,0,0) {
       	 // cast sig "FailedOnInitializingTickRealizedVolatilityObserver()"
@@ -287,13 +285,20 @@ run {
 	 @evm_return(retBuff, 32);
     }
 
+
+
     else if selector == SET_SYS_SELECTOR {
     	 storeSysOn(storage, @evm_calldataload(4));    	 
     	 @evm_return(@malloc_uninit(0), 0);
     }
     else if selector == SYS_SELECTOR {
     	 ReturnSys(sysOn(storage));
-    } 
+    }
+
+    else if selector == SYNC_STATE_OBSERVER_WRT_SYS {
+    	 storeWindowTimeStampOn(storage, @evm_calldataload(4));
+	 @evm_return(@malloc_uninit(0), 0);
+    }
     else if selector == UPDATE_TICK_SELECTOR {
     	 // This is received from sys. Thus we can query it
 	 let shock: TickShock = TickShockOn(calldata);

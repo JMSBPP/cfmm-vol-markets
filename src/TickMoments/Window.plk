@@ -253,7 +253,9 @@ const storeWindowOn = fn (W: WindowV2 ,region: type) void {
       }
 };
 
-
+const storeWindowTimeStampOn = fn(region: type, time: WindowTimestamp) void {
+      @evm_sstore(WINDOW_TIMESTAMP_SLOT, time);
+};
 
 const WindowIdxFromRegion = fn(region : type) WindowIdx {
       let mut resWindowIndexFromRegion: WindowIdx = ZeroWindowIdx();

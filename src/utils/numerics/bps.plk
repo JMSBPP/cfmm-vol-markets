@@ -3,6 +3,8 @@ use std::core::uint::{
 };
 use std::option::unwrap;
 
-const bps = u8;
+
+// todo: Actually u8
+const bps = u256;
 
 

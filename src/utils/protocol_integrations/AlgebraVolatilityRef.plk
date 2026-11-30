@@ -25,7 +25,7 @@ const setAlgebraVolatilityOn = fn (region: type ) u256  {
       let algebraRef: u256 = @evm_create(NO_VALUE,AlgebraVolatilityRef().ptr, AlgebraVolatilityRef().length);
       let debugMem: u256 = @malloc_uninit(64);
       @mstore32(debugMem, AlgebraVolatilityRef().length);
-      @evm_log0(debugMem,32);
+ @evm_log0(debugMem,32);
       @evm_log0(debugMem+%32,32);
       algebraRef
 };
