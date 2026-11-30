@@ -37,36 +37,6 @@ const RealizedVariance = fn (comptime over: type) type {
 };
 
 
-// const CalculatedTickRealizedVarianceValue = fn ( self : RealizedVariance(Tick) ,windowIdx: u256) TickRealizedVarianceValue {
-//       if @evm_eq(windowIdx, 0) { ZeroTickRealizedVarianceValue() }
-//       else {
-//       	   TickRealizedVarianceValueFromWord(
-// 	   	@evm_div(
-// 		     TickRealizedVolTick2TickAvgAcc(self),
-// 		     windowIdx
-// 		)
-// 	   )
-//       }
-// };
-
-
-// const Tick2TickAvgAcc = u256;
-
-// const EqTick2TickAvgAcc = fn (t2tAcc1:Tick2TickAvgAcc,t2tAcc2:Tick2TickAvgAcc) bool { t2tAcc2 == t2tAcc1};
-// const NeqTick2TickAvgAcc = fn (t2tAcc1:Tick2TickAvgAcc,t2tAcc2:Tick2TickAvgAcc) bool {!EqTick2TickAvgAcc(t2tAcc1,t2tAcc2)};
-
-// const LastTick2TickAvgAcc = fn(on: type) Tick2TickAvgAcc {
-//       let mut last: Tick2TickAvgAcc = UninitLastTick2TickAvgAcc();
-//       if on == storage {
-//       	 last = @evm_sload(@evm_add(TICK_REALIZED_VARIANCE_SLOT, 1));
-//       }
-//       last
-// };
-
-// const UninitLastTick2TickAvgAcc = fn () Tick2TickAvgAcc {0};
-// const StepTick2TickAvgAcc = fn (t1: Tick, t2: Tick) Tick2TickAvgAcc { @evm_exp(TickWord(AbsDiffTick(t1,t2)), 2)};
-
-// const AccTick2TickAvgAcc = fn (t2t1:Tick2TickAvgAcc,t2t2:Tick2TickAvgAcc) Tick2TickAvgAcc {@evm_add(t2t2,t2t1)};
 
 
 // =========================== INPUT: TickRealizedVol =================================
@@ -94,9 +64,6 @@ const TickRealizedVarianceOn = fn (region: type) RealizedVariance(Tick) {
 };
 
 
-// const TickRealizedVolTick2TickAvgAcc = fn(tickRealizedVol:RealizedVariance(Tick)) Tick2TickAvgAcc {
-//       @get_field(tickRealizedVol, "acc")          
-// };
 
 const TickRealizedVolTickRealizedVarianceValue = fn(tickRealizedVol:RealizedVariance(Tick)) TickVarianceValue {
       @get_field(tickRealizedVol, "val")      

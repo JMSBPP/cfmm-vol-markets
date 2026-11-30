@@ -42,12 +42,12 @@ uint256 constant NOV_28_26 = 1795874748;
 uint256 constant INIT_TIMESTAMP = NOV_28_26;
 uint256 constant TEN_SECONDS_TIME_DELTA = 10;
 
-
+uint24 constant UNIT_TICK_SPACING = 1;  
 contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 
     address controller;
-    address socket = makeAddr("socket");
     address algebraIntegralVarianceRef;
+    
     function setUp() public override (BaseTest, ReactiveEnv) {
 	ReactiveEnv.setUp();
     	deployCodeTo(underlying, compilePlank("src/utils/Token/Transfer.plk"));
@@ -64,12 +64,6 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 	algebraIntegralVarianceRef = address(new VolatilityOracleTest());
     }
 
-    modifier LiveSocket(Context memory ctx, ReactiveContext memory _reactiveContext, uint256 time) {
-	vm.warp(time);
-	ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
-	deployCodeTo(socket, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
-	_;
-    }
     
     // This needs reactive support, this is The sys needs the socket and sys receives the window delta
     function ObserverTracksAlgebraIntegralVolatilityPluginForRealizedVariance(Context memory ctx)
@@ -125,13 +119,11 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 		    windowIdx++;
 		    
 		} while (windowIdx <= ctx.args.windowLen - 1);
-	        console2.logBytes(algebraIntegralVarianceRef.code);
-		console2.log("size:",algebraIntegralVarianceRef.code.length);
 
     }
     
     function test__fuzz__ObserverTracksAlgebraIntegralVolatilityPluginForRealizedVariance (FuzzInputsCommon memory args) external {
-
+	
 	Context memory ctx = globalContext;
 	ctx = setMarket(args);
 	test(
