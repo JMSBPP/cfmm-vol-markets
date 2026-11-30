@@ -1,0 +1,18 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+
+use Variance::VarianceLeg::{
+    VarianceLegPair, fixedLegIdx, variableLegIdx
+};
+use Exposure::Exposure::Exposure;
+
+
+const VarianceClaim = fn ( U : VarianceLegPair ) type {
+      struct {
+      	     fixedLeg: @get_field (U, fixedLegIdx()),
+	     variableLeg: @get_field(U, variableLegIdx()),
+	     notional: Exposure
+      }      
+};
