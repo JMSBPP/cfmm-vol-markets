@@ -5,7 +5,7 @@ use std::membytes::{
 };
 use sys::observer::{
     STATE_OBSERVER_SLOT, SET_STATE_OBSERVER_SELECTOR,
-    UPDATE_TICK_SELECTOR, STATE_OBSERVER_SELECTOR
+    UPDATE_TICK_SELECTOR, STATE_OBSERVER_SELECTOR, SYNC_STATE_OBSERVER_WRT_SYS
 };
 use custom_utils::eth::NO_VALUE;
 use custom_utils::more_regions::storage;
@@ -97,6 +97,12 @@ run {
       storeWindowDelta( storage,
 	WindowDelta(WindowFromRaw(@evm_calldataload(132), @evm_calldataload(164)))
       );
+
+      // sync the time with the stateObserver
+      let syncStateObserverMemBuff: membytes = membytes_new(36);
+      @mstore4(syncStateObserverMemBuff.ptr,SYNC_STATE_OBSERVER_WRT_SYS);
+      membytes_write(syncStateObserverMemBuff,4,@evm_calldataload(36));
+      @evm_call(@evm_gas(), @evm_sload(STATE_OBSERVER_SLOT), NO_VALUE, syncStateObserverMemBuff.ptr,36,0,0);
       
       @evm_return(@malloc_uninit(32),32);
    }

@@ -1,0 +1,179 @@
+use custom_utils::cfmm_types::Tick::{
+    AbsDiffTick, AccTick, AvgTickOn, Tick, TickOn, PrevTickOn, TickWord
+};
+
+use Variance::TickVariance::{
+    TickVarianceValue, ZeroTickVarianceValue, TickVarianceValueWord,
+    TickVarianceValueFromWord, NotImplementedTickVarianceValue
+};
+
+use custom_utils::numerics::bps::bps;
+use custom_utils::unmerged_std::event::emit;
+
+use std::constructor::return_runtime;
+init {return_runtime();}
+
+// cast keccak vol-markets.TickMoments.tickInputVariance
+const TICK_INPUT_VARIANCE_SLOT = 0x6b827ad632ecf60331e85cc2c782328bb7e165faecae8cd25e09902e0888bebb;
+
+
+// \( \sigma \, (T - t) \equiv \int_{t}^{T} f (\cdot )\, d\tau\)
+// CLAIM: All variance types have a time reference
+
+// One can not simply say a  x % volatility/variance. It needs to land such value to a time span
+// That is the role of windows, Thus we must include window on the type
+
+use TickMoments::Window::{
+    WindowV2, SomeWindowTimestampToWindow, WindowTimestamp,
+    NotImplementedWindowTimestamp, NotImplementedWindowV2
+};
+
+const InputVariance = fn (comptime over: type) type {
+      if over == Tick {
+      	 struct {
+	 	val: TickVarianceValue,
+		span: WindowV2
+	 }
+      }
+      else {
+      	   @compile_error("over/src not supported for RealizedVariance");
+      }
+};
+
+
+const TickInputVarianceValue = fn (self: InputVariance(Tick)) TickVarianceValue {
+      @get_field(self, "val")
+};
+
+const NotImplementedTickInputVariance = fn () InputVariance(Tick) {
+      InputVariance(Tick) {
+      			  val:NotImplementedTickVarianceValue(),
+			  span: NotImplementedWindowV2()
+      }
+};
+
+// We need to express "3-days ATM variance of 20 bps"
+
+
+// bps -> TickVarianceValue
+// TODO: Domain related type name 
+const BpsToTickVarianceValue = fn(v:bps) TickVarianceValue {
+      // NOTE: tmp cmp placeholder
+      NotImplementedTickVarianceValue()
+};
+// const RawBaseTenCut = BpsToTickVarianceValue (bps) {
+      
+// };
+
+use custom_utils::numerics::base::base;
+const RawBaseTenBpsToTickVarianceValue = fn (b: bps) TickVarianceValue {
+      TickVarianceValueFromWord(b*%base(10,11))
+};
+
+const RawTickVarianceValueToBps = fn(v : TickVarianceValue) bps {
+      v</base(10,11)
+};
+// todo: Ideally cbbytes or type BUT  calldata is not evaluated at comptime 
+const TimePeriod = u256;
+const hours = struct {};
+const minutes = struct {};
+// const seconds = struct {};
+
+const TimePeriods = struct {
+      seconds: type ,
+      minutes: type,
+      hours: type,
+};
+const Count = u256;
+
+// note: In seconds by default
+const Expiration = tuple {Count,TimePeriod};
+
+const ExpirationLen = fn (self: Expiration ) Count { @get_field(self, 0)};
+const ExpirationTimePeriod = fn (self: Expiration) TimePeriod { @get_field(self, 1)};
+
+const TimePeriodMultiplicand = fn ( from :TimePeriod, to: TimePeriod ) u256 {
+	    3600
+};
+
+// todo: placeholder
+const seconds = fn () u256 {0} ;
+
+// 3-days --> WindowTimestamp
+// TODO: Domain related type name 
+const RawAdditiveForwardTimePeriodToWindowTimestampEVMLive = fn ( E : Expiration) WindowTimestamp {
+      @evm_timestamp()+%@evm_mul(ExpirationLen(E), TimePeriodMultiplicand(ExpirationTimePeriod(E), seconds()))
+};
+
+const VarianceContractInputTerms = struct {
+      contractLength : Expiration,
+      target : bps
+};
+
+
+const post = struct {};
+const VarianceContractInputTermsFromCall = fn( call_sel: type) VarianceContractInputTerms {
+      // const Expiration = tuple {Count, TimePeriod};
+      VarianceContractInputTerms {
+      		contractLength: (
+				@evm_calldataload(4),
+				@evm_calldataload(36)
+		),
+		
+		target: @evm_calldataload(68)
+      }
+      
+};
+
+const VarianceOrderContractLength = fn( self : VarianceContractInputTerms) Expiration {
+      @get_field(self, "contractLength")
+};
+
+const VarianceOrderTarget = fn( self : VarianceContractInputTerms) bps {
+      @get_field(self , "target")
+};
+
+const WindowCurrentTimeFollower = fn (Wt: WindowTimestamp) WindowV2 {
+      WindowV2 { len: Wt, idx: @evm_timestamp() }
+};
+ 
+// If SomeWindowTimestampToWindow::  WindowTimestamp -> WindowV2
+// Then bps x WindowTimestamp -> InputVariance
+// TODO: Domain related type name 
+const RawMostInexactInputVarianceFromTerms = fn (inputTerms :VarianceContractInputTerms) InputVariance(Tick) {
+      InputVariance (Tick) {
+      		    val  : RawBaseTenBpsToTickVarianceValue (
+		    	     VarianceOrderTarget (inputTerms)		    	   				    
+		    ),
+		    span : WindowCurrentTimeFollower(
+				RawAdditiveForwardTimePeriodToWindowTimestampEVMLive(
+					VarianceOrderContractLength(inputTerms)
+					)
+			   )		    
+      }     
+};
+
+const InputVarianceLog = struct {
+      target : TickVarianceValue
+};
+
+const InputVarianceLogDataFromInputVariance=  fn ( Vi :InputVariance(Tick)) InputVarianceLog {
+      InputVarianceLog {
+      		       target: TickInputVarianceValue(Vi)
+      }     
+};
+
+// cast sig "postInputVarianceContractTerms(((uint256,uint8),uint256))"
+const POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR = 0x6bc3b9ef;
+
+run {
+    let selector = @evm_shr(224, @evm_calldataload(0));
+    if selector == POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR {
+        let varianceContractInputTerms: VarianceContractInputTerms = VarianceContractInputTermsFromCall(post);
+	let tickInputVariance :InputVariance(Tick) = RawMostInexactInputVarianceFromTerms(varianceContractInputTerms);
+
+	emit(InputVarianceLogDataFromInputVariance(tickInputVariance));
+    }
+
+    @evm_return(@malloc_uninit(0),0);
+}

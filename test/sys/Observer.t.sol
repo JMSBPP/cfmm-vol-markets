@@ -23,6 +23,7 @@ interface IStateObserver is ITick, ITickAverage {
   function updateTick(int24,int24) external;
   function windowDelta(WindowDeltaType) external returns(uint32);
   function readTickRealizedVariance() external returns(uint88);
+  function syncStateObserverWrtSys() external;
 
 }
 

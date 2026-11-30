@@ -1,0 +1,12 @@
+
+use custom_utils::cfmm_types::Tick;
+use custom_utils::numerics::bps;
+
+
+const VariancePoints = fn (comptime over: type) type {
+      if over == Tick {
+      	 struct {
+	 	pts: bps
+	 }
+      }
+};

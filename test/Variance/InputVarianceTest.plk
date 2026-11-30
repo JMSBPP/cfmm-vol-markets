@@ -1,0 +1,12 @@
+use std::constructor::return_runtime;
+use Variance::InputVariance::{
+    TimePeriod
+};
+
+
+init {return_runtime();}
+
+
+
+
+

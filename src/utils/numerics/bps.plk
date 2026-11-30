@@ -1,0 +1,10 @@
+use std::core::uint::{
+    u8, try_cast_uint
+};
+use std::option::unwrap;
+
+
+// todo: Actually u8
+const bps = u256;
+
+

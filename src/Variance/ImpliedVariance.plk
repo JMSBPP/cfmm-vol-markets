@@ -1,0 +1,14 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+use custom_utils::cfmm_types::Tick::Tick;
+use Variance::TickVariance::TickVarianceValue;
+
+const ImpliedVariance = fn (over : type) type {
+      if over == Tick {
+      	 struct {
+      	 	val : TickVarianceValue
+         }
+      }    
+};

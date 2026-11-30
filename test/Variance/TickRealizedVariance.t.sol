@@ -82,9 +82,12 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 	        vm.warp(vm.getBlockTimestamp() + TEN_SECONDS_TIME_DELTA);
 		VolatilityOracleTest(algebraIntegralVarianceRef).initialize(
 								    VolatilityOracleTest.InitializeParams(
-													  uint32(IWindow(ctx.controlContext.sys).windowDelta(IWindow.WindowDeltaType.Seconds)),
-								    TickMath.getTickAtSqrtPrice(DEFAULT_INIT_PRICE)));
-		
+													  uint32(vm.getBlockTimestamp()),
+													  0));
+	      ctx.controlContext.observer.call(
+									 abi.encodeWithSelector(IStateObserver.syncStateObserverWrtSys.selector, vm.getBlockTimestamp()));
+
+					// TODO: This is to be replaced, since the only "syncer" is sys
 
 	        uint256 windowIdx = 0;
 	        do {
@@ -94,8 +97,7 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 		    vm.assume(ctx.shock.newTick != currentTick);
 		    uint256 nextTime = vm.getBlockTimestamp()+TEN_SECONDS_TIME_DELTA;
 		    vm.warp(nextTime);
-
-		      CallbackResult[] memory results = triggerAndReact(
+        	      CallbackResult[] memory results = triggerAndReact(
 							      ctx.io,
 							      abi.encodeCall(
 									     ITick.set_tick,

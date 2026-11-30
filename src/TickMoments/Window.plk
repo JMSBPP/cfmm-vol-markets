@@ -21,6 +21,9 @@ const ZeroWindowIdx = fn () WindowIdx {0};
 const ZeroWindowLen = fn() WindowLen {0};
 const NullWindow = fn() WindowV2 {WindowV2 {len:ZeroWindowLen(), idx: ZeroWindowIdx() }};
 
+const NotImplementedWindowV2 = fn() WindowV2 {NullWindow ()};
+
+
 const WindowV2 = struct {
       len: WindowLen,
       idx: WindowIdx
@@ -155,6 +158,11 @@ const WindowTimestampOn = fn (region: type) WindowTimestamp {
       resWindowTimestamp
 };
 
+const NotImplementedWindowTimestamp = fn () WindowTimestamp { NoWindowTimestamp()};
+const SomeWindowTimestampToWindow = fn (wt: WindowTimestamp) WindowV2 {
+      NotImplementedWindowV2()
+};
+
 const EqWindowTimestamp = fn(wt1: WindowTimestamp, wt2: WindowTimestamp) bool {wt1 == wt2};
 const NeqWindowTimestamp = fn(wt1: WindowTimestamp, wt2: WindowTimestamp) bool {!EqWindowTimestamp(wt1,wt2)};
 
@@ -245,7 +253,9 @@ const storeWindowOn = fn (W: WindowV2 ,region: type) void {
       }
 };
 
-
+const storeWindowTimeStampOn = fn(region: type, time: WindowTimestamp) void {
+      @evm_sstore(WINDOW_TIMESTAMP_SLOT, time);
+};
 
 const WindowIdxFromRegion = fn(region : type) WindowIdx {
       let mut resWindowIndexFromRegion: WindowIdx = ZeroWindowIdx();

@@ -1,0 +1,32 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+use custom_utils::cfmm_types::Tick::Tick;
+use Variance::RealizedVariance::RealizedVariance;
+use Variance::InputVariance::InputVariance;
+
+const fixedLegIdx = fn () u256 {0};
+const variableLegIdx = fn () u256 {1};
+const fixed = struct {};
+const variable = struct{};
+
+const VarianceLegPair = tuple {VarianceLeg(InputVariance(Tick)), VarianceLeg(RealizedVariance(Tick))};
+
+const VarianceLeg = fn (comptime Vl: type) type {
+      if Vl == InputVariance(Tick) {
+      	 struct {
+	 	underlying : Vl,
+		kind: fixed
+	 }
+      }
+      else if Vl == RealizedVariance(Tick) {
+      	   struct {
+	   	  underlying: Vl,
+		  kind: variable
+	   }
+      }
+      else {
+      	   @compile_error("VarianceLeg constructor type not supported");
+      }
+};
