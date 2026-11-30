@@ -3,33 +3,11 @@ pragma solidity ^0.8.0;
 
 import "@test/BaseTest.t.sol";
 
-interface IInputVariance {
-    enum TimePeriods {
-	Seconds,
-	Minutes,
-	Hours
-    }
-    struct Expiration {
-	uint256 periodCount;
-	TimePeriods timePeriod;
-    }
-    struct VarianceContractInputTerms {
-	Expiration expiration;
-	uint256 target;
-    }	
-    function postInputVarianceContractTerms (VarianceContractInputTerms memory) external;
-    event InputVarianceLog(uint88);
-}
-
-contract InputVarianceUnimpl is IInputVariance {
-        function postInputVarianceContractTerms (VarianceContractInputTerms memory) external {}
-}
-
 contract InputVarianceTest is BaseTest {
     address inputVarianceImpl = makeAddr("cfmm_vol_markets.inputVariance");
 
     function setUp() public override {
-	BaseTest.setUp();
+	super.setUp();
 	deployCodeTo(inputVarianceImpl, compilePlank("src/Variance/InputVariance.plk"));
     }
 

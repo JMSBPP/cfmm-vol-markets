@@ -22,6 +22,13 @@ contract ReactiveEnv is BaseTest , ReactiveTest {
 	uint256 callbackChainId;
     }
 
+     modifier LiveSocket(Context memory ctx, ReactiveContext memory _reactiveContext, uint256 time) {
+	vm.warp(time);
+	ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+	deployCodeTo(socket, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
+	_;
+    }
+
 
      function encodeSocketCfg (SocketCfg memory socketCfg) internal returns(bytes memory res) {
 	 res =  abi.encode(socketCfg.originChainId, socketCfg.poolManager, socketCfg.swapTopic, socketCfg.marketId, socketCfg.sys, socketCfg.windowLen, socketCfg.service, socketCfg.callbackChainId);
@@ -61,10 +68,12 @@ contract ReactiveEnv is BaseTest , ReactiveTest {
 	_;
     }
 
+    address socket = makeAddr("socket");
 
     function setUp() public virtual override(BaseTest, ReactiveTest) {
 	BaseTest.setUp();
 	ReactiveTest.setUp();
+
     }
     
 }

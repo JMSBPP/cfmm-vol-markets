@@ -7,15 +7,14 @@ use Variance::TickVariance::{
     TickVarianceValueFromWord, NotImplementedTickVarianceValue
 };
 
+use std::membytes::{
+    membytes, membytes_write, membytes_new
+};
 use custom_utils::numerics::bps::bps;
-use custom_utils::unmerged_std::event::emit;
 
-use std::constructor::return_runtime;
-init {return_runtime();}
 
 // cast keccak vol-markets.TickMoments.tickInputVariance
 const TICK_INPUT_VARIANCE_SLOT = 0x6b827ad632ecf60331e85cc2c782328bb7e165faecae8cd25e09902e0888bebb;
-
 
 // \( \sigma \, (T - t) \equiv \int_{t}^{T} f (\cdot )\, d\tau\)
 // CLAIM: All variance types have a time reference
@@ -165,15 +164,21 @@ const InputVarianceLogDataFromInputVariance=  fn ( Vi :InputVariance(Tick)) Inpu
 
 // cast sig "postInputVarianceContractTerms(((uint256,uint8),uint256))"
 const POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR = 0x6bc3b9ef;
+// cast sig "getTickInputVariance()"
+const GET_INPUT_VARIANCE_VALUE_SELECTOR = 0x81826803;
 
-run {
-    let selector = @evm_shr(224, @evm_calldataload(0));
-    if selector == POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR {
-        let varianceContractInputTerms: VarianceContractInputTerms = VarianceContractInputTermsFromCall(post);
-	let tickInputVariance :InputVariance(Tick) = RawMostInexactInputVarianceFromTerms(varianceContractInputTerms);
+// TODO: This needs to store the window details too 
+const storeTickInputVariance = fn (tickInputVariance: InputVariance(Tick)) void {
+      @evm_sstore(TICK_INPUT_VARIANCE_SLOT, TickVarianceValueWord(TickInputVarianceValue(tickInputVariance)));      
+};
 
-	emit(InputVarianceLogDataFromInputVariance(tickInputVariance));
-    }
+const ReturnTickInputVarianceValue = fn(tickInputVarianceValue: TickVarianceValue) never {
+      let retTickInputVarianceValueMemBuff: membytes = membytes_new(32);
+      membytes_write(retTickInputVarianceValueMemBuff,0,tickInputVarianceValue);
+      @evm_return(retTickInputVarianceValueMemBuff.ptr,retTickInputVarianceValueMemBuff.length);
+};
 
-    @evm_return(@malloc_uninit(0),0);
-}
+
+const InputVarianceValueOn = fn(region: type) TickVarianceValue {
+      TickVarianceValueFromWord(@evm_sload(TICK_INPUT_VARIANCE_SLOT))
+};

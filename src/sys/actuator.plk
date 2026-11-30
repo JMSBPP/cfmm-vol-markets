@@ -1,0 +1,41 @@
+use std::constructor::return_runtime;
+
+use Variance::InputVariance::{
+    InputVariance, VarianceContractInputTerms,
+    POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR, GET_INPUT_VARIANCE_VALUE_SELECTOR,
+    VarianceContractInputTermsFromCall, RawMostInexactInputVarianceFromTerms,
+    InputVarianceLogDataFromInputVariance, storeTickInputVariance, ReturnTickInputVarianceValue,
+    InputVarianceValueOn, post
+};
+
+use custom_utils::cfmm_types::Tick::Tick;
+use custom_utils::more_regions::storage;
+use custom_utils::unmerged_std::event::emit;
+
+
+use sys::sys::{
+    SET_SYS_SELECTOR, SYS_SELECTOR, storeSysOn,
+    sysOn, ReturnSys
+};
+
+init {return_runtime();}
+
+run {
+     let selector = @evm_shr(224, @evm_calldataload(0));
+     if selector == POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR {
+        let varianceContractInputTerms: VarianceContractInputTerms = VarianceContractInputTermsFromCall(post);
+	let tickInputVariance :InputVariance(Tick) = RawMostInexactInputVarianceFromTerms(varianceContractInputTerms);
+	storeTickInputVariance(tickInputVariance);
+	emit(InputVarianceLogDataFromInputVariance(tickInputVariance));
+    }
+
+    else if selector == GET_INPUT_VARIANCE_VALUE_SELECTOR {
+    	 ReturnTickInputVarianceValue(InputVarianceValueOn(storage))
+    }
+
+    else if selector == SET_SYS_SELECTOR {
+    	 storeSysOn(storage, @evm_calldataload(4));
+    }
+    @evm_return(@malloc_uninit(0),0);
+
+}

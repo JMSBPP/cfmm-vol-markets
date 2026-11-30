@@ -30,6 +30,7 @@ import {TickMath} from "v4-core/libraries/TickMath.sol";
 import {NoFeeVarianceClaimBuilderPermissions} from "@helpers/Permissions.sol";
 
 import {ITick, MIN_TICK, MAX_TICK, normTickVal, usableMin, usableMax} from "@test/Tick.t.sol";
+import {IInputVariance} from "@test/Variance/IInputVariance.sol";
 import {ITickSpacing, MAX_TICK_SPACING} from "@test/TickSpacing.t.sol";
 
 import {IWindow} from "./Window.t.sol";
@@ -75,8 +76,21 @@ interface IStateObserverSetter {
 }
 
 struct FuzzInputsCommon { uint256 windowIdx;uint256 windowLen;uint24 tickSpacing; uint24 premiumRate;}
+    /* IInputVariance.VarianceContractInputTerms varianceContractInputTerms;} */
+
+function emptyVarianceContractInputTerms () pure returns(IInputVariance.VarianceContractInputTerms memory) {
+    return IInputVariance.VarianceContractInputTerms({
+	expiration: IInputVariance.Expiration({
+	    periodCount: 0,
+	    timePeriod: IInputVariance.TimePeriods.Seconds
+	    }),
+	target: uint256(0x00)
+	});
+}
 
 function emptyArgs () pure returns(FuzzInputsCommon memory args) {args.windowIdx = 0;args.windowLen = 0; args.tickSpacing = uint24(0); args.premiumRate = uint24(0);}
+
+/* args.varianceContractInputTerms = emptyVarianceContractInputTerms();} */
 
 struct TickDisturbance {int24 prevTick;int24 newTick;}    
 
@@ -87,6 +101,7 @@ function emptyTickDisturbance () pure returns(TickDisturbance memory resTickDist
 struct ControlContext {
     address sys;
     address observer;
+    address actuator;
 }
 
 struct Context {
@@ -104,7 +119,7 @@ struct Context {
 }
 
 function emptyControlContext () pure returns (ControlContext memory controlCtx){
-    controlCtx = ControlContext(address(0x00), address(0x00));
+    controlCtx = ControlContext(address(0x00), address(0x00), address(0x00));
 }
 
 function empty () pure returns (Context memory ctx) {
@@ -132,6 +147,7 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
         address main = makeAddr("cfmm-vol-markets.main");
 	address system = makeAddr("cfmm-vol-markets.sys");
 	address stateObserver = makeAddr("cfmm-vol-markets.stateObserver");
+	address actuator = makeAddr("cfmm-vol-markets.actuator");
 	address poolManager;
 	address positionManager;
 	address poolManagerLens;
@@ -144,10 +160,12 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	function initControlContext () public returns(ControlContext memory _controlCtx) {
 	    deployCodeTo(system, compilePlank("src/sys/sys.plk"));
 	    deployCodeTo(stateObserver, compilePlank("src/sys/observer.plk"));
-	    _controlCtx = ControlContext(system, stateObserver);
+	    deployCodeTo(actuator, compilePlank("src/sys/actuator.plk"));
+	    _controlCtx = ControlContext(system, stateObserver, actuator);
 	    ISysSetter(globalContext.io).setSys(_controlCtx.sys);
 	    IStateObserverSetter(_controlCtx.sys).setStateObserver(_controlCtx.observer);
-	    IStateObserverSetter(_controlCtx.observer).setSys(_controlCtx.sys);
+	    ISysSetter(_controlCtx.observer).setSys(_controlCtx.sys);
+	    // ISysSetter(_controlCtx.actuator).setSys(_controlCtx.sys);
 	    IEnv(_controlCtx.sys).setIO(globalContext.io);
 	    IEnv(_controlCtx.sys).setPoolManager(globalContext.poolManager);
 	    IEnv(_controlCtx.sys).setPositionManager(globalContext.positionManager);
@@ -196,8 +214,18 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 		    IWindow(ctx.io).set_window(ctx.args.windowLen);
 		    ctx.args.tickSpacing = uint24(bound(args.tickSpacing, 60, MAX_TICK_SPACING));
 		    ITickSpacing(ctx.io).set_tick_spacing(ctx.args.tickSpacing);
-		    IWindow(ctx.io).set_window(ctx.args.windowLen);
 		    ctx.marketKey.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());
+	}
+
+	function setMarketFixedTickSpacing(FuzzInputsCommon memory args, uint24 tickSpacing)
+	    internal
+	    returns(Context memory ctx) {
+	       ctx = globalContext;
+	       ctx.args.windowLen = bound(args.windowLen, 1, 5);
+	       IWindow(ctx.io).set_window(ctx.args.windowLen);
+	       ctx.args.tickSpacing = tickSpacing;
+	       ITickSpacing(ctx.io).set_tick_spacing(ctx.args.tickSpacing);
+	       ctx.marketKey.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());
 	}
 
 	error FailedToDeployUniswapV4Hook();
