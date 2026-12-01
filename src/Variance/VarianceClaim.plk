@@ -6,8 +6,12 @@ init {return_runtime();}
 use Variance::VarianceLeg::{
     VarianceLegPair, fixedLegIdx, variableLegIdx
 };
+use Variance::VariancePoints::VariancePoints;
+use Instrument::Signal::Signal;
 use Exposure::Exposure::Exposure;
 
+
+// \( \varphi_{\sigma} \, \Big ( N_{\sigma}, \sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\, \Big)\equiv \Big( \, N_{\sigma}, \, \psi_{\sigma} \Big (\sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\Big) \Big )\) 
 
 const VarianceClaim = fn ( U : VarianceLegPair ) type {
       struct {
@@ -16,3 +20,16 @@ const VarianceClaim = fn ( U : VarianceLegPair ) type {
 	     notional: Exposure
       }      
 };
+// \(\psi_{\sigma} : \sigma_{\texttt{RV}} (W)\,  \times \, \sigma_{K} \, (W) \, \to \, \sigma_{\texttt{bps}} \)
+// \(\sigma_{\texttt{bps}}: \mathbb{F}\)
+
+const VarianceResponse = fn ( V_V : VarianceLegPair) type {
+      struct {
+	 diff: VariancePoints(Signal)
+     }
+};
+
+// TODO: ...
+// \(\hat{\psi}_{\sigma} \Big (\sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\Big)= \Big (\sigma_{\texttt{RV}} (W) \,  - \, \sigma_{K} \, (W)\Big)\)
+
+const VarianceLinearSpread = fn (V_V: VarianceLegPair) VarianceResponse(V_V) {};

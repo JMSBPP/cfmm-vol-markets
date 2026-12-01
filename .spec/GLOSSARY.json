@@ -15,7 +15,10 @@
 	}
     ],
     "Controller": {
-	"responsability": "Computes control actions"
+	"responsabilities": [
+	    "Computes control actions",
+	    "Input to State mapping"
+	]
     },
     "Regulator": {
 	"responsability": "Computes control actions"
@@ -49,6 +52,18 @@
 
     "Simulator" : {
 	"responsability": "Evaluates system behavior over time"
+    },
+
+    "Filter": {
+	"responsability": "Input to Output mapping"
+    },
+
+    "Feedback": {
+	"responsability": "State to Input mapping"
+    },
+
+    "InputTransformation" : {
+	""x
     }
 
 ]

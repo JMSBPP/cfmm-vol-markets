@@ -27,6 +27,7 @@ const MARKET_ID_SLOT = 0x629845708237656fb227c981e53149e4e9ac7ef9478732e962eb79c
 // cast sig "getMarketKey()"
 const GET_MARKET_KEY_SELECTOR = 0xe6b12e1e;
 
+const MarketId = u256;
 
 
 const MarketMemory = Slice(memory, u256, Some(5));

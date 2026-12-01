@@ -1,0 +1,15 @@
+use std::constructor::return_runtime;
+init {return_runtime();}
+
+use Instrument::PutOrCall::PutOrCall;
+use Instrument::Polarity::Polarity;
+use Instrument::Density::Density;
+
+
+// \((d, \texttt{put} \mid \texttt{call}, \ell\, (i_k , \iota \, (\Delta i)))\)
+
+const Actuator = struct {
+      node: tuple {Density,Polarity(Density), PutOrCall}
+};
+
+

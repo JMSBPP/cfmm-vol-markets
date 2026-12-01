@@ -72,7 +72,7 @@ Let's read and interpret a trace:
 
 
 From here:
- \(\Delta i = \)280
+ \(\Delta i = 280\)
 
 (  0,     288680 , 10  )       -> 23479697988  -> 11
 ( 288680 , 366240,  40 )       -> 15092086796  -> 11
@@ -80,6 +80,20 @@ From here:
 (-880600 , 321160,   40)       -> 297144225070 -> 12
 (321160  , -450520,   40)      -> 254474366736 -> 12
 
+
+
+With:
+
+\(\Delta i = 77\)
+	                                            -> 10
+
+\(\Delta i = 1\)
+	                                            -> 10
+
+
+> \(\Delta i\) does not alter the scaling of volatility. \(Delta t\) DOES
+
+A fixed \(\Delta t = 40 \) leaves scaling between 10 and 11
 
 ### RawBaseTenCut
 Under `RawBaseTenCut` heuristic of dividing by 10^{11}

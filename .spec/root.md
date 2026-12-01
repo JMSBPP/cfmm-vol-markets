@@ -103,11 +103,16 @@ From that Tx we can build a test using test-driven-development, and then we star
 TODAY ...
 
 
-1. Refactor TickRealizedVariance test to have the Differential test structure
-2. Import the Algebra oracle and integrate it on the test
-3. Integrate TickRealizedVariance on the Observer
-4. GREEN TickRealizedVarianceTest
-5. Create entry point for Input volatility
-6. Refactor exposure to acccoung for vegaNotional
-7. Draft test for optionClearingHouse/Panoptic__Premium == targetVariancePremium
+4. GREEN TickRealizedVarianceTest (DONE )
+5. Create Entry point for InputVolatility  (DONE)
+6. Create a JSON mapping between bps to u88 volatiltiy number representation. This can leverage cbytes
+on Plank to represent floats not using the EVM (PARTIAL/ DONE IN PLANK)
+6. Draft VarianceLeg, VarianceClaim types and Instrument(panoptic) -> VarianceClaim, VarianceClaim -> Instrument(panoptic) (DONE)
+7. Refactor RealizedVariance and include comparators with InputVariance (IN PROGRESS)
+8. Brainstorm Instrument full typing and start building token Id (panoptic) constructors
+9. Brainstorm ImpliedVariance and ImpliedVariance -> InputVariance
+9. Identify VarianceClaim -> Premium , Premium -> VarianceClaim mappings
+10. Refactor to Control System
 
+0x9127db0ec578a56b050afcac8d78ad438f8b8446,
+0x9127db0ec578a56b050afcac8d78ad438f8b8446

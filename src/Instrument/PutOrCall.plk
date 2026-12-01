@@ -1,0 +1,7 @@
+// \(\texttt{put} \mid \texttt{call} \to Z = X | Y \) -- (panoptic) --> tokenType
+// (6) tokenType         1bit      9bits      : put/call: which token is moved when deployed (0 -> token0
+
+const PutOrCall = bool;
+
+const Put = fn () PutOrCall { false };
+const Call = fn() PutOrCall { true  };

@@ -27,6 +27,7 @@ use TickMoments::Window::{
     NotImplementedWindowTimestamp, NotImplementedWindowV2
 };
 
+// \(\sigma_{K} \, (W) = \prod_{W_{\texttt{idx}} = W_0}^{W_{\texttt{len}}} \, \mathbb{I}_{W_{\texttt{len}} > W_{\texttt{idx}}} \, \sigma_K\)
 const InputVariance = fn (comptime over: type) type {
       if over == Tick {
       	 struct {

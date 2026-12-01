@@ -1,0 +1,23 @@
+use std::constructor::return_runtime;
+
+init {return_runtime();}
+
+use Instrument::Actuator::Actuator;
+use Instrument::Signal::Signal;
+use Variance::InputVariance::InputVariance;
+
+//  \(\sum_{j=1}^{4} \, \ell^{Z (j)}\, (i_k (j), \iota \, (j)) = 1 \)
+const Ensemble = struct {
+      	lowerTail: Actuator,
+	lowerCore: Actuator,
+	upperCore: Actuator,
+	upperTail: Actuator
+};
+
+
+// ========================== OUTPUT =====================================
+// \( \mathcal{E} \, (\sigma_K,  W_{\texttt{idx}})= \sum_{j=1}^{j^{\star}} d_j \, \texttt{put}(j)\,\ell_j^{\star} \Big ( \sigma_K , W_{\texttt{idx}} \Big ) + \sum_{j^{\star}}^{4} d_j\, \, \texttt{call}(j)\, \ell_j^{\star} \Big (\sigma_K , W_{\texttt{idx}} \Big )\)
+
+const tdb_ensemble= fn (var_S :InputVariance(Signal)) Ensemble {
+
+};

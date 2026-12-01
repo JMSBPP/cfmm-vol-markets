@@ -24,7 +24,8 @@ const TICK_REALIZED_VARIANCE_SLOT = 0x4d7dc81a011157c981c6066adcb913eb647dbd4496
 // cast sig "read_tick_realizedVariance()"
 const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x885d665b;
 
-
+// TODO: This needs to be refactored to include Window on the type
+// \(\sigma_{\texttt{RV}} (W) =  \frac{1}{W_{\texttt{len}}} \, \sum_{W_{\texttt{idx} = W_0}}^{W_{\texttt{len}}} ( s (W_{\texttt{idx}})\, - \, s_{\mu} \, (W))^{2}\)
 const RealizedVariance = fn (comptime over: type) type {
       if over == Tick {
       	 struct {
