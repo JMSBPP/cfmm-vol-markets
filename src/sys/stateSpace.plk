@@ -80,3 +80,21 @@ const output = tuple {
       ReferencePayoff(ConvexityDemand(type))
 };
 
+
+use std::regions::{
+    bytes, memory
+};
+
+// \[
+// 	\begin{aligned}
+// 		x (W_{\texttt{idx}} + 1) \, &= \, A \, x (W_{\texttt{idx}}) \, + \, B \, u (W_{\texttt{idx}}) \\
+// 		y (W_{\texttt{idx}}) \, &= \, C \, x (W_{\texttt{idx}}) \, + \, D \,  u (W_{\texttt{idx}})
+// 	\end{aligned}
+// \]
+
+const transferFunctionReturnedValues = struct {
+      A: bytes(memory),
+      B: bytes(memory),
+      C: bytes(memory),
+      D: bytes(memory)
+};
