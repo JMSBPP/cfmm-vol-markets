@@ -102,12 +102,11 @@ From that Tx we can build a test using test-driven-development, and then we star
 
 TODAY ...
 
-
+1. Integrate tsoding TASK manager
 4. GREEN TickRealizedVarianceTest (DONE )
 5. Create Entry point for InputVolatility  (DONE)
 6. Create a JSON mapping between bps to u88 volatiltiy number representation. This can leverage cbytes
 on Plank to represent floats not using the EVM (PARTIAL/ DONE IN PLANK)
-6. Draft VarianceLeg, VarianceClaim types and Instrument(panoptic) -> VarianceClaim, VarianceClaim -> Instrument(panoptic) (DONE)
 7. Refactor RealizedVariance and include comparators with InputVariance (IN PROGRESS)
 8. Brainstorm Instrument full typing and start building token Id (panoptic) constructors
 9. Brainstorm ImpliedVariance and ImpliedVariance -> InputVariance
@@ -116,3 +115,29 @@ on Plank to represent floats not using the EVM (PARTIAL/ DONE IN PLANK)
 
 0x9127db0ec578a56b050afcac8d78ad438f8b8446,
 0x9127db0ec578a56b050afcac8d78ad438f8b8446
+
+
+# TODO:
+
+## IMPLEMENTATION
+
+- Refactor and clean tests/
+- Refactor and clean .spec/
+  - Move lean code to the spec/ dependency
+  - Include mainly mermaid diagrams and md files with minimal text and pointers to files
+- Remove stale:
+  - worktrees/branches
+  - PR's
+  - issues
+- Change ExecFrame to more readable domain appropiate name
+
+## AMMENITIES
+- Create a task list for ai agents
+- agent -> task mapping:
+  - token usage cap
+  - agent methods for doing tasks 
+
+- Include task tsoding tooling for emacs
+- Brainstorm live / vm equivalent RPC wrapper with all cheatcodes but for live transactions
+
+

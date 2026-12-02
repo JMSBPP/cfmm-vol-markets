@@ -1,3 +1,0 @@
-use std::constructor::return_runtime;
-// TODO: To be removed once integration
-init {return_runtime();}
