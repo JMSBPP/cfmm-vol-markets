@@ -11,6 +11,23 @@ const Density = struct {
       bandwidth: Bandwidth
 };
 
+const geometric = struct {};
+
+const Xi = u256;
+const DensityParams = fn( D: type) type {
+      if D == geometric {
+      	 struct {
+	 	base: Xi
+	 }
+      }
+
+      else {
+      	   struct {}
+      }
+};
+
+// \(\ell \, (\xi, \iota) =  \frac{\xi}{1 - \xi}\)
+const GeometricDensity = fn (D: DensityParams(geometric)) Density {};
 
 // ========================== OUTPUT ==========================================
 // \(\ell_j^{\star} \Big (\cdot;  (\sigma_K , W_{\texttt{idx}} )\Big ) = \ell_j^{\star} ((s_K)_{j}^{\star}, \iota_j^{\star})\)
