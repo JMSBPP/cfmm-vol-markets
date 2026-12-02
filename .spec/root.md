@@ -121,17 +121,28 @@ on Plank to represent floats not using the EVM (PARTIAL/ DONE IN PLANK)
 
 ## IMPLEMENTATION
 
+- Refactor src/
+  - Change ExecFrame to more readable domain appropiate name
 - Refactor and clean tests/
+- Refactor foundry-scripts/
 - Refactor and clean .spec/
   - Move lean code to the spec/ dependency
   - Include mainly mermaid diagrams and md files with minimal text and pointers to files
+- Refactor README
+
 - Remove stale:
   - worktrees/branches
   - PR's
   - issues
 - Change ExecFrame to more readable domain appropiate name
-
+- Refactor README
+- Integrations:
+  - Jev
+  - x402
+  - Verity
+  - ControlSystems.jl/ GAMS ----> (STILL TO BE DETERMINED)
 ## AMMENITIES
+- Search for latest TODO.md contenton a previous commit
 - Create a task list for ai agents
 - agent -> task mapping:
   - token usage cap
@@ -141,3 +152,7 @@ on Plank to represent floats not using the EVM (PARTIAL/ DONE IN PLANK)
 - Brainstorm live / vm equivalent RPC wrapper with all cheatcodes but for live transactions
 
 
+
+## AGENTS TASKS
+- summmarize :: Search for latest TODO.md content on commit history and summarize content
+- ci::Brainstorm runners hosting and workflows
