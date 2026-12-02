@@ -132,7 +132,9 @@ plank file:
         --dep app="src/app" \
         --dep sys="src/sys" \
         --dep Variance="src/Variance" \
-        --dep Utilization="src/Utilization"
+        --dep Preferences="src/Preferences" \
+        --dep Utilization="src/Utilization" \
+        --dep Payoff="src/Payoff"
         > "$out"
 
 # Anvil at [rpc_endpoints.local] if nothing is already listening.

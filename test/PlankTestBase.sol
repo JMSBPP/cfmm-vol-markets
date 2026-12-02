@@ -22,7 +22,7 @@ abstract contract PlankTestBase is BaseTest {
     function plankOpts() internal pure returns (BuildOptions memory opts) {
         opts.backend = "sona";
 
-        Dependency[] memory deps = new Dependency[](12);
+        Dependency[] memory deps = new Dependency[](14);
         deps[0] = Dependency("std", "plank-target/std/");
         deps[1] = Dependency("TickMoments", "src/TickMoments/");
         deps[2] = Dependency("custom_utils", "src/utils");
@@ -35,6 +35,9 @@ abstract contract PlankTestBase is BaseTest {
         deps[9] = Dependency("app", "src/app");
 	deps[10] = Dependency("sys", "src/sys");
 	deps[11] = Dependency("Variance", "src/Variance");
+	deps[12] = Dependency("Preferences","src/Preferences");
+	deps[13] = Dependency("Payoff","src/Payoff");
+	    
         opts.dependencies = deps;
     }
 

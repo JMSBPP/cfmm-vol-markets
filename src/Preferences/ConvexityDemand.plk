@@ -1,0 +1,15 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+
+use Exposure::Exposure::Exposure;
+use Instrument::Signal::SignalCurvature;
+
+// \(\kappa_{\sigma} \, (N_{\sigma})\)
+const ConvexityDemand = fn (X: type) type {
+      struct {
+      	     level: SignalCurvature,
+      	     notional: Exposure
+      }
+};

@@ -12,7 +12,9 @@ const fixed = struct {};
 const variable = struct{};
 
 // \((\sigma_K (W) , \sigma_{\texttt{RV}} (W))\)
-const VarianceLegPair = tuple {VarianceLeg(InputVariance(Tick)), VarianceLeg(RealizedVariance(Tick))};
+const VarianceLegPair = struct {
+      pair: tuple {VarianceLeg(InputVariance(Tick)), VarianceLeg(RealizedVariance(Tick))}
+};
 
 // \(\sigma_K (W) \mid \sigma_{\texttt{RV}} \, (W)\)
 

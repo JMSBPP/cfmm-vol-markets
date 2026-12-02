@@ -1,0 +1,48 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+use Preferences::ConvexityDemand::ConvexityDemand;
+use Variance::VarianceClaim::{
+    VarianceClaim, VarianceResponse
+};
+use Variance::VarianceLeg::VarianceLegPair;
+use Exposure::Exposure::Exposure;
+use Instrument::Signal::Signal;
+use Payoff::Payoff::Payoff;
+
+
+const ReferencePayoff = fn (R: type) Payoff {
+
+      // \(\hat{\pi_{\sigma}} \, (\varphi_{\sigma}) = N_{\sigma} \psi_{\sigma}\, (\sigma_{})\)
+      if R == VarianceClaim(VarianceLegPair) {
+      	 struct {
+	 	scalar: Exposure,
+		response: VarianceResponse(VarianceLegPair),
+		value: u256
+	 }
+      }
+      // \(\tilde{\pi_{\kappa_{\sigma}}} \, (\alpha, \beta; s_{Y/X}) \,  = \, \alpha - \kappa_{\sigma} \, \ln (s_{Y/X}) + \beta \, s_{Y/X}\)
+      if R == ConvexityDemand(type) {
+      	 struct {
+	 	// TODO: type as the constructor of ConvexityDemand MUST be temporary
+	 	dollarGamma: ConvexityDemand(type),
+		signal: Signal,
+		params: ConvexityDemandReferencePayoffParams,
+		value: u256
+	 }
+      }
+      else {
+      	   struct {}
+      }
+      // else {
+      // 	   @compile_error("Unsupported constructor for ReferencePayoff");
+      // }
+      // 
+};
+
+// \( (\alpha, \beta)\)
+const ConvexityDemandReferencePayoffParams = struct {
+      alpha: u256,
+      beta: u256
+}; 

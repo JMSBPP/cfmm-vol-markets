@@ -1,0 +1,82 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+use Variance::RealizedVariance::RealizedVariance;
+use Variance::InputVariance::InputVariance;
+use Instrument::Signal::Signal;
+use Exposure::Exposure::Exposure;
+
+use Preferences::ConvexityDemand::ConvexityDemand;
+use Preferences::DirectionalDemand::DirectionalDemand;
+
+
+// /*
+// \[
+// 	\begin{aligned}
+// 		x \, (W_{\texttt{idx}}) \, &= \, \begin{bmatrix}
+// 		  \sigma_{\texttt{RV}} \\
+// 		  N_{\sigma} \\
+// 		  \kappa_{\sigma} \\
+// 		  \delta_{s} \\
+// 		  \sigma_K
+// 		\end{bmatrix}
+// 	\end{aligned} 
+// \]
+// /*
+
+
+const state = tuple {
+      RealizedVariance(Signal),
+      InputVariance(Signal),
+      Exposure,
+      ConvexityDemand(type),
+      DirectionalDemand(type)      
+};
+
+use Payoff::ReferencePayoff::ConvexityDemandReferencePayoffParams;
+use Instrument::Instrument::InstrumentParams;
+use sys::control::feedback::AdaptivePremiumRate::AdaptivePremiumRateParams;
+
+// \[
+// 	\begin{aligned}
+// 		u \, &= \, \begin{bmatrix}
+// 		     \theta_{\pi_{\sigma}} \\
+// 		     \theta_{\mathcal{I}} \\
+// 		     \theta_{\phi}
+// 		\end{bmatrix}
+// 	\end{aligned}
+// \]
+
+const input = tuple {
+      ConvexityDemandReferencePayoffParams,
+      InstrumentParams,
+      AdaptivePremiumRateParams(RealizedVariance(Signal))
+};
+
+use Payoff::RealizedPayoff::RealizedPayoff;
+use Payoff::ReferencePayoff::ReferencePayoff;
+use Variance::VarianceClaim::{
+    VarianceClaim, VarianceResponse
+};
+use Variance::VarianceLeg::VarianceLegPair;
+
+use custom_utils::cfmm_types::Market::Market;
+use TickMoments::Window::WindowV2;
+
+// \[
+// 	\begin{aligned}
+// 		y\,(W) &= \,  \begin{bmatrix}
+// 		     \Upsilon^{\phi} \, (W, N_{\sigma}) \\
+//   		     \hat{\pi_{\sigma}} \, (\varphi_{\sigma})\\
+// 		     \tilde{\pi_{\kappa_{\sigma}}} \, (\alpha, \beta; s_{Y/X})
+// 		\end{bmatrix}
+// 	\end{aligned}
+// \]
+
+const output = tuple {
+      RealizedPayoff(Market, WindowV2),
+      ReferencePayoff(VarianceClaim(VarianceLegPair)),
+      ReferencePayoff(ConvexityDemand(type))
+};
+

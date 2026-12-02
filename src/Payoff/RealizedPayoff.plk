@@ -1,0 +1,32 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+use Payoff::Payoff::Payoff;
+use TickMoments::Window::WindowV2;
+use custom_utils::cfmm_types::Asset::Asset;
+use custom_utils::cfmm_types::Market::Market;
+use Exposure::Exposure::Exposure;
+use Utilization::Utilization::Utilization;
+use Payoff::Premium::PremiumRate;
+
+
+
+// \(\Upsilon^{\phi} \, (W, N_{\sigma}) \, = \, \sum_{W_{\texttt{idx} = W_0}}^{W_{\texttt{len}}} \, \phi \, (W_{\texttt{idx}}) \, \nu \, (N_{\sigma}, s_{Y/X}, W_{\texttt{idx}} \, )\)
+
+const RealizedPayoff = fn (M: type, T: type) Payoff {
+      if (M == Market) & (T == WindowV2) {
+      	 struct {
+      	     span: WindowV2,
+	     exposure: Exposure,
+	     utilization: Utilization,
+	     rate: PremiumRate,
+	     value: u256
+	}
+    }
+    
+    else {
+    	 @compile_error("Constructors not defined for RealizedPayoff");
+    }
+
+};
