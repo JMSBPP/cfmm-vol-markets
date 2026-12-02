@@ -2,7 +2,7 @@
 pragma solidity ^0.8.0;
 
 import {ReactiveTest} from "reactive-test-lib/base/ReactiveTest.sol";
-import "@test/BaseTest.t.sol";
+import "@cfmm-vol-markets/BaseTest.t.sol";
 import {ReactiveConstants} from "reactive-test-lib/constants/ReactiveConstants.sol";
 
 contract ReactiveEnv is BaseTest , ReactiveTest {
@@ -34,7 +34,7 @@ contract ReactiveEnv is BaseTest , ReactiveTest {
 	 res =  abi.encode(socketCfg.originChainId, socketCfg.poolManager, socketCfg.swapTopic, socketCfg.marketId, socketCfg.sys, socketCfg.windowLen, socketCfg.service, socketCfg.callbackChainId);
      }	
     function socketCode(SocketCfg memory socketCfg) internal returns (bytes memory res){
-	res = bytes.concat(compilePlank("src/ExecFrame/ExecFrame.plk"), encodeSocketCfg(socketCfg));
+	res = bytes.concat(compilePlank("src/infrastructure/observer/socket.plk"), encodeSocketCfg(socketCfg));
     }	
 
  function defaultSocketCfgFromCtx (Context memory ctx) internal returns(SocketCfg memory socketCfg) {

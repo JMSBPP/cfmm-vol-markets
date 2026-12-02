@@ -1,34 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
-import "@test/BaseTest.t.sol";
-import {Test} from "forge-std/Test.sol";
 
-import {ITick, MIN_TICK, MAX_TICK, normTickVal} from "@test/Tick.t.sol";
-import {ITickSpacing} from "@test/TickSpacing.t.sol";
-import {ITickAverage} from "@test/TickAverage.t.sol";
-import {IWindow} from "@test/Window.t.sol";
-
-import {TickMath} from "v4-core/libraries/TickMath.sol";
+import "@cfmm-vol-markets/BaseTest.t.sol";
 import {SqrtPriceMath} from "v4-core/libraries/SqrtPriceMath.sol";
 
-import {IUnlockCallback} from "v4-core/interfaces/callback/IUnlockCallback.sol";
-import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 
-
-interface IStateObserver is ITick, ITickAverage { 
-    enum WindowDeltaType{
-	EventCount,
-	Seconds
-    }
-  function updateTick(int24,int24) external;
-  function windowDelta(WindowDeltaType) external returns(uint32);
-  function readTickRealizedVariance() external returns(uint88);
-  function syncStateObserverWrtSys() external;
-
-}
-
-
-contract ObserverTest is BaseTest {
+contract ObserveSignalTest is BaseTest {
 
     
     function setUp() public override {
@@ -47,7 +24,7 @@ contract ObserverTest is BaseTest {
     }
 
     
-    function test__e2e__stateObserverObservesEveryTickDisturbanceOnPoolManager(FuzzInputsCommon memory args) external FullContext(globalContext) {
+    function test__fuzz__EveryTickDisturbanceOnUniswapPoolManagerIsObserved(FuzzInputsCommon memory args) external FullContext(globalContext) {
 	// ============PRE-CONDITIONS==================================
 	Context memory ctx = globalContext;
 	

@@ -1,17 +1,12 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.26;
 
-import "@test/BaseTest.t.sol";
+import "@cfmm-vol-markets/BaseTest.t.sol";
 
-import {HookDeployer} from "@helpers/UniswapV4/HookDeployer.sol";
 
 import {ISemiFungiblePositionManager}
 from "panoptic-v2-core/contracts/interfaces/ISemiFungiblePositionManager.sol";
 import {SwapMath} from "v4-core/libraries/SwapMath.sol";
-
-import {
-    IControllerSetter
-} from "./../NoFeeVarianceClaimBuilderTest.t.sol";
 
 uint24 constant LOCKED_TICK_SPACING = 60;
 uint256 constant LOCKED_WINDOW_LEN = 5;
@@ -19,6 +14,9 @@ uint8 constant DEFAULT_VEGOID = 2;
 uint256 constant CALL = 0;
 uint256 constant SHORT = 0;
 
+interface IController {
+    function setController(address) external;
+}
 interface IPremiumReader {
     function assetPremiumTrackedOnOptionClearingHouseWithInstrument(address) external returns (uint128);
     function assetPremium(address) external returns(uint128);
@@ -36,7 +34,7 @@ interface IInstrumentEngine {
     function startReplication() external;
 }
 
-contract PremiumTest is BaseTest {
+contract ObserveRealizedPayoffTest is BaseTest {
     using PoolIdLibrary for PoolKey;
 
 
@@ -48,13 +46,13 @@ contract PremiumTest is BaseTest {
         deployCodeTo(underlying, compilePlank("src/utils/Token/Transfer.plk"));
         deployCodeTo(numeraire, compilePlank("src/utils/Token/Transfer.plk"));
         (bool succ, address _tmp,) = deployHook(
-            compilePlank("src/Controllers/Controller.plk"),
+            compilePlank("src/sys/controller.plk"),
             CREATE2_FACTORY,
             NoFeeVarianceClaimBuilderPermissions
         );
         if (succ) {
             noFeeVarianceClaimController = _tmp;
-	    IControllerSetter(globalContext.io).setController(noFeeVarianceClaimController);
+	    IController(globalContext.io).setController(noFeeVarianceClaimController);
 	    IEnv(noFeeVarianceClaimController).setPoolManager(globalContext.poolManager);
         }
     }
@@ -83,8 +81,8 @@ contract PremiumTest is BaseTest {
     {
 	instrument = Instrument(0,int24(-27060),int24(27060));
     }
-    
-    function ForAllPremiumRatesOnReplicationStartedPremiumSensorTracksOptionClearingHouseRealizedPremium(Context memory ctx) external FullContext(ctx) FixedTickSpacing(ctx) FixedWindowLen(ctx) {
+    // \(\forall \phi : \Phi \mid \cdots \)
+    function ForAllPremiumRatesOnReplicationStartedObserverTracksPanopticRealizedPayoff(Context memory ctx) external FullContext(ctx) FixedTickSpacing(ctx) FixedWindowLen(ctx) {
 	uint256 windowIdx = 0;
 	do {
 	    ctx = shock(ctx);
@@ -119,7 +117,8 @@ contract PremiumTest is BaseTest {
 
     
     // Premium --> Instrument
-    function test__fuzz__ForAllPremiumRatesOnReplicationStartedPremiumSensorTracksOptionClearingHouseRealizedPremium(FuzzInputsCommon memory args)
+    // TODO: This needs refactoring considering the BaseTest newest available helpers
+    function test__fuzz__ForAllPremiumRatesOnReplicationStartedObserverTracksPanopticRealizedPayoff(FuzzInputsCommon memory args)
 	external
     {
 	Context memory ctx = globalContext;
@@ -140,56 +139,10 @@ contract PremiumTest is BaseTest {
         IInstrumentEngine(ctx.io).startReplication();
 	ctx.args = args;
 	test(
-		 this.ForAllPremiumRatesOnReplicationStartedPremiumSensorTracksOptionClearingHouseRealizedPremium,
+		 this.ForAllPremiumRatesOnReplicationStartedObserverTracksPanopticRealizedPayoff,
 		 ctx
         );
     }
-
-    function ForAllPremiumRatesOnReplicationStartedPremiumControllerOnUtilizationEstimatorTracksOptionClearingHouseRealizedPremium(Context memory ctx) external FullContext(ctx) FixedTickSpacing(ctx) FixedWindowLen(ctx) {
-	console2.log("Asset0PremiumOnInstrument: ",IPremiumReader(ctx.io).assetPremiumTrackedOnOptionClearingHouseWithInstrument(Currency.unwrap(ctx.marketKey.currency0)));
-	console2.log("Asset1PremiumOnInstrument:", IPremiumReader(ctx.io).assetPremiumTrackedOnOptionClearingHouseWithInstrument(Currency.unwrap(ctx.marketKey.currency1)));
-	console2.log("Asset0PremiumFromUtilization:", IPremiumReader(ctx.io).assetPremium(Currency.unwrap(ctx.marketKey.currency0)));
-        console2.log("Asset1PremiumFromUtilization:", IPremiumReader(ctx.io).assetPremium(Currency.unwrap(ctx.marketKey.currency1)));
- /* 	    assertEq(IPremiumReader(premiumImpl).assetPremiumTrackedOnOptionClearingHouseWithInstrument(Currency.unwrap(marketKey.currency0)),IPremiumReader(premiumImpl).assetPremium(Currency.unwrap(marketKey.currency0))); */
-	    
- /* assertEq(IPremiumReader(premiumImpl).assetPremiumTrackedOnOptionClearingHouseWithInstrument(Currency.unwrap(marketKey.currency1)),IPremiumReader(premiumImpl).assetPremium(Currency.unwrap(marketKey.currency1))); */   
-    }
     
-    function test__fuzz__ForAllPremiumRatesOnReplicationStartedPremiumControllerOnUtilizationEstimatorTracksOptionClearingHouseRealizedPremium(FuzzInputsCommon memory args)
-	external
-    {
-	vm.skip(true);
-	Context memory ctx = globalContext;
-	args.premiumRate = uint24(bound(args.premiumRate, 0, SwapMath.MAX_SWAP_FEE - 1));
-	IPremiumRateSetter(ctx.io).setPremiumRate(args.premiumRate);
-	args.premiumRate = IPremiumRate(ctx.io).readPremiumRate();
-	args.tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
-	ctx.marketKey.tickSpacing = int24(args.tickSpacing);
-	ctx.marketKey.hooks =  IHooks(noFeeVarianceClaimController);
-	ctx.marketKey.fee = args.premiumRate;
-	ctx.marketKeyPeriphery.tickSpacing = int24(args.tickSpacing);
-	ctx.marketKeyPeriphery.fee = args.premiumRate;
-	ctx.marketKeyPeriphery.hooks = IHooksPeriphery(noFeeVarianceClaimController);
-	
-	int24 initTick = TickMath.getTickAtSqrtPrice(DEFAULT_INIT_PRICE);
-        ITick(ctx.io).set_tick(initTick);
-	
-        IInstrumentEngine(ctx.io).startReplication();
-	args.windowLen = LOCKED_WINDOW_LEN;
-	args.windowIdx = 0;
-	ctx.args = args;
-        // Strike unset (=0). Width = NormAbsTick(usableMax, usableMin) % 4096
-        //   = ((887220 - (-887220)) / 60) % 4096 = 29574 % 4096 = 902.
-        // asTicks(0, 902, 60) → [-(902*60)/2, +ceil(902*60/2)] = [-27060, 27060].
-        do {
-	    ctx = shock(ctx);
-            ITick(ctx.io).set_tick(ctx.shock.newTick);
-	    test(
-		 this.ForAllPremiumRatesOnReplicationStartedPremiumControllerOnUtilizationEstimatorTracksOptionClearingHouseRealizedPremium,
-		 ctx
-	    );
-	    ctx.args.windowIdx++;
-         } while (ctx.args.windowIdx < ctx.args.windowLen);
 
-    }
 }

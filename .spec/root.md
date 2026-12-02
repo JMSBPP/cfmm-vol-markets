@@ -79,7 +79,8 @@
    behavior/
        observe {
             signal
-            realizedVariance	
+            realizedVariance
+			realizedPayoff
        }
 
        input {
