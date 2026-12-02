@@ -1,17 +1,14 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity >=0.8.26;
 
-import  "@test/BaseTest.t.sol";
-import {IWindow, WINDOW_SLOT} from "@test/Window.t.sol";
-import {ReactiveEnv} from "@test/protocol_integrations/Reactive/ReactiveEnv.t.sol";
+import  "@cfmm-vol-markets/BaseTest.t.sol";
+import {IWindow, WINDOW_SLOT} from "@type-interfaces/time/IWindow.sol";
+import {ReactiveEnv} from "@reactive-integration/base/ReactiveEnv.t.sol";
 import {CallbackResult} from "reactive-test-lib/interfaces/IReactiveInterfaces.sol";
 import {ReactiveSimulator} from "reactive-test-lib/simulator/ReactiveSimulator.sol";
 import {ReactiveConstants} from "reactive-test-lib/constants/ReactiveConstants.sol";
 import {MockSystemContract} from "reactive-test-lib/mock/MockSystemContract.sol";
-import {IWindow} from "@test/Window.t.sol";
-import {ISys} from "@test/sys/sys.t.sol";
-
-// todo: utils to be placed in other place
+// todo: utils to be placed elsewhere
 
 function leftWord(uint256 raw) pure returns (uint256) {
     return raw >> 128;
@@ -160,9 +157,8 @@ function expectedOriginChainIdOnExecFrameBytecode(address src)
     }
 }
 
-import {ReactiveEnv} from "@test/protocol_integrations/Reactive/ReactiveEnv.t.sol";
 
-contract ExecFrameTest is BaseTest ,ReactiveEnv  {
+contract SocketTest is BaseTest ,ReactiveEnv  {
 
     address execFrame = makeAddr("ExecFrame");
     uint256 constant REACTIVE_IGNORE = 0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad;

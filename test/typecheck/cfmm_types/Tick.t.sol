@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.26;
-import {PlankTestBase} from "plank/PlankTestBase.sol";
+
+
+import {PlankTestBase} from "@plank-integration/base/PlankTestBase.sol";
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {Deployers} from "v4-core-test/utils/Deployers.sol";
-import {SfpmBytecodeDeployer} from "@helpers/UniswapV4/SfpmBytecodeDeployer.sol";
-import {ITickSpacing, MAX_TICK_SPACING, MIN_TICK_SPACING} from "./TickSpacing.t.sol";
-
+import {SfpmBytecodeDeployer} from "@panoptic-integration/base/SfpmBytecodeDeployer.sol";
+import {ITickSpacing, MAX_TICK_SPACING, MIN_TICK_SPACING} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
+import "@type-interfaces/cfmm_types/ITick.sol";
 
 interface IEnv {
     function setIO(address) external;

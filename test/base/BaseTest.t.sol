@@ -105,7 +105,7 @@ function emptyTickDisturbance () pure returns(TickDisturbance memory resTickDist
 struct ControlContext {
     address sys;
     address observer;
-    address actuator;
+    address commander;
 }
 
 struct Context {
@@ -151,7 +151,7 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
         address main = makeAddr("cfmm-vol-markets.main");
 	address system = makeAddr("cfmm-vol-markets.sys");
 	address stateObserver = makeAddr("cfmm-vol-markets.stateObserver");
-	address actuator = makeAddr("cfmm-vol-markets.actuator");
+	address commander = makeAddr("cfmm-vol-markets.commander");
 	address poolManager;
 	address positionManager;
 	address poolManagerLens;
@@ -164,12 +164,12 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	function initControlContext () public returns(ControlContext memory _controlCtx) {
 	    deployCodeTo(system, compilePlank("src/sys/sys.plk"));
 	    deployCodeTo(stateObserver, compilePlank("src/sys/observer.plk"));
-	    deployCodeTo(actuator, compilePlank("src/sys/actuator.plk"));
-	    _controlCtx = ControlContext(system, stateObserver, actuator);
+	    deployCodeTo(commander, compilePlank("src/sys/commander.plk"));
+	    _controlCtx = ControlContext(system, stateObserver, commander);
 	    ISysSetter(globalContext.io).setSys(_controlCtx.sys);
 	    IStateObserverSetter(_controlCtx.sys).setStateObserver(_controlCtx.observer);
 	    ISysSetter(_controlCtx.observer).setSys(_controlCtx.sys);
-	    // ISysSetter(_controlCtx.actuator).setSys(_controlCtx.sys);
+	    // ISysSetter(_controlCtx.commander).setSys(_controlCtx.sys);
 	    IEnv(_controlCtx.sys).setIO(globalContext.io);
 	    IEnv(_controlCtx.sys).setPoolManager(globalContext.poolManager);
 	    IEnv(_controlCtx.sys).setPositionManager(globalContext.positionManager);

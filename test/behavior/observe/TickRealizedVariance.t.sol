@@ -1,35 +1,25 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity >=0.8.0;
 
-import "@test/BaseTest.t.sol";
-import {ITickSpacing, MAX_TICK_SPACING} from "@test/TickSpacing.t.sol";
-import {IStateObserver} from "@test/sys/Observer.t.sol";
-
-import {IWindow} from "@test/Window.t.sol";
-import {MIN_TICK,MAX_TICK,ITick,normTickVal} from "@test/Tick.t.sol";
+import "@cfmm-vol-markets/BaseTest.t.sol";
+import {ITickSpacing, MAX_TICK_SPACING} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
+import {IObserver} from "@type-interfaces/sys/IObserver.sol";
+import {IWindow} from "@type-interfaces/time/IWindow.sol";
+import {MIN_TICK,MAX_TICK,ITick,normTickVal} from "@type-interfaces/cfmm_types/ITick.sol";
+import {ITickRealizedVariance} from "@type-interfaces/Variance/ITickRealizedVariance.sol";
 
 import {Deployers} from "v4-core-test/utils/Deployers.sol";
-import {HookDeployer} from "@helpers/UniswapV4/HookDeployer.sol";
 import {console2} from "forge-std/console2.sol";
 import {CallbackResult} from "reactive-test-lib/interfaces/IReactiveInterfaces.sol";
 
-import {ITickAverage} from "@test/TickAverage.t.sol";
+
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 
-import {NoFeeVarianceClaimBuilderPermissions} from "@helpers/Permissions.sol";
+import {NoFeeVarianceClaimBuilderPermissions} from "@uniswap-v4-integration/Permissions.sol";
 
 import {VolatilityOracleTest} from "volatility-oracle-plugin/AlgebraVolatilityOracleTest.sol";
-import {ISys} from "@test/sys/sys.t.sol";
-import {
-    IControllerSetter,
-    IPremiumSetter
-} from "@test/NoFeeVarianceClaimBuilderTest.t.sol";
 
-import {ReactiveEnv} from "@test/protocol_integrations/Reactive/ReactiveEnv.t.sol";
-
-interface ITickRealizedVariance {
-    function readTickRealizedVariance() external returns(uint88);
-}
+import {ReactiveEnv} from "@reactive-integration/base/ReactiveEnv.t.sol";
 
 
 // cast keccak vol-markets.TickMoments.tickRealizedVariance
@@ -54,7 +44,7 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
         deployCodeTo(numeraire, compilePlank("src/utils/Token/Transfer.plk"));
 
 	(bool succ, address _tmp,) = deployHook(
-            compilePlank("src/Controllers/Controller.plk"),
+            compilePlank("src/sys/controller.plk"),
             CREATE2_FACTORY,
             NoFeeVarianceClaimBuilderPermissions
         );
@@ -79,7 +69,7 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 													  uint32(vm.getBlockTimestamp()),
 													  0));
 	      ctx.controlContext.observer.call(
-									 abi.encodeWithSelector(IStateObserver.syncStateObserverWrtSys.selector, vm.getBlockTimestamp()));
+									 abi.encodeWithSelector(IObserver.syncStateObserverWrtSys.selector, vm.getBlockTimestamp()));
 
 					// TODO: This is to be replaced, since the only "syncer" is sys
 
@@ -109,7 +99,7 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 		     uint88 expectedTickRealizedVariance = VolatilityOracleTest(algebraIntegralVarianceRef).getAverageVolatility();
 		     console2.log("expectedTickRealizedVariance: ", expectedTickRealizedVariance);
 		     
-		     uint88 observedTickRealizedVariance  = uint88(IStateObserver(ctx.controlContext.observer).readTickRealizedVariance());
+		     uint88 observedTickRealizedVariance  = uint88(ITickRealizedVariance(ctx.controlContext.observer).readTickRealizedVariance());
 		     // assertGt(expectedTickRealizedVariance, 0);
 		     // assertGt(observedTickRealizedVariance,0);
 		     // TODO: This assertion is failing but due to stale expectedRealizedVariance ref. The tested module is indeed producing non-zero volatility. Although this assertion is desired

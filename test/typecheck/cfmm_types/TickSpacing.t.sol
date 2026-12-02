@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.26;
-import {PlankTestBase} from "plank/PlankTestBase.sol";
+import {PlankTestBase} from "@plank-integration/base/PlankTestBase.sol";
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {Deployers} from "v4-core-test/utils/Deployers.sol";
-import {SfpmBytecodeDeployer} from "@helpers/UniswapV4/SfpmBytecodeDeployer.sol";
-
+import {SfpmBytecodeDeployer} from "@panoptic-integration/base/SfpmBytecodeDeployer.sol";
+import "@type-interfaces/cfmm_types/ITickSpacing.sol";
 
 interface IEnv {
     function setPoolManager(address) external;
