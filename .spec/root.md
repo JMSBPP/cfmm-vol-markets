@@ -72,3 +72,23 @@
 	\end{aligned}
 \]	
 
+
+
+
+.spec/
+   behavior/
+       observe {
+            signal
+            realizedVariance	
+       }
+
+       input {
+	   inputVariance
+	   DirectionalDemand
+	   ConvexityDemand
+	   Exposure
+        }
+
+filter {
+
+}

@@ -17,7 +17,7 @@ use TickMoments::TickAverage::{
     TickAcc,tickAccWord, TICK_AVERAGE_SLOT
 };
 
-use TickMoments::Window::{Window, WindowInitialized, window_idx};
+use custom_utils::time::Window::{Window, WindowInitialized, window_idx};
 
 use ProtocolSync::AlignCalldata::AlignCalldata;
 use std::regions::{memory, calldata};
@@ -29,6 +29,7 @@ use std::membytes::{
     membytes, membytes_write
 };
 
+// TODO: Migrate to WindowV2
 
 // cast keccak vol-markets.Tick
 const TICK_SLOT = 0x62b50c96ec7c8db111173d139b431c4ef72820d773cfe40f8537db4c663ab7e6;

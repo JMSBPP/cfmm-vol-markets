@@ -27,7 +27,7 @@ use ProtocolSync::AlignCalldata::AlignCalldata;
 use ProtocolSync::AlignTickTransition::{
     AlignTickTransitionCfg, AlignTickTransitionMemory, configureAlignTickTransition
 };
-use TickMoments::Window::{
+use custom_utils::time::Window::{
     WINDOW_TIMESTAMP_PACK_SELECTOR, WindowDeltaTimeDataFrom, WINDOW_DELTA_SELECTOR,
     storeWindowDelta, WindowDeltaTimeFrom, SECONDS_FLAG, EVENT_COUNT_FLAG,
     WindowDeltaDataFrom, storeWindowDeltaTime, storeWindowLen, WindowDelta,

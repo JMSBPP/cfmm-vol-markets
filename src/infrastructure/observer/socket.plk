@@ -1,0 +1,295 @@
+use std::membytes::{
+    membytes_write, membytes, membytes_new, membytes_read_u256,
+    membytes_from_ptr
+};
+use std::regions::{
+    code, memory
+};
+use std::slice::{
+    new, Slice, len
+};
+
+use std::abi::abi_decode;
+use custom_utils::economics::cost::{
+    Cost, Free, NeqCost
+};
+
+use custom_utils::protocol_integrations::UniswapV4Consumer::SWAP_TOPIC;
+use custom_utils::cfmm_types::Market::{
+    MarketMemoryLen, MARKET_ID_SLOT, MarketMemory,MarketKeyMemoryOnExt
+};
+
+use custom_utils::more_regions::storage;
+use custom_utils::math::max;
+use custom_utils::eth::NO_VALUE;
+
+use custom_utils::protocol_integrations::ReactiveConsumer::*;
+use custom_utils::protocol_integrations::ReactiveCost::LiveReactiveCost;
+use custom_utils::chain::{
+    storeForeignChainId, foreignChainIdOn, ChainId
+};
+
+use std::option::{
+    Some, unwrap, Option
+};
+
+use std::core::ops::less_equals;
+
+use custom_utils::time::Window::{
+    WindowLen, InitializedWindowOnRegions, UpdatedWindowOnRegions, WindowDelta,
+    WINDOW_TIMESTAMP_PACK_SELECTOR, WindowTimestampOn,
+    WindowTimestamp, WindowDeltaTimeDataFromLastTimestampOnRegion,
+    WindowDeltaTimeData, WindowDeltaTimeMemory, WindowDeltaTimeMemoryFromData,
+    WindowDeltaTimeTupleFromData, WindowIdx, WindowIdxFromRegion, WindowFromRegions,
+    WindowNotFinished, WindowV2
+};
+
+
+use sys::sys::{
+    sysOn, storeSysOn
+};
+
+use custom_utils::selector::WithSelector;
+// cast keccak "ExecFrameListening(bool)"
+const EXEC_FRAME_LISTENING_TOPIC = 0x1227acb524d7aa07ee69e714b62f3445b5d1e61777f2bc0531a6be223b740843;
+
+// cast sig "listening()"
+const LISTENING_SELECTOR = 0xea0caa68;
+// cast sig "remainingStateUpdatesToListen()"
+const REMAINING_STATE_UPDATES_TO_LISTEN_SELECTOR = 0xc82056f6;
+// cast sig "stateUpdatesListenedCount()"
+const STATE_UPDATES_LISTENED_COUNT_SELECTOR = 0x8da76b25;
+
+// cast keccak "ExecFrameWindowLen(u256)"
+const ExecFrameWindowLen = struct {
+      windowLen: WindowLen
+};
+
+const InitExecFrameWindowLen = fn (origin :membytes) ExecFrameWindowLen {
+      ExecFrameWindowLen {windowLen: unwrap(membytes_read_u256(origin,160))}      
+};
+
+
+
+const EXEC_FRAME_WINDOW_LEN_TOPIC = 0x402f45325e729fbbea60c3ca601598c3b107c7f7df3ee6c4d10a2b86ff06f789;
+
+
+const ExecFrameCfg = tuple {u256, u256};
+
+const listen = fn() u256 { 0x1};
+
+
+const DebugRuntime = struct {
+      codeSize : u256,
+      runtimeLength: u256,
+      initEndOffset: u256
+};
+
+
+
+const SelfDebugRuntime= fn() DebugRuntime {
+      DebugRuntime {
+      		   codeSize: @evm_codesize(),
+		   runtimeLength: @runtime_length(),
+		   initEndOffset: @init_end_offset() 		   
+      }
+};
+
+
+
+const ExpectedInitData = struct {
+      windowLen: WindowLen,
+      originChainId : u256,
+      poolManager:u256,
+      io:u256      
+};
+
+
+const ExpectedInitDataFromMemory = fn (memBuffer: membytes) ExpectedInitData {
+      ExpectedInitData {
+      		       windowLen: unwrap(membytes_read_u256(memBuffer,0)),
+		       originChainId: unwrap(membytes_read_u256(memBuffer,32)),
+		       poolManager: unwrap(membytes_read_u256(memBuffer,64)),
+		       io: unwrap(membytes_read_u256(memBuffer,96))
+      }
+};
+
+const MemBytesfromPackedToCallable = fn(inputMemBuff: membytes, offset :u256, len: u256) membytes {
+      let outputMemBuff: membytes = inputMemBuff;
+      if len == 32 {
+      	 membytes_write(outputMemBuff,offset,@evm_shr(96, unwrap(membytes_read_u256(inputMemBuff, offset))));}
+
+      else if len == 64 {
+      	   membytes_write(outputMemBuff,offset+%32,@evm_shr(96,@evm_or(@evm_shl(160,unwrap(membytes_read_u256(inputMemBuff, offset))),@evm_shr(96,unwrap(membytes_read_u256(inputMemBuff, offset+%32))))));
+	   membytes_write(outputMemBuff,offset,@evm_shr(96, unwrap(membytes_read_u256(inputMemBuff, offset))));	   
+      }	 	 
+      outputMemBuff
+};
+
+use custom_utils::unmerged_std::event::emit;
+
+const tmp = struct {blob: membytes};
+
+use std::fixedbytes::{
+    bytes32, bytes32_from_u256
+};
+
+
+const LogBytes32 = struct {value: bytes32 };
+
+
+use custom_utils::protocol_integrations::ReactiveCost::{
+    ReactiveCostSocket, initialize_socket, reactive, ServiceDisbursement
+};
+
+
+const SocketCfgInitData = tuple {u256,u256,u256, u256, u256,u256, u256, u256};
+
+const SocketCfgInit = struct {
+     originChainId: u256,
+     poolManager: u256,
+     swapTopic: u256,
+     marketId: u256,
+     sys: u256,
+     windowLen: u256,
+     service: u256,
+     callbackChainId: u256
+};
+
+const socketCfgInitMemLen = fn () u256 {
+      @field_count(SocketCfgInit)*32
+};
+
+const socketCfgDataFromStruct = fn ( S :SocketCfgInit) SocketCfgInitData {
+      (@get_field(S, "originChainId"), @get_field(S, "poolManager"), @get_field(S, "swapTopic"), @get_field(S, "marketId"), @get_field(S, "sys"), @get_field(S, "windowLen"), @get_field(S, "service"), @get_field(S, "callbackChainId"))     
+};
+
+init {
+     let mut execFrameReadMemBuff: membytes = membytes_new(socketCfgInitMemLen());
+     @evm_codecopy(execFrameReadMemBuff.ptr,@init_end_offset(),execFrameReadMemBuff.length);
+     let socketCfgInit: SocketCfgInit = abi_decode(SocketCfgInit, execFrameReadMemBuff);
+
+     let socketCfgInitDataMemBuff : Slice(memory, u256, Option(u256) { inner: @field_count(SocketCfgInit), is_some: true }) = new(memory, socketCfgDataFromStruct(socketCfgInit));
+     
+     let serviceRef: u256 = socketCfgInit.service;
+     ReactiveCostSocket(initialize_socket, serviceRef);
+     emit(InitExecFrameWindowLen(execFrameReadMemBuff));
+     let sysRef: u256 = socketCfgInit.sys;
+	  // It subscribes to the Swap event
+      let subscribeMemBuff: membytes = membytes_new(196);
+      @mstore4(subscribeMemBuff.ptr,SUBSCRIBE_SELECTOR);
+
+      @mcopy(subscribeMemBuff.ptr+%4,execFrameReadMemBuff.ptr,160);
+      
+      membytes_write(subscribeMemBuff,164,REACTIVE_IGNORE);
+      if !@evm_call(@evm_gas(), serviceRef, 0, subscribeMemBuff.ptr,subscribeMemBuff.length,subscribeMemBuff.ptr+%subscribeMemBuff.length,0) {
+	     	// cast sig "ExecFrameFailedToSubscribe()"
+	   	@mstore4(subscribeMemBuff.ptr,0xa2cb2a3e);
+     }
+      let windowLen :WindowLen = socketCfgInit.windowLen;
+      InitializedWindowOnRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion);
+
+    let execFrameRuntimeRetMemBuff: membytes = membytes_new(@runtime_length()+%socketCfgInitMemLen());
+    @evm_codecopy(execFrameRuntimeRetMemBuff.ptr, @runtime_start_offset(), @runtime_length());
+    membytes_write(execFrameRuntimeRetMemBuff,@runtime_length(),socketCfgInit);
+    @evm_return(execFrameRuntimeRetMemBuff.ptr, execFrameRuntimeRetMemBuff.length);
+}
+
+const EventId = u256;
+
+const listening = fn() bool { WindowNotFinished(WindowFromRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion))};
+
+const ReturnListening = fn () never {
+      let returnListeningMemBuff: membytes = membytes_new(32);
+      membytes_write(returnListeningMemBuff,0,@bool_to_u256(listening()));
+      @evm_return(returnListeningMemBuff.ptr, returnListeningMemBuff.length);
+};
+
+const execFrameCallbackDst = fn () CallbackDst {
+      let mut resExFrameCallbackDst: CallbackDst = UnsetCallbackDst();
+      resExFrameCallbackDst = @set_field(resExFrameCallbackDst, "callbackChainId", execFrameCallbackChainId());
+      resExFrameCallbackDst= @set_field(resExFrameCallbackDst, "toCall", execFrameCallbackToCall());
+      resExFrameCallbackDst
+};
+
+const execFrameCallbackChainId = fn() ChainId {
+      let execFrameCallbackChainIdMemBuff: membytes = membytes_new(32);
+      @evm_codecopy(execFrameCallbackChainIdMemBuff.ptr,@evm_sub(@evm_codesize(),32),32);
+      unwrap(membytes_read_u256(execFrameCallbackChainIdMemBuff,0))
+};
+const execFrameCallbackToCall = fn() u256 {
+      let execFrameCallbackToCallIdMemBuff: membytes = membytes_new(32);
+      @evm_codecopy(execFrameCallbackToCallIdMemBuff.ptr,@evm_sub(@evm_codesize(),128),32);
+      unwrap(membytes_read_u256(execFrameCallbackToCallIdMemBuff,0))
+};
+
+const execFrameService = fn() u256 {
+     let execFrameServiceMemBuff: membytes = membytes_new(32);
+     @evm_codecopy(execFrameServiceMemBuff.ptr,@evm_sub(@evm_codesize(),@field_count(SocketCfgInit)*32-%@field_index(SocketCfgInit, "service")*32),32);
+     unwrap(membytes_read_u256(execFrameServiceMemBuff,0))
+};
+// todo: Fiz this to be be parametrized not hardocded
+const ExecFrameWindowLenRegion =  (code,96);
+const ExecFrameWindowIdxRegion = storage;
+
+const DebugTimestamp = struct {
+      t: u256
+};
+
+run {
+    // sync window timestamp if not 
+    // ServiceDisbursement(reactive, ServiceOn(code,32));
+    let selector = @evm_shr(224,@evm_calldataload(0));
+    
+    if selector == LISTENING_SELECTOR { ReturnListening(); }
+    
+    else if selector == REMAINING_STATE_UPDATES_TO_LISTEN_SELECTOR {
+    	 let remainingStateUpdatesMemBuff: membytes = membytes_new(32);
+    	 let remainingStateUpdatesCount: u256 = WindowDelta(WindowFromRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion));
+	 membytes_write(remainingStateUpdatesMemBuff,0,remainingStateUpdatesCount);
+	 @evm_return(remainingStateUpdatesMemBuff.ptr,remainingStateUpdatesMemBuff.length);
+    }
+
+    else if selector == STATE_UPDATES_LISTENED_COUNT_SELECTOR {
+    	 let stateUpdateListenedCountMemBuff: membytes = membytes_new(32);
+	 let stateUpdateListenedCount: WindowIdx = WindowIdxFromRegion(ExecFrameWindowIdxRegion);
+	 membytes_write(stateUpdateListenedCountMemBuff,0,stateUpdateListenedCount);
+	 @evm_return(stateUpdateListenedCountMemBuff.ptr,stateUpdateListenedCountMemBuff.length);
+    }
+    
+    else if selector == REACT_SELECTOR {
+        let subscribedEventId : EventId = @evm_calldataload(100);
+        // if subscribedEventId == BLACKLIST_CONTRACT_TOPIC0 {}
+
+	if subscribedEventId == SWAP_TOPIC {
+	   let lastWindowTimestamp: WindowTimestamp = WindowTimestampOn(storage);
+	   let updatedWindow :WindowV2 = UpdatedWindowOnRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion);
+	   let windowDeltaTimeData : WindowDeltaTimeData = WindowDeltaTimeDataFromLastTimestampOnRegion(storage, lastWindowTimestamp);
+	   // TODO: It needs 32 bytes more since for newer versions there is a place holder
+	   // fopr the callback procy as the first argument as the selector but here is placed as
+	   // address 0
+	   let callbackCalldata: membytes = membytes_new((3*32)+%4+%32+%(2*32));
+	   @mstore4(callbackCalldata.ptr, WINDOW_TIMESTAMP_PACK_SELECTOR);
+	   membytes_write(callbackCalldata,36,windowDeltaTimeData);
+	   membytes_write(callbackCalldata,132,updatedWindow);
+	   // todo: intended API
+	   // CallbackCalldata(WINDOW_TIMESTAMP_PACK_SELECTOR,windowDeltaTimeData);
+	   @evm_log0(callbackCalldata.ptr, callbackCalldata.length);
+	   let requestCallbackV_1_0CalldataMemBuff :membytes = RequestCallbackV_1_0Calldata(execFrameCallbackDst(), callbackCalldata);
+
+	   
+	   if !@evm_call(@evm_gas(), execFrameService(), NO_VALUE, requestCallbackV_1_0CalldataMemBuff.ptr, requestCallbackV_1_0CalldataMemBuff.length,0,0)
+	   {
+		emit(CallbackLog(callbackCalldata, execFrameCallbackDst()));
+	   }
+
+	   // TODO: Now the listening() is not returning false once the window is completed. Let's debug ?
+	   // Are the windows being updated per iter ?
+	   // seems like the idx is not being updated
+	   emit(WindowFromRegions(ExecFrameWindowLenRegion,ExecFrameWindowIdxRegion))
+	}
+	
+    }
+    // 0x269ccc70acaa91848780489f997db4ede2919083c4eca0e1c8ed884d82d4ea6b
+    @evm_return(@malloc_zeroed(32),32);
+}

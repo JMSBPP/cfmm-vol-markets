@@ -16,7 +16,8 @@ use custom_utils::protocol_integrations::UniswapV4Consumer::{
     LP_FEE_POOL_KEY_IDX, TICK_SPACING_POOL_KEY_IDX, HOOK_POOL_KEY_IDX
 };
 
-use Controllers::Controller::CONTROLLER_SLOT;
+// TODO: This is tmp and to be removed as custom_utils MUST not hold any reference to app domain modules
+use sys::controller::CONTROLLER_SLOT;
 
 // cast keccak VolMarkets.PremiumRate — duplicated from PremiumRate to avoid Market↔Premium cycle
 const PREMIUM_RATE_SLOT = 0x8282207cddb7dec248797bd40ba3d2a32ae0064c024d6111c59444eb63520853;

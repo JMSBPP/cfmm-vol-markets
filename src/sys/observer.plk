@@ -43,7 +43,7 @@ use custom_utils::protocol_integrations::AlgebraVolatilityRef::{
     ALGEBRA_VOLATILITY_REF_INITIALIZE_SELECTOR, ALGEBRA_VOLATILITY_REF_UPDATE_SELECTOR, ALGEBRA_VOLATILTIY_REF_GET_AVERAGE_VOLATILITY_SELECTOR    
 };
 
-use TickMoments::Window:: {
+use custom_utils::time::Window:: {
     WindowIsBeingInitializedOnExt, storeWindowTimeStampOn, WindowTimestampOn
 };
 

@@ -6,14 +6,16 @@
   - Refactor src/
 	- Refactor to Control System architecture
 	- Change ExecFrame to more readable domain appropiate name
+	- Remove ProtocolSync/
     - Refactor RealizedVariance
 	  - Include comparators with InputVariance
 	  - Include window on its type  
-	- TickMoments is stale
+	- TickMoments is to be removed
 		- Move window to some appropiate utils sub-directory
 		- Have signal average have the same pattern as RealizedVariance
-				
+    - Migrate interfaces from test/ to src/solidity/<DomainHierarchy>/../..				
 }
+
 
 ### NEW
 
@@ -78,7 +80,11 @@ Premium -> VarianceClaim {
 			- Does not have the same directory structure as test/
 }
 
+- Refactor/migrate justile to custom uncertainty command line provided by idris2
+[REF ON HOW TO ](https://github.com/plankevm/plank-monorepo/blob/6dba9e2aeba1a88ba3a99889d02e2c0b9d4e29a9/plankup/plankup)
 
+
+- Build curl -L install.d2p-finance.uncertainty.org | bash && uncertainty build with Idris2
 ## ADMIN
 
 - Refactor and clean .spec/
@@ -87,8 +93,10 @@ Premium -> VarianceClaim {
 
 - Optimize project set up
   - cache deps for runners
-  - 
+  - split actual dependencies, vs refs and place refs in the refs/<...>.ref file
+  
 - Refactor README
+
 
 - Remove stale:
   - worktrees/branches
@@ -96,13 +104,28 @@ Premium -> VarianceClaim {
   - issues
 
 
-## INTEGRATIONS:
-  - Jev
-  - x402
-  - Verity
-  - Reactive
-  - ControlSystems.jl/ GAMS ----> (STILL TO BE DETERMINED)
+- Sync d2p/cfmm-vol-markets
+  - Create uhi11 branch
+  - Identify main deliverable feature
 
+- Brainstorm data problem
+- Check Accelerators programs
+
+
+## INTEGRATIONS:
+  - Jev {
+			 - deploy a lightweight  worker off-chain that listens to some on-chain endpoint
+			 - worker off-chain makes HTTP/RPC requests to jev
+			 - pushes ABI-encoded responses back via an on-chain anchor contract.
+    }
+  - direct RPC
+  - x402
+  - [Verity](https://veritylang.com/first-contract)
+  - Reactive
+  - Bend <For AI >
+  - ControlSystems.jl/ GAMS ----> (STILL TO BE DETERMINED)
+  - Panoptic
+  - Numo
 
 ## AI
 - Create a task list for ai agents
@@ -116,9 +139,11 @@ Premium -> VarianceClaim {
 	- spec, code
         ...	
 
-
+- Apply to AgentMarkets ETH Hackhaton with hybrid/HumanAgent github account
+  - REQUIRES email for hybrid/HumanAgent github account
 
 ## AGENTS TASKS
+- Create a hybrid/HumanAgent github account
 - summmarize :: Search for latest TODO.md content on commit history and summarize content
 - Find (u88 volatilityNumberRep -> bps ) homomorphism
 - ci::Brainstorm runners hosting and workflows
