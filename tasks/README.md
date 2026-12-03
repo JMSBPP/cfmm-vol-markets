@@ -104,7 +104,6 @@ Premium -> VarianceClaim {
 
 ## [PLANNED_INTEGRATIONS][INTEGRATIONS][PLAN](tasks/20261202-220844/TASK.md)
 ## [agent -> task mapping][ai][human](tasks/20261202-220701/TASK.md)
-## [Sync d2p/cfmm-vol-markets][dev_ops][ai]()
 ## [Brainstorm_Data_problem][data][human][ai][plan][spec](./tasks/20261202-224747/TASK.md)
 
 
