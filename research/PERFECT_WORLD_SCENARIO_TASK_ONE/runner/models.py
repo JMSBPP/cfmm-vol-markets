@@ -23,7 +23,7 @@ def _ols_stats(y: np.ndarray, X: np.ndarray) -> Dict[str, Any]:
     log_lik = -0.5 * n * (np.log(2 * np.pi * sigma2) + 1)
     aic = float(-2 * log_lik + 2 * k)
     bic = float(-2 * log_lik + k * np.log(n))
-    return {"R2": r2, "AIC": aic, "BIC": bic, "beta": beta.tolist()}
+    return {"R2": r2, "AIC": aic, "BIC": bic, "beta": beta}  # keep as ndarray for callers
 
 
 def fit_model(
@@ -78,7 +78,7 @@ def fit_model(
         X = np.column_stack(cols)
         stats = _ols_stats(y, X)
         beta = stats.pop("beta")
-        return {**stats, "extras": {"beta_profile": beta[1:].tolist()}}
+        return {**stats, "extras": {"beta_profile": beta[1:].tolist(), "beta0": float(beta[0])}}
 
     elif env_type in ("HECK", "GECK"):
         K = min(lag_order, n - 2)
@@ -86,16 +86,20 @@ def fit_model(
         ds = np.diff(s_ja)
         # ECM: ΔZ_t = α*(Z_{t-1} - γ*s_{t-1}) + β*Δs_t + ε
         ecm_term = Z[K : n - 1] - s_ja[K : n - 1]   # homogeneous (HECK: γ=1)
+        n_obs = n - 1 - K
         y = dZ[K:]
-        cols = [ones[K:], ecm_term, ds[K:]]
+        intercept = np.ones(n_obs)
+        ecm_col = ecm_term[:n_obs]
+        ds_col = ds[K:K + n_obs]
+        cols = [intercept, ecm_col, ds_col]
         for lag in range(1, K + 1):
-            cols.append(dZ[K - lag : -lag] if lag < K else dZ[: n - 1 - K])
+            lag_col = dZ[K - lag: K - lag + n_obs]
+            cols.append(lag_col)
         X = np.column_stack(cols)
         stats = _ols_stats(y, X)
         beta = stats.pop("beta")
         alpha = float(beta[1])
         if env_type == "GECK":
-            # estimate cointegrating vector γ via ratio
             gamma = float(np.cov(Z[1:], s_ja[1:])[0, 1] / np.var(s_ja[1:]))
             return {**stats, "extras": {"alpha": alpha, "coint_rank": 1, "gamma": gamma}}
         return {**stats, "extras": {"alpha": alpha, "coint_rank": 1}}
@@ -105,7 +109,8 @@ def fit_model(
         factor = (Z + s_ja) / 2
         X = np.column_stack([ones, factor])
         stats = _ols_stats(Z, X)
-        return {**stats, "extras": {"loadings": stats.pop("beta")[1:].tolist()}}
+        beta = stats.pop("beta")
+        return {**stats, "extras": {"loadings": beta[1:].tolist()}}
 
     else:
         raise ValueError(f"Unknown env_type: {env_type}")
