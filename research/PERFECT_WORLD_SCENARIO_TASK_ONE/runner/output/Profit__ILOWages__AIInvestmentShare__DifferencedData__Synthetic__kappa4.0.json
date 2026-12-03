@@ -122265,5 +122265,17 @@
     "AIC": -1045.6041525767932,
     "BIC": -1040.04590559057,
     "extras": {}
+  },
+  "_meta": {
+    "session": {
+      "id": "01a23bc3-59bb-756b-88da-4c19e042200c",
+      "transcript": "/home/jmsbpp/.pi/agent/sessions/--home-jmsbpp-apps-vol-markets--/2026-12-03T11-56-27-964Z_01a23bc3-59bb-756b-88da-4c19e042200c.jsonl",
+      "started_at": "2026-12-03T11:56:27Z",
+      "completed_at": "2026-12-03T15:29:09Z",
+      "duration": "3h 32m",
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic",
+      "reasoning_level": "medium"
+    }
   }
 }
