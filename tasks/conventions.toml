@@ -1,0 +1,11 @@
+
+[conventions]
+
+tags = ["human", "ai", "spec", "impl", "test", "formal_verification", "dev_ops", "plan"]
+
+[agents]
+
+# TODO: This is a draft
+cfg = [
+  {max_tokens = "X", skils = [""] , tools =[""]}
+]
