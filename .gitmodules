@@ -43,3 +43,7 @@
 [submodule "lib/reactive-lib-omni"]
 	path = lib/reactive-lib-omni
 	url = https://github.com/Reactive-Network/reactive-lib-omni
+[submodule "lib/prb-math"]
+	path = lib/prb-math
+	url = https://github.com/PaulRBerg/prb-math
+	branch = v3

@@ -1,5 +1,7 @@
 use custom_utils::more_regions::storage;
 use custom_utils::numerics::Q64x96::Q64_96;
+use custom_utils::numerics::Q96::Q96;
+use custom_utils::math::mulDiv;
 use custom_utils::protocol_integrations::UniswapV4Consumer::{
     EXTSLOAD_SELECTOR, POOL_MANAGER_SLOT, POOLS_SLOT
 };
@@ -27,6 +29,11 @@ const EqSqrtPrice = fn (p1: SqrtPrice, p2: SqrtPrice) bool {
 const NeqSqrtPrice = fn (p1: SqrtPrice, p2: SqrtPrice) bool {
       !EqSqrtPrice(p1, p2)
 };
+
+
+// TODO: This is the ussueallyu called price from sqrtPrice, but here is Uint since we do not have price types
+const Uint256FromSqrtPriceX96 = fn (s : SqrtPrice) u256 { mulDiv(s,s,Q96) };
+
 
 // ============================ OUTPUT: SqrtPrice =================================
 const sqrtPriceFromWord = fn (word: u256) SqrtPrice {

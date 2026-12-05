@@ -32,6 +32,12 @@
       "rev": "c6f969fae95a23805d9a3fc55ea46a513d4463c9"
     }
   },
+  "lib/prb-math": {
+    "branch": {
+      "name": "v3",
+      "rev": "1edf08dd73eb1ace0042459ba719b8ea4a55c0e0"
+    }
+  },
   "lib/reactive-lib-omni": {
     "tag": {
       "name": "v0.1.0",

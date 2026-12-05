@@ -400,6 +400,18 @@ run {
 	 @mstore4(ret, SAVE_INSTRUMENT_SELECTOR);
 	 @evm_return(ret, 32);
     }
+
+
+    // ===================================== INPUT ======================================
+
+    else if selector == INPUT_VARIANCE_SELECTOR {
+    	  let inputTickVarianceValue : TickVarianceValue = TickVarianceValueFromUD60x18(@evm_calldataload(4));
+	  let inputTickVarianceWindow: WindowV2 = ArbitraryTimeWindow();	  
+	  let inputTickVariance: InputVariance(Tick) = InputVarianceFromArgs(inputTickVarianceValue, inputTickVarianceWindow);
+	  let inputPremiaLabsIvCalldata : InputPremiaLabsImpliedVariance = PremiaLabsInputImpliedVarianceFromInputVariance(inputTickVariance);
+	  emit(inputPremiaLabsIvCalldata);
+	  let premiaIntegrationMeasuredImpliedVariance : ImpliedVariance(Tick) = PremiumLabsImpliedVariance(inputPremiaLabsIvCalldata);
+    }
     
     else {
       @evm_revert(@malloc_uninit(0), 0);

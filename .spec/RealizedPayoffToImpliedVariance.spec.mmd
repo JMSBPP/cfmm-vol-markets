@@ -1,0 +1,39 @@
+flowchart TD
+    InputVariance["$$(\sigma_K, W)$$"]
+    WindowLen["$$W_{\texttt{len}}$$"]
+    UnderlyingPrice["$$\sqrt{s}$$"]
+    DiscountedActuatorStrike["$$\tilde{\sqrt{s_K}} \, (j\, ;\sqrt{s}, m) \,  = \sqrt{s} \, m$$"]
+    DiscountFactor["$$m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big) = \Big ( \frac{1\, + \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}{1\, - \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}\Big )$$"]
+    AnchorSignal["$$i_k \, (\tilde{\sqrt{s_K}})$$"]
+    PremiumStrikeRepresentation(("$$s^{(\texttt{premiumV3})}_k \, (i_k)$$"))
+    UnderlyingPricePremiumRepresentation(("$$s^{(\texttt{premiumV3})}$$"))
+ 
+    Ensembler["Ensembler $$(\sigma_K, W_{\texttt{idx}})$$"]
+
+    Actuator["Actuator$$(j)$$"]
+ 
+    
+    subgraph PremiumV3Integration["PremiumV3PricingKernel"]
+        ImpliedVariance["$$\sigma_{\texttt{iv}}$$"]
+        TAU["$$\tau$$"]
+        ClaimBSPrice["$$p^{(\text{BS})}_{\pi} (j)$$"]
+        DirectionalDemandNode["$$\delta_j$$"]
+        PayoffBS["$$\pi_j$$"]
+    end
+
+     InputVariance --> DiscountFactor
+    InputVariance --> Ensembler
+    Ensembler --> Actuator
+    UnderlyingPrice --> DiscountedActuatorStrike
+    DiscountFactor --> DiscountedActuatorStrike
+    Actuator --> DiscountedActuatorStrike
+    AnchorSignal --> PremiumStrikeRepresentation
+    InputVariance --> WindowLen
+    WindowLen --> TAU
+    PremiumStrikeRepresentation --> ImpliedVariance
+    TAU --> ImpliedVariance
+    UnderlyingPrice -->  UnderlyingPricePremiumRepresentation --> ImpliedVariance
+    ImpliedVariance --> DirectionalDemandNode
+    TAU --> DirectionalDemandNode
+    UnderlyingPricePremiumRepresentation --> DirectionalDemandNode
+  

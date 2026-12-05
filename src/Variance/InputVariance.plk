@@ -22,6 +22,9 @@ use custom_utils::numerics::bps::bps;
 // cast keccak vol-markets.TickMoments.tickInputVariance
 const TICK_INPUT_VARIANCE_SLOT = 0x6b827ad632ecf60331e85cc2c782328bb7e165faecae8cd25e09902e0888bebb;
 
+// inputVariance(UD60x18)
+const INPUT_VARIANCE_SELECTOR = 0x4bac9791;
+
 // \( \sigma \, (T - t) \equiv \int_{t}^{T} f (\cdot )\, d\tau\)
 // CLAIM: All variance types have a time reference
 

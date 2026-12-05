@@ -1,0 +1,8 @@
+use std::constructor::return_runtime;
+
+init{ return_runtime();}
+
+const UD60x18 = u256;
+const BASE = 0x0000000000000000000000000000000000000000000000000de0b6b3a7640000;
+const fromUint256ToUD60x18 = fn( n :u256) UD60x18 { n*%BASE };
+

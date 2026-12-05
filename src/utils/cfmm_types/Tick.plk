@@ -312,3 +312,7 @@ const TickOnPoolManager = fn () Tick {
       resTick = @set_field(resTick, "ts", tickSpacingOnExternal(src, storage));
       resTick
 };
+
+const TickFromSqrtPrice = fn (s: SqrtPrice) Tick {
+      
+};

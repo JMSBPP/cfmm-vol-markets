@@ -1,4 +1,7 @@
 
+
+const SQRT_2PI = 2_506628274631000502;
+
 const max = fn(x1 :u256,  x2: u256) u256 {
       if x1 < x2 {
       	 x2
@@ -31,4 +34,82 @@ const smin = fn(x1: u256, x2: u256) u256 {
       }
 };
 
+const revert_empty = fn () never {
+      @evm_revert(@malloc_uninit(0), 0);
+};
+/// @title Contains 512-bit math functions
+const mulDiv = fn (a: u256, b: u256, denominator: u256) u256 {
+      let mut prod0 = a *% b;
+      let mm = @evm_mulmod(a, b, @evm_not(0));
+      let mut prod1 = mm -% prod0 -% if mm < prod0 { 1 } else { 0 };
 
+      if prod1 == 0 {
+      	 if denominator == 0 {
+	    revert_empty();
+	 }
+	 return prod0 </ denominator;
+      }
+
+      if denominator <= prod1 {
+      	 revert_empty();
+      }
+
+      let remainder = @evm_mulmod(a, b, denominator);
+
+      prod1 = prod1 -% if remainder > prod0 { 1 } else { 0 };
+      prod0 = prod0 -% remainder;
+
+      let mut twos = denominator & (~denominator + 1);
+      let mut denom = denominator </ twos;
+
+      prod0 = prod0 </ twos;
+
+      twos = (0 -% twos) </ twos +% 1;
+      prod0 = prod0 | (prod1 *% twos);
+
+      let mut inv = (3 *% denom) ^ 2;
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+
+      return prod0 *% inv;
+};
+
+
+/// @dev Returns the square root of `x`, rounded down.
+//
+// Recreated from solady `FixedPointMathLib.sqrt` (MIT License), Copyright (c) 2022 solady:
+// https://github.com/Vectorized/solady/blob/main/src/utils/FixedPointMathLib.sol
+// Uses raw `@evm_div` (not `</`): solady relies on EVM `div(0, 0) == 0` when `x == 0`.
+const sqrt = fn (x: u256) u256 {
+      // `floor(sqrt(2**15)) = 181`. The "correct" value is 1, but this saves a multiplication later.
+      let mut z: u256 = 181;
+
+      // Initial estimate for the Babylonian method: pick `r` so `y = x >> r` is in `[256, 256 * 2**16)`.
+      // With a bad start the correct # of bits grows ~linearly per iteration instead of ~quadratically.
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffffff < x) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffffff < (x >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffffff < (x >> r)) << 5);
+      r = r | (@bool_to_u256(0xffffff < (x >> r)) << 4);
+      z = z << (r >> 1);
+
+      // Now `z*z*y <= x < z*z*(y+1)` with `y` in `[256, 256 * 2**16)` (or `x < 256`, checked exhaustively).
+      // Estimate `sqrt(y)` by `181 * (y + 65536) / 2**18`; no overflow risk since `y < 2**136`.
+      z = (z *% ((x >> r) +% 65536)) >> 18;
+
+      // Worst-case multiplicative error is 2.84, so 7 Babylonian iterations suffice.
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+
+      // If `x+1` is a perfect square, Babylonian cycles between `floor(sqrt(x))` and `ceil(sqrt(x))`;
+      // this ensures we return floor.
+      z -% @bool_to_u256(@evm_div(x, z) < z)
+};

@@ -27,7 +27,7 @@ const tbd__bandwidth = fn(var_s: InputVariance(Signal)) Bandwidth {};
 // Once the weighted is assigned it enters the Density \(\ell^{j}\) of the \(j-\)-th actuator, and this last can enter the ensemble\(\mathcal{E}\)
 
 // Then. Define: \(\omega_{\iota} : \iota \times j \, \to \, \ell^{\cdot (j)}\, (\cdot, \omega_{\iota} \, \iota \, (j))\)
-const BandwidthWeight =  fn (A: Actuator) type {
+ const BandwidthWeight =  fn (A: Actuator) type {
       struct {
       	     w: Option(u256)
       }

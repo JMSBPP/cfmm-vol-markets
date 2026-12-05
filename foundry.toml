@@ -23,7 +23,9 @@ fs_permissions = [
 ]
 
 remappings = [
-	   "@solady/=lib/solady/src/",
+           "@solady/=lib/solady/src/",
+           "@prb/math/=lib/prb-math/src/",
+            #-------------------self-------------------------
 	   "@type-interfaces/=src/solidity/types-interfaces/",
 	   "@cfmm-vol-markets/=test/base/",
 	   # ------------- language-integrations--------------------------
