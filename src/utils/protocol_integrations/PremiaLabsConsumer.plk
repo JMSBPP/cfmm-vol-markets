@@ -7,6 +7,8 @@ use custom_utils::cfmm_types::Tick::Tick;
 
 init {return_runtime();}
 
+const premia_labs = struct {};
+
 const PremiaLabsPrice = UD60x18;
 const PremiaLabsTimeToMaturity = UD60x18;
 

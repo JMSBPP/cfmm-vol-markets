@@ -37,6 +37,7 @@ import {Currency as CurrencyPeriphery} from "v4-periphery/PositionDescriptor.sol
 import {IHooks as IHooksPeriphery} from "v4-periphery/libraries/PathKey.sol";
 import {PoolIdLibrary} from "v4-periphery/lens/ReservesLens.sol";
 import {TickMath} from "v4-core/libraries/TickMath.sol";
+import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
 
 
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
@@ -79,7 +80,15 @@ interface IStateObserverSetter {
     function getSys() external;
 }
 
-struct FuzzInputsCommon { uint256 windowIdx;uint256 windowLen;uint24 tickSpacing; uint24 premiumRate;}
+struct FuzzInputsCommon {
+    uint256 windowLen; // \(T\)
+    uint24 tickSpacing;  // \(\Delta_i\)
+    UD60x18 inputVarianceVal; // \(\sigma_K\)
+    int24 tickStrike;  // \(i_K\)
+}
+    
+
+
     /* IInputVariance.VarianceContractInputTerms varianceContractInputTerms;} */
 
 function emptyVarianceContractInputTerms () pure returns(IInputVariance.VarianceContractInputTerms memory) {
@@ -92,7 +101,7 @@ function emptyVarianceContractInputTerms () pure returns(IInputVariance.Variance
 	});
 }
 
-function emptyArgs () pure returns(FuzzInputsCommon memory args) {args.windowIdx = 0;args.windowLen = 0; args.tickSpacing = uint24(0); args.premiumRate = uint24(0);}
+function emptyArgs () pure returns(FuzzInputsCommon memory args) {args.windowLen = 0; args.tickSpacing = uint24(0); args.inputVarianceVal = ud(0); args.tickStrike = int24(0);}
 
 /* args.varianceContractInputTerms = emptyVarianceContractInputTerms();} */
 
@@ -101,6 +110,7 @@ struct TickDisturbance {int24 prevTick;int24 newTick;}
 function emptyTickDisturbance () pure returns(TickDisturbance memory resTickDisturbance) {
     resTickDisturbance = TickDisturbance(int24(0),int24(0));
 }
+
 
 struct ControlContext {
     address sys;
@@ -128,17 +138,6 @@ function emptyControlContext () pure returns (ControlContext memory controlCtx){
 
 function empty () pure returns (Context memory ctx) {
     ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),emptyMarketKey(),emptyMarketKeyPeriphery ());
-}
-
-
-function stepWindow(Context memory ctx) pure returns (Context memory resCtx) {
-    resCtx = ctx;
-    resCtx.doneIterating = ctx.args.windowLen <= ctx.args.windowIdx; 
-    if (!resCtx.doneIterating) { resCtx.args.windowIdx = ctx.args.windowIdx + 1;}
-}
-
-function endWindowCycleIfDone(Context memory ctx) pure {
-    if (ctx.doneIterating) {return;}
 }
 
 
@@ -270,6 +269,23 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    int24 newTick = normTickVal(tickOnRun, ITickSpacing(ctx.io).read_tick_spacing());
 	    int24 prevTick =  ITick(ctx.io).read_tick();
 	    resCtx.shock = TickDisturbance(prevTick,newTick);
+    }
+
+    /* function beforeShock */
+    /* function afterShock()	 */
+    /* 	function shockPath(Context memory ctx, function (bytes memory) external returns(bytes memory)) internal { */
+    /* 	uint256 windowIdx = 0; */
+    /* 	do { */
+	    
+    /* 	    windowIdx++; */
+    /* 	} while (windowIdx <= ctx.args.windowLen); */
+	
+    /* } */
+
+    function genTickStrike (Context memory ctx) internal  returns(Context memory){ 
+	Context memory resCtx = ctx;
+	resCtx.args.tickStrike = int24(bound(vm.randomInt(), int256(usableMin(int24(resCtx.args.tickSpacing))), int256(usableMax(int24(resCtx.args.tickSpacing)))));
+	return resCtx;
     }
 
     ///@dev error to supply

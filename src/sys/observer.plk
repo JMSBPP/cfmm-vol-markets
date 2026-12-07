@@ -51,6 +51,12 @@ use custom_utils::time::Window:: {
 use sys::sys::{
     sysOn, ReturnSys, storeSysOn, SET_SYS_SELECTOR, SYS_SELECTOR
 };
+
+
+
+
+
+
 // cast keccak cfmm-vol-markets.stateObserver
 const STATE_OBSERVER_SLOT = 0x0f482e7bdc26bef81b9cec5110006f4afcd2a8b9268081af498177f525dfbf26;
 // cast sig "setStateObserver(address)"
@@ -168,6 +174,7 @@ const TickShockOn = fn (region: type) TickShock {
 
 const observer = struct {};
 
+// =======================================\(s_t\) ================================================
 const UpdatedObservedTickOnProtocol = fn (origin: type, dst: type, tickShock: TickShock) Tick {
       let mut updatedObservedTickOnProtocol: Tick = toUpdateTick();
       if origin == uniswap {
@@ -223,7 +230,10 @@ const UpdatedObservedTick = fn (origin: type, dst: type, alignCalldata: AlignCal
       UpdatedObservedTickOnProtocol(origin, dst, TickShockFromAlignCalldata(alignCalldata))
 };
 
+// ==================================\(\sigma_{\texttt{RV}}\) ===================================
 
+// cast sig "readTickRealizedVariance()"
+const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x01c12d46;
 const InitializeTickRealizedVolatilityObserver = fn(protocol: type, tickShock : TickShock) void {
       let algebraRef :u256 = setAlgebraVolatilityOn(storage);
       // (32*2) + 4
@@ -270,12 +280,29 @@ const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: Tick
 	 StoreTickRealizedVarianceOn(updatedTickRealizedVariance, storage);
 };
 
+// ============================= \(\sigma_{\texttt{IV}}\) =======================================
+use custom_utils::protocol_integrations::PremiaLabsConsumer::premia_labs;
+use Instrument::Signal::AnchorSignal;
+// TODO: From now the args on the api are:
 
-init {
-    return_runtime();
-}
-// cast sig "readTickRealizedVariance()"
-const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x01c12d46;
+/// some tick for the strike AND
+// THe time to expiration in UIX
+// cast sig "readImpliedVariance(uint256,uint256)"
+const READ_IMPLIED_VARIANCE_SELECTOR = 0x8d34b731;
+// The internal best suited rep is u88 BUT the returned one is UDX68
+const ObservedImpliedVarianceFromProtocol = fn (protocol: type, s_k: AnchorSignal, W : WindowV2) ImpliedVariance(W) {
+      if protocol == premia_labs {
+      	 
+      }
+
+      else {
+
+      	   
+      }
+};
+
+init { return_runtime(); }
+
 run {
     let selector = @evm_shr(224, @evm_calldataload(0));
     

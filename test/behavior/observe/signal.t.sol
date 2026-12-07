@@ -34,7 +34,6 @@ contract ObserveSignalTest is BaseTest {
 	IWindow(ctx.io).set_window(windowLenCalldata);
 
 	args.windowLen = windowLenCalldata;
-	args.windowIdx = 0;
 	args.tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
 	ctx.args = args;
         ctx.marketKeyPeriphery.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());

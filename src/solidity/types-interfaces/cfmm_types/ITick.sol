@@ -10,6 +10,7 @@ int24 constant MAX_TICK = 887272;
 
 interface ITick {
     function set_tick(int24) external;
+    function updateTick(int24,int24) external;
     function read_tick() external returns(int24);
 }
 
