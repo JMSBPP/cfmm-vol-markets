@@ -24,7 +24,7 @@ contract ReactiveEnv is BaseTest , ReactiveTest {
 
      modifier LiveSocket(Context memory ctx, ReactiveContext memory _reactiveContext, uint256 time) {
 	vm.warp(time);
-	ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+	ctx.marketKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
 	deployCodeTo(socket, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
 	_;
     }

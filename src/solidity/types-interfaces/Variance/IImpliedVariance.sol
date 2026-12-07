@@ -3,6 +3,10 @@ pragma solidity ^0.8.0;
 import { UD60x18 } from "@prb/math/UD60x18.sol";
 
 
+// TODO: Probabky uint88
+uint256 constant NULL_IMPLIED_VARIANCE = 0;
+
 interface IImpliedVariance {
-    function readImpliedVariance(uint256,uint256) external returns();
+    function readImpliedVariance(int24,uint256) external returns(UD60x18,bytes32);
+    function impliedVarianceArgs(bytes32) external returns(int24,uint256);
 }

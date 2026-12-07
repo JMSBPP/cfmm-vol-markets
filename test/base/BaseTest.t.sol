@@ -40,7 +40,11 @@ import {TickMath} from "v4-core/libraries/TickMath.sol";
 import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
 
 
+
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
+import {IEnv} from "@app/IEnv.sol";
+import {ISysExt} from "@type-interfaces/sys/ISysExt.sol";
+import {ISys} from "@type-interfaces/sys/ISys.sol";
 
 uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
 
@@ -51,40 +55,15 @@ function emptyMarketKeyPeriphery () pure returns (PoolKeyPeriphery memory market
     marketKeyPeriphery = PoolKeyPeriphery(CurrencyPeriphery.wrap(address(0x00)),CurrencyPeriphery.wrap(address(0x00)),uint24(0),int24(0),IHooksPeriphery(address(0x00)));
 }
 
-interface IMarketBuilder {
-    function setPair(address,address,bool) external;
-}
-
-interface IMarketLens {
-    function getMarketKey() external returns(bytes memory);
-}
-
-interface IEnv {
-    function setIO(address) external;
-    function IO() external returns(address);
-    function setPoolManager(address) external;
-    function setPositionManager(address) external;
-
-    // todo: this is tmp
-    function setTickAligner(address) external;
-}
 
 
-interface ISysSetter{
-    function setSys(address) external;
-}
-
-interface IStateObserverSetter {
-    function setStateObserver(address) external;
-    function setSys(address) external;
-    function getSys() external;
-}
 
 struct FuzzInputsCommon {
     uint256 windowLen; // \(T\)
     uint24 tickSpacing;  // \(\Delta_i\)
     UD60x18 inputVarianceVal; // \(\sigma_K\)
     int24 tickStrike;  // \(i_K\)
+    uint24 premiumRate; // \(\phi\)
 }
     
 
@@ -101,7 +80,7 @@ function emptyVarianceContractInputTerms () pure returns(IInputVariance.Variance
 	});
 }
 
-function emptyArgs () pure returns(FuzzInputsCommon memory args) {args.windowLen = 0; args.tickSpacing = uint24(0); args.inputVarianceVal = ud(0); args.tickStrike = int24(0);}
+function emptyArgs () pure returns(FuzzInputsCommon memory args) {args.windowLen = 0; args.tickSpacing = uint24(0); args.inputVarianceVal = ud(0); args.tickStrike = int24(0); args.premiumRate = uint24(0);}
 
 /* args.varianceContractInputTerms = emptyVarianceContractInputTerms();} */
 
@@ -165,9 +144,9 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    deployCodeTo(stateObserver, compilePlank("src/sys/observer.plk"));
 	    deployCodeTo(commander, compilePlank("src/sys/commander.plk"));
 	    _controlCtx = ControlContext(system, stateObserver, commander);
-	    ISysSetter(globalContext.io).setSys(_controlCtx.sys);
-	    IStateObserverSetter(_controlCtx.sys).setStateObserver(_controlCtx.observer);
-	    ISysSetter(_controlCtx.observer).setSys(_controlCtx.sys);
+	    ISysExt(globalContext.io).setSys(_controlCtx.sys);
+	    ISys(_controlCtx.sys).setStateObserver(_controlCtx.observer);
+	    ISysExt(_controlCtx.observer).setSys(_controlCtx.sys);
 	    // ISysSetter(_controlCtx.commander).setSys(_controlCtx.sys);
 	    IEnv(_controlCtx.sys).setIO(globalContext.io);
 	    IEnv(_controlCtx.sys).setPoolManager(globalContext.poolManager);
@@ -201,13 +180,18 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	}
  
 	modifier FullContext (Context memory ctx) {
-	    IMarketBuilder(ctx.io).setPair(underlying,numeraire,true);
+	    IEnv(ctx.io).setPair(underlying,numeraire,true);
 	    IEnv(ctx.io).setPoolManager(ctx.poolManager);
 	    IEnv(ctx.io).setPositionManager(ctx.positionManager);
-	    PoolKey memory marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
-	    PoolKeyPeriphery memory marketKeyPeriphery = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKeyPeriphery));
+	    PoolKey memory marketKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
+	    PoolKeyPeriphery memory marketKeyPeriphery = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKeyPeriphery));
 	    globalContext.marketKey = marketKey;
             globalContext.marketKeyPeriphery = marketKeyPeriphery;
+	    _;
+	}
+
+	modifier FixedWindow(Context memory ctx, uint256 windowLen) {
+	    IWindow(ctx.io).set_window(windowLen);
 	    _;
 	}
 
@@ -282,7 +266,7 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	
     /* } */
 
-    function genTickStrike (Context memory ctx) internal  returns(Context memory){ 
+    function genTickStrike (Context memory ctx) internal returns(Context memory){ 
 	Context memory resCtx = ctx;
 	resCtx.args.tickStrike = int24(bound(vm.randomInt(), int256(usableMin(int24(resCtx.args.tickSpacing))), int256(usableMax(int24(resCtx.args.tickSpacing)))));
 	return resCtx;

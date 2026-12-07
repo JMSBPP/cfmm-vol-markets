@@ -4,33 +4,17 @@ pragma solidity ^0.8.0;
 import {Script} from "forge-std/Script.sol";
 import {Vm} from "forge-std/Vm.sol";
 
-import {
-    PoolKey,
-	PoolKeyPeriphery,
-    Context,
-	PoolId, PoolIdLibrary,
-    IEnv,
-	IMarketBuilder,
-	IMarketLens,
-	Currency
-} from "@test/BaseTest.t.sol";
+import "@cfmm-vol-markets/BaseTest.t.sol";
 
-import {PlankTestBase} from "@test/PlankTestBase.sol";
-import {ITickSpacing} from "@test/TickSpacing.t.sol";
-import {IWindow} from "@test/Window.t.sol";
+import {PlankTestBase} from "@plank-integration/base/PlankTestBase.sol";
+import {ITickSpacing} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
+import {IWindow} from "@type-interfaces/time/IWindow.sol";
 
 import {console2} from "forge-std/console2.sol";
 import {CommonBase} from "forge-std/Base.sol";
-import {ControlContext} from "@test/protocol_integrations/Reactive/ExecFrame.t.sol";
+import {IApp} from "@app/IApp.sol";
 
-interface ISysSetter{
-    function setSys(address) external;
-}
-
-interface IStateObserverSetter {
-    function setStateObserver(address) external;
-}
-
+import {ISys} from "@type-interfaces/sys/ISys.sol";
 
 uint256 constant MIN_WINDOW_LEN = 1;
 contract LiveContext is CommonBase {
@@ -111,23 +95,23 @@ contract VolMarketsDeploy is Script, PlankTestBase, LiveContext {
 	IEnv(control_ctx.sys).setIO(ctx.io);
 	IEnv(control_ctx.sys).setPoolManager(ctx.poolManager);
 
-	ISysSetter(ctx.io).setSys(control_ctx.sys);
-	IStateObserverSetter(control_ctx.sys).setStateObserver(control_ctx.observer);
+	IApp(ctx.io).setSys(control_ctx.sys);
+	ISys(control_ctx.sys).setStateObserver(control_ctx.observer);
 	
 	address underlying = deployCode( compilePlank("src/utils/Token/Transfer.plk"));
 	address numeraire = deployCode(compilePlank("src/utils/Token/Transfer.plk"));
 	vm.serializeAddress("market", "underlying", underlying);
 	vm.serializeAddress("market", "numeraire", numeraire);
 
-	IMarketBuilder(ctx.io).setPair(underlying,numeraire,true);
+	IEnv(ctx.io).setPair(underlying,numeraire,true);
 	ITickSpacing(ctx.io).set_tick_spacing(DEFAULT_TICK_SPACING);
 	vm.serializeUint("market", "tick-spacing", uint256(ITickSpacing(ctx.io).read_tick_spacing()));
-	PoolKey memory marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+	PoolKey memory marketKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
 	string memory market_json = vm.serializeBytes32("market", "market-id", PoolId.unwrap(PoolIdLibrary.toId(marketKey)));
 
 	vm.writeJson(market_json,"./foundry-scripts/out/deploy/market.json");
 	marketKeySet = true;
-        PoolKeyPeriphery memory marketKeyPeriphery = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKeyPeriphery));
+        PoolKeyPeriphery memory marketKeyPeriphery = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKeyPeriphery));
 
         ctx.marketKey = marketKey;
         ctx.marketKeyPeriphery = marketKeyPeriphery;

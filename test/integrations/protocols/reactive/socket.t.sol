@@ -191,7 +191,7 @@ contract SocketTest is BaseTest ,ReactiveEnv  {
 	uint256 TEN_SECONDS_TIME_DELTA = 10;
 	vm.warp(INIT_TIMESTAMP);
 
-        ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+        ctx.marketKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
 
 	vm.expectCall(address(sys),abi.encodeCall(ISubscriptionService.subscribe, (vm.getChainId(),address(sys),BLACKLIST_CONTRACT_TOPIC0,uint256(uint160(execFrame)),REACTIVE_IGNORE,REACTIVE_IGNORE)));
 	uint256 marketIdWord = uint256(PoolId.unwrap(PoolIdLibrary.toId(ctx.marketKey)));
@@ -250,7 +250,7 @@ contract SocketTest is BaseTest ,ReactiveEnv  {
 	uint256 INIT_TIMESTAMP = NOV_28_26;
 	uint256 TEN_SECONDS_TIME_DELTA = 10;
 	vm.warp(INIT_TIMESTAMP);
-	ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+	ctx.marketKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
        deployCodeTo(execFrame, socketCode(serviceContractParametrizedSocketCfgFromCtx(ctx, address(sys))));
        vm.warp(vm.getBlockTimestamp() + TEN_SECONDS_TIME_DELTA);
  

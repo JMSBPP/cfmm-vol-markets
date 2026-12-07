@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
+import {Test} from "forge-std/Test.sol";
+
 
 uint256 constant PARAM_BITS = 51;
 uint256 constant PARAM_BITS_MINUS_ONE = 50;
 uint256 constant PARAM_AMOUNT = 5;
 // START_BIT = PARAM_BITS * (PARAM_AMOUNT - 1)
 uint256 constant START_BIT = 204;
-uint256 constant PREMIUM_LABS_IV_PRECISION = 0.001e18;
+uint256 constant PREMIA_LABS_IV_PRECISION = 0.001e18;
 
 error VolatilityOracle__OutOfBounds(int256 value);
 function formatParams(int256[5] memory params)  pure returns (bytes32 result) {
@@ -76,5 +78,27 @@ function ImpliedVarianceParametersOnPremiumLabs () pure returns(ImpliedVarianceP
 	    correlationParameter: formatParams(unformattedCorrelationParameter)
       });
 }
+interface IPremiaLabsImpliedVariance {
+    function getVolatility(address,UD60x18,UD60x18,UD60x18) external returns(UD60x18);
+}
 
+function PremiaLabsRef () returns(IPremiaLabsImpliedVariance) {
+    PremiaLabsImpliedVarianceTemp tmp = new PremiaLabsImpliedVarianceTemp();
+    tmp.setUp();
+    return IPremiaLabsImpliedVariance(tmp.ref());
+}
+
+contract PremiaLabsImpliedVarianceTemp is Test {
+    address public ref;
+    function setUp() public {
+        bytes memory creation = vm.parseBytes(
+            vm.readFile(".bytecode/premia-labs/ImpliedVarianceRef.bytecode")
+        );
+	address _ref;
+	assembly {
+	    _ref := create(0,add(creation,0x20), mload(creation))
+	}
+	ref = _ref;
+    }
+}
 

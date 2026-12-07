@@ -18,7 +18,7 @@ contract ObserveSignalTest is BaseTest {
     // TODO: Partial deadcode since it was making test below fail even when final assertion passed. This is to be revised since checks on those calls is desired
     function expectedStateObserverFirstCalls__InsideDoTickDisturbance(Context memory ctx) external {
 	if (ctx.shock.prevTick != ctx.shock.newTick) {
-	    /* vm.expectCall(ctx.target,abi.encodeCall(IStateObserver.updateTick,(ctx.shock.prevTick,ctx.shock.newTick))); */
+	    /* vm.expectCall(ctx.target,abi.encodeCall(IObserver.updateTick,(ctx.shock.prevTick,ctx.shock.newTick))); */
 	    /* 	/\* vm.expectCall(ctx.target, abi.encodeCall(IUnlockCallback.unlockCallback,(abi.encode(ctx.shock.prevTick,ctx.shock.newTick)))); *\/ */
 	}
     }
@@ -38,12 +38,12 @@ contract ObserveSignalTest is BaseTest {
 	ctx.args = args;
         ctx.marketKeyPeriphery.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());
         ctx.marketKey.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());
-	ISysSetter(ctx.io).setSys(ctx.target);
-	IStateObserverSetter(ctx.target).setStateObserver(stateObserver);
+	ISysExt(ctx.io).setSys(ctx.target);
+	ISys(ctx.target).setStateObserver(stateObserver);
 	IEnv(ctx.target).setIO(ctx.io);
 	IEnv(ctx.target).setPoolManager(ctx.poolManager);
 	IEnv(ctx.target).setPositionManager(ctx.positionManager);
-	
+	uint256 windowIdx = 0;
 	do {
 	    ctx = shock(ctx);
 	    test(
@@ -65,26 +65,25 @@ contract ObserveSignalTest is BaseTest {
 		 this.assert__InsideDoTickDisturbance,
 		 ctx
 	    );
-	    ctx.args.windowIdx++;
-         } while (ctx.args.windowIdx < ctx.args.windowLen);
+	    windowIdx++;
+         } while (windowIdx < ctx.args.windowLen);
     }
 
     
     // ================================== TESTS ================================================
 
     function expectedPoolManagerFirstCalls__InsideDoTickDisturbance(Context memory ctx) external {
-    	    if (ctx.args.windowIdx == 0) {
-		ctx.shock.prevTick = ctx.shock.newTick;
+ 		ctx.shock.prevTick = ctx.shock.newTick;
 		int24 initTick = ctx.shock.prevTick;
 		// It should call poolManager initialize
 		vm.expectCall(ctx.poolManager, abi.encodeCall(IPoolManager.initialize,(ctx.marketKey,TickMath.getSqrtPriceAtTick(initTick))));
-	    } else if (ctx.shock.prevTick != ctx.shock.newTick) {
+	    if (ctx.shock.prevTick != ctx.shock.newTick) {
 		vm.expectCall(ctx.poolManager, abi.encodeCall(IPoolManager.unlock, (abi.encode(ctx.shock.prevTick,ctx.shock.newTick))));
 	    }
     }
 
     function expectedPoolManagerSecondCalls__InsideDoTickDisturbance (Context memory ctx) external {
-	    if (ctx.args.windowIdx == 0 || ctx.shock.prevTick == ctx.shock.newTick) {
+	    if (ctx.shock.prevTick == ctx.shock.newTick) {
 		return;
 	    }
 	    IPoolManager.SwapParams memory expectedSwapParams;
