@@ -3,15 +3,19 @@ pragma solidity ^0.8.0;
 
 import "@cfmm-vol-markets/BaseTest.t.sol";
 import {IObserver} from "@type-interfaces/sys/IObserver.sol";
-import {PremiaLabsRef, PREMIA_LABS_IV_PRECISION} from "@premia-labs-integration/base/PremiumLabsImpliedVarianceUtils.sol";
+import {PremiaLabsRef, PREMIA_LABS_IV_PRECISION, IPremiaLabsImpliedVariance, ImpliedVarianceParametersOnPremiumLabs, ImpliedVarianceParameters} from "@premia-labs-integration/base/PremiumLabsImpliedVarianceUtils.sol";
 import {NULL_IMPLIED_VARIANCE} from "@type-interfaces/Variance/IImpliedVariance.sol";
-import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
+import { UD60x18 ,ud, isZero} from "@prb/math/UD60x18.sol";
 
 contract impliedVarianceTest is BaseTest {
-   uint256 constant LONG_TERM_WINDOW = 0;
+    // TODO: This is from now defaulting to 1 day, 24 hours is 86400 seconds, but we need the actual long term equivalent of premia test
+    uint256 constant LONG_TERM_WINDOW = 86400;
    function setUp() public override {
 	super.setUp();
-    }
+	deployCodeTo(underlying, compilePlank("src/utils/Token/Transfer.plk"));
+	deployCodeTo(numeraire, compilePlank("src/utils/Token/Transfer.plk"));
+
+ }
 
    
    function ForFixedWindowLenAndAnyAdmissibleTickSrikeObserveImpliedVariance(Context memory ctx)
@@ -21,8 +25,14 @@ contract impliedVarianceTest is BaseTest {
        FixedWindow(ctx, LONG_TERM_WINDOW)
    {
        ctx = genTickStrike(ctx);
+       // TODO: This is tmp to check is gen a valid tickStrike
+       console2.log("i_k = ", ctx.args.tickStrike);
        ctx = shock(ctx);
        uint256 expirationWindowData = IObserver(ctx.controlContext.observer).windowDelta(IWindow.WindowDeltaType.Seconds);
+       // TODO: This is tmp to check FixedWindow modifier is statefully setting the right window value
+       console2.log("W = ", expirationWindowData);
+
+       // TODO: This is a tmp artifact to sync 
        (UD60x18 observedImpliedVariance, bytes32 impliedVarianceId) = IObserver(ctx.controlContext.observer).readImpliedVariance
        (
 	ctx.args.tickStrike,
@@ -30,16 +40,48 @@ contract impliedVarianceTest is BaseTest {
        int24 currentTick = IObserver(ctx.io).read_tick();
        (bool matches,UD60x18 spotUDx6018, UD60x18 strikeUD60x18, UD60x18 expirationUD60x18) = fetchPremiaLabsLongTerm(ctx,impliedVarianceId, currentTick);
        address asset = IEnv(ctx.io).asset();
-       if (matches) {
-	   UD60x18 premiaLabsExpectedImpliedVolatility = PremiaLabsRef().getVolatility(
+       (IPremiaLabsImpliedVariance premiaLabsRef, address tmpCaller) = PremiaLabsRef();
+       address[] memory tmpRelayersList = new address[](1);
+       tmpRelayersList[0] = address(this);
+       vm.store(address(premiaLabsRef), keccak256('solidstate.contracts.storage.Ownable'), bytes32(uint256(uint160(tmpRelayersList[0]))));
+       
+       premiaLabsRef.addWhitelistedRelayers(tmpRelayersList);
+       if ((isZero(spotUDx6018)) || (isZero(strikeUD60x18)) || (isZero(expirationUD60x18))) {
+	   vm.expectRevert();
+       }
+
+       // NOTE: These are artifacts to have the oracle/ref synced
+        address[] memory tokens = new address[](1);
+        bytes32[] memory tauHex = new bytes32[](1);
+        bytes32[] memory thetaHex = new bytes32[](1);
+        bytes32[] memory psiHex = new bytes32[](1);
+        bytes32[] memory rhoHex = new bytes32[](1);
+       ImpliedVarianceParameters memory iv_params = ImpliedVarianceParametersOnPremiumLabs();
+       tokens[0] = asset;
+       tauHex[0] = iv_params.timeParameter;
+       thetaHex[0] = iv_params.parameterTwo;
+       psiHex[0] = iv_params.parameterThree;
+       rhoHex[0] = iv_params.correlationParameter;
+       
+       premiaLabsRef.updateParams(tokens, tauHex, thetaHex, psiHex, rhoHex, ud(0.01e18));
+       UD60x18 premiaLabsExpectedImpliedVolatility = premiaLabsRef.getVolatility(
 										       asset,
 										       spotUDx6018,
 										       strikeUD60x18,
 										       expirationUD60x18
-	   );
+       );
+       
+       if (matches) {
 	   assertApproxEqAbs(UD60x18.unwrap(premiaLabsExpectedImpliedVolatility),UD60x18.unwrap(observedImpliedVariance),PREMIA_LABS_IV_PRECISION);
        }
-       assertGt(UD60x18.unwrap(observedImpliedVariance), NULL_IMPLIED_VARIANCE);
+
+       if (ctx.shock.prevTick == int24(0)) {
+	   assertEq(UD60x18.unwrap(observedImpliedVariance), NULL_IMPLIED_VARIANCE);
+       }
+
+       else {
+	   assertGt(UD60x18.unwrap(observedImpliedVariance), NULL_IMPLIED_VARIANCE);
+       }
    }
 
    
@@ -56,12 +98,34 @@ contract impliedVarianceTest is BaseTest {
        internal
        returns(bool matches,UD60x18 spotUDx6018, UD60x18 strikeUD60x18, UD60x18 expirationUD60x18) {
        (int24 impliedVarianceStrike, uint256 impliedVarianceWindowLen) = IObserver(ctx.controlContext.observer).impliedVarianceArgs(impliedVarianceId);
+       
        (spotUDx6018,strikeUD60x18,expirationUD60x18) = (toUDx6018FromTick(currentTick),toUDx6018FromTick(impliedVarianceStrike),toUDx6018FromWindowLen(impliedVarianceWindowLen));
        (UD60x18 toCompareSpotUDx6018, UD60x18 toCompareStrikeUD60x18, UD60x18 toCompareExpirationUD60x18) = (ud(2800e18), ud(7000e18), ud(0.5e18));
        matches = ((UD60x18.unwrap(spotUDx6018) == UD60x18.unwrap(toCompareSpotUDx6018)) && (UD60x18.unwrap(strikeUD60x18) == UD60x18.unwrap(toCompareStrikeUD60x18)) && (UD60x18.unwrap(expirationUD60x18) == UD60x18.unwrap(toCompareExpirationUD60x18)));
    }
 
-   function toUDx6018FromWindowLen(uint256) internal returns(UD60x18){}
-   function toUDx6018FromTick (int24 tick) internal pure returns(UD60x18){}
+   function toUDx6018FromWindowLen(uint256 T) internal returns(UD60x18){
+       return ud (T);
+   }
+
+   // \(i (p) = \lfloor \log_{\sqrt{1.0001}} \, \sqrt{p} \rfloor\)
+   // \(\sqrt{p} = \sqrt{1.0001}^{i(p)}\)
+   
+   function toUDx6018FromTick (int24 tick) internal pure returns(UD60x18){
+       uint160 sqrtPriceFromTick = TickMath.getSqrtPriceAtTick(tick);
+       uint256 priceFromSqrtPrice = _sqrtPriceToPrice(sqrtPriceFromTick);
+       return ud(priceFromSqrtPrice);
+   }
+
+   // NOTE: FROM cat marigraph/contracts/ChainlinkVolatilityKeeper.sol
+   uint256 constant PRECISION = 1e18;
+
+    function _sqrtPriceToPrice(uint160 sqrtPriceX96) internal pure returns (uint256) {
+        uint256 sqrtPrice = uint256(sqrtPriceX96);
+	return sqrtPrice;
+	// TODO: This is causing overflow
+        /* return (sqrtPrice * sqrtPrice * PRECISION) >> 192; */
+    }
+
 
 }

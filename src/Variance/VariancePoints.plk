@@ -1,11 +1,18 @@
 use custom_utils::cfmm_types::Tick::Tick;
 use custom_utils::numerics::bps::bps;
-
+use custom_utils::numerics::UD60x18::UD60x18;
+use custom_utils::economics::price::Price;
 
 const VariancePoints = fn (comptime over: type) type {
       if over == Tick {
       	 struct {
 	 	pts: bps
+	 }
+      }
+
+      if over == Price {
+      	 struct {
+	 	pts: UD60x18
 	 }
       }
 };

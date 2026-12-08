@@ -127,6 +127,7 @@ const build_tickSpacing = fn(from: $O) TickSpacing {
 };       
 
 
+
 const tickSpacingOnExternal = fn (src: u256, on: type) TickSpacing {
       let mut resTickSpacing: TickSpacing = notYetTickSpacing();
       if on == storage {

@@ -1,5 +1,7 @@
 use custom_utils::more_regions::storage;
-
+use std::membytes::{
+    membytes, membytes_new, membytes_write
+};
 // cast keccak vol-markets.Uniswap.PoolManager
 const POOL_MANAGER_SLOT = 0x88a114aa1e554c058ec89d3e36fbd9461439057395b0516c7441f43f1154c823;
 
@@ -22,8 +24,17 @@ const consumer = fn (protocol: type, on: type) u256 {
       }
 };
 
+const ReturnPoolManager = fn (PM :u256) never {
+      let retPoolManagerMemBuffer: membytes = membytes_new(32);
+      membytes_write(retPoolManagerMemBuffer,0,PM);
+      @evm_return(retPoolManagerMemBuffer.ptr,retPoolManagerMemBuffer.length);      
+};
+
 // ============================ OUTPUT: UniswapV4Consumer =================================
 
+
+// cast sig "poolManager()"
+const POOL_MANAGER_SELECTOR = 0xdc4c90d3;
 // cast sig "setPoolManager(address)"
 const SET_POOL_MANAGER_SELECTOR = 0x7aef6715;
 

@@ -80,12 +80,21 @@ function ImpliedVarianceParametersOnPremiumLabs () pure returns(ImpliedVarianceP
 }
 interface IPremiaLabsImpliedVariance {
     function getVolatility(address,UD60x18,UD60x18,UD60x18) external returns(UD60x18);
+    function updateParams(
+        address[] calldata tokens,
+        bytes32[] calldata tau,
+        bytes32[] calldata theta,
+        bytes32[] calldata psi,
+        bytes32[] calldata rho,
+        UD60x18 riskFreeRate
+    ) external;
+    function addWhitelistedRelayers(address[] calldata relayers) external;
 }
 
-function PremiaLabsRef () returns(IPremiaLabsImpliedVariance) {
+function PremiaLabsRef () returns(IPremiaLabsImpliedVariance, address caller) {
     PremiaLabsImpliedVarianceTemp tmp = new PremiaLabsImpliedVarianceTemp();
     tmp.setUp();
-    return IPremiaLabsImpliedVariance(tmp.ref());
+    return (IPremiaLabsImpliedVariance(tmp.ref()), address(tmp));
 }
 
 contract PremiaLabsImpliedVarianceTemp is Test {

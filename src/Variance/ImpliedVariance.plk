@@ -1,14 +1,149 @@
 use std::constructor::return_runtime;
+use std::option::{Option, unwrap};
+use std::membytes::{membytes, membytes_new, membytes_write, membytes_read_u256};
+
 // TODO: To be removed once integration
 init {return_runtime();}
 
-use custom_utils::cfmm_types::Tick::Tick;
-use Variance::TickVariance::TickVarianceValue;
+use custom_utils::time::Window::{
+    WindowV2, WindowLenOnWindow, WindowIdxOnWindow, WindowFromRaw
+};
+use custom_utils::cfmm_types::Tick::{
+    Tick, TickWord, tickTickSpacing, TickCalldata, build_tick
+};
 
-const ImpliedVariance = fn (over : type) type {
+use custom_utils::cfmm_types::TickSpacing::{
+    tickSpacingWord
+};
+
+
+use custom_utils::economics::price::Price;
+use custom_utils::crypto::Hash;
+
+use Instrument::Signal::AnchorSignal;
+use Variance::TickVariance::TickVarianceValue;
+use Variance::VariancePoints::VariancePoints;
+
+
+// cast sig "impliedVarianceArgs(bytes32)"
+const IMPLIED_VARIANCE_ARGS_SELECTOR = 0xa67554e2;
+
+const ImpliedVarianceArgs = struct {
+      strike: AnchorSignal,
+      expiration: WindowV2
+};
+
+const ImpliedVarianceArgsStrike = fn (args : ImpliedVarianceArgs) AnchorSignal {
+      @get_field(args, "strike")
+};
+
+const ImpliedVarianceArgsWindow = fn (args: ImpliedVarianceArgs ) WindowV2 {
+      @get_field(args, "expiration")
+};
+
+// TODO: For optimization in the future it can occupy only one slot
+const StoreImpliedVarianceArgs = fn(self : ImpliedVarianceArgs ,slot: u256) void {
+      let argStrike: AnchorSignal = @get_field(self,"strike");
+      let expiration : WindowV2 = @get_field(self, "expiration");
+      @evm_sstore(slot, TickWord(argStrike));
+      @evm_sstore(slot+%1, tickSpacingWord(tickTickSpacing(argStrike)));
+      @evm_sstore(slot+%2, WindowLenOnWindow(expiration));
+      @evm_sstore(slot+%3, WindowIdxOnWindow(expiration));
+};
+
+const ImpliedVarianceArgsFromRaw = fn ( Sk :AnchorSignal, W :WindowV2) ImpliedVarianceArgs {
+      let mut resImpliedVarianceArgs : ImpliedVarianceArgs = @uninit(ImpliedVarianceArgs);
+      resImpliedVarianceArgs = @set_field(resImpliedVarianceArgs, "strike", Sk  );
+      resImpliedVarianceArgs = @set_field(resImpliedVarianceArgs, "expiration", W);
+      resImpliedVarianceArgs
+};
+
+// TODO: Support more region than storage
+const ImpliedVarianceArgsOn = fn (region: type , slot_offset: u256) ImpliedVarianceArgs {
+      let strikeReconstructor :TickCalldata = (@evm_sload(slot_offset),@evm_sload(slot_offset+%1));
+      ImpliedVarianceArgsFromRaw(build_tick(strikeReconstructor), WindowFromRaw(@evm_sload(slot_offset+%2),@evm_sload(slot_offset+%3)))
+
+};
+
+// TODO: From now int only returns the strike and the window len, perhaps later it wnats the index too or the delta
+
+const ReturnImpliedVarianceArgs = fn (iv_args: ImpliedVarianceArgs) never {
+      let retImpliedVarianceArgsMemBuffer : membytes = membytes_new(64);
+      membytes_write(retImpliedVarianceArgsMemBuffer,0,TickWord(ImpliedVarianceArgsStrike(iv_args)));
+      membytes_write(retImpliedVarianceArgsMemBuffer,32,WindowLenOnWindow(ImpliedVarianceArgsWindow(iv_args)));
+      @evm_return(retImpliedVarianceArgsMemBuffer.ptr, retImpliedVarianceArgsMemBuffer.length);
+};
+
+
+// cast sig "readImpliedVariance(int24,uint256)"
+const READ_IMPLIED_VARIANCE = 0x106059b0;
+// keccak256("premia.contracts.storage.VolatilityOracle");
+const IMPLIED_VARIANCE_PARAMS_SLOT = 0x0ef24c72a06b5a029122e15b56394f2be2acbda3a3b2e86e5f42809219b3b2c2;
+
+
+const Correlation = u256;
+const TimeDecay = u256;
+// TODO: type to be changed once the parameters are identified
+// TODO: These are not strictly implied variance params since implied vairance is uniqeruly identified by a strike and expiration on an asset. This is only parametrized by an asset. Thus seems to be the type of the volatility surface
+// cast sig "inputImpliedVariance((bytes32,bytes32,bytes32,bytes32))"
+const INPUT_IMPLIED_VARIANCE_PARAMS_SELECTOR = 0x236f7c12;
+
+const ImpliedVarianceParams = tuple {TimeDecay,u256,u256,Correlation};
+
+
+// const = fn (A:Asset) ImpliedVarianceParams {
+
+// };
+
+// TODO: Implied variance is not a type, Thus if one has other constructors to implied variance whic exisst the API needs to have as an exploict putp[put type ImpliedVariance not Variance
+
+const ImpliedVariance = fn ( over: type) type {
       if over == Tick {
       	 struct {
-      	 	val : TickVarianceValue
-         }
-      }    
+	 	val: TickVarianceValue,
+		span: WindowV2,
+		more: ImpliedVarianceArgs
+	 }
+      }      	     
 };
+
+const SelfImpliedVarianceArgs = fn (self: ImpliedVariance(Tick)) ImpliedVarianceArgs {
+      @get_field(self, "more")    
+};
+
+
+// ======================================INPUT================================================
+
+// TODO: This converts the raw u88 tickVariance rep into VariancePoints
+const ImpliedVarianceToPriceVariancePoints = fn(var_S : ImpliedVariance(Tick)) VariancePoints(Price) {
+      @uninit(VariancePoints(Price))
+};
+
+// TODO: This hash can include the sender address to account for unique id for the owner
+const ImpliedVarianceId = fn (var_S : ImpliedVariance(Tick) ) Hash {
+      // what uniquely determines the value is the time, expiration and
+      // the strike, this occupies 96 on memory and we need 32 bytes more
+      // for the res = 128
+      let impliedVarianceIdMemBuff : membytes = membytes_new(128);
+      membytes_write(impliedVarianceIdMemBuff,0,SelfImpliedVarianceArgs(var_S));
+      membytes_write(impliedVarianceIdMemBuff,96,@evm_keccak256(impliedVarianceIdMemBuff.ptr,96));
+      unwrap(membytes_read_u256(impliedVarianceIdMemBuff,96))
+};
+
+
+// ===================================== OUTPUT ============================================
+use custom_utils::protocol_integrations::PremiaLabsConsumer::premia_labs;
+
+const ImpliedVarianceFromProtocol = fn (protocol: type, args :ImpliedVarianceArgs) ImpliedVariance(Tick) {
+      let mut resImpliedVarianceFromProtocol: ImpliedVariance(Tick) = @uninit(ImpliedVariance(Tick));
+
+      if protocol == premia_labs {
+      	 // get the signature for getVolatility on the oracle
+	 
+      }
+      
+      resImpliedVarianceFromProtocol
+
+
+};
+

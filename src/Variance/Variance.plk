@@ -1,0 +1,14 @@
+use custom_utils::cfmm_types::Tick::Tick;
+use custom_utils::time::Window::WindowV2;
+use Variance::TickVariance::TickVarianceValue;
+use std::option::Option;
+
+const Variance = fn ( over: type) type {
+      if over == Tick {
+      	 struct {
+	 	val: TickVarianceValue,
+		span: WindowV2,
+		more: type
+	 }
+      }      	     
+}; 

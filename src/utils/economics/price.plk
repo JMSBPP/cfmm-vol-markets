@@ -1,9 +1,10 @@
+use custom_utils::numerics::UD60x18::UD60x18;
 
+const Price = UD60x18;
+
+// TODO: This is tmp
 
 const UnitPrice = u256;
-
-
 const PriceMultiplier = u256;
 
 const NullPriceMultiplier = fn () PriceMultiplier {0};
-// const Price = fn (base : UnitPrice, Option(Adjustment)) type
