@@ -1,0 +1,11 @@
+LnUD60x18Test
+├── When x is one
+│   └── It should return zero (ln(1) = 0).
+├── When x is two
+│   └── It should return ln(2) * BASE = 693147180559945309.
+├── When x is e
+│   └── It should return approximately BASE (ln(e) = 1).
+├── Revert when x is below one
+│   └── It should revert.
+└── Revert when x is zero
+    └── It should revert.

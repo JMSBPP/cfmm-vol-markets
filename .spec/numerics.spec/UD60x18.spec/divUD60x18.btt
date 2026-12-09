@@ -1,0 +1,15 @@
+DivUD60x18Test
+├── When x is zero
+│   └── It should return zero.
+├── When y equals BASE
+│   └── It should return x.
+├── When x equals y
+│   └── It should return BASE.
+├── When the result is not an integer
+│   └── It should round down.
+├── When the 512-bit intermediate overflows u256 but the result fits
+│   └── It should succeed via the 512-bit path.
+├── Revert when y is zero
+│   └── It should revert.
+└── Revert when the result overflows u256
+    └── It should revert.

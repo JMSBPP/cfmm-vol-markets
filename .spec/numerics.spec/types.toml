@@ -16,3 +16,22 @@ laws = [
 ]
 refined = false
 notes = "Independent port of angstrom RayMathLib; zero cross-knowledge of WAD/UD60x18."
+
+[UD60x18]
+module = "UD60x18"
+kind = "plain"
+file = "UD60x18.spec/UD60x18.md"
+carriers = ["UD60x18"]
+operations = ["BASE", "fromUintToUD60x18", "LN_10001_UD60x18", "mulUD60x18", "divUD60x18", "exp2UD60x18", "expUD60x18", "log2UD60x18", "lnUD60x18"]
+laws = [
+  "BASE() = 10^18; fromUintToUD60x18(n) = n*BASE wrapping",
+  "LN_10001_UD60x18() = floor(ln(1.0001)*1e18) = 99995000333302 = PRB ln(ud(1.0001))",
+  "mulUD60x18(x,y) = floor(x*y/BASE) via 512-bit mulDiv, reverts iff result >= 2^256",
+  "divUD60x18(x,y) = floor(x*BASE/y) via 512-bit mulDiv, reverts on y=0 or result >= 2^256",
+  "exp2UD60x18(x) = PRB prbExp2((x<<64)/BASE), reverts iff x >= 192e18",
+  "expUD60x18(x) = exp2UD60x18((x*%LOG2_E)/BASE), reverts iff x >= 133084258667509499441",
+  "log2UD60x18(x) = msb integer part + 59 halving iterations, reverts iff x < BASE",
+  "lnUD60x18(x) = floor(log2UD60x18(x)*BASE/LOG2_E), reverts iff x < BASE",
+]
+refined = false
+notes = "Independent port of PRB-Math UD60x18 (vendored v3.3.2); zero cross-knowledge of WAD/RAY. Implements the UPSTREAM-FIXED prbExp2 (prb-math commit 3d383c8, v4.0.0): vendored v3.3.2 has a duplicate byte guard dropping bits 24-31 factors; exp/exp2 differential parity targets PRBExp2Fixed.sol and the vendored bug is pinned in UD60x18.differential.t.sol."

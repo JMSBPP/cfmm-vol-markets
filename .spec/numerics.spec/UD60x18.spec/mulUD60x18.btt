@@ -1,0 +1,13 @@
+MulUD60x18Test
+├── When x is zero or y is zero
+│   └── It should return zero.
+├── When y equals BASE
+│   └── It should return x.
+├── When x and y both equal BASE
+│   └── It should return BASE.
+├── When the product is not divisible by BASE
+│   └── It should round down.
+├── When the 512-bit product overflows u256 but the result fits
+│   └── It should succeed via the 512-bit path (unlike a checked 256-bit mul).
+└── Revert when the result overflows u256
+    └── It should revert.
