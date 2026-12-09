@@ -1,0 +1,3 @@
+Ray2Test
+├── It should return exactly ten to the fifty fourth power.
+└── It should equal BASE_RAY squared.

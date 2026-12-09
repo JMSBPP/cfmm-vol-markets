@@ -1,0 +1,11 @@
+InvRayUncheckedTest
+├── When x is zero
+│   └── It should return zero without reverting.
+├── When x equals BASE_RAY
+│   └── It should return BASE_RAY.
+├── When x equals RAY_2
+│   └── It should return one.
+├── When x is greater than RAY_2
+│   └── It should return zero.
+└── When RAY_2 is not divisible by x
+    └── It should round down.

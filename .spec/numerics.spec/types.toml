@@ -1,0 +1,18 @@
+# numerics type catalog (plank-tdd).
+
+[Ray]
+module = "RAY"
+kind = "plain"
+file = "RAY.spec/RAY.md"
+carriers = ["Ray"]
+operations = ["BASE_RAY", "RAY_2", "mulRayDown", "mulRayUp", "divRayDown", "divRayUp", "invRayUnchecked"]
+laws = [
+  "BASE_RAY() = 10^27, RAY_2() = 10^54",
+  "mulRayDown(x,y) = floor(x*y/RAY), reverts iff x*y >= 2^256",
+  "mulRayUp(x,y) = ceil(x*y/RAY), reverts iff x*y >= 2^256 (vendored solady mulDivUp: checked mul, NOT 512-bit)",
+  "divRayDown(x,y) = floor(x*RAY/y), reverts on product overflow or y=0",
+  "divRayUp(x,y) = ceil(x*RAY/y), reverts on product overflow or y=0 (vendored solady mulDivUp: checked mul)",
+  "invRayUnchecked(x) = floor(RAY2/x), x=0 -> 0, total",
+]
+refined = false
+notes = "Independent port of angstrom RayMathLib; zero cross-knowledge of WAD/UD60x18."

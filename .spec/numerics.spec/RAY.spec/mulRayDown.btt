@@ -1,0 +1,11 @@
+MulRayDownTest
+├── When x is zero or y is zero
+│   └── It should return zero.
+├── When y equals BASE_RAY
+│   └── It should return x.
+├── When x and y both equal BASE_RAY
+│   └── It should return BASE_RAY.
+├── When the product is not divisible by RAY
+│   └── It should round down.
+└── When the product x times y overflows u256
+    └── It should revert.
