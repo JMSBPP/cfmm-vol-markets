@@ -64,7 +64,7 @@ contract impliedVarianceTest is BaseTest {
        rhoHex[0] = iv_params.correlationParameter;
        
        premiaLabsRef.updateParams(tokens, tauHex, thetaHex, psiHex, rhoHex, ud(0.01e18));
-       UD60x18 premiaLabsExpectedImpliedVolatility = premiaLabsRef.getVolatility(
+       UD60x18 premiaLabsExpectedImpliedVariance = premiaLabsRef.getVolatility(
 										       asset,
 										       spotUDx6018,
 										       strikeUD60x18,
@@ -72,7 +72,7 @@ contract impliedVarianceTest is BaseTest {
        );
        
        if (matches) {
-	   assertApproxEqAbs(UD60x18.unwrap(premiaLabsExpectedImpliedVolatility),UD60x18.unwrap(observedImpliedVariance),PREMIA_LABS_IV_PRECISION);
+	   assertApproxEqAbs(UD60x18.unwrap(premiaLabsExpectedImpliedVariance),UD60x18.unwrap(observedImpliedVariance),PREMIA_LABS_IV_PRECISION);
        }
 
        if (ctx.shock.prevTick == int24(0)) {
@@ -81,6 +81,7 @@ contract impliedVarianceTest is BaseTest {
 
        else {
 	   assertGt(UD60x18.unwrap(observedImpliedVariance), NULL_IMPLIED_VARIANCE);
+	   assertEq(UD60x18.unwrap(premiaLabsExpectedImpliedVariance), UD60x18.unwrap(observedImpliedVariance));
        }
    }
 
@@ -116,15 +117,10 @@ contract impliedVarianceTest is BaseTest {
        uint256 priceFromSqrtPrice = _sqrtPriceToPrice(sqrtPriceFromTick);
        return ud(priceFromSqrtPrice);
    }
-
-   // NOTE: FROM cat marigraph/contracts/ChainlinkVolatilityKeeper.sol
-   uint256 constant PRECISION = 1e18;
-
+   
     function _sqrtPriceToPrice(uint160 sqrtPriceX96) internal pure returns (uint256) {
         uint256 sqrtPrice = uint256(sqrtPriceX96);
-	return sqrtPrice;
-	// TODO: This is causing overflow
-        /* return (sqrtPrice * sqrtPrice * PRECISION) >> 192; */
+	return FullMath.mulDiv(sqrtPrice, sqrtPrice, 1 << 96);
     }
 
 

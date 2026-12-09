@@ -2,6 +2,8 @@ UD60x18ConstantsTest
 ├── Base
 │   └── It should equal 1e18.
 ├── FromUintToUD60x18
-│   └── It should scale a whole number by BASE (wrapping).
+│   └── It should scale a whole number by BASE.
+├── Revert when n exceeds MAX_UD60x18 divided by BASE
+│   └── It should revert (PRB convert overflow guard).
 └── Ln10001
     └── It should equal PRB ln(ud(1.0001)) = 99995000333302 (floor), the tick<->price variance conversion constant.

@@ -1,6 +1,7 @@
 use custom_utils::more_regions::storage;
-use custom_utils::numerics::Q64x96::Q64_96;
-use custom_utils::numerics::Q96::Q96;
+use custom_utils::numerics::Q64x96::{Q64x96,Q96};
+use custom_utils::numerics::UD60x18::BASE;
+use custom_utils::economics::price::Price;
 use custom_utils::math::mulDiv;
 use custom_utils::protocol_integrations::UniswapV4Consumer::{
     EXTSLOAD_SELECTOR, POOL_MANAGER_SLOT, POOLS_SLOT
@@ -15,7 +16,7 @@ use std::core::uint::try_cast_uint;
 
 const SQRT_PRICE_MASK = 0xffffffffffffffffffffffffffffffffffffffff;
 
-const SqrtPrice = Q64_96;
+const SqrtPrice = Q64x96;
 
 // =========================== INPUT: SqrtPrice =================================
 const sqrtPriceWord = fn (sqrtPriceVal: SqrtPrice) u256 {
@@ -31,8 +32,12 @@ const NeqSqrtPrice = fn (p1: SqrtPrice, p2: SqrtPrice) bool {
 };
 
 
-// TODO: This is the ussueallyu called price from sqrtPrice, but here is Uint since we do not have price types
-const Uint256FromSqrtPriceX96 = fn (s : SqrtPrice) u256 { mulDiv(s,s,Q96) };
+// s²/2^96 is the Q96-scaled price word; rescale to a true UD60x18 (p·1e18).
+// Two floors: floor(floor(s²/Q96)·BASE/Q96). At tick 0 (s = 2^96) this is BASE.
+const PriceFromSqrtPrice = fn (sqrtPrice: SqrtPrice) Price {
+      let s: u256 = sqrtPriceWord(sqrtPrice);
+      mulDiv(mulDiv(s, s, Q96), BASE, Q96)
+};
 
 
 // ============================ OUTPUT: SqrtPrice =================================

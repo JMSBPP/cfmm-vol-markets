@@ -1,10 +1,7 @@
-use std::core::uint::{
-    u8, try_cast_uint
-};
+use custom_utils::numerics::UD60x18::UD60x18;
 use std::option::unwrap;
 
 
-// todo: Actually u8
-const bps = u256;
+const bps = UD60x18;
 
 

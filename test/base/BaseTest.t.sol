@@ -37,6 +37,7 @@ import {Currency as CurrencyPeriphery} from "v4-periphery/PositionDescriptor.sol
 import {IHooks as IHooksPeriphery} from "v4-periphery/libraries/PathKey.sol";
 import {PoolIdLibrary} from "v4-periphery/lens/ReservesLens.sol";
 import {TickMath} from "v4-core/libraries/TickMath.sol";
+import {FullMath} from "v4-core/libraries/FullMath.sol";
 import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
 
 

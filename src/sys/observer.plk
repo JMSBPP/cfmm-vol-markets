@@ -304,23 +304,6 @@ const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: Tick
 // ============================= \(\sigma_{\texttt{IV}}\) =======================================
 use custom_utils::protocol_integrations::PremiaLabsConsumer::premia_labs;
 use Instrument::Signal::AnchorSignal;
-// TODO: From now the args on the api are:
-
-/// some tick for the strike AND
-// THe time to expiration in UIX
-// cast sig "readImpliedVariance(uint256,uint256)"
-const READ_IMPLIED_VARIANCE_SELECTOR = 0x8d34b731;
-// The internal best suited rep is u88 BUT the returned one is UDX68
-// const ObservedImpliedVarianceFromProtocol = fn (protocol: type, s_k: AnchorSignal, W : WindowV2) ImpliedVariance(W) {
-//       if protocol == premia_labs {
-      	 
-//       }
-
-//       else {
-
-      	   
-//       }
-// };
 
 init { return_runtime(); }
 
@@ -405,6 +388,9 @@ run {
      }
 
      else if selector == INPUT_IMPLIED_VARIANCE_PARAMS_SELECTOR {
+     	    let market : Market = MarketOnExt(sysOn(storage));
+	    let asset: Asset = AssetOnMarket(market);
+	    let impliedVarianceParams: ImpliedVarianceParams = InputImpliedVarianceParams(calldata);	 	    StoreImpliedVarianceParams( asset , impliedVarianceParams);	   
      	    @evm_return(@malloc_uninit(0), 0);
      }
      

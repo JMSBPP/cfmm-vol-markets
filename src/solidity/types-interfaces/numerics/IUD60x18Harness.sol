@@ -6,6 +6,7 @@ pragma solidity ^0.8.0;
 interface IUD60x18Harness {
     function base() external view returns (uint256);
     function fromUintToUD60x18(uint256 n) external view returns (uint256);
+    function fromUD60x18ToUint(uint256 x) external view returns (uint256);
     function ln10001() external view returns (uint256);
     function mulUD60x18(uint256 x, uint256 y) external view returns (uint256);
     function divUD60x18(uint256 x, uint256 y) external view returns (uint256);

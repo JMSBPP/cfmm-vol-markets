@@ -146,6 +146,12 @@ run {
    else if selector == POOL_MANAGER_SELECTOR {
    	ReturnPoolManager(consumer(uniswap, storage));
    }
+   // =====================\((A, N)\) ==============================
+   else if selector == SET_PAIR_SELECTOR {
+   	let asstIdx: u256 = @evm_calldataload(68);
+    	let assetPairCalldata: AssetPairCalldata = (@evm_calldataload(4),@evm_calldataload(36), if asstIdx == 0 {false} else {true});
+	StoreAssetPair(assetPairCalldata,storage);
+   }
 
    else if selector == STATE_OBSERVER_SELECTOR {
    	let retStateObserverMemBuff: membytes = membytes_new(32);

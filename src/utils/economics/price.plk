@@ -1,6 +1,18 @@
-use custom_utils::numerics::UD60x18::UD60x18;
+use custom_utils::numerics::UD60x18::{UD60x18, fromUintToUD60x18, fromUD60x18ToUint};
 
 const Price = UD60x18;
+
+// Raw carrier word (unwrap): Price is a true UD60x18 value, p·1e18.
+const PriceWord = fn (self: Price) u256 {
+      self
+};
+// Integer part of the price (floor), PRB convert(UD60x18).
+const PriceUint = fn (self: Price) u256 {
+      fromUD60x18ToUint(self)
+};
+const PriceFromUint = fn(n :u256) Price {
+      fromUintToUD60x18(n)
+};
 
 // TODO: This is tmp
 

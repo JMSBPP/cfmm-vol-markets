@@ -1,7 +1,9 @@
 use custom_utils::more_regions::storage;
 use std::membytes::{
-    membytes, membytes_new, membytes_write
+    membytes, membytes_new, membytes_write, membytes_read_u256
 };
+use std::option::unwrap;
+
 
 // cast sig "asset()"
 const ASSET_SELECTOR = 0x38d52e0f;
@@ -55,6 +57,13 @@ const AssetOn = fn (region: type) Asset {
       @evm_sload(ASSET_SLOT)
 };
 
+const AssetOnExt = fn (src: u256, region: type ) Asset {
+      let assetMemBuff: membytes = membytes_new(36);
+      @mstore4(assetMemBuff.ptr, ASSET_SELECTOR);
+      @evm_staticcall(@evm_gas(), src, assetMemBuff.ptr,4,assetMemBuff.ptr+%4,32);
+      unwrap(membytes_read_u256(assetMemBuff,4));
+};
+ 
 const SortedAssetPair = fn (from: type) AssetPair {
       let mut resPair: AssetPair = (0, 0);
       if from == storage {

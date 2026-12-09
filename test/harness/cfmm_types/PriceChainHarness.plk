@@ -1,0 +1,55 @@
+// Test harness exposing the Price/Bps conversion chain over the EVM ABI:
+//   Tick --sqrtPriceFromTick--> SqrtPrice(Q64x96) --PriceFromSqrtPrice--> Price(UD60x18) = bps.
+// Pins the scaling algebra (tick 0 -> BASE) and the Price carrier accessors.
+// Not part of the protocol surface.
+use std::constructor::return_runtime;
+use std::option::unwrap;
+use std::core::uint::try_cast_uint;
+use custom_utils::cfmm_types::TickSpacing::TickSpacing;
+use custom_utils::cfmm_types::Tick::{Tick, BpsFromTick};
+use custom_utils::cfmm_types::SqrtPrice::{sqrtPriceFromWord, PriceFromSqrtPrice};
+use custom_utils::economics::price::{PriceWord, PriceUint, PriceFromUint};
+
+init { return_runtime(); }
+
+run {
+    let selector = @evm_shr(224, @evm_calldataload(0));
+    let ret = @malloc_uninit(32);
+
+    // cast sig "bpsFromTick(uint256)"
+    if selector == 0x5265c3b7 {
+        let w = @evm_calldataload(4);
+        // ts is unused by sqrtPriceFromTick; any spacing works.
+        let ts = unwrap(try_cast_uint(1, TickSpacing));
+        let t = Tick { val: w, ts: ts };
+        @mstore32(ret, BpsFromTick(t));
+        @evm_return(ret, 32);
+    }
+    // cast sig "priceFromSqrtPrice(uint256)"
+    else if selector == 0xd155c786 {
+        let w = @evm_calldataload(4);
+        @mstore32(ret, PriceFromSqrtPrice(sqrtPriceFromWord(w)));
+        @evm_return(ret, 32);
+    }
+    // cast sig "priceWord(uint256)"
+    else if selector == 0x178cf4d4 {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, PriceWord(x));
+        @evm_return(ret, 32);
+    }
+    // cast sig "priceUint(uint256)"
+    else if selector == 0x4e01406a {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, PriceUint(x));
+        @evm_return(ret, 32);
+    }
+    // cast sig "priceFromUint(uint256)"
+    else if selector == 0x7735b9e9 {
+        let n = @evm_calldataload(4);
+        @mstore32(ret, PriceFromUint(n));
+        @evm_return(ret, 32);
+    }
+
+    // Unknown selector.
+    @evm_revert(ret, 0);
+}

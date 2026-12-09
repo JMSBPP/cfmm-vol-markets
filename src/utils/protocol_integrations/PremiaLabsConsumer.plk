@@ -21,13 +21,23 @@ const PremiaLabsTimeToMaturity = UD60x18;
 const PREMIA_LABS_IMPLIED_VARIANCE_SENSOR_SLOT = 0xa4d87c533115a9f1f1363951898d68b96b46463fead0c114604987321d24af86;
 
 const PremiaLabsImpliedVarianceMemory = fn () membytes {embed_as(PREMIA_LABS_IMPLIED_VARIANCE_REF_CODE, memory)};
-      
 
+
+const PremiaLabsIntegration = u256;
+const IntegratePremiaLabs = fn () void {
+      let premiaLabsMemBuff: membytes = PremiaLabsImpliedVarianceMemory();
+      let premiaLabsSensor: u256 = @evm_create();
+      @evm_sstore(PREMIA_LABS_IMPLIED_VARIANCE_SENSOR_SLOT, premiaLabsSensor);
+};
+
+const IntegratedPremiaLabs = fn () PremiaLabsIntegration {
+      @evm_sload(PREMIA_LABS_IMPLIED_VARIANCE_SENSOR_SLOT)
+};
 
 // recall \(i (\sqrt{p}) = \lfloor \log_{\sqrt{1.0001}} \, \sqrt{p}\rfloor \)
 // p*1e18
 const PremiaLabsPriceFromTick = fn (s: Tick ) PremiaLabsPrice {
-      fromUint256ToUD60x18(Uint256FromSqrtPriceX96(sqrtPriceFromTick(s)))
+      fromUintToUD60x18(Uint256FromSqrtPriceX96(sqrtPriceFromTick(s)))
 };
 
 const PremiaLabsTimeToMaturityFromWindowIdx = fn ( w_i: WindowIdx) PremiaLabsTimeToMaturity { w_i };

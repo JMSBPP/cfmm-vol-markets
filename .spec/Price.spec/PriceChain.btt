@@ -1,0 +1,16 @@
+PriceChainTest
+├── When bpsFromTick is called at tick zero
+│   └── It should return BASE, price one in UD60x18.
+├── When bpsFromTick is called on a bounded tick range
+│   ├── It should be strictly increasing in tick.
+│   └── It should match exp of t times ln 1.0001 within relative tolerance.
+├── When priceFromSqrtPrice is called at s equal to two to the 96
+│   └── It should return BASE.
+├── When priceWord is called
+│   └── It should return the carrier word unchanged.
+├── When priceUint is called
+│   └── It should return the integer part, rounded down.
+└── When priceFromUint is called
+    ├── It should scale by BASE.
+    └── When n exceeds MAX_UD60x18 divided by BASE
+        └── It should revert.

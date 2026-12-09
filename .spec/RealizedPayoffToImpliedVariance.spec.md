@@ -493,3 +493,59 @@ Let \(i_k : [i_{\text{min}}, i_{\text{max}}]\) then we have
 
 
 
+\[
+	\begin{aligned}
+		i \, (s) = \frac{\log(s)}{\log(1.0001)}, \, \quad \, \gamma = \Delta i · \ln(1.0001) 
+	\end{aligned}
+\]
+
+
+\[
+	\begin{aligned}
+		T\cdot \,\sigma^2_{\texttt{iv}} \, (\hat{s_K} (s_t, s_k), T) \, &\equiv \, \sigma^{\Sigma}_{\texttt{iv}} \, \hat{s_K} (s_t, s_k), T) \, \\
+		\\
+		&= \, \frac{\theta^{(1)}_{\texttt{iv}}}{2} \cdot \Big (1 \, + \, \rho \, (s, \sigma) \, \tilde{\theta}\, \hat{s_K} (s_t, s_k) \, + \sqrt{(\tilde{\theta}\, \hat{s_K} (s_t, s_k) \, + \, \rho \, (s, \sigma)^{2} \, + \, (1 \, - \rho \, (s, \sigma))^{2})}\Big) \\
+		\\
+		\tilde{\theta} \equiv \frac{\theta^{(2)}_{\texttt{iv}}}{\theta^{(1)}_{\texttt{iv}}} \\
+		\\
+		\hat{s_K} (s_t, s_k) \equiv \ln \, (\frac{s_K}{s_t}) \\
+		\\
+		& \implies \, \sigma_{\texttt{iv}} \, (\hat{s_K}, T) = \sqrt{\frac{\sigma^{\Sigma}_{\texttt{iv}}\, \, (\hat{s_K}, T)}{T}} :: \, \texttt{UD60x18}
+	\end{aligned}
+\]
+
+
+Consider the ATM region (\(\hat{s_K} (s_t, s_k) \, = \, 0 \implies s_K = s_t \)) where:
+
+\[
+	\begin{aligned}
+		\sigma^{\Sigma}_{\texttt{iv}} \, (0, T) \, &= \frac{\theta^{(1)}_{\texttt{iv}}}{2} \, \Big (1 \, + \, \sqrt{\rho \, (s, \sigma)^{2} + (1 \, - \, \rho \, (s, \sigma))^{2}}\Big) \\
+		\\ & \theta^{(1)}_{\texttt{iv}} \, (T)
+	\end{aligned}  
+\]
+
+Thus, we have identified a parameter semantically. \(\theta^{(1)}_{\texttt{iv}}\) represents the **ATM strike total implied variance parameter**; \(\theta^{(1)}_{\texttt{iv}} = \theta^{(1)}_{\texttt{iv}} (T)\)
+
+Let:
+\[
+\begin{aligned}
+\sigma_{\texttt{rv}}\,(i, T) &\equiv \frac{1}{T}\sum_{t=1}^{T}\big(i_t-i_\mu(T)\big)^{2} :: \texttt{u88},
+\quad i_\mu(T)=\frac{1}{T}\sum_{t=1}^{T}i_t\\
+T &= W_{\texttt{len}}\cdot N_{T}
+\end{aligned}
+\]
+
+
+Then:
+
+\[
+	\begin{aligned}
+		\sigma_{\texttt{rv}} \, (s (i), T) \, &= \, \ln(1.0001)^{2}\,\sigma_{\texttt{rv}}\,(i, T) \\
+		\sigma_{\texttt{rv}}^{\Sigma} \, (\text{GBM} \,;s (i), T) \, &= \, 6\,\ln(1.0001)^{2}\,\sigma_{\texttt{rv}}\,(i,T)
+	\end{aligned}
+\]
+
+
+Now let's consider the values present on the test suite and check waht state can fabricate them. The parametrs seem to be a structural at init time, like constructors of an instance of ImpliedVariance()
+
+

@@ -3,7 +3,7 @@
 // Selector dispatch mirrors src/Main.plk. Not part of the protocol surface.
 use std::constructor::return_runtime;
 use custom_utils::numerics::UD60x18::{
-    BASE, fromUintToUD60x18, LN_10001_UD60x18,
+    BASE, fromUintToUD60x18, fromUD60x18ToUint, LN_10001_UD60x18,
     mulUD60x18, divUD60x18, exp2UD60x18, expUD60x18, log2UD60x18, lnUD60x18
 };
 
@@ -22,6 +22,12 @@ run {
     else if selector == 0xdee821fc {
         let n = @evm_calldataload(4);
         @mstore32(ret, fromUintToUD60x18(n));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fromUD60x18ToUint(uint256)"
+    else if selector == 0x03da8e2c {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, fromUD60x18ToUint(x));
         @evm_return(ret, 32);
     }
     // cast sig "ln10001()"

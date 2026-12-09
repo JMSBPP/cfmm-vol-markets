@@ -2,20 +2,18 @@ use std::constructor::return_runtime;
 use std::option::{Option, unwrap};
 use std::membytes::{membytes, membytes_new, membytes_write, membytes_read_u256};
 
+
 // TODO: To be removed once integration
-init {return_runtime();}
+init {
+     IntegratePremiaLabs();
+     return_runtime();
+}
 
-use custom_utils::time::Window::{
-    WindowV2, WindowLenOnWindow, WindowIdxOnWindow, WindowFromRaw
-};
-use custom_utils::cfmm_types::Tick::{
-    Tick, TickWord, tickTickSpacing, TickCalldata, build_tick
-};
+use custom_utils::numerics::UD60x18::{mulUD60x18, fromUintToUD60x18, LN_10001_UD60x18};
+use custom_utils::time::Window::{WindowV2, WindowLenOnWindow, WindowIdxOnWindow, WindowFromRaw};
+use custom_utils::cfmm_types::Tick::{Tick, TickWord, tickTickSpacing, TickCalldata, build_tick};
 
-use custom_utils::cfmm_types::TickSpacing::{
-    tickSpacingWord
-};
-
+use custom_utils::cfmm_types::TickSpacing::{tickSpacingWord};
 
 use custom_utils::economics::price::Price;
 use custom_utils::crypto::Hash;
@@ -83,28 +81,66 @@ const IMPLIED_VARIANCE_PARAMS_SLOT = 0x0ef24c72a06b5a029122e15b56394f2be2acbda3a
 
 const Correlation = u256;
 const TimeDecay = u256;
+
+// TODO: In practices this type is parametrized by a window
+const ATMImpliedVariance = u256;
 // TODO: type to be changed once the parameters are identified
 // TODO: These are not strictly implied variance params since implied vairance is uniqeruly identified by a strike and expiration on an asset. This is only parametrized by an asset. Thus seems to be the type of the volatility surface
 // cast sig "inputImpliedVariance((bytes32,bytes32,bytes32,bytes32))"
 const INPUT_IMPLIED_VARIANCE_PARAMS_SELECTOR = 0x236f7c12;
 
-const ImpliedVarianceParams = tuple {TimeDecay,u256,u256,Correlation};
+
+const ImpliedVarianceParams = tuple {TimeDecay,ATMImpliedVariance,u256,Correlation};
+const TimeDecayOnImpliedVarianceParams = fn (self: ImpliedVarianceParams) TimeDecay {
+      @get_field(self, 0)
+};
+
+const ATMImpliedVarianceOnImpliedVarianceParams = fn (self: ImpliedVarianceParams) ATMImpliedVariance {
+      @get_field(self, 1)  
+};
+
+const UnknownIvParameterOnImpliedVarianceParams = fn (self: ImpliedVarianceParams) u256 {
+      @get_field(self, 2)
+};
+
+const CorrelationOnImpliedVarianceParams = fn (self: ImpliedVarianceParams) Correlation {
+      @get_field(self, 3)
+};
 
 
-// const = fn (A:Asset) ImpliedVarianceParams {
+const InputImpliedVarianceParams = fn (region: type) ImpliedVarianceParams {
+      (@evm_calldataload(4), @evm_calldataload(36), @evm_calldataload(68), @evm_calldataload(100))
+};
 
-// };
+
+const StoreImpliedVarianceParams = fn (asset: Asset ,impliedVarianceParams: ImpliedVarianceParams) void {
+      let slotImpliedVarianceParamsMemBuff: membytes = membytes_new(64);
+      membytes_write(slotImpliedVarianceParamsMemBuff,0,asset);
+      membytes_write(slotImpliedVarianceParamsMemBuff,32,IMPLIED_VARIANCE_PARAMS_SLOT);
+      let startSlot: u256 = @evm_keccak256(slotImpliedVarianceParamsMemBuff.ptr, slotImpliedVarianceParamsMemBuff.length);
+      @evm_sstore(startSlot,TimeDecayOnImpliedVarianceParams(impliedVarianceParams));
+      @evm_sstore(startSlot+%1, ATMImpliedVarianceOnImpliedVarianceParams(impliedVarianceParams));
+      @evm_sstore(startSlot+%2, UnknownIvParameterOnImpliedVarianceParams(impliedVarianceParams));
+      @evm_sstore(startSlot+%3, CorrelationOnImpliedVarianceParams(impliedVarianceParams));
+      
+      // TODO: This computes the traditional concat way to store asset as key and impliedVarianceParams        // on the resulting slot and stores the values consecutively since the passed arg type to store is a struct    
+};
+
 
 // TODO: Implied variance is not a type, Thus if one has other constructors to implied variance whic exisst the API needs to have as an exploict putp[put type ImpliedVariance not Variance
 
 const ImpliedVariance = fn ( over: type) type {
       if over == Tick {
       	 struct {
-	 	val: TickVarianceValue,
+ 		val: TickVarianceValue,
 		span: WindowV2,
 		more: ImpliedVarianceArgs
 	 }
-      }      	     
+      }
+};
+
+const ImpliedVarianceVal = fn (self: ImpliedVariance(Tick)) TickVarianceValue {
+      @get_field(self, "val")
 };
 
 const SelfImpliedVarianceArgs = fn (self: ImpliedVariance(Tick)) ImpliedVarianceArgs {
@@ -114,9 +150,11 @@ const SelfImpliedVarianceArgs = fn (self: ImpliedVariance(Tick)) ImpliedVariance
 
 // ======================================INPUT================================================
 
-// TODO: This converts the raw u88 tickVariance rep into VariancePoints
+// \(\sigma_{\texttt{iv}} \, (s (i), T) \, = \, \ln(1.0001)^{2}\,\sigma_{\texttt{iv}}\,(i, T)\)
 const ImpliedVarianceToPriceVariancePoints = fn(var_S : ImpliedVariance(Tick)) VariancePoints(Price) {
-      @uninit(VariancePoints(Price))
+     VariancePoints(Tick) {
+     	   pts: mulUD60x18(fromUintToUD60x18(ImpliedVarianceVal(var_S)),expUD60x18(LN_10001_UD60x18(),TWO))
+     }
 };
 
 // TODO: This hash can include the sender address to account for unique id for the owner
@@ -130,16 +168,39 @@ const ImpliedVarianceId = fn (var_S : ImpliedVariance(Tick) ) Hash {
       unwrap(membytes_read_u256(impliedVarianceIdMemBuff,96))
 };
 
+const InputPremiaLabsImpliedVarianceFromImpliedVarianceArgs = fn (args :ImpliedVarianceArgs)
+      InputPremiaLabsImpliedVariance {
+      
+};
 
 // ===================================== OUTPUT ============================================
 use custom_utils::protocol_integrations::PremiaLabsConsumer::premia_labs;
+// cast sig "readImpliedVariance(uint256,uint256)"
+const READ_IMPLIED_VARIANCE_SELECTOR = 0x8d34b731;
+
 
 const ImpliedVarianceFromProtocol = fn (protocol: type, args :ImpliedVarianceArgs) ImpliedVariance(Tick) {
       let mut resImpliedVarianceFromProtocol: ImpliedVariance(Tick) = @uninit(ImpliedVariance(Tick));
-
+      resImpliedVarianceFromProtocol = @set_field(resImpliedVarianceFromProtocolew, "more", args);
+      resImpliedVarianceFromProtocol = @set_field(resImpliedVarianceFromProtocol, "span" , ImpliedVarianceArgsWindow(args));
+      
       if protocol == premia_labs {
-      	 // get the signature for getVolatility on the oracle
-	 
+      	 let inputPremiaLabsImpliedVariance : InputPremiaLabsImpliedVariance =  InputPremiaLabsImpliedVarianceFromImpliedVarianceArgs(args);
+	 // 32*3
+ 	 let queryImpliedVarianceMemBuff: membytes = membytes_new((32*3)+%4);
+	 let retImpliedVarianceMemBuff: membytes = membytes_new(32);
+	 // cast sig "getVolatility(address,UD60x18,UD60x18,UD60x18)"
+	 @mstore4(queryImpliedVarianceMemBuff.ptr,0x501d4305);	    
+	 membytes_write(queryImpliedVarianceMemBuff,4,inputPremiaLabsImpliedVariance);	 
+	 if !@evm_delegatecall(@evm_gas(), IntegratedPremiaLabs(),queryImpliedVarianceMemBuff.ptr,queryImpliedVarianceMemBuff.length, retImpliedVarianceMemBuff.ptr, retImpliedVarianceMemBuff.length) {
+	    // cast sig "FailedToQueryImpliedVarianceOnPremia()"
+	    @mstore4(retImpliedVarianceMemBuff.ptr,0xd3a1575a);
+	    @evm_revert(retImpliedVarianceMemBuff.ptr,4);
+	 }
+
+	 let impliedVarianceRetVal : u256  = unwrap(membytes_read_u256(retImpliedVarianceMemBuff,0));
+	 let impliedVariancePoints : VariancePoints(Price) = VariancePointsPriceFromRaw(fromUintToBps(impliedVarianceRetVal));
+	 resImpliedVarianceFromProtocol = @set_field(resImpliedVarianceFromProtocol, "val", VarianceValueFromPriceVariancePoints(impliedVariancePoints));  	 
       }
       
       resImpliedVarianceFromProtocol

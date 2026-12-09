@@ -1,3 +1,5 @@
+use custom_utils::numerics::bps::bps;
+use custom_utils::cfmm_types::SqrtPrice::{sqrtPriceFromTick, PriceFromSqrtPrice};
 use custom_utils::more_regions::storage;
 use custom_utils::math::{smin,smax};
 use custom_utils::eth::NO_VALUE;
@@ -69,6 +71,8 @@ const tickReturnEVM = fn() never {
 
 // =========================== INPUT: Tick =================================
 
+
+
 // todo: This is to be updated everywhere where is with lower caps
 
 const TickWord = fn (self: Tick) u256 {
@@ -84,6 +88,13 @@ const tickTickSpacing = fn (self: Tick) TickSpacing {
 const tickVal = fn(self: Tick) u256 {
       self.val
 };
+
+// bps = Price = UD60x18: PriceFromSqrtPrice already yields p·1e18, no re-scaling.
+const BpsFromTick = fn (T: Tick) bps {
+      PriceFromSqrtPrice(sqrtPriceFromTick(T))
+};
+
+
 
 const TickMemory = fn (self: Tick, on: membytes, where: u256) membytes {
       membytes_write(on, where, TickWord(self));

@@ -1,0 +1,11 @@
+FromUD60x18ToUintTest
+├── When x is zero
+│   └── It should return zero.
+├── When x is below BASE
+│   └── It should return zero (floor).
+├── When x equals BASE
+│   └── It should return one.
+├── When x is not divisible by BASE
+│   └── It should round down.
+└── When x is MAX_UD60x18
+    └── It should return MAX_UD60x18 divided by BASE (total, never reverts).

@@ -1,1 +1,2 @@
+// TODO: This is to be removed. Number rpt that use this declare on its own namespace
 const Q96 = 0x0000000000000000000000000000000000000001000000000000000000000000;

@@ -12,7 +12,16 @@ const VariancePoints = fn (comptime over: type) type {
 
       if over == Price {
       	 struct {
-	 	pts: UD60x18
+	 	pts: bps
 	 }
       }
 };
+
+const VariancePointsPriceFromRaw = fn ( pts : bps) VariancePoints(Price) {
+      let mut resVariancePointsPriceFromRaw : VariancePoints(Price) = @uninit(VariancePoints(Price));
+      resVariancePointsPriceFromRaw = @set_field(resVariancePointsPriceFromRaw, "pts", pts);
+      resVariancePointsPriceFromRaw
+};
+
+const PriceVariancePointsValue = fn (self: VariancePoints(Price)) bps { @get_field(self, "pts")};
+const TickVariancePointsValue = fn (sel: VariancePoints(Tick)) bps { @get_field(self, "pts")};
