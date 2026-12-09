@@ -1,6 +1,8 @@
 use std::core::uint::{u88, try_cast_uint};
 use std::option::unwrap;
 use custom_utils::numerics::UD60x18::{divUD60x18,LN_10001_UD60x18};
+use custom_utils::economics::price::Price;
+use Variance::VariancePoints::{VariancePoints,PriceVariancePointsValue};
 
 const TickVarianceValue = u88;
 const ZeroTickVarianceValue = fn () TickVarianceValue {unwrap(try_cast_uint(0,TickVarianceValue))};
@@ -18,8 +20,9 @@ const TickVarianceValueFromWord = fn (w: u256) TickVarianceValue {
 
 // TODO: This is duplicated on VariancePoints for readablity
 // \(\sigma_{(\cdot)} \, (i, T) \, = \, \frac{\sigma_{(\cdot)} \, (s(i), T)}{\ln(1.0001)^{2}}\)
+
 const VarianceValueFromPriceVariancePoints = fn(var_pts : VariancePoints(Price)) TickVarianceValue {
-     TickVarianceValueFromWord(divUD60x18(VariancePointsValue(var_pts), LN_10001_UD60x18()))
+     TickVarianceValueFromWord(divUD60x18(PriceVariancePointsValue(var_pts), LN_10001_UD60x18()))
 };
 
 

@@ -10,11 +10,16 @@ const VariancePoints = fn (comptime over: type) type {
 	 }
       }
 
-      if over == Price {
+      else if over == Price {
       	 struct {
 	 	pts: bps
 	 }
       }
+
+      else {
+      	   struct {}
+      }
+
 };
 
 const VariancePointsPriceFromRaw = fn ( pts : bps) VariancePoints(Price) {
@@ -24,4 +29,4 @@ const VariancePointsPriceFromRaw = fn ( pts : bps) VariancePoints(Price) {
 };
 
 const PriceVariancePointsValue = fn (self: VariancePoints(Price)) bps { @get_field(self, "pts")};
-const TickVariancePointsValue = fn (sel: VariancePoints(Tick)) bps { @get_field(self, "pts")};
+const TickVariancePointsValue = fn (self: VariancePoints(Tick)) bps { @get_field(self, "pts")};

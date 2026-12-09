@@ -50,7 +50,7 @@ use Variance::RealizedVariance::{
 };
 
 use custom_utils::cfmm_types::Asset::{
-    AssetCalldata, storeAsset,
+    AssetPairCalldata, StoreAssetPair,
     SET_PAIR_SELECTOR, SELECT_ASSET_SELECTOR,
     ASSET_SELECTOR, AssetOn, ReturnAsset
 };
@@ -322,7 +322,7 @@ run {
     // ===================== ASSET / PAIR ===============================
     else if selector == SET_PAIR_SELECTOR {
     	 let asstIdx: u256 = @evm_calldataload(68);
-    	 let assetCalldata: AssetCalldata = (@evm_calldataload(4),@evm_calldataload(36), if asstIdx == 0 {false} else {true});
+    	 let assetCalldata: AssetPairCalldata = (@evm_calldataload(4),@evm_calldataload(36), if asstIdx == 0 {false} else {true});
 	 let sys: u256 = sysOn(storage);
 	 if @evm_extcodesize(sys) > 0 {
 	    let setPairSelector: u256 = selector;
@@ -335,7 +335,7 @@ run {
 	       @evm_revert(setPairMemBuff.ptr,4);
 	    }
 	 } 
-	 storeAsset(assetCalldata,storage);
+	 StoreAssetPair(assetCalldata,storage);
 	 let retBuff: u256 = @malloc_zeroed(32);
 	 @evm_return(retBuff,32);
     }

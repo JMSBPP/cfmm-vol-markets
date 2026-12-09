@@ -28,15 +28,15 @@ const FirstAsset = fn (assetPair: AssetPair) Asset { @get_field(assetPair, 0) };
 const SecondAsset = fn (assetPair: AssetPair) Asset { @get_field(assetPair, 1) };
 
 const AssetPairIdx = bool;
-const AssetCalldata = tuple {Asset, Asset, AssetPairIdx};
+const AssetPairCalldata = tuple {Asset, Asset, AssetPairIdx};
 
 const AssetOnAssetPairFromIdx = fn (self: AssetPair, idx: AssetPairIdx) Asset {
       @get_field(self, @bool_to_u256(idx))
 };
 
 // =========================== INPUT: Asset =================================
-const storeAsset = fn (ac: $AC, on: type) void {
-      if AC == AssetCalldata {
+const StoreAssetPair = fn (ac: $AC, on: type) void {
+      if AC == AssetPairCalldata {
       	 let tmp0: u256 = @get_field(ac, 0);
 	 let tmp1: u256 = @get_field(ac, 1);
 	 let assetIdx: bool = @get_field(ac, 2);
@@ -61,7 +61,7 @@ const AssetOnExt = fn (src: u256, region: type ) Asset {
       let assetMemBuff: membytes = membytes_new(36);
       @mstore4(assetMemBuff.ptr, ASSET_SELECTOR);
       @evm_staticcall(@evm_gas(), src, assetMemBuff.ptr,4,assetMemBuff.ptr+%4,32);
-      unwrap(membytes_read_u256(assetMemBuff,4));
+      unwrap(membytes_read_u256(assetMemBuff,4))
 };
  
 const SortedAssetPair = fn (from: type) AssetPair {

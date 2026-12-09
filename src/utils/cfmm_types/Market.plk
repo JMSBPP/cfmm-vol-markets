@@ -46,7 +46,7 @@ const Market = struct {
 
 const MarketId = u256;
 
-const AssetOnMarket = fn( M :MarketId) Asset {
+const AssetOnMarket = fn( M :Market) Asset {
       @get_field(M, "asset")
 };
 
@@ -92,9 +92,9 @@ const MarketIdOnExt = fn (src: u256, on: type) MarketId {
 const MarketOnExt = fn (src: u256, on: type ) Market {
       let mut resMarket: Market = @uninit(Market);
       resMarket = @set_field(resMarket , "id", MarketIdOnExt(src, on));
-      resMarket = @set_field(resMarket , "id", AssetOnExt(src, on));
+      resMarket = @set_field(resMarket , "asset", AssetOnExt(src, on));
       resMarket
-}
+};
 
 const MarketKeyMemoryOnExt = fn (src: u256, on: type) MarketMemory {
       let mut market: MarketMemory = new(memory, (0, 0, 0, 0, 0));

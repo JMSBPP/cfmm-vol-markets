@@ -20,7 +20,7 @@ use TickMoments::TickAverage::{
 };
 
 use custom_utils::time::Window::{Window, WindowInitialized, window_idx};
-
+use custom_utils::economics::price::Price;
 use ProtocolSync::AlignCalldata::AlignCalldata;
 use std::regions::{memory, calldata};
 use std::slice::{Slice,get,new};
@@ -94,6 +94,9 @@ const BpsFromTick = fn (T: Tick) bps {
       PriceFromSqrtPrice(sqrtPriceFromTick(T))
 };
 
+const PriceFromTick = fn (T: Tick) Price {
+      PriceFromSqrtPrice(sqrtPriceFromTick(T))
+};
 
 
 const TickMemory = fn (self: Tick, on: membytes, where: u256) membytes {

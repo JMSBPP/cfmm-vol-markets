@@ -1,8 +1,7 @@
 use std::constructor::return_runtime;
+use std::slice::len;
 use std::core::ops::neg_u256;
-use std::membytes::{
-    membytes, membytes_new, membytes_write
-};
+use std::membytes::{membytes, membytes_new, membytes_write};
 use sys::observer::{
     STATE_OBSERVER_SLOT, SET_STATE_OBSERVER_SELECTOR,
     UPDATE_TICK_SELECTOR, STATE_OBSERVER_SELECTOR, SYNC_STATE_OBSERVER_WRT_SYS
@@ -20,6 +19,9 @@ use custom_utils::protocol_integrations::UniswapV4Consumer::{
 use custom_utils::protocol_integrations::ReactiveConsumer::*;
 
 use app::Main::IO_SLOT;
+use custom_utils::cfmm_types::Asset::{
+    Asset,SET_PAIR_SELECTOR, AssetPairCalldata, StoreAssetPair,ReturnAsset,AssetOn, ASSET_SELECTOR
+};
 use custom_utils::cfmm_types::Tick::{READ_TICK_SELECTOR, targetTick};
 use custom_utils::cfmm_types::SqrtPrice::{
     NeqSqrtPrice, slot0SqrtPriceOnPoolManager, sqrtPriceFromTick
@@ -35,12 +37,9 @@ use custom_utils::time::Window::{
     WindowFromRaw, WindowDeltaOn, WindowLenOn
 };
 
-use std::regions::{
-    calldata, code
-};
-use custom_utils::protocol_integrations::ReactiveCost::{
-    ServiceDisbursement, callback
-};
+use custom_utils::cfmm_types::Market::{MarketMemory, MarketKeyMemoryFrom, GET_MARKET_KEY_SELECTOR};
+use std::regions::{calldata, code};
+use custom_utils::protocol_integrations::ReactiveCost::{ServiceDisbursement, callback};
 
 use custom_utils::unmerged_std::event::emit;
 
@@ -151,7 +150,23 @@ run {
    	let asstIdx: u256 = @evm_calldataload(68);
     	let assetPairCalldata: AssetPairCalldata = (@evm_calldataload(4),@evm_calldataload(36), if asstIdx == 0 {false} else {true});
 	StoreAssetPair(assetPairCalldata,storage);
+	@evm_return(@malloc_uninit(32),32);
    }
+
+    else if selector == GET_MARKET_KEY_SELECTOR {
+    	 let marketMemory: MarketMemory = MarketKeyMemoryFrom(storage);
+	 let payloadLen: u256 = len(marketMemory) * 32;
+	 let ret: u256 = @malloc_uninit(64 + payloadLen);
+	 @mstore32(ret, 0x20);
+	 @mstore32(ret +% 32, payloadLen);
+	 @mcopy(ret +% 64, marketMemory.ptr, payloadLen);
+    	 @evm_return(ret, 64 + payloadLen);
+    }
+    
+    else if selector == ASSET_SELECTOR {
+    	 ReturnAsset(AssetOn(storage));
+    }
+
 
    else if selector == STATE_OBSERVER_SELECTOR {
    	let retStateObserverMemBuff: membytes = membytes_new(32);

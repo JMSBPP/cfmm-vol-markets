@@ -1,7 +1,8 @@
-use custom_utils::numerics::UD60x18::UD60x18;
+use custom_utils::numerics::UD60x18::{UD60x18,fromUintToUD60x18};
 use std::option::unwrap;
-
 
 const bps = UD60x18;
 
+
+const fromUintToBps = fn(n:u256) bps { fromUintToUD60x18(n)};
 
