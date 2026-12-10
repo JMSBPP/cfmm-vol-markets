@@ -56,6 +56,14 @@ function emptyMarketKeyPeriphery () pure returns (PoolKeyPeriphery memory market
     marketKeyPeriphery = PoolKeyPeriphery(CurrencyPeriphery.wrap(address(0x00)),CurrencyPeriphery.wrap(address(0x00)),uint24(0),int24(0),IHooksPeriphery(address(0x00)));
 }
 
+interface IMarketBuilder {
+    function setPair(address,address,bool) external;
+}
+
+interface IMarketLens {
+    function getMarketKey() external returns(bytes memory);
+}
+
 
 
 

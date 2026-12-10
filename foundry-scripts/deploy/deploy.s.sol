@@ -10,8 +10,6 @@ import {
     Context,
 	PoolId, PoolIdLibrary,
     IEnv,
-	IMarketBuilder,
-	IMarketLens,
 	Currency
 } from "@test/base/BaseTest.t.sol";
 

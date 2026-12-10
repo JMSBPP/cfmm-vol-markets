@@ -80,22 +80,30 @@ contract ObserveSignalTest is BaseTest {
     // ================================== TESTS ================================================
 
     function expectedPoolManagerFirstCalls__InsideDoTickDisturbance(Context memory ctx) external {
- 		ctx.shock.prevTick = ctx.shock.newTick;
-		int24 initTick = ctx.shock.prevTick;
-		// It should call poolManager initialize
-		vm.expectCall(ctx.poolManager, abi.encodeCall(IPoolManager.initialize,(ctx.marketKey,TickMath.getSqrtPriceAtTick(initTick))));
-	    if (ctx.shock.prevTick != ctx.shock.newTick) {
-		vm.expectCall(ctx.poolManager, abi.encodeCall(IPoolManager.unlock, (abi.encode(ctx.shock.prevTick,ctx.shock.newTick))));
-	    }
+	// An uninitialized pool (slot0.sqrtPrice == 0) must be initialized at the incoming tick;
+	// once it is live, a tick change is carried by unlock instead. Keying off slot0 rather than
+	// the loop index states the actual precondition and holds wherever the pool starts unset.
+	(uint160 currentSqrtPriceX96,,,) =
+	    IStateView(ctx.poolManagerLens).getSlot0(PoolIdLibrary.toId(ctx.marketKeyPeriphery));
+	if (currentSqrtPriceX96 == 0) {
+	    vm.expectCall(ctx.poolManager, abi.encodeCall(IPoolManager.initialize,(ctx.marketKey,TickMath.getSqrtPriceAtTick(ctx.shock.newTick))));
+	} else if (ctx.shock.prevTick != ctx.shock.newTick) {
+	    vm.expectCall(ctx.poolManager, abi.encodeCall(IPoolManager.unlock, (abi.encode(ctx.shock.prevTick,ctx.shock.newTick))));
+	}
     }
 
     function expectedPoolManagerSecondCalls__InsideDoTickDisturbance (Context memory ctx) external {
 	    if (ctx.shock.prevTick == ctx.shock.newTick) {
 		return;
 	    }
+	    (uint160 currentSqrtPriceX96,,,) = IStateView(ctx.poolManagerLens).getSlot0(PoolIdLibrary.toId(ctx.marketKeyPeriphery));
+	    // No live price yet: the disturbance initializes the pool instead of swapping, and
+	    // getAmount*Delta would revert InvalidPrice() on a zero sqrt price.
+	    if (currentSqrtPriceX96 == 0) {
+		return;
+	    }
 	    IPoolManager.SwapParams memory expectedSwapParams;
 	    expectedSwapParams.sqrtPriceLimitX96 = TickMath.getSqrtPriceAtTick(ctx.shock.newTick);
-	    (uint160 currentSqrtPriceX96,,,) = IStateView(ctx.poolManagerLens).getSlot0(PoolIdLibrary.toId(ctx.marketKeyPeriphery));
 	    
 	    expectedSwapParams.zeroForOne = (expectedSwapParams.sqrtPriceLimitX96 < currentSqrtPriceX96);
 	    
