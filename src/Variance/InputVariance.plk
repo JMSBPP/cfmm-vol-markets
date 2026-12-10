@@ -16,7 +16,10 @@ use Variance::TickVariance::{
 use std::membytes::{
     membytes, membytes_write, membytes_new
 };
+use std::constructor::return_runtime;
 use custom_utils::numerics::bps::bps;
+use custom_utils::more_regions::storage;
+use custom_utils::unmerged_std::event::emit;
 
 
 // cast keccak vol-markets.TickMoments.tickInputVariance
@@ -68,11 +71,11 @@ const BpsToTickVarianceValue = fn(v:bps) TickVarianceValue {
 
 use custom_utils::numerics::base::base;
 const RawBaseTenBpsToTickVarianceValue = fn (b: bps) TickVarianceValue {
-      TickVarianceValueFromWord(b*%base(10,11))
+      TickVarianceValueFromWord(b*%base(10,10))
 };
 
 const RawTickVarianceValueToBps = fn(v : TickVarianceValue) bps {
-      v</base(10,11)
+      v</base(10,10)
 };
 // todo: Ideally cbbytes or type BUT  calldata is not evaluated at comptime 
 const TimePeriod = u256;
@@ -168,6 +171,25 @@ const InputVarianceLogDataFromInputVariance=  fn ( Vi :InputVariance(Tick)) Inpu
 const POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR = 0x6bc3b9ef;
 // cast sig "getTickInputVariance()"
 const GET_INPUT_VARIANCE_VALUE_SELECTOR = 0x81826803;
+
+// Standalone entry dispatch (mirrors sys/commander.plk):
+// postInputVarianceContractTerms stores the raw input variance and emits
+// InputVarianceLog(uint88); getTickInputVariance returns the stored u88 word.
+init {return_runtime();}
+
+run {
+    let selector = @evm_shr(224, @evm_calldataload(0));
+    if selector == POST_INPUT_VARIANCE_CONTRACT_TERMS_SELECTOR {
+        let varianceContractInputTerms: VarianceContractInputTerms = VarianceContractInputTermsFromCall(post);
+        let tickInputVariance: InputVariance(Tick) = RawMostInexactInputVarianceFromTerms(varianceContractInputTerms);
+        storeTickInputVariance(tickInputVariance);
+        emit(InputVarianceLogDataFromInputVariance(tickInputVariance));
+    }
+    else if selector == GET_INPUT_VARIANCE_VALUE_SELECTOR {
+        ReturnTickInputVarianceValue(InputVarianceValueOn(storage));
+    }
+    @evm_return(@malloc_uninit(0), 0);
+}
 
 // TODO: This needs to store the window details too 
 const storeTickInputVariance = fn (tickInputVariance: InputVariance(Tick)) void {

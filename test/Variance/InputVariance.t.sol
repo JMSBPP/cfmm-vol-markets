@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "@test/BaseTest.t.sol";
+import "@cfmm-vol-markets/BaseTest.t.sol";
+import {IInputVariance} from "@type-interfaces/Variance/IInputVariance.sol";
 
 contract InputVarianceTest is BaseTest {
     address inputVarianceImpl = makeAddr("cfmm_vol_markets.inputVariance");

@@ -3,7 +3,7 @@ pragma solidity ^0.8.0;
 
 import {Script} from "forge-std/Script.sol";
 import {LiveContext} from "@script/deploy/deploy.s.sol";
-import {ReactiveEnv} from "@test/protocol_integrations/Reactive/ReactiveEnv.t.sol";
+import {ReactiveEnv} from "@test/integrations/protocols/reactive/base/ReactiveEnv.t.sol";
 
     
 uint256 constant SEPOLIA_CHAIN_ID = 11155111;
