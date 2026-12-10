@@ -2,8 +2,6 @@
 pragma solidity ^0.8.0;
 
 import "@cfmm-vol-markets/BaseTest.t.sol";
-import {IObserver} from "@type-interfaces/sys/IObserver.sol";
-import {ICommander} from "@type-interfaces/sys/ICommander.sol";
 import {IFixedVarianceLeg} from "@type-interfaces/Variance/IFixedVarianceLeg.sol";
 import {PremiaLabsIntegrationBase} from "@premia-labs-integration/base/PremiaLabsIntegrationBase.sol";
 import {ImpliedVarianceParametersOnPremiumLabs} from "@premia-labs-integration/base/PremiumLabsImpliedVarianceUtils.sol";
@@ -23,12 +21,11 @@ contract ImpliedVarianceToInputVarianceTest is BaseTest, PremiaLabsIntegrationBa
        FullContext(ctx)
        InitializedMarket(ctx)
        FixedWindow(ctx, ONE_DAY_WINDOW)
-       FixedImpliedVarianceParams(ctx, ImpliedVarianceParametersOnPremiumLabs())
     {
 	    ctx = genTickStrike(ctx);
 	    ctx = shock(ctx);
 	    uint256 expirationWindowData = IObserver(ctx.controlContext.observer).windowDelta(IWindow.WindowDeltaType.Seconds);
-            (UD60x18 observedImpliedVariance, bytes32 impliedVarianceId) = IObserver(ctx.controlContext.observer).readImpliedVariance(ctx.args.tickStrike,expirationWindowData);
+            (UD60x18 observedImpliedVariance,) = IObserver(ctx.controlContext.observer).readImpliedVariance(ctx.args.tickStrike,expirationWindowData);
 	    vm.expectEmit(false, false, false, true, ctx.controlContext.commander);
 	    emit IFixedVarianceLeg.FixedLegVariance(observedImpliedVariance,expirationWindowData);
 	    ICommander(ctx.controlContext.commander).inputVariance(observedImpliedVariance, expirationWindowData);

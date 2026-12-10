@@ -13,7 +13,7 @@ Given:
 
 \[
 	\begin{aligned}
-		\sigma_{W} (t) \equiv \mathrm{Vol} (\mathrm{Window}; t) \, &= (\mathrm{Window})^{-1} \times \sum_{t=t_{\text{now}} - \text{Window}}^{t_{\text{now}}} \Big [i(t_{\text{now}}) \, - \, i_{\mu} (t)\Big ]^2
+		\sigma_{W} (t) \equiv \mathrm{Vol} (\mathrm{Window}; t) \, &= (\mathrm{Window})^{-1} \times \sum_{t=t_{\text{now}} - \text{Window}}^{t_{\text{now}}} \Big [i(t) \, - \, i_{\mu} (t)\Big ]^2
 	\end{aligned}
 \]
 
@@ -204,17 +204,24 @@ Define:
 \]
 
 
-Note:
+Note (separability, general form — increments become quotients):
 
 \[
 	\begin{aligned}
+		g(x - y) \, &= \, \frac{g(x)}{g(y)} \quad \forall x, y;
+		\qquad
 		g (\Delta i (t_j)) \, &= \frac{g \, ( i (t_j))}{g \, ( i (t_{j-1}))}; \, \quad i (g(i (t_j))) = \frac{\ln(g(i (t_j)))}{\beta}
 	\end{aligned}
 \]
 
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickDualMapping.lean — `tickMap` (L118, g(i)=exp(β i)), `tickMap_separable` (L125, g(x−y)=g(x)/g(y)); inverse recoverability via `tickMap_isDualSolution` (L169). Sorry-free, axiom-clean. Uniqueness of this choice: `dualSolution_unique` (L176), `mulSeparable_unique` (L195); leaving the affine class was necessary: `tickMap_no_affineComposition` (L227) — see .spec/REALIZED_VOLATILITY.lean/DESIGN_RATIONALE.md. -->
+<!-- TODO(plank, post-proof): cite this proved law from Plank only AFTER the pending Aristotle run requested in .spec/Variance.spec/FloatingLeg.spec/FloatingLegProofRequest.md completes; no .plk refactor before then. -->
+
 
 Note that under this transformation we have the lag identity
-\(g(i(t_j)) = g(\Delta i(t_j))\, g(i(t_{j-1}))\).
+\(g(i(t_j)) = g(\Delta i(t_j))\, g(i(t_{j-1}))\), i.e. \(x_j = x_{j-1}\cdot g(\Delta i_j)\), and the one-step factor is exactly the gain product \(g(\Delta i_j) = A\cdot B_j(\varepsilon_j)\).
+
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickGSpaceControl.lean — `xPath_lag_identity` (L279, x_{j+1}=x_j·g(Δi_{j+1})) and `gStep_eq` (L270, g(Δi_{j+1})=A·B_{j+1}(ε_{j+1})); sorry-free, axiom-clean, constructive. -->
 
 
 And the state-space:
@@ -249,6 +256,20 @@ Treat exogenous PRNG shocks as the input, \(u_j=\varepsilon_j\) (seed⊕`blockha
 	\end{aligned}
 \]
 
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickGSpaceControl.lean — recursion `xPath` (L143), `gainA` (L122), `gainB` (L128), `lnGainA` (L118, closed-form log-bridge: ((α−ln σ̄−β i₀)−Σ_{j=1..N} b_j ε_j)/N); `gainA_pow_spec` (L189, A^N·x₀·exp(Σ b ε)=e^α/σ̄). No IVT, no Classical.choose — plain arithmetic in (α,β,σ̄,i₀,N,b,ε), cron-computable in one pass. -->
+
+**Closed form of the path** (no recursion left):
+
+\[
+	\begin{aligned}
+		x_n &= x_0 \cdot \exp\Big(n\cdot\texttt{lnGainA} + \sum_{j=1}^{n} b_j\,\varepsilon_j\Big),
+		\qquad x_0 = e^{\beta\, i_0}.
+	\end{aligned}
+\]
+
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickGSpaceControl.lean — `xPath_closed_form` (L166), with `shockSum` (L108) the finite sum Σ_{j≤n} b_j ε_j and `x0` (L97). -->
+<!-- TODO(plank, post-proof): Plank citation/refactor (incl. src/Variance/RealizedVariance.plk:27 "Window on the type" TODO) happens only AFTER the pending proofs requested in .spec/Variance.spec/FloatingLeg.spec/FloatingLegProofRequest.md; do not refactor .plk now. -->
+
 **Canonical \(b_j\) (Lamperti).** The per-step log-gain schedule is deterministic (not solved from \(\varepsilon\)):
 
 \[
@@ -265,4 +286,8 @@ so a unit shock moves \(\ln x=\beta i\) by \(b_j\varepsilon_j\), and the induced
 	\end{aligned}
 \]
 
-Shock stream enters only via the finite sum \(\sum b_j\varepsilon_j\) (cron: one pass). Proved: \(x_N=e^{\alpha}/\bar\sigma\), \(y_N=\ln\bar\sigma\), lag identity \(x_j=x_{j-1}\cdot g(\Delta i_j)\), \(\sigma=e^{\alpha}/x\).
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickGSpaceControl.lean — `gGain` (L137, b=β σ √d̄t), `iPath_euler_step` (L249), `stepVol_of_gGain` (L261, b_j/(β√d̄t)=σ_j), `iPath_succ` (L238). Type-level statement in the CEV doc's own notation: .spec/REALIZED_VOLATILITY.spec/types/CEVLocalTickVolatility/CEVLocalTickVolatility.md. -->
+
+Shock stream enters only via the finite sum \(\sum b_j\varepsilon_j\) (cron: one pass). Proved: \(x_N=e^{\alpha}/\bar\sigma\), \(y_N=\ln\bar\sigma\), \(\sigma(i_N)=\bar\sigma\), \(i_N=(\alpha-\ln\bar\sigma)/\beta\) — for **every** realized shock stream — lag identity \(x_j=x_{j-1}\cdot g(\Delta i_j)\), \(\sigma=e^{\alpha}/x\), closed form \(x_n=x_0\exp(n\,\texttt{lnGainA}+\sum_{j\le n}b_j\varepsilon_j)\).
+
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickGSpaceControl.lean — terminal pins `xPath_terminal` (L209), `yOut_terminal` (L305), `vol_terminal` (L311), `iPath_terminal` (L316); σ-profile `vol_eq_expAlpha_div_x` (L286); forge order `forgeEvaluationOrder_spec` (L342, ε → (A,B) → {x_j} → {i_j}); non-vacuity `exampleParams` (L362). Supersedes the κ*/IVT layer of ad1c3b4c — see .spec/REALIZED_VOLATILITY.lean/DESIGN_RATIONALE.md. -->

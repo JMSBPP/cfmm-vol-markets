@@ -12,6 +12,9 @@ import {SfpmBytecodeDeployer} from "@panoptic-integration/base/SfpmBytecodeDeplo
 import {NoFeeVarianceClaimBuilderPermissions} from "@uniswap-v4-integration/Permissions.sol";
 import {HookDeployer} from "@uniswap-v4-integration/base/HookDeployer.sol";
 
+import {IObserver} from "@type-interfaces/sys/IObserver.sol";
+import {ICommander} from "@type-interfaces/sys/ICommander.sol";
+
 
 import {ITick, MIN_TICK, MAX_TICK, normTickVal, usableMin, usableMax} from "@type-interfaces/cfmm_types/ITick.sol";
 import {ITickSpacing, MAX_TICK_SPACING} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
@@ -56,6 +59,7 @@ function emptyMarketKeyPeriphery () pure returns (PoolKeyPeriphery memory market
     marketKeyPeriphery = PoolKeyPeriphery(CurrencyPeriphery.wrap(address(0x00)),CurrencyPeriphery.wrap(address(0x00)),uint24(0),int24(0),IHooksPeriphery(address(0x00)));
 }
 
+UD60x18 constant LOW_IMPLIED_VARIANCE = UD60x18.wrap(825272784893893846); 
     uint256 constant ONE_DAY_WINDOW = 86400;
 
    
@@ -220,7 +224,14 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
             globalContext.marketKeyPeriphery = marketKeyPeriphery;
 	    _;
 	}
+	modifier FixedImpliedVariance (Context memory ctx, UD60x18 inputVariance ,uint256 windowLen) {
+	    IWindow(ctx.io).set_window(windowLen);
+	    uint256 expirationWindowData = IObserver(ctx.controlContext.observer).windowDelta(IWindow.WindowDeltaType.Seconds);
+	    ICommander(ctx.controlContext.commander).inputVariance(inputVariance, expirationWindowData);
 
+
+	    _;
+	}
 	modifier FixedWindow(Context memory ctx, uint256 windowLen) {
 	    IWindow(ctx.io).set_window(windowLen);
 	    _;
