@@ -87,11 +87,20 @@ only, and every corr headline is simulation-only and labeled.
       winsorize p99.5 for constants/grid-cap ONLY. 20/20 VALID,
       CD ρ→0 limit 10/10 pass, envelopes 12 ok / 8 n-a. s_paths.npz +
       s_manifest.json committed in-repo for B's READ-ONLY union pool
-      (A12 firm + A8 worker; slice [:,1:]). **Z constants/certs/corr in
-      these run dirs are PROVISIONAL (A-only pilot)** — finals HELD for
-      B's union pooled_constants.json relayed by the coordinator.
-- [ ] A FINAL certs + corr + summaries: regenerate on B's relayed union
-      constants (B's divided-diff cert form, tol 1e-10), commit as FINAL.
+      (A12 firm + A8 worker; slice [:,1:]). Z constants/certs/corr were
+      PROVISIONAL (A-only pilot) at that commit — superseded by the FINAL
+      regeneration below.
+- [x] **A FINAL 20 certs + corr + summaries (2026-12-10):** regenerated on
+      B's relayed UNION constants (A20+B10; union_pooled_constants.json
+      sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5,
+      manifest_commit e05ece88): firm c=3.1850059780728475,
+      s*=0.9273332153357632; worker c=17.912610675442092,
+      s*=0.9677008680278897; b=0.8; winsor caps 15.768419486706557 /
+      888.8584688771838; quantile grids (3974/3967 pts) used EXACTLY as
+      relayed. 20/20 VALID, CD limit 10/10, envelopes 12 ok / 8 n-a;
+      s arrays byte-identical to 5eb6e3c7. Full artifacts in run dirs;
+      push gated on B committing the same pooled-constants bytes
+      (coordinator snapshot protocol).
 - [ ] Later sensitivities (user-shelved 2026-12-10, parameterized):
       a-side intensity form `a=(X/X0)/(PIB/PIB0)`; nominal-PIB 15151
       CO factor; NVDA instead of BOTZ; `--ai-proxy wb_rd|wb_patents|secop_ai`

@@ -366,7 +366,8 @@ def run_one(cfg, outdir):
     s_stoch = s[:, 1:].ravel()
     p1, p99 = np.quantile(s_stoch, [0.01, 0.99])
     cvx = certs.convex_grid_cert_quantile(
-        f, s_stoch, run_supports=[(float(p1), float(p99))])
+        f, s_stoch, run_supports=[(float(p1), float(p99))],
+        grid=cfg.get("_cert_grid"))
     jen = certs.jensen_cert_with(f, s, batches=10)
     rvc = certs.rv_cert(rv_s)
     swc = certs.s_wiring_cert(cfg["u"])

@@ -1,0 +1,27 @@
+{
+ "headline_corr_varZ_rvS": 0.018319163643566286,
+ "headline_label": "SIMULATION-ONLY (real-data multi-path strategy not gated)",
+ "rv_s_mean": 2.1210370241822862,
+ "rv_s_std": 0.5268385136533921,
+ "var_z_mean": 0.3054444948807181,
+ "s_support": [
+  0.0010805290241665637,
+  35.170469784960865
+ ],
+ "s_mean": 0.8351622233902237,
+ "variance_swap": {
+  "fair_strike_K_var": 2.1210370241822862,
+  "payoff_mean": -3.517186542012496e-16,
+  "payoff_std": 0.5268385136533921,
+  "payoff_skew": 0.8325198784536576,
+  "payoff_q05": -0.7156469994800758,
+  "payoff_q95": 0.9594116654874884,
+  "annualized_RV_mean": 0.21210370241822862
+ },
+ "validation_envelope": {
+  "status": "not-applicable",
+  "note": "a-side assumed (TBD); no real anchor for this pair"
+ },
+ "rho_ja_used": -0.3,
+ "rho_ja_shrink": 0.0
+}

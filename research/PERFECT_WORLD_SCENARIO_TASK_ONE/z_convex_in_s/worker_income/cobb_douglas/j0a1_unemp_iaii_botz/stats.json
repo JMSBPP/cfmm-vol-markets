@@ -1,0 +1,51 @@
+{
+ "headline_corr_varZ_rvS": 0.07543153178784272,
+ "headline_label": "SIMULATION-ONLY (real-data multi-path strategy not gated)",
+ "rv_s_mean": 2.343871359408995,
+ "rv_s_std": 0.40125897674790495,
+ "var_z_mean": 196.36100689271854,
+ "s_support": [
+  0.03418656105344891,
+  1320.3944940109836
+ ],
+ "s_mean": 5.910209925258845,
+ "variance_swap": {
+  "fair_strike_K_var": 2.343871359408995,
+  "payoff_mean": 4.085620730620576e-17,
+  "payoff_std": 0.40125897674790495,
+  "payoff_skew": 0.5415147253359373,
+  "payoff_q05": -0.5974363849927206,
+  "payoff_q95": 0.7071669501166039,
+  "annualized_RV_mean": 0.2343871359408995
+ },
+ "validation_envelope": {
+  "status": "ok",
+  "n_common_months": 120,
+  "realized_s": {
+   "rv_available_window": 2.139270038314226,
+   "n_increments": 119,
+   "rv_scaled_to_120mo": 2.1572470974597238
+  },
+  "realized_s_range": [
+   0.5878070647154852,
+   3.7907152200245253
+  ],
+  "sim_rv_s_range": [
+   1.4558336585254341,
+   3.8623545982056577
+  ],
+  "sim_s_range": [
+   0.03418656105344891,
+   1320.3944940109836
+  ],
+  "rv_contains_realized": [
+   true
+  ],
+  "s_range_contains_realized": [
+   true
+  ],
+  "note": "like-for-like window (first n_common-1 increments), no scaling"
+ },
+ "rho_ja_used": 0.03711441409238224,
+ "rho_ja_shrink": 0.0
+}

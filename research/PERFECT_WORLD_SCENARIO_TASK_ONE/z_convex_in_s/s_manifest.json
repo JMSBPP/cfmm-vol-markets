@@ -1,11 +1,11 @@
 {
  "purpose": "union pooling of simulated s across all 30 runs (A 20 + B 10) -> canonical c=p95, s*=median, grids",
- "status": "PROVISIONAL Z CONSTANTS ONLY — s arrays FINAL-ELIGIBLE (user Q1-Q4 approved 2026-12-10: per-run s_t/s0 normalization; CO-exposure a-side via Banrep real PIB 15152; constructed labour share j1; GEIH short history kept). Constants here are A-only pilot pending B's union pool (A20+B10); final certs/corr HELD until the union constants are relayed.",
- "generated_at": "2026-12-10T13:27:59Z",
+ "status": "FINAL \u2014 constants relayed from B's union pool",
+ "generated_at": "2026-12-10T14:11:19Z",
  "j_mode": "colombia_croma",
  "constants_source": {
-  "firm_profit": "PROVISIONAL pilot by A (testing only — replace with B's relayed constants for final runs)",
-  "worker_income": "PROVISIONAL pilot by A (testing only — replace with B's relayed constants for final runs)"
+  "firm_profit": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10",
+  "worker_income": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10"
  },
  "clip_policy": "closed-form branch applies NO clip to s (s>0 by log-Euler construction); only x*=clip(s/c,0,1) inside Pi. Arrays are s as fed to Z.",
  "array_spec": {
@@ -225,5 +225,5 @@
    "valid": true
   }
  ],
- "repo_artifacts": "s_paths.npz FINAL-ELIGIBLE (constants-independent, Q1-Q4 code); calibration.json + config.json = PROVISIONAL provenance (A-only pilot constants); certs/stats/z_paths/summaries HELD until B's union pooled_constants.json is relayed"
+ "repo_artifacts": "FULL FINAL artifacts per run (runner.py, config.json, calibration.json, stats.json, certificates.json, z_paths.npz, summary.md, + limit_check.json for Cobb-Douglas; s_paths.npz unchanged from 5eb6e3c7, byte-identical). Constants FINAL = B's UNION pool (A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 (manifest_commit e05ece88), relayed by coordinator 2026-12-10; cert grids used EXACTLY as relayed (grid_provenance in each config.json; grid lives in B's committed file, never duplicated here)."
 }

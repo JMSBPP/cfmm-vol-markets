@@ -89,22 +89,30 @@ agents' arrays. Recorded in `s_manifest.json` (`union_pooling_alignment`).
 python run_all.py --j-mode colombia_croma --pilot \
     [--ai-proxy <botz|wb_rd|wb_patents|secop_ai|tbd>] \
     [--labour-share <constructed|proxy|tbd>] --out-root <dir> --workers 4
-# Final runs (after coordinator relays B's union constants):
-python run_all.py --j-mode colombia_croma --constants constants.json
+# FINAL runs (done 2026-12-10 on B's relayed union constants):
+python run_all.py --j-mode colombia_croma --constants constants_final.json
+# constants_final.json = per-Z {c, s_star, b, winsorize_cap_p99_5,
+#   grid_values, grid_provenance{repo_path,sha256,...}, source} adapted
+#   from B's union_pooled_constants.json. grid_values is runtime-only
+#   (private cfg key, never persisted); per-run runner.py re-loads it
+#   from B's committed file and verifies the sha256 before use.
 # Legacy SUPERSEDED modes: --j-mode global_assumed | us_fred
 ```
 Per-run: `python {Z}/{U}/<run_dir>/runner.py` (reads its config.json).
 
-## s arrays in repo — FINAL-ELIGIBLE (user Q1–Q4 approved 2026-12-10)
+## Repo artifacts — FINAL (user Q1–Q4 approved; union constants 2026-12-10)
 `z_convex_in_s/s_manifest.json` + `{Z}/{U}/<run_dir>/s_paths.npz` (20 runs)
 are committed **FINAL-ELIGIBLE, constants-INDEPENDENT kernel output**
 (s=MRS(j,a) normalized per-run s_t/s_0; no Z constants involved) so B can
 union-pool from repo files (A12 firm + A8 worker; slice `[:,1:]`).
-**Z constants/certs/corr in the run dirs remain PROVISIONAL (A-only
-pilot)**: finals HELD for B's union pool (A20+B10, t=1..120, winsorize
-p99.5 for constants/grid-cap only). Full pilot artifacts live in scratch
-`/tmp/zconvex_v2_colombia/` (20/20 VALID). B's `s_arrays.npz` are still the
-SUPERSEDED US-j pilot until B re-runs Colombia.
+**Run dirs now hold FULL FINAL artifacts** (2026-12-10): B's union pool
+(A20+B10, t=1..120, winsorize p99.5 for constants/grid-cap only) relayed
+by the coordinator — firm c=3.1850059780728475 / s*=0.9273332153357632,
+worker c=17.912610675442092 / s*=0.9677008680278897, b=0.8; cert grids
+(3974/3967 quantile pts) used EXACTLY as relayed (sha256
+3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5).
+20/20 VALID; s arrays byte-identical to the FINAL-eligible commit
+5eb6e3c7. Z-level certs: `certificates/{Z}.json`.
 
 ## Data provenance — COLOMBIA (Croma API, SELECTED 2026-12-10)
 Full contract: `infra/data/croma/manifest.json` (series→file→role, exact

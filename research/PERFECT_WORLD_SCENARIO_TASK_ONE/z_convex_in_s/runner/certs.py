@@ -58,7 +58,7 @@ def quantile_grid(sp, n=4001):
     return g, kind
 
 
-def convex_grid_cert_quantile(f, pooled_s, run_supports=None, n=4001):
+def convex_grid_cert_quantile(f, pooled_s, run_supports=None, n=4001, grid=None):
     """QUANTILE-SPACED grid certificate (coordinator ruling 2026-12-10).
 
     Uniform grids were REJECTED: B's entire support fell between grid points
@@ -77,9 +77,16 @@ def convex_grid_cert_quantile(f, pooled_s, run_supports=None, n=4001):
     For every run support [p1, p99] we report the count of grid points inside
     and the MIN in-support spacing, requiring >= 3 points.
     run_supports: list of (p1, p99) per run; defaults to pooled [p1, p99].
+    grid: optional RELAYED union quantile grid (FINAL mode, coordinator
+    2026-12-10) — used EXACTLY as given instead of recomputing quantiles.
     """
     pooled = np.asarray(pooled_s, dtype=float).ravel()
-    grid, kind = quantile_grid(pooled, n)
+    relayed = grid is not None
+    if relayed:
+        grid = np.asarray(grid, dtype=float)
+        kind = "union-relayed quantile (B's FINAL UNION pool, as given)"
+    else:
+        grid, kind = quantile_grid(pooled, n)
     z = f(grid)
     slopes = np.diff(z) / np.diff(grid)
     d2 = np.diff(slopes)
@@ -100,6 +107,7 @@ def convex_grid_cert_quantile(f, pooled_s, run_supports=None, n=4001):
     all_resolved = all(r["resolved"] for r in per)
     return {"law": "z_convex_in_s",
             "grid": {"type": kind, "n_requested": int(n),
+                     "relayed": bool(relayed),
                      "n_unique": int(grid.size), "lo": float(grid[0]),
                      "hi": float(grid[-1])},
             "tolerance": tol,

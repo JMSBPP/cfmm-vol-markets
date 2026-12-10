@@ -110,6 +110,19 @@ from pipeline import run_one
 
 here = Path(__file__).resolve().parent
 cfg = json.loads((here / "config.json").read_text())
+gp = cfg.get("z_constants", {}).get("grid_provenance")
+if gp:
+    # FINAL mode: the cert grid is B's relayed union quantile grid, used
+    # EXACTLY as given. It lives in B's committed union constants file
+    # (never duplicated here); verify the snapshot sha256 before use.
+    import hashlib
+    union = Path(__file__).resolve().parents[3] / gp["repo_path"]
+    if not union.exists():
+        sys.exit(f"relayed union constants missing: {union}")
+    raw = union.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != gp["sha256"]:
+        sys.exit("union constants sha256 mismatch vs grid_provenance — STOP")
+    cfg["_cert_grid"] = json.loads(raw)["z_levels"][cfg["z"]]["grid_values"]
 result = run_one(cfg, here)
 print(json.dumps(result, indent=1))
 '''
@@ -148,9 +161,14 @@ def build_configs(j_mode, constants, ai_proxy="botz", labour_share_mode="constru
                     "j_kind": jkind, "j_mode": j_mode,
                     "a_source": a_source, "deflator": defl,
                     "ai_proxy": ai_proxy, "labour_share_mode": labour_share_mode,
-                    "z_constants": constants[z],
+                    "z_constants": {k: v for k, v in constants[z].items()
+                                    if k != "grid_values"},
                     "run_dir_name": DIR_NAMES[(z, ji, ai)],
                 }
+                if constants[z].get("grid_values") is not None:
+                    # relayed union cert grid: runtime-only (private key),
+                    # NEVER persisted (B commits the pooled constants file).
+                    cfg["_cert_grid"] = constants[z]["grid_values"]
                 cfg["run_id"] = certs.run_id(cfg["z_idx"], cfg["u_idx"], ji, ai)
                 cfg["seed"] = 42 + cfg["run_id"]
                 cfgs.append(cfg)
@@ -273,7 +291,8 @@ def main():
     for cfg in cfgs:
         outdir = root / cfg["z"] / cfg["u"] / cfg["run_dir_name"]
         outdir.mkdir(parents=True, exist_ok=True)
-        (outdir / "config.json").write_text(json.dumps(cfg, indent=1))
+        cfg_pub = {k: v for k, v in cfg.items() if not k.startswith("_")}
+        (outdir / "config.json").write_text(json.dumps(cfg_pub, indent=1))
         (outdir / "runner.py").write_text(RUNNER_TEMPLATE)
         jobs.append((cfg, str(outdir)))
 
@@ -358,12 +377,14 @@ def main():
             if cap is None:
                 cap = float(np.quantile(pool, 0.995))
             c = certs.convex_grid_cert_quantile(
-                f, np.minimum(pool, cap), run_supports=supports)
+                f, np.minimum(pool, cap), run_supports=supports,
+                grid=constants[z].get("grid_values"))
         else:
             c = {"law": "z_convex_in_s", "all_pass": False,
                  "note": "no valid runs for this Z — grid cert not computed"}
         c["z"] = z
-        c["z_constants"] = constants[z]
+        c["z_constants"] = {k: v for k, v in constants[z].items()
+                            if k != "grid_values"}
         (certdir / f"{z}.json").write_text(json.dumps(c, indent=1))
 
     valid = [r for r in results if r["valid"]]
@@ -384,9 +405,13 @@ def main():
     lines += ["", f"{len(valid)}/20 VALID; headline corr is simulation-only.",
               "INVALID runs carry REASON.json and are excluded from any headline.",
               "",
-              "Constants are PROVISIONAL unless relayed from B's UNION pool "
-              "(all 30 runs). s arrays for B's read-only union pooling: "
-              "s_manifest.json + per-run s_paths.npz."]
+              ("Constants PROVISIONAL (A-only pilot); s arrays for B's "
+               "read-only union pooling: s_manifest.json + per-run s_paths.npz."
+               if args.pilot else
+               "Constants FINAL — B's UNION pool (all 30 runs) relayed by the "
+               "coordinator; cert grids used EXACTLY as relayed. s arrays "
+               "unchanged (constants-independent): s_manifest.json + per-run "
+               "s_paths.npz.")]
     (root / "summary_closed_form.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     print(f"\ns manifest: {root / 's_manifest.json'}")

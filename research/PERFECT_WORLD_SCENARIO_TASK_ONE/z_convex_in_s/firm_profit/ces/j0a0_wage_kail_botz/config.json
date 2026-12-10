@@ -14,14 +14,30 @@
  "ai_proxy": "botz",
  "labour_share_mode": "constructed",
  "z_constants": {
-  "c": 4.191590741678245,
-  "s_star": 0.9375472752014965,
+  "c": 3.1850059780728475,
+  "s_star": 0.9273332153357632,
   "b": 0.8,
-  "winsorize_cap_p99_5": 20.087133226254835,
-  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
-  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
-  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
-  "n_pooled": 1440000
+  "winsorize_cap_p99_5": 15.768419486706557,
+  "grid_provenance": {
+   "repo_path": "firm_profit/tasks_automation_reinstatement/union_pooled_constants.json",
+   "sha256": "3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5",
+   "manifest_commit": "e05ece88b7c676e020137f0c17955f770a793e13",
+   "grid_n": 3974,
+   "grid_lo": 0.00012192706456472935,
+   "grid_hi": 15.926103681573624,
+   "grid_kind": "quantile",
+   "relayed_by": "coordinator 2026-12-10 (PROCEED ruling; snapshot protocol; path relative to z_convex_in_s/)"
+  },
+  "source": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10",
+  "pooling": "UNION: A 12 firm / 8 worker (in-repo FINAL, unclipped closed-form) + B 6 firm / 4 worker (post-clip AR normalized); stochastic t=1..120",
+  "n_winsorized": 10800,
+  "raw_pool_max": 598.4427158658044,
+  "degeneracy_guards": {
+   "frac_above_s_star_A_aggregate": 0.5070986111111111,
+   "frac_above_s_star_B_aggregate": 0.4858027777777778,
+   "frac_at_or_above_c_A_aggregate": 0.075,
+   "frac_at_or_above_c_B_aggregate": 0.0
+  }
  },
  "run_dir_name": "j0a0_wage_kail_botz",
  "run_id": 0,
