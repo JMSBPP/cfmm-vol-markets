@@ -1,1 +1,356 @@
-{"purpose": "Colombia (Croma API) series mapping for z_convex_in_s — shared READ-ONLY contract for subagents A (closed-form CES/CD) and B (AR tasks_automation_reinstatement). Estimand = COLOMBIA (user decision Q1, 2026-12-10, relayed by coordinator). Publishes series_id -> raw snapshot file -> j/a role, window, deflator, interpolation, coverage gaps, and the EXACT request bodies so B's loader hits the same sha1 disk-cache keys as A.", "generated_at": "2026-12-10", "agent": "subagent-A (closed-form CES + Cobb-Douglas branches)", "api": {"base_url_env": "VOL_MARKETS_CROMA_API_URL (https://api.croma.run)", "key_env": "VOL_MARKETS_CROMA_API_KEY (.env at worktree root, gitignored; NEVER commit/print)", "auth": "Authorization: Bearer <key>; all data endpoints POST; GET /catalog and /openapi public", "rate_limit": "100 requests / 24h per endpoint — probe frugally", "disk_cache": "infra/data/cache/zconvex/croma/<sha1(path + json.dumps(body, sort_keys=True))[:16]>.json (gitignored, TTL 86400s). Identical path+body => identical cache key: B reuses A's warm cache by issuing the exact bodies below.", "raw_snapshots": "infra/data/raw/zconvex/croma_<snap>.json — sanitized {request:{path,body}, status, response}; auth headers stripped", "catalog_snapshot": "infra/data/raw/zconvex/croma_catalog.json"}, "window": {"start": "2016-10", "end": "2026-09", "months": 120, "backfill": false, "tail_fill": false}, "loader": {"module": "z_convex_in_s/runner/croma.py (fetchers; CromaError on any non-200/network failure)", "calibration": "z_convex_in_s/runner/calibrate.py:j_side_colombia(j_kind, labour_share_mode) + pipeline.py:_a_side", "j_mode": "colombia_croma (first in J_MODES; global_assumed / us_fred retained but SUPERSEDED for this estimand)", "fail_policy": "fetch failure => run INVALID (calibration.json error + REASON.json failed_certificates j_fetch_failed); NO silent synthetic fallback", "pilot_scratch": "/tmp/zconvex_v2_colombia/ — 20/20 VALID, PROVISIONAL constants (NOT /tmp/zconvex_colombia/; coordinator's earlier relay was a wrong path). Run outputs held for final union constants (ruling 4)."}, "series": {"dane_unemployment_rate_TD": {"series_id": "unemployment_rate (DANE GEIH TD)", "endpoint": "/co/dane/labour-market/v1", "request_body": {"indicator_code": "unemployment_rate", "territory_level": "national", "period_type": "monthly", "domain": "total", "from_date": "2016-10-01", "to_date": "2026-09-30", "per_page": 100, "page": "1 then 2 (pagination: data.total_pages; 121 monthly obs => 2 pages)"}, "raw_files": ["infra/data/raw/zconvex/croma_dane_unemp_p1.json", "infra/data/raw/zconvex/croma_dane_unemp_p2.json"], "role": "worker j0 (unemployment rate) — runs j0a0_unemp_aei, j0a1_unemp_iaii_botz (both U)", "freq": "monthly", "unit": "percent", "coverage": "FULL window 2016-10..2026-09 (120 months used; 121st obs 2026-10 outside window)", "deflator": "none (rate)", "interpolation": "none", "calibration": "real monthly; mu/theta/v0 from data; kappa/xi estimated then CLAMPED to box (diagnostics record *_unclamped + clamped flag)", "status": "live", "choice_note": "Published DANE labour-market TD indicator chosen over GEIH microdata: full 120-month history vs GEIH microdata 2023-01+ only. The labour-market endpoint has NO wage/labour-share indicator (probed), hence wages come from GEIH microdata below."}, "banrep_ipc_15000": {"series_id": "15000 (Banrep IPC, base dic/2018=100)", "endpoint": "/co/banrep/series/v1", "request_body": {"series_code": "15000", "from_date": "2016-10-01", "to_date": "2026-09-30"}, "raw_files": ["infra/data/raw/zconvex/croma_banrep_ipc.json"], "role": "DEFLATOR for worker j1 real consumption wage (real_consumption_wage)", "freq": "monthly", "coverage": "FULL window (120 obs, 92.62 -> 161)", "recipe": "real_wage = nominal_GEIH_wage / IPC * IPC[first covered month] (rebase d/d0, no backfill)", "status": "live", "policy_note": "Colombian CPI REPLACES US CPIAUCSL/GDPDEF for this estimand (US deflator policy RETIRED)."}, "banrep_pib_nominal_15151": {"series_id": "15151 (Banrep PIB nominal, quarterly)", "endpoint": "/co/banrep/series/v1", "request_body": {"series_code": "15151", "from_date": "2016-01-01", "to_date": "2026-09-30"}, "raw_files": ["infra/data/raw/zconvex/croma_banrep_pib_nom.json"], "role": "GDP-deflator numerator (firm j0 real product wage deflator)", "freq": "quarterly (quarter-end dates)", "coverage": "43 quarters 2016Q4..2026Q3 (full window)", "status": "live"}, "banrep_pib_real_15152": {"series_id": "15152 (Banrep PIB real, quarterly)", "endpoint": "/co/banrep/series/v1", "request_body": {"series_code": "15152", "from_date": "2016-01-01", "to_date": "2026-09-30"}, "raw_files": ["infra/data/raw/zconvex/croma_banrep_pib_real.json"], "role": "GDP-deflator denominator", "freq": "quarterly (quarter-end dates)", "coverage": "43 quarters 2016Q4..2026Q3 (full window)", "status": "live"}, "gdp_deflator_derived": {"series_id": "DERIVED: 15151/15152*100", "role": "DEFLATOR for firm j0 real product wage (real_product_wage)", "recipe": "quarterly deflator on common quarters -> monthly linear interpolation (limit_area=inside; leading months before first anchor dropped, NO backfill) -> rebase d/d0 at first VALID anchor (d.dropna().iloc[0]) -> align to wage index", "raw_files": ["infra/data/raw/zconvex/croma_banrep_pib_nom.json", "infra/data/raw/zconvex/croma_banrep_pib_real.json"], "status": "live-derived"}, "geih_inglabo_mean": {"series_id": "GEIH microdata mean INGLABO (nominal mean labour income, COP)", "endpoint": "/co/dane-microdata/query/v1", "request_body_template": {"survey": "geih", "period": "<quarter first month>", "period_to": "<quarter last month, SAME calendar year>", "measure": "mean", "measure_variable": "INGLABO"}, "quarter_blocks_2023_2026": [["2023-01", "2023-03"], ["2023-04", "2023-06"], ["2023-07", "2023-09"], ["2023-10", "2023-12"], ["2024-01", "2024-03"], ["2024-04", "2024-06"], ["2024-07", "2024-09"], ["2024-10", "2024-12"], ["2025-01", "2025-03"], ["2025-04", "2025-06"], ["2025-07", "2025-09"], ["2025-10", "2025-12"], ["2026-01", "2026-03"], ["2026-04", "2026-06"], ["2026-07", "2026-09"]], "raw_files": ["infra/data/raw/zconvex/croma_geih_inglabo_mean_<quarter-first-month>.json (15 files, 2023-01..2026-07)", "infra/data/raw/zconvex/croma_geih_inglabo_mean_2016-10.json (HTTP 400 EVIDENCE of coverage gap)"], "role": "firm j0 real product wage AND worker j1 real consumption wage (nominal wage level; deflated per roles above)", "freq": "quarterly anchors -> monthly", "coverage_gap": {"requested": "2016-10..2026-09 (120 months)", "available": "2023-01..2026-09 ONLY", "api_error_verbatim": "geih 2016-10, 2016-11, 2016-12 are not available. Available: 2023-01 to 2026-09.", "discovered": "2026-12-10 via _geih_availability() probe; cached at infra/data/cache/zconvex/croma/_geih_availability.json (gitignored)", "handling": "dynamic clamp: quarters restricted to [max(window_start, avail_start), min(window_end, avail_end)]; calibrate on covered span ONLY, no backfill; short_history flag + coverage_span in calibration.json provenance", "calibrated_span": "2023-02..2026-08 (months_used=43, n_real_anchors=15 quarterly means)", "user_decision_needed": "43-month wage history inside a 120-month simulation window — alternatives (Banrep ANNUAL min wage 15416/15417/15418; wage ASSUMED TBD; window change) are USER decisions, not substitutions"}, "interpolation": "quarter value anchored at quarter MID-month (pd.Period(p0,'M')+1) -> reindex monthly over covered span -> linear interpolate limit_area='inside' (NO leading/trailing fill)", "calibration": "mu/theta/v0 from interpolated real series; kappa=2.0 ASSUMED; xi=2.5*sqrt(theta) ASSUMED (scale-aware); diagnostics keep *_estimated_unused + kappa_xi_assumed=true", "sampling_rationale": "GEIH group_by has NO period/month axis and period_to must stay within one calendar year => one call per quarter (15 calls), quarterly mean anchored mid-month", "status": "live (SHORT HISTORY — flagged)"}, "botz": {"series_id": "BOTZ (Global X Robotics & AI ETF, US-listed, USD)", "source": "yfinance daily -> monthly last close (NOT Croma)", "raw_files": ["infra/data/raw/zconvex/botz.json (tracked, legacy provenance)"], "role": "a-side proxy: firm j0a0/j1a0 K_ai/L; worker j0a1 I_ai/I", "coverage": "2016-10..2026-09 full (inception 2016-09-12); 0.247 ann-vol anchor", "deflator": "NONE in colombia_croma mode (US deflator policy retired)", "caveat": "GEO + CURRENCY MISMATCH: US-listed USD asset vs Colombian COP estimand — explicit caveat written to calibration.json + SERIES_IDS.md; prefer Colombian/global AI series if one exists (none found in Croma; a3 candidates below)", "status": "live (caveated)"}, "a3_I_ai_I_candidates": {"default": "tbd => ASSUMED sim-only (labeled); selection is a USER decision (parameterized --ai-proxy {wb_rd,wb_patents,secop_ai,tbd})", "wb_rd": {"series_id": "GB.XPD.RSDV.GD.ZS COL (World Bank R&D %GDP)", "endpoint": "/global/world-bank/indicator-values/v1", "request_body": {"indicator_code": "GB.XPD.RSDV.GD.ZS", "country_code": "COL", "year_from": 2010}, "raw_files": ["infra/data/raw/zconvex/croma_probe_wb_rd_col.json (probe; fetch snapshot croma_wb_rd_col.json created on first --ai-proxy wb_rd use)"], "coverage": "ANNUAL 2010..2020 (11 obs; ENDS 2020 — tail gap vs window)", "status": "fetcher live, stale tail"}, "wb_patents": {"series_id": "IP.PAT.RESD COL (resident patent applications)", "endpoint": "/global/world-bank/indicator-values/v1", "request_body": {"indicator_code": "IP.PAT.RESD", "country_code": "COL", "year_from": 2010}, "raw_files": ["infra/data/raw/zconvex/croma_probe_wb_patent_col.json (probe; fetch snapshot croma_wb_patents_col.json on first use)"], "coverage": "ANNUAL 2010..2024 (15 obs; 2022 spike 1104, 2024=270)", "status": "fetcher live"}, "secop_ai": {"series_id": "SECOP contracts search 'inteligencia artificial' (AI procurement, experimental)", "endpoint": "/co/secop/contracts-search/v1", "raw_files": ["infra/data/raw/zconvex/croma_probe_secop_ai.json"], "coverage": "monthly sign_date/start_date aggregation 2016-10..2026-09; total=1000 CAPPED (total_is_exact=false); zero-month guard fails loud", "status": "experimental — truncation + zero-month issues; unusability flagged, not silently patched"}, "entic_ai_use": {"series_id": "ENTIC IV10R30C1 (hogares AI-use flag)", "raw_files": ["infra/data/raw/zconvex/croma_probe_entic_var_ai.json"], "coverage": "2024 cross-section ONLY (1=Sí/2=No)", "status": "RULED OUT as time series (cross_section_only); not selectable in _a_side"}}, "labour_share_firm_j1": {"series_id": "NONE published in Croma (Banrep searches remuneración/asalariados/excedente/costo laboral = 0 hits)", "default": "ASSUMED TBD (sim-only, labeled) — labour_share_mode='tbd'", "proxy_option": "--labour-share proxy => sum(INGLABO)/PIB nominal (GEIH 2023+ span) — MIXED ESTIMAND, USER decision required", "status": "assumed-default"}, "still_tbd": {"K_ai/K": "no Colombian series found — ASSUMED sim-only", "AEI(t)": "no Colombian time series (NBER w24196 cross-section only) — ASSUMED sim-only", "K_ai/L": "BOTZ proxy (geo/currency caveat)"}}, "superseded_for_this_estimand": {"j_modes": ["global_assumed (OECD MSTI GERD/BERD world aggregate)", "us_fred (FRED CES0500000003 / PRS85006173 / UNRATE)"], "deflators": ["FRED GDPDEF", "FRED CPIAUCSL"], "a_side": ["OECD ANBERDi4 USA (C26+J)/_T", "OECD MSTI OECD-aggregate"], "note": "retained in code for reproducibility of earlier PROVISIONAL scratch runs (/tmp/zconvex_v2_global, /tmp/zconvex_v2_us); NOT the selected estimand"}, "cert_convention_alignment": {"pooling": "union across all 30 runs, stochastic levels t=1..120 ONLY (deterministic t=0 excluded); A UNCLIPPED closed-form s, B POST-CLIP AR s; arrays (1000,121) levels, pooler slices [:,1:]", "cert_grid": "B's runner.quantile_grid recipe (quantiles of pooled s, endpoints ±1%, dedup, log-spaced fallback if degenerate), 4001 pts", "convexity": "ALIGNED to B's runner.convexity_cert: slopes=diff(z)/diff(grid); d2=diff(slopes) >= -tol; tol=1e-10*max(1,mean|z|). Sign-equivalent to true 2nd divided difference (spacing>0); avoids float-noise amplification on dense grids (A's earlier /Δx form caused 3 false INVALIDs, now fixed).", "status": "final constants HELD for user ruling 4 (s-tail/kink); pilots PROVISIONAL; B must re-pool on the NEW Colombian s-support"}}
+{
+ "purpose": "Colombia (Croma API) series mapping for z_convex_in_s — shared READ-ONLY contract for subagents A (closed-form CES/CD) and B (AR tasks_automation_reinstatement). Estimand = COLOMBIA (user decision Q1, 2026-12-10, relayed by coordinator). Publishes series_id -> raw snapshot file -> j/a role, window, deflator, interpolation, coverage gaps, and the EXACT request bodies so B's loader hits the same sha1 disk-cache keys as A.",
+ "generated_at": "2026-12-10T13:32:27Z",
+ "agent": "subagent-A (closed-form CES + Cobb-Douglas branches)",
+ "api": {
+  "base_url_env": "VOL_MARKETS_CROMA_API_URL (https://api.croma.run)",
+  "key_env": "VOL_MARKETS_CROMA_API_KEY (.env at worktree root, gitignored; NEVER commit/print)",
+  "auth": "Authorization: Bearer <key>; all data endpoints POST; GET /catalog and /openapi public",
+  "rate_limit": "100 requests / 24h per endpoint — probe frugally",
+  "disk_cache": "infra/data/cache/zconvex/croma/<sha1(path + json.dumps(body, sort_keys=True))[:16]>.json (gitignored, TTL 86400s). Identical path+body => identical cache key: B reuses A's warm cache by issuing the exact bodies below.",
+  "raw_snapshots": "infra/data/raw/zconvex/croma_<snap>.json — sanitized {request:{path,body}, status, response}; auth headers stripped",
+  "catalog_snapshot": "infra/data/raw/zconvex/croma_catalog.json"
+ },
+ "window": {
+  "start": "2016-10",
+  "end": "2026-09",
+  "months": 120,
+  "backfill": false,
+  "tail_fill": false
+ },
+ "loader": {
+  "module": "z_convex_in_s/runner/croma.py (fetchers; CromaError on any non-200/network failure)",
+  "calibration": "z_convex_in_s/runner/calibrate.py:j_side_colombia(j_kind, labour_share_mode) + pipeline.py:_a_side",
+  "j_mode": "colombia_croma (first in J_MODES; global_assumed / us_fred retained but SUPERSEDED for this estimand)",
+  "fail_policy": "fetch failure => run INVALID (calibration.json error + REASON.json failed_certificates j_fetch_failed); NO silent synthetic fallback",
+  "pilot_scratch": "/tmp/zconvex_v2_colombia/ — 20/20 VALID, PROVISIONAL constants (NOT /tmp/zconvex_colombia/; coordinator's earlier relay was a wrong path). Run outputs held for final union constants (ruling 4)."
+ },
+ "series": {
+  "dane_unemployment_rate_TD": {
+   "series_id": "unemployment_rate (DANE GEIH TD)",
+   "endpoint": "/co/dane/labour-market/v1",
+   "request_body": {
+    "indicator_code": "unemployment_rate",
+    "territory_level": "national",
+    "period_type": "monthly",
+    "domain": "total",
+    "from_date": "2016-10-01",
+    "to_date": "2026-09-30",
+    "per_page": 100,
+    "page": "1 then 2 (pagination: data.total_pages; 121 monthly obs => 2 pages)"
+   },
+   "raw_files": [
+    "infra/data/raw/zconvex/croma_dane_unemp_p1.json",
+    "infra/data/raw/zconvex/croma_dane_unemp_p2.json"
+   ],
+   "role": "worker j0 (unemployment rate) — runs j0a0_unemp_aei, j0a1_unemp_iaii_botz (both U)",
+   "freq": "monthly",
+   "unit": "percent",
+   "coverage": "FULL window 2016-10..2026-09 (120 months used; 121st obs 2026-10 outside window)",
+   "deflator": "none (rate)",
+   "interpolation": "none",
+   "calibration": "real monthly; mu/theta/v0 from data; kappa/xi estimated then CLAMPED to box (diagnostics record *_unclamped + clamped flag)",
+   "status": "live",
+   "choice_note": "Published DANE labour-market TD indicator chosen over GEIH microdata: full 120-month history vs GEIH microdata 2023-01+ only. The labour-market endpoint has NO wage/labour-share indicator (probed), hence wages come from GEIH microdata below."
+  },
+  "banrep_ipc_15000": {
+   "series_id": "15000 (Banrep IPC, base dic/2018=100)",
+   "endpoint": "/co/banrep/series/v1",
+   "request_body": {
+    "series_code": "15000",
+    "from_date": "2016-10-01",
+    "to_date": "2026-09-30"
+   },
+   "raw_files": [
+    "infra/data/raw/zconvex/croma_banrep_ipc.json"
+   ],
+   "role": "DEFLATOR for worker j1 real consumption wage (real_consumption_wage)",
+   "freq": "monthly",
+   "coverage": "FULL window (120 obs, 92.62 -> 161)",
+   "recipe": "real_wage = nominal_GEIH_wage / IPC * IPC[first covered month] (rebase d/d0, no backfill)",
+   "status": "live",
+   "policy_note": "Colombian CPI REPLACES US CPIAUCSL/GDPDEF for this estimand (US deflator policy RETIRED)."
+  },
+  "banrep_pib_nominal_15151": {
+   "series_id": "15151 (Banrep PIB nominal, quarterly)",
+   "endpoint": "/co/banrep/series/v1",
+   "request_body": {
+    "series_code": "15151",
+    "from_date": "2016-01-01",
+    "to_date": "2026-09-30"
+   },
+   "raw_files": [
+    "infra/data/raw/zconvex/croma_banrep_pib_nom.json"
+   ],
+   "role": "GDP-deflator numerator (firm j0 real product wage deflator) AND Q4 labour-share denominator: monthly flow = quarterly/3 x 1e9 COP (_pib_nominal_monthly; same full-span-first interpolation)",
+   "freq": "quarterly (quarter-end dates)",
+   "coverage": "43 quarters 2016Q4..2026Q3 (full window)",
+   "status": "live",
+   "unit": "billions COP (miles de millones), current prices, SA"
+  },
+  "banrep_pib_real_15152": {
+   "series_id": "15152 (Banrep PIB real, quarterly)",
+   "endpoint": "/co/banrep/series/v1",
+   "request_body": {
+    "series_code": "15152",
+    "from_date": "2016-01-01",
+    "to_date": "2026-09-30"
+   },
+   "raw_files": [
+    "infra/data/raw/zconvex/croma_banrep_pib_real.json"
+   ],
+   "role": "GDP-deflator denominator AND Q2 CO-exposure factor on the a-side: a_t = (X_t/X_0)*(PIB_real_t/PIB_real_0), both rebased at window start 2016-10 (fetch_pib_real_monthly / calibrate.co_exposure_factor)",
+   "freq": "quarterly (quarter-end dates)",
+   "coverage": "43 quarters 2016Q1..2026Q3; anchors from 2016-03 BRACKET the window => FULL 120-month inside-interp, zero coverage delta",
+   "status": "live",
+   "interpolation": "quarter-end anchors -> monthly linear, limit_area='inside'; interpolate over FULL anchor span FIRST then slice window (reindex-first would drop pre-window anchors); no backfill/tail-fill",
+   "unit": "billions COP (miles de millones), constant 2015 prices"
+  },
+  "gdp_deflator_derived": {
+   "series_id": "DERIVED: 15151/15152*100",
+   "role": "DEFLATOR for firm j0 real product wage (real_product_wage)",
+   "recipe": "quarterly deflator on common quarters -> monthly linear interpolation (limit_area=inside; leading months before first anchor dropped, NO backfill) -> rebase d/d0 at first VALID anchor (d.dropna().iloc[0]) -> align to wage index",
+   "raw_files": [
+    "infra/data/raw/zconvex/croma_banrep_pib_nom.json",
+    "infra/data/raw/zconvex/croma_banrep_pib_real.json"
+   ],
+   "status": "live-derived"
+  },
+  "geih_inglabo_mean": {
+   "series_id": "GEIH microdata mean INGLABO (nominal mean labour income, COP)",
+   "endpoint": "/co/dane-microdata/query/v1",
+   "request_body_template": {
+    "survey": "geih",
+    "period": "<quarter first month>",
+    "period_to": "<quarter last month, SAME calendar year>",
+    "measure": "mean",
+    "measure_variable": "INGLABO"
+   },
+   "quarter_blocks_2023_2026": [
+    [
+     "2023-01",
+     "2023-03"
+    ],
+    [
+     "2023-04",
+     "2023-06"
+    ],
+    [
+     "2023-07",
+     "2023-09"
+    ],
+    [
+     "2023-10",
+     "2023-12"
+    ],
+    [
+     "2024-01",
+     "2024-03"
+    ],
+    [
+     "2024-04",
+     "2024-06"
+    ],
+    [
+     "2024-07",
+     "2024-09"
+    ],
+    [
+     "2024-10",
+     "2024-12"
+    ],
+    [
+     "2025-01",
+     "2025-03"
+    ],
+    [
+     "2025-04",
+     "2025-06"
+    ],
+    [
+     "2025-07",
+     "2025-09"
+    ],
+    [
+     "2025-10",
+     "2025-12"
+    ],
+    [
+     "2026-01",
+     "2026-03"
+    ],
+    [
+     "2026-04",
+     "2026-06"
+    ],
+    [
+     "2026-07",
+     "2026-09"
+    ]
+   ],
+   "raw_files": [
+    "infra/data/raw/zconvex/croma_geih_inglabo_mean_<quarter-first-month>.json (15 files, 2023-01..2026-07)",
+    "infra/data/raw/zconvex/croma_geih_inglabo_mean_2016-10.json (HTTP 400 EVIDENCE of coverage gap)"
+   ],
+   "role": "firm j0 real product wage AND worker j1 real consumption wage (nominal wage level; deflated per role) AND Q4 labour-share wage bill: mean(INGLABO) x employed x 1000 / (PIB_nom/3 x 1e9), on the 43-month GEIH span",
+   "freq": "quarterly anchors -> monthly",
+   "coverage_gap": {
+    "requested": "2016-10..2026-09 (120 months)",
+    "available": "2023-01..2026-09 ONLY",
+    "api_error_verbatim": "geih 2016-10, 2016-11, 2016-12 are not available. Available: 2023-01 to 2026-09.",
+    "discovered": "2026-12-10 via _geih_availability() probe; cached at infra/data/cache/zconvex/croma/_geih_availability.json (gitignored)",
+    "handling": "dynamic clamp: quarters restricted to [max(window_start, avail_start), min(window_end, avail_end)]; calibrate on covered span ONLY, no backfill; short_history flag + coverage_span in calibration.json provenance",
+    "calibrated_span": "2023-02..2026-08 (months_used=43, n_real_anchors=15 quarterly means)",
+    "user_decision_needed": "43-month wage history inside a 120-month simulation window — alternatives (Banrep ANNUAL min wage 15416/15417/15418; wage ASSUMED TBD; window change) are USER decisions, not substitutions"
+   },
+   "interpolation": "quarter value anchored at quarter MID-month (pd.Period(p0,'M')+1) -> reindex monthly over covered span -> linear interpolate limit_area='inside' (NO leading/trailing fill)",
+   "calibration": "mu/theta/v0 from interpolated real series; kappa=2.0 ASSUMED; xi=2.5*sqrt(theta) ASSUMED (scale-aware); diagnostics keep *_estimated_unused + kappa_xi_assumed=true",
+   "sampling_rationale": "GEIH group_by has NO period/month axis and period_to must stay within one calendar year => one call per quarter (15 calls), quarterly mean anchored mid-month",
+   "status": "live (SHORT HISTORY — flagged)"
+  },
+  "botz": {
+   "series_id": "BOTZ (Global X Robotics & AI ETF, US-listed, USD)",
+   "source": "yfinance daily -> monthly last close (NOT Croma)",
+   "raw_files": [
+    "infra/data/raw/zconvex/botz.json (tracked, legacy provenance)"
+   ],
+   "role": "a-side PRIMARY (user Q2, 2026-12-10): ALL K_ai/L AND I_ai/I cells (firm j0a0/j0a2/j1a0/j1a2, worker j0a1/j1a1; 12 runs) with REQUIRED CO-exposure normalization a_t=(X_t/X_0)*(PIB_real_15152_t/PIB_real_0), both rebased 2016-10; moments recalibrated on the NORMALIZED series; factor fetch failure or <24-month overlap => loud INVALID (a_fetch_failed)",
+   "coverage": "FULL 120 months after CO factor (zero coverage delta); GEO+CURRENCY caveat (US-listed USD vs COP estimand)",
+   "deflator": "NONE in colombia_croma mode (US deflator policy retired)",
+   "caveat": "GEO + CURRENCY MISMATCH: US-listed USD asset vs Colombian COP estimand — explicit caveat written to calibration.json + SERIES_IDS.md; prefer Colombian/global AI series if one exists (none found in Croma; a3 candidates below)",
+   "status": "live (caveated)",
+   "sensitivities_later": [
+    "NVDA (yfinance) instead of BOTZ",
+    "nominal-PIB 15151 factor",
+    "intensity form a=(X/X0)/(PIB/PIB0)"
+   ]
+  },
+  "a3_I_ai_I_candidates": {
+   "default": "SHELVED as later Colombia robustness (user Q2, 2026-12-10): BOTZ is primary for I_ai/I; --ai-proxy {botz,wb_rd,wb_patents,secop_ai,tbd} parameterized, default botz",
+   "wb_rd": {
+    "series_id": "GB.XPD.RSDV.GD.ZS COL (World Bank R&D %GDP)",
+    "endpoint": "/global/world-bank/indicator-values/v1",
+    "request_body": {
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "country_code": "COL",
+     "year_from": 2010
+    },
+    "raw_files": [
+     "infra/data/raw/zconvex/croma_probe_wb_rd_col.json (probe; fetch snapshot croma_wb_rd_col.json created on first --ai-proxy wb_rd use)"
+    ],
+    "coverage": "ANNUAL 2010..2020 (11 obs; ENDS 2020 — tail gap vs window)",
+    "status": "fetcher live, stale tail"
+   },
+   "wb_patents": {
+    "series_id": "IP.PAT.RESD COL (resident patent applications)",
+    "endpoint": "/global/world-bank/indicator-values/v1",
+    "request_body": {
+     "indicator_code": "IP.PAT.RESD",
+     "country_code": "COL",
+     "year_from": 2010
+    },
+    "raw_files": [
+     "infra/data/raw/zconvex/croma_probe_wb_patent_col.json (probe; fetch snapshot croma_wb_patents_col.json on first use)"
+    ],
+    "coverage": "ANNUAL 2010..2024 (15 obs; 2022 spike 1104, 2024=270)",
+    "status": "fetcher live"
+   },
+   "secop_ai": {
+    "series_id": "SECOP contracts search 'inteligencia artificial' (AI procurement, experimental)",
+    "endpoint": "/co/secop/contracts-search/v1",
+    "raw_files": [
+     "infra/data/raw/zconvex/croma_probe_secop_ai.json"
+    ],
+    "coverage": "monthly sign_date/start_date aggregation 2016-10..2026-09; total=1000 CAPPED (total_is_exact=false); zero-month guard fails loud",
+    "status": "experimental — truncation + zero-month issues; unusability flagged, not silently patched"
+   },
+   "entic_ai_use": {
+    "series_id": "ENTIC IV10R30C1 (hogares AI-use flag)",
+    "raw_files": [
+     "infra/data/raw/zconvex/croma_probe_entic_var_ai.json"
+    ],
+    "coverage": "2024 cross-section ONLY (1=Sí/2=No)",
+    "status": "RULED OUT as time series (cross_section_only); not selectable in _a_side"
+   }
+  },
+  "labour_share_firm_j1": {
+   "series_id": "CONSTRUCTED (user Q4 'use the estimand', 2026-12-10): no published series in Croma",
+   "formula": "share_t = mean(INGLABO)_t [COP/person/mo] x employed_t [persons] / (PIB_nom_q(t)/3 x 1e9 [COP/mo])",
+   "inputs": [
+    "geih_inglabo_mean (43 mo 2023-02..2026-08)",
+    "dane_employed (full window)",
+    "banrep_pib_nominal_15151 (quarterly -> monthly flow /3)"
+   ],
+   "role": "firm j1 (labour_share), runs j1a0/j1a1/j1a2 both U; --labour-share constructed (DEFAULT)",
+   "mean_level": 0.29296060727114015,
+   "calibration": "mu/theta/v0 data-calibrated on 43-month span; kappa=2.0, xi=2.6667*sqrt(theta) ASSUMED (interpolated-series policy); short_history flagged",
+   "caveats": [
+    "mean over income earners x total employed (unpaid workers => mild upward level bias)",
+    "PIB seasonally adjusted vs unadjusted GEIH/employed (mixed seasonal treatment)",
+    "household income / national-accounts GDP mixed estimand (user-approved)",
+    "quarterly->monthly interpolation; 43-month history in 120-month window (Q3)"
+   ],
+   "legacy_options": "--labour-share proxy (sum(INGLABO)/PIB nom, mixed estimand) | tbd (ASSUMED sim-only)",
+   "status": "constructed-default (Q4)"
+  },
+  "still_tbd": {
+   "K_ai/K": "no Colombian series found — ASSUMED sim-only",
+   "AEI(t)": "no Colombian time series (NBER w24196 cross-section only) — ASSUMED sim-only",
+   "K_ai/L": "BOTZ primary + CO-exposure factor (Q2); geo/currency caveat",
+   "I_ai/I": "BOTZ primary + CO-exposure factor (Q2); wb_rd/wb_patents/secop_ai shelved robustness"
+  },
+  "dane_employed": {
+   "series_id": "employed (DANE GEIH labour-market, Poblacion ocupada)",
+   "endpoint": "/co/dane/labour-market/v1",
+   "request_body": {
+    "indicator_code": "employed",
+    "territory_level": "national",
+    "period_type": "monthly",
+    "domain": "total",
+    "from_date": "2016-10-01",
+    "to_date": "2026-09-30",
+    "per_page": 100,
+    "page": "1..total_pages (2 pages)"
+   },
+   "raw_files": [
+    "infra/data/raw/zconvex/croma_dane_employed_p1.json",
+    "infra/data/raw/zconvex/croma_dane_employed_p2.json"
+   ],
+   "role": "Q4 labour-share construction: employed persons = value x 1000 (wage bill = mean(INGLABO) x employed)",
+   "freq": "monthly",
+   "unit": "thousands_of_people (unit asserted in fetcher)",
+   "coverage": "FULL 120 months 2016-10..2026-09 (21647.393 -> 24249.2686 thousand)",
+   "deflator": "none (count)",
+   "interpolation": "none (native monthly)",
+   "calibration": "not simulated directly; enters constructed labour_share j1",
+   "status": "live (user Q4, 2026-12-10)"
+  }
+ },
+ "superseded_for_this_estimand": {
+  "j_modes": [
+   "global_assumed (OECD MSTI GERD/BERD world aggregate)",
+   "us_fred (FRED CES0500000003 / PRS85006173 / UNRATE)"
+  ],
+  "deflators": [
+   "FRED GDPDEF",
+   "FRED CPIAUCSL"
+  ],
+  "a_side": [
+   "OECD ANBERDi4 USA (C26+J)/_T",
+   "OECD MSTI OECD-aggregate"
+  ],
+  "note": "retained in code for reproducibility of earlier PROVISIONAL scratch runs (/tmp/zconvex_v2_global, /tmp/zconvex_v2_us); NOT the selected estimand"
+ },
+ "cert_convention_alignment": {
+  "pooling": "union across all 30 runs, stochastic levels t=1..120 ONLY (deterministic t=0 excluded); A UNCLIPPED closed-form s, B POST-CLIP AR s; arrays (1000,121) levels, pooler slices [:,1:]",
+  "cert_grid": "B's runner.quantile_grid recipe (quantiles of pooled s, endpoints ±1%, dedup, log-spaced fallback if degenerate), 4001 pts",
+  "convexity": "ALIGNED to B's runner.convexity_cert: slopes=diff(z)/diff(grid); d2=diff(slopes) >= -tol; tol=1e-10*max(1,mean|z|). Sign-equivalent to true 2nd divided difference (spacing>0); avoids float-noise amplification on dense grids (A's earlier /Δx form caused 3 false INVALIDs, now fixed).",
+  "status": "final constants HELD for user ruling 4 (s-tail/kink); pilots PROVISIONAL; B must re-pool on the NEW Colombian s-support"
+ },
+ "user_decisions_2026_12_10": {
+  "Q1": "per-run s_t/s_0 normalization (identity for closed-form, s0=1); winsorize p99.5 for constants pooling + grid cap ONLY; RV/corr on as-consumed normalized s",
+  "Q2": "a-side international AI index BOTZ primary; CO-exposure factor via Banrep REAL PIB 15152 (formula above); NVDA/nominal/intensity sensitivities later; wb_rd/wb_patents/secop_ai shelved",
+  "Q3": "GEIH short history 2023-01..2026-09 KEPT (43 mo); kappa=2, xi=2.5*sqrt(theta) ASSUMED for wage; rationale: AI recent, pre-2023 wages uninformative",
+  "Q4": "labour share j1 CONSTRUCTED = wage bill / nominal PIB (mean(INGLABO) x employed preferred)"
+ }
+}

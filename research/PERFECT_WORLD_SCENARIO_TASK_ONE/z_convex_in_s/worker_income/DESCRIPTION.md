@@ -19,13 +19,33 @@ Dense-grid second-difference signs of Z(s) on the neighbourhood of s*
 covering the simulated s-support; all ≥ 0. Plus per-batch Jensen-gap signs.
 False sign ⇒ metadata violation, run INVALID.
 
-## Real-data mapping (verified series only; window 2016-10 → 2026-09)
+## Real-data mapping (legacy global — SUPERSEDED for the selected estimand)
 
 | j | a | status |
 |---|---|---|
 | ILO unemployment rate (WLD, rate — no deflator) | BOTZ | ready |
 | ILO real wage (WLD, CPI-deflated) | I_ai/I (ANBERD) | ready |
 | OECD harmonised unemployment | AEI(t) × employment-by-occupation | **TBD construction — simulation-only** |
+
+## COLOMBIA estimand (SELECTED; user Q1–Q4, 2026-12-10)
+
+j-mode `colombia_croma` (Croma API; contract `../../infra/data/croma/manifest.json`):
+
+| j | a | source / status |
+|---|---|---|
+| unemployment = DANE labour-market TD (national monthly, FULL window) | I_ai/I | **BOTZ × CO-exposure factor** (Q2; wb_rd/wb_patents/secop_ai SHELVED robustness) |
+| real consumption wage = GEIH mean INGLABO / IPC 15000 | AEI(t) | **TBD — ASSUMED sim-only** |
+| 43-month GEIH span kept (Q3); κ=2, ξ=2.5√θ ASSUMED flagged | | |
+
+**Q2 CO-exposure normalization (REQUIRED, applied before calibration):**
+`a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0)` — X = BOTZ monthly close,
+PIB = Banrep **REAL 15152**; both rebased at window start 2016-10. Factor
+covers 120/120 months ⇒ zero coverage delta. BOTZ keeps its **GEO+CURRENCY
+caveat**. Factor fetch failure ⇒ loud INVALID (`a_fetch_failed`). Later
+sensitivities (shelved): NVDA; nominal-15151 factor; intensity form
+`a=(X/X0)/(PIB/PIB0)`. Q1: per-run `s_t/s_0` (identity here); winsorize
+p99.5 for constants/grid-cap ONLY. Details: `../runner/README.md`,
+`../../infra/data/SERIES_IDS.md`.
 
 ## Subdirs
 

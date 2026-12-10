@@ -80,6 +80,7 @@ def _a_side(cfg):
     if rec.get("note"):
         notes.append(rec["note"])
     vol_under = False
+    co_prov = None
     n_obs = len(vals)
     if rec.get("freq") == "A":
         vals, periods, note, n_obs = cal.annual_to_monthly(rec)
@@ -94,6 +95,35 @@ def _a_side(cfg):
             notes.append(f"deflated by FRED {defl} (j-side deflator rule)")
         else:
             notes.append(f"deflator {defl} unavailable — nominal values used, flagged")
+    if cfg.get("j_mode") == "colombia_croma":
+        # Q2 (user 2026-12-10): REQUIRED Colombian-exposure normalization
+        # a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0), Banrep REAL 15152,
+        # both rebased at window start (first common covered month when X is
+        # shorter than the window). Moments recalibrated on the NORMALIZED
+        # series below. No silent fallback if the factor is unavailable.
+        import pandas as pd
+        fac, fprov = cal.co_exposure_factor()
+        if fac is None:
+            return None, fprov, None, None
+        idx = pd.PeriodIndex(periods, freq="M")
+        vs = pd.Series(vals, index=idx)
+        fs = fac.reindex(idx)
+        common = idx[vs.notna().values & fs.notna().values]
+        if len(common) < 24:
+            return None, {"source": "fetch_failed",
+                          "error": f"CO-factor/X overlap only {len(common)} months (<24)",
+                          "policy": "loud failure — no silent fallback"}, None, None
+        vc = vs.reindex(common)
+        fc = fs.reindex(common)
+        vals = (vc / float(vc.iloc[0]) * (fc / float(fc.iloc[0]))).values
+        periods = [str(p) for p in common]
+        n_obs = min(n_obs, len(common))
+        co_prov = dict(fprov, x_series=label, x_base_period=periods[0],
+                       x_rebase=("window start" if periods[0] == cal.WINDOW_START
+                                 else "first common covered month (X shorter than window)"),
+                       n_common_months=int(len(common)))
+        notes.append("Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/"
+                     "PIB_real_0), Banrep 15152, rebased at " + periods[0])
     vals = vals / vals[0]  # normalize x0 = 1 (ratio estimand; s0 = 1)
     p = cal.heston_moments(vals[:n_obs])  # calibrate on real-covered span only
     p["source"] = "real-calibrated"
@@ -119,6 +149,8 @@ def _a_side(cfg):
             "months_used": len(vals), "n_observed_months": n_obs,
             "window": [periods[0], periods[-1]],
             "raw_record": {k: rec.get(k) for k in ("provider", "fetched_at")}}
+    if co_prov is not None:
+        prov["co_exposure"] = co_prov
     if src == "botz" and cfg.get("j_mode") == "colombia_croma":
         prov["geo_mismatch_caveat"] = (
             "GEO + CURRENCY MISMATCH: Colombian j-side x BOTZ (US-listed, "
@@ -162,22 +194,24 @@ def _j_side(cfg):
     raise ValueError(mode)
 
 
-def _loud_failure(cfg, outdir, meta, j_prov):
-    """us_fred fetch failed: record loudly, INVALID, no simulation."""
+def _loud_failure(cfg, outdir, meta, j_prov, side="j_side"):
+    """fetch failed (j-side, or a-side CO-exposure factor): record loudly,
+    INVALID, no simulation."""
     rid = meta["run_id"]
     (outdir / "calibration.json").write_text(json.dumps(
-        {"j_side": {"params": None, "provenance": j_prov},
+        {side: {"params": None, "provenance": j_prov},
          "status": "FETCH_FAILED — no silent fallback (coordinator policy)"},
         indent=1))
     (outdir / "REASON.json").write_text(json.dumps(
         {"run_id": rid, "status": "INVALID",
-         "failed_certificates": ["j_fetch_failed"],
+         "failed_certificates": [f"{side.split('_')[0]}_fetch_failed"],
          "detail": j_prov, "excluded_from_headline": True, "meta": meta}, indent=1))
     (outdir / "summary.md").write_text(
-        f"# Run {rid} — INVALID (j-side fetch failed)\n\n"
+        f"# Run {rid} — INVALID ({side} fetch failed)\n\n"
         f"- model: {meta['model']}\n- session: {meta['session']}\n"
         f"- date: {meta['date']}\n- agent: {meta['agent']}\n\n"
-        f"j fetch failed loudly: {j_prov.get('series')}: {j_prov.get('error')}\n"
+        f"fetch failed loudly: {j_prov.get('series', j_prov.get('formula', side))}: "
+        f"{j_prov.get('error')}\n"
         "No synthetic fallback. See calibration.json / REASON.json.\n")
     return {"run_id": rid, "dir": str(outdir), "valid": False, "corr": None,
             "rv_dispersion": None, "envelope": "fetch_failed",
@@ -245,6 +279,8 @@ def run_one(cfg, outdir):
     if pj is None:  # loud failure (us_fred mode only)
         return _loud_failure(cfg, outdir, meta, pj_prov)
     pa, pa_prov, a_real, a_periods = _a_side(cfg)
+    if pa is None:  # loud failure (a-side CO-exposure factor unavailable)
+        return _loud_failure(cfg, outdir, meta, pa_prov, side="a_side")
 
     both_real = (j_real is not None and a_real is not None)
     if both_real:
@@ -261,6 +297,12 @@ def run_one(cfg, outdir):
         s = mrs.ces_s(j, a, rho=cal.RHO_CES)
     else:
         s = mrs.cd_s(j, a)
+    # Q1 ruling 4 (user 2026-12-10): per-run s_t/s0 normalization. IDENTITY
+    # for the closed-form branch (j0=a0=1 => s0=1 exactly); implemented for
+    # correctness. RV/corr below use this as-consumed normalized s — NO
+    # winsorize here (winsorize p99.5 applies to constants pooling + grid
+    # cap ONLY, per the same ruling).
+    s = s / s[:, [0]]
     f = z_funcs.make_z(cfg["z"], cfg["z_constants"])
     Z = f(s)
 
@@ -335,6 +377,7 @@ def run_one(cfg, outdir):
     limit = None
     if cfg["u"] == "cobb_douglas":
         s_lim = mrs.ces_s(j, a, rho=cal.RHO_LIMIT_CHECK)
+        s_lim = s_lim / s_lim[:, [0]]  # same Q1 normalization (identity)
         rel = float(np.max(np.abs(s_lim - s) / s))
         limit = {"rho_probe": cal.RHO_LIMIT_CHECK,
                  "max_rel_deviation_vs_cd": rel,
@@ -356,6 +399,10 @@ def run_one(cfg, outdir):
                    "rho_ces": cal.RHO_CES if cfg["u"] == "ces" else None,
                    "rho_ces_note": cal.RHO_CES_NOTE if cfg["u"] == "ces" else None,
                    "z_constants": cfg["z_constants"],
+                   "s_normalization": "per-path s_t/s0 (user Q1 ruling 4, "
+                                      "2026-12-10); identity for closed-form "
+                                      "(s0=1); RV/corr on as-consumed s",
+                   "a_co_exposure": pa_prov.get("co_exposure"),
                    "kernel": "joint Heston, log-Euler x / moment-matched CIR v",
                    "N": kernel.N_PATHS, "W": kernel.W_STEPS, "dt": kernel.DT,
                    "seed": 42 + rid}

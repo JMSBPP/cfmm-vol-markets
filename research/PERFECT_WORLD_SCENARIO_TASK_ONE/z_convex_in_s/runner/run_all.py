@@ -3,23 +3,33 @@ run_all.py — subagent A's 20 closed-form runs (firm_profit 12 + worker_income 
 
 Usage:
   python run_all.py --j-mode colombia_croma --constants constants.json
-      [--ai-proxy {wb_rd,wb_patents,secop_ai,tbd}] [--labour-share {proxy,tbd}]
+      [--ai-proxy {botz,wb_rd,wb_patents,secop_ai,tbd}] [--labour-share {constructed,proxy,tbd}]
   python run_all.py --j-mode us_fred --constants constants.json   (SUPERSEDED)
   python run_all.py --j-mode colombia_croma --pilot --out-root /tmp/scratch
       (--pilot computes PROVISIONAL pooling constants for infrastructure
-       testing only; final runs must use B's piloted constants relayed by
-       the coordinator, passed via --constants.)
+       testing only; final runs must use B's union-pooled constants relayed
+       by the coordinator, passed via --constants.)
 
 ESTIMAND: COLOMBIA via the Croma API (user decision 2026-12-10).
 global_assumed / us_fred are retained but SUPERSEDED for this estimand.
 
-a3 (I_ai/I) source is PARAMETERIZED pending the user's choice:
-  --ai-proxy wb_rd      World Bank R&D %GDP COL (annual, ends 2020, not AI-specific)
-  --ai-proxy wb_patents World Bank resident patents COL (annual 2010-2024, not AI-specific)
-  --ai-proxy secop_ai   SECOP AI procurement value (monthly, AI-specific, procurement-only)
-  --ai-proxy tbd        ASSUMED sim-only (default; no silent substitution)
-labour_share has NO published Colombian series: --labour-share tbd (default,
-ASSUMED) or proxy (GEIH sum(INGLABO)/PIB nominal — mixed estimand, flagged).
+USER DECISIONS Q1-Q4 (2026-12-10, FINAL-eligible s arrays):
+  Q1: per-run s_t/s0 normalization (identity for closed-form, s0=1);
+      winsorize p99.5 for CONSTANTS POOLING + GRID CAP only; RV/corr on
+      as-consumed normalized s.
+  Q2: a-side stays international AI index — BOTZ primary (live), with
+      REQUIRED Colombian-exposure normalization
+      a_t = (X_t/X_0)*(PIB_CO_real_t/PIB_CO_real_0) (Banrep REAL 15152).
+      K_ai/L and I_ai/I cells -> BOTZ; K_ai/K and AEI stay TBD sim-only.
+      wb_rd/wb_patents/secop_ai SHELVED as later Colombia robustness
+      (parameterized via --ai-proxy). NVDA / nominal-PIB / intensity-form
+      sensitivities later (TASKS.md).
+  Q3: GEIH INGLABO short history 2023-01..2026-09 KEPT (43 mo); kappa=2,
+      xi=2.5*sqrt(theta) ASSUMED; rationale: AI is recent, pre-2023 wages
+      carry no information for this estimand.
+  Q4: labour share j1 CONSTRUCTED = wage bill / nominal PIB, preferred
+      mean(INGLABO) x employed count (DANE 'employed', full window);
+      --labour-share constructed (default); proxy/tbd legacy options.
 
 Legacy a-side mapping (SUPERSEDED modes): global_assumed -> OECD MSTI;
 us_fred -> ANBERDi4 USA (July-anchor interpolation, NO tail-fill,
@@ -105,17 +115,30 @@ print(json.dumps(result, indent=1))
 '''
 
 
-def build_configs(j_mode, constants, ai_proxy="tbd", labour_share_mode="tbd"):
+def _resolve_a_source(asrc, aname, j_mode, ai_proxy):
+    """Q2 (user 2026-12-10): BOTZ primary international AI index for every
+    a-side cell with a proxy (K_ai/L and I_ai/I); K_ai/K and AEI stay TBD
+    (sim-only). wb_rd/wb_patents/secop_ai SHELVED as later Colombia
+    robustness (parameterized). Legacy modes keep their old mapping."""
+    if j_mode != "colombia_croma":
+        if asrc == "rd_share":
+            return "anberd_us" if j_mode == "us_fred" else "msti"
+        return asrc
+    if asrc == "rd_share" or (asrc == "assumed_tbd" and "I_ai/I" in aname):
+        return {"botz": "botz", "wb_rd": "wb_rd", "wb_patents": "wb_patents",
+                "secop_ai": "secop_ai", "tbd": "assumed_tbd"}[ai_proxy]
+    if asrc == "assumed_tbd" and "K_ai/L" in aname:
+        return "botz"
+    return asrc
+
+
+def build_configs(j_mode, constants, ai_proxy="botz", labour_share_mode="constructed"):
     cfgs = []
     for z, pairs in (("firm_profit", FIRM_PAIRS), ("worker_income", WORKER_PAIRS)):
         for (ji, ai, jname, aname, jkind, asrc, defl) in pairs:
-            a_source = asrc
-            if asrc == "rd_share":
-                if j_mode == "colombia_croma":
-                    a_source = {"wb_rd": "wb_rd", "wb_patents": "wb_patents",
-                                "secop_ai": "secop_ai", "tbd": "assumed_tbd"}[ai_proxy]
-                else:
-                    a_source = "anberd_us" if j_mode == "us_fred" else "msti"
+            a_source = _resolve_a_source(asrc, aname, j_mode, ai_proxy)
+            if j_mode == "colombia_croma" and a_source == "botz":
+                aname = aname.split(" (")[0] + " (BOTZ proxy, CO-exposure normalized)"
             if j_mode == "colombia_croma" and defl is not None:
                 defl = None  # US deflator policy RETIRED for this estimand
             for u in ("ces", "cobb_douglas"):
@@ -136,22 +159,19 @@ def build_configs(j_mode, constants, ai_proxy="tbd", labour_share_mode="tbd"):
     return cfgs
 
 
-def pilot_constants(j_mode, ai_proxy="tbd", labour_share_mode="tbd"):
+def pilot_constants(j_mode, ai_proxy="botz", labour_share_mode="constructed"):
     """PROVISIONAL pooling pilot (testing only; final constants come from B).
 
-    Pooling (RULING 2026-12-10): pool STOCHASTIC levels t=1..120 only — the
-    deterministic t=0 (s0=1) is EXCLUDED. c = p95, s* = median per Z.
+    Pooling (RULING 2026-12-10 + user Q1): pool STOCHASTIC levels t=1..120
+    only (deterministic t=0 s0=1 EXCLUDED); WINSORIZE at p99.5 for constants
+    + grid cap ONLY (c=p95 and median are invariant to a p99.5 cap; the cap
+    becomes the grid hi). RV/corr never see the winsorized s.
     """
     out = {}
     for z, pairs in (("firm_profit", FIRM_PAIRS), ("worker_income", WORKER_PAIRS)):
         pooled = []
         for (ji, ai, jname, aname, jkind, asrc, defl) in pairs:
-            if asrc == "rd_share":
-                if j_mode == "colombia_croma":
-                    asrc = {"wb_rd": "wb_rd", "wb_patents": "wb_patents",
-                            "secop_ai": "secop_ai", "tbd": "assumed_tbd"}[ai_proxy]
-                else:
-                    asrc = "anberd_us" if j_mode == "us_fred" else "msti"
+            asrc = _resolve_a_source(asrc, aname, j_mode, ai_proxy)
             if j_mode == "colombia_croma" and defl is not None:
                 defl = None
             cfg = {"z": z, "z_idx": Z_IDX[z], "j_idx": ji, "a_idx": ai,
@@ -177,8 +197,16 @@ def pilot_constants(j_mode, ai_proxy="tbd", labour_share_mode="tbd"):
                      if u == "ces" else mrs.cd_s(sim["j"], sim["a"]))
                 pooled.append(s[:, 1:].ravel())  # t=1..120 (ruling: drop t=0)
         pooled = np.concatenate(pooled)
-        out[z] = {"c": float(np.quantile(pooled, 0.95)),
-                  "s_star": float(np.median(pooled)), "b": 0.8,
+        # Q1 ruling 4: winsorize p99.5 for CONSTANTS + GRID CAP only.
+        cap = float(np.quantile(pooled, 0.995))
+        pw = np.minimum(pooled, cap)
+        out[z] = {"c": float(np.quantile(pw, 0.95)),
+                  "s_star": float(np.median(pw)), "b": 0.8,
+                  "winsorize_cap_p99_5": cap,
+                  "winsorize_policy": "p99.5 cap for constants pooling + grid "
+                                      "hi ONLY (user Q1 ruling 4); c=p95 and "
+                                      "median invariant to the cap; RV/corr "
+                                      "on as-consumed normalized s",
                   "source": "PROVISIONAL pilot by A (testing only — replace "
                             "with B's relayed constants for final runs)",
                   "pooling": "stochastic s levels t=1..120 across Z's U-variants "
@@ -202,14 +230,18 @@ def main():
     ap.add_argument("--out-root", default=None,
                     help="override output root (scratch testing)")
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--ai-proxy", choices=("wb_rd", "wb_patents", "secop_ai", "tbd"),
-                    default="tbd",
-                    help="Colombia a3 (I_ai/I) proxy — user decision pending; "
-                         "tbd = ASSUMED sim-only (no silent substitution)")
-    ap.add_argument("--labour-share", choices=("proxy", "tbd"), default="tbd",
-                    help="Colombia labour_share: tbd = ASSUMED (no published "
-                         "series); proxy = GEIH sum(INGLABO)/PIB nominal "
-                         "(mixed estimand, heavily flagged)")
+    ap.add_argument("--ai-proxy", choices=("botz", "wb_rd", "wb_patents", "secop_ai", "tbd"),
+                    default="botz",
+                    help="Colombia I_ai/I proxy — Q2 (2026-12-10): botz "
+                         "(DEFAULT, international AI index + CO-exposure "
+                         "normalization); wb_rd/wb_patents/secop_ai SHELVED "
+                         "as later robustness; tbd = ASSUMED sim-only")
+    ap.add_argument("--labour-share", choices=("constructed", "proxy", "tbd"),
+                    default="constructed",
+                    help="Colombia labour_share — Q4 (2026-12-10): constructed "
+                         "(DEFAULT) = mean(INGLABO) x employed / PIB nominal; "
+                         "proxy = raw sum(INGLABO)/PIB (legacy); tbd = ASSUMED "
+                         "(legacy)")
     args = ap.parse_args()
 
     if args.constants:
@@ -249,10 +281,20 @@ def main():
         results = list(ex.map(_exec, jobs))
 
     # s-array manifest (coordinator requirement 2026-12-10): B READ-ONLY
-    # loads these post-clip s arrays to pool the UNION of all 30 runs.
+    # loads these s arrays (A UNCLIPPED closed-form; B post-clip AR) to pool
+    # the UNION of all 30 runs.
     manifest = {
-        "purpose": "union pooling of post-clip simulated s across all 30 "
+        "purpose": "union pooling of simulated s across all 30 "
                    "runs (A 20 + B 10) -> canonical c=p95, s*=median, grids",
+        "status": ("PROVISIONAL Z CONSTANTS ONLY — s arrays FINAL-ELIGIBLE "
+                   "(user Q1-Q4 approved 2026-12-10: per-run s_t/s0 "
+                   "normalization; CO-exposure a-side via Banrep real PIB "
+                   "15152; constructed labour share j1; GEIH short history "
+                   "kept). Constants here are A-only pilot pending B's "
+                   "union pool (A20+B10); final certs/corr HELD until the "
+                   "union constants are relayed."
+                   if args.pilot else
+                   "FINAL — constants relayed from B's union pool"),
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "j_mode": args.j_mode,
         "constants_source": {z: constants[z].get("source", "unspecified")
@@ -295,7 +337,8 @@ def main():
 
     # Z-level convexity certs: QUANTILE-spaced 4001-pt grid over the pooled
     # STOCHASTIC s support of each Z's valid runs (t=1..120, ruling 2+3),
-    # second divided differences, per-run [p1,p99] resolution.
+    # diff of first divided differences (B-aligned), per-run [p1,p99]
+    # resolution.
     certdir = root / "certificates"
     certdir.mkdir(parents=True, exist_ok=True)
     import z_funcs
@@ -310,8 +353,12 @@ def main():
             q1, q99 = np.quantile(sp, [0.01, 0.99])
             supports.append((float(q1), float(q99)))
         if pools:
+            pool = np.concatenate(pools)
+            cap = constants[z].get("winsorize_cap_p99_5")
+            if cap is None:
+                cap = float(np.quantile(pool, 0.995))
             c = certs.convex_grid_cert_quantile(
-                f, np.concatenate(pools), run_supports=supports)
+                f, np.minimum(pool, cap), run_supports=supports)
         else:
             c = {"law": "z_convex_in_s", "all_pass": False,
                  "note": "no valid runs for this Z — grid cert not computed"}

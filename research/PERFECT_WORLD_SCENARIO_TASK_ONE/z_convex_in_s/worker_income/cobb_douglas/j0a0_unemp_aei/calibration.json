@@ -1,0 +1,76 @@
+{
+ "j_side": {
+  "params": {
+   "mu": -0.00740632989715227,
+   "kappa": 12.0,
+   "theta": 0.16163549523526421,
+   "xi": 1.5,
+   "v0": 0.16163549523526421,
+   "x0": 1.0,
+   "diagnostics": {
+    "n_increments": 119,
+    "acf1_var_proxy": 0.003472878459266835,
+    "kappa_unclamped": 46.94427606513776,
+    "xi_unclamped": 3.937680774214709,
+    "clamped": true
+   },
+   "source": "real-calibrated"
+  },
+  "provenance": {
+   "source": "real-calibrated",
+   "series": "Croma DANE GEIH labour-market (national monthly TD)",
+   "notes": [
+    "Colombian national monthly TD (percent)",
+    "real monthly \u2014 kappa/xi data-calibrated"
+   ],
+   "months_used": 120,
+   "window": [
+    "2016-10",
+    "2026-09"
+   ],
+   "estimand": "Colombia (Croma)"
+  }
+ },
+ "a_side": {
+  "params": {
+   "mu": 0.02,
+   "kappa": 2.0,
+   "theta": 0.04,
+   "xi": 0.3,
+   "note": "TBD AI-capital series (STAN K_ai/L, K_ai/K, AEI): assumed ~20%/yr vol, 2%/yr drift; sim-only",
+   "x0": 1.0,
+   "v0": 0.04,
+   "source": "assumed"
+  },
+  "provenance": {
+   "source": "assumed",
+   "reason": "TBD series (STAN K_ai/L, K_ai/K or AEI time-series) \u2014 sim-only per settled design; no TBD series enters the runner"
+  }
+ },
+ "estimand": "Colombia (Croma API)",
+ "rho_ja": {
+  "value": -0.3,
+  "source": "assumed",
+  "note": "at least one side assumed -> not empirically identified"
+ },
+ "rho_leverage": -0.5,
+ "rho_ces": null,
+ "rho_ces_note": null,
+ "z_constants": {
+  "c": 34.89195620841434,
+  "s_star": 1.1409583351040908,
+  "b": 0.8,
+  "winsorize_cap_p99_5": 1585.882729172713,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 960000
+ },
+ "s_normalization": "per-path s_t/s0 (user Q1 ruling 4, 2026-12-10); identity for closed-form (s0=1); RV/corr on as-consumed s",
+ "a_co_exposure": null,
+ "kernel": "joint Heston, log-Euler x / moment-matched CIR v",
+ "N": 1000,
+ "W": 120,
+ "dt": 0.08333333333333333,
+ "seed": 66
+}

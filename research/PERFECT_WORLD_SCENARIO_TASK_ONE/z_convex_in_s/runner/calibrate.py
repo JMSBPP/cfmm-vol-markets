@@ -371,12 +371,13 @@ def _fail(error, series):
                   "policy": "loud failure — run INVALID, no silent fallback"}, None, None
 
 
-def j_side_colombia(j_kind, labour_share_mode="tbd"):
+def j_side_colombia(j_kind, labour_share_mode="constructed"):
     """Colombian j-side via Croma. FAILS LOUDLY (params=None -> run INVALID).
-    unemployment: real monthly GEIH. wages: GEIH INGLABO quarterly->monthly
+    unemployment: real monthly GEIH TD. wages: GEIH INGLABO quarterly->monthly
     deflated by Colombian IPC (consumption) / GDP deflator (product), kappa/xi
-    ASSUMED. labour_share: no published series -> ASSUMED TBD pending user
-    decision, or optional GEIH sum(INGLABO)/PIB-nominal proxy (flagged)."""
+    ASSUMED. labour_share: CONSTRUCTED per user Q4 (2026-12-10) = wage bill /
+    nominal PIB, preferred mean(INGLABO) x employed count; 'proxy' (raw
+    sum/PIB) and 'tbd' (ASSUMED) retained as legacy options."""
     import croma
     if j_kind == "unemployment_rate":
         rec = croma.fetch_unemployment()
@@ -402,7 +403,7 @@ def j_side_colombia(j_kind, labour_share_mode="tbd"):
             return _fail(drec.get("error", "unknown"), f"Colombian {dmode} deflator")
         w = pd.Series(wage["values"], index=pd.PeriodIndex(wage["periods"], freq="M"))
         d = pd.Series(drec["values"], index=pd.PeriodIndex(drec["periods"], freq="M"))
-        d = d.reindex(w.index).interpolate("linear")
+        d = d.reindex(w.index).interpolate("linear", limit_area="inside")
         d0 = float(d.dropna().iloc[0])  # first VALID deflator level (leading
         # months before the first quarterly anchor stay NaN — no backfill)
         real = (w / d * d0).dropna()
@@ -424,6 +425,70 @@ def j_side_colombia(j_kind, labour_share_mode="tbd"):
                    "window": [periods[0], periods[-1]],
                    "deflator": dmode, "estimand": "Colombia (Croma)"}, vals, periods
     if j_kind == "labour_share":
+        if labour_share_mode == "constructed":
+            # Q4 (user 2026-12-10, "use the estimand"): CONSTRUCT labour share
+            # = wage bill / nominal PIB. Preferred construction: mean(INGLABO)
+            # x employed count (DANE 'employed' IS available, full window).
+            wage = croma.fetch_geih_wage("mean")
+            emp = croma.fetch_employed()
+            nom = _pib_nominal_monthly()  # billions COP per QUARTER (SA)
+            if wage["source"] != "real" or emp["source"] != "real" or nom is None:
+                return _fail("GEIH mean(INGLABO), employed count or PIB nominal "
+                             "unavailable", "labour-share constructed (Q4)")
+            w = pd.Series(wage["values"],
+                          index=pd.PeriodIndex(wage["periods"], freq="M"))
+            e = pd.Series(emp["values"],
+                          index=pd.PeriodIndex(emp["periods"], freq="M")) * 1000.0
+            # monthly nominal PIB flow [COP/month] = quarterly billions /3*1e9
+            pib_m = (nom.reindex(w.index).interpolate(
+                "linear", limit_area="inside") / 3.0) * 1e9
+            bill = w * e.reindex(w.index)  # COP/month = mean income x employed
+            share = (bill / pib_m).dropna()
+            vals = share.values / share.values[0]
+            periods = [str(x) for x in share.index]
+            p = heston_moments(vals)
+            p = _interp_j_assume(p, "labour_share")
+            p["source"] = "real-calibrated"
+            return p, {"source": "real-calibrated",
+                       "series": "CONSTRUCTED labour share (user Q4) = "
+                                 "mean(INGLABO) x employed / PIB nominal",
+                       "construction": {
+                           "formula": "share_t = (mean_INGLABO_t [COP/person/"
+                                      "month] * employed_t [persons]) / "
+                                      "(PIB_nom_q(t) [billions COP] / 3 * 1e9 "
+                                      "[COP/month])",
+                           "wage": "GEIH microdata mean INGLABO, quarterly->"
+                                   "monthly inside-interp (2023-02..2026-08)",
+                           "employed": "DANE labour-market 'employed' (Poblacion "
+                                       "ocupada), thousands_of_people x1000, "
+                                       "monthly FULL window",
+                           "pib": "Banrep 15151 nominal quarterly (billions COP, "
+                                  "seasonally adjusted) -> monthly flow /3, "
+                                  "inside-interp",
+                           "mean_level": float(share.mean())},
+                       "notes": [
+                           "user Q4 APPROVED construction ('use the estimand'); "
+                           "j1 no longer ASSUMED-only",
+                           "CAVEAT: mean INGLABO is over GEIH cases with labour "
+                           "income; x TOTAL employed assumes all employed earn "
+                           "the mean (unpaid workers in count, not in mean) — "
+                           "mild upward level bias",
+                           "CAVEAT: PIB nominal seasonally adjusted; GEIH wage "
+                           "and employed NOT adjusted — mixed seasonal treatment",
+                           "CAVEAT: household labour income / national-accounts "
+                           "GDP — mixed-estimand construction, user-approved",
+                           "quarterly->monthly; kappa/xi ASSUMED per "
+                           "interpolated-series policy; mu/theta/v0 data-calibrated",
+                           "user Q3 rationale: AI is recent; pre-2023 wage "
+                           "observations carry no information for this estimand"],
+                       "months_used": len(vals),
+                       "n_real_anchors": wage["n_real_anchors"],
+                       "coverage_span": wage.get("coverage_span"),
+                       "short_history": "GEIH microdata covers 2023-01..2026-09 "
+                                        "only; share calibrated on the covered "
+                                        "span (43 mo), no backfill (user Q3: keep)",
+                       "window": [periods[0], periods[-1]],
+                       "estimand": "Colombia (Croma), constructed labour share"}, vals, periods
         if labour_share_mode == "proxy":
             num = croma.fetch_geih_wage("sum")
             # labour-share proxy needs PIB NOMINAL level, not the deflator.
@@ -446,7 +511,7 @@ def j_side_colombia(j_kind, labour_share_mode="tbd"):
                                  "quarterly->monthly; kappa/xi ASSUMED"],
                        "months_used": len(vals), "window": [periods[0], periods[-1]],
                        "estimand": "Colombia (Croma), proxy"}, vals, periods
-        # DEFAULT: no published Colombian labour-share series -> ASSUMED TBD.
+        # LEGACY opt-in only: ASSUMED TBD (superseded by Q4 construction).
         p = assumed_params("labour_share")
         return p, {"source": "assumed", "series": "labour_share (TBD)",
                    "notes": ["NO published Colombian labour-share series in Croma "
@@ -472,6 +537,39 @@ def _pib_nominal_monthly():
         obs.sort(key=lambda o: o["date"])
         qs = pd.Series([float(o["value"]) for o in obs],
                        index=pd.PeriodIndex([o["date"][:7] for o in obs], freq="M"))
-        return qs.reindex(pd.period_range(WINDOW_START, WINDOW_END, freq="M")).interpolate("linear")
+        full = pd.period_range(qs.index[0], WINDOW_END, freq="M")
+        return (qs.reindex(full).interpolate("linear", limit_area="inside")
+                  .reindex(pd.period_range(WINDOW_START, WINDOW_END, freq="M")))
     except Exception:
         return None
+
+
+def co_exposure_factor():
+    """Q2 (user 2026-12-10): Colombian-exposure normalization for the a-side.
+    a_t = (X_t/X_0) * (PIB_CO_real_t / PIB_CO_real_0), X = international AI
+    index (BOTZ primary), PIB = Banrep REAL 15152, both rebased at window
+    start. Returns (monthly factor Series rebased to 1 at 2016-10, prov).
+    Later sensitivities (NOT implemented now, see TASKS.md): nominal 15151
+    factor; intensity form a_t = (X_t/X_0)/(PIB_t/PIB_0); NVDA instead of BOTZ."""
+    import croma
+    rec = croma.fetch_pib_real_monthly()
+    if rec["source"] != "real":
+        return None, {"source": "fetch_failed",
+                      "error": rec.get("error", "unknown"),
+                      "policy": "loud failure — CO-exposure factor required by "
+                                "user Q2; no silent fallback"}
+    s = pd.Series(rec["values"], index=pd.PeriodIndex(rec["periods"], freq="M"))
+    s = s / float(s.iloc[0])
+    prov = {"source": "real",
+            "formula": "a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0)",
+            "pib_series": "Banrep 15152 REAL (billions COP, 2015 prices)",
+            "base_period": str(s.index[0]), "n_months": int(len(s)),
+            "interpolation": "quarterly->monthly linear, limit_area=inside "
+                             "(anchors from 2016-03 bracket the window => full "
+                             "120-month coverage; no backfill/tail-fill)",
+            "user_decision": "Q2 2026-12-10: international AI index stays, "
+                             "Colombian-exposure normalization REQUIRED",
+            "sensitivities_later": ["nominal 15151 factor",
+                                    "intensity form a=(X/X0)/(PIB/PIB0)",
+                                    "NVDA (yfinance) instead of BOTZ"]}
+    return s, prov

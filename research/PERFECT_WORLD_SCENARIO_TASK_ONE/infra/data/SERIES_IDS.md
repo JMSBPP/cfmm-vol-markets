@@ -2,7 +2,90 @@
 
 Verified against live APIs. Updates `DESCRIPTION.md` DataSources `series_id: TBD` entries.
 
-## ILO ILOSTAT
+## COLOMBIA — Croma API (SELECTED ESTIMAND, user Q1 decision 2026-12-10)
+
+**Estimand = COLOMBIA** (user decision relayed by coordinator 2026-12-10).
+Source = Croma API (`https://api.croma.run`, Bearer auth from `.env`,
+never committed). Full series→file→role contract with exact request bodies:
+**`infra/data/croma/manifest.json`**. Loader: `z_convex_in_s/runner/croma.py`
++ `calibrate.py:j_side_colombia`; j-mode `colombia_croma` (default).
+`global_assumed`/`us_fred` and the ILO/OECD/US-FRED sections below are
+**SUPERSEDED** for this estimand (retained for provenance).
+
+| Role | Series | Endpoint / id | Cadence | Coverage | Deflator |
+|---|---|---|---|---|---|
+| worker j0 unemployment | DANE GEIH **TD** national | `/co/dane/labour-market/v1` `unemployment_rate` | monthly | **FULL** 2016-10..2026-09 | none (rate) |
+| firm j0 / worker j1 wage | GEIH microdata **mean INGLABO** | `/co/dane-microdata/query/v1` | quarterly→monthly | **2023-01..2026-09 ONLY** (43 mo calibrated) | firm: GDP; worker: IPC |
+| worker wage deflator | Banrep **IPC 15000** | `/co/banrep/series/v1` | monthly | FULL (base dic/2018=100) | — |
+| firm wage deflator | Banrep **PIB 15151/15152** | `/co/banrep/series/v1` | quarterly | FULL (43 q) | GDP defl = nom/real×100 |
+| a: K_ai/L **and I_ai/I** (Q2) | **BOTZ** (yfinance) × CO-exposure factor | US-listed USD × Banrep real PIB | monthly | FULL 120 mo (no coverage loss) | none; **GEO+CURRENCY caveat** |
+| a: CO-exposure factor (Q2) | Banrep **PIB 15152 REAL** | `/co/banrep/series/v1` | quarterly→monthly | FULL (43 q; anchors from 2016-03 bracket window) | 2015 prices |
+| j1 wage-bill count (Q4) | DANE **employed** (Población ocupada) | `/co/dane/labour-market/v1` `employed` | monthly | **FULL** 2016-10..2026-09 (thousands) | none (count) |
+| j1 denominator (Q4) | Banrep **PIB 15151 nominal** | `/co/banrep/series/v1` | quarterly→monthly flow /3 | FULL (43 q, SA, billions COP) | current prices |
+| a3 robustness (SHELVED, Q2) | WB R&D %GDP COL | `GB.XPD.RSDV.GD.ZS` | annual | 2010–**2020** (stale tail) | — |
+| a3 robustness (SHELVED, Q2) | WB resident patents COL | `IP.PAT.RESD` | annual | 2010–2024 | — |
+| a3 robustness (SHELVED, Q2) | SECOP AI procurement | `/co/secop/contracts-search/v1` | monthly | 1000-capped, zero-month guard | — |
+| firm j1 labour share | **CONSTRUCTED (Q4)** = mean(INGLABO)×employed / PIB nominal | GEIH + DANE + Banrep | monthly | 43 mo (GEIH span) | ratio, no deflator |
+| K_ai/K, AEI(t) | **NONE** | — | — | ASSUMED TBD (sim-only) | — |
+
+**GEIH coverage gap (verified 2026-12-10):** microdata API returns HTTP 400
+for pre-2023 periods — *"Available: 2023-01 to 2026-09"* (evidence snapshot
+`raw/zconvex/croma_geih_inglabo_mean_2016-10.json`). Wage calibrated on the
+covered span only (15 quarterly anchors → 43 monthly obs 2023-02..2026-08,
+`limit_area="inside"`, **no backfill/tail-fill**); κ=2.0, ξ=2.5√θ ASSUMED.
+**USER Q3 (2026-12-10): KEEP the short history as-is.** Rationale: AI is
+recent; pre-2023 wage observations carry no information for this estimand.
+μ/θ/v0 data-calibrated on the 43-month span; κ/ξ ASSUMED + `short_history`
+flag in every affected `calibration.json`. Simulation stays W=120.
+
+**Deflator policy:** Colombian IPC/GDP-deflator REPLACE US CPIAUCSL/GDPDEF
+for this estimand (US deflator policy RETIRED). BOTZ carries an explicit
+geo/currency-mismatch caveat (US-listed USD vs COP estimand); no Colombian
+AI series exists in Croma (Banrep searches = 0 hits; ENTIC 2024 cross-section
+ruled out).
+
+**USER DECISIONS Q1–Q4 (2026-12-10) — implemented in `runner/`:**
+
+- **Q1 (s normalization):** per-run `s_t/s_0` (identity for the closed-form
+  branch: j0=a0=1 ⇒ s0=1). **Winsorize p99.5 for constants pooling and grid
+  cap ONLY**; RV/corr computed on the as-consumed normalized s (ruling 4).
+- **Q2 (a-side):** stays an **international AI index — BOTZ primary** (live);
+  Anthropic is private ⇒ no series, none fabricated. REQUIRED Colombian-
+  exposure normalization, applied to every real a-source in `colombia_croma`
+  mode **before** moment calibration:
+
+  ```
+  a_t = (X_t / X_0) * (PIB_CO_real_t / PIB_CO_real_0)
+  ```
+
+  X = BOTZ monthly close; PIB = Banrep **REAL 15152** (billions COP, 2015
+  prices), quarterly→monthly inside-interp; **both rebased at window start
+  2016-10** (short-span X rebases both at first common covered month, so
+  a_0=1; coverage delta documented in `calibration.json:a_co_exposure`).
+  BOTZ+factor covers all 120 months ⇒ **zero coverage delta**. a-side
+  Heston moments recalibrated on the NORMALIZED series. Later sensitivities
+  (TASKS.md): nominal 15151 factor; intensity form
+  `a_t=(X_t/X_0)/(PIB_t/PIB_0)`; NVDA instead of BOTZ. `wb_rd`/`wb_patents`/
+  `secop_ai` SHELVED as later robustness (parameterized `--ai-proxy`).
+- **Q3 (wage history):** keep GEIH 2023-01..2026-09 (43 mo); see above.
+- **Q4 (labour share, "use the estimand"):** j1 CONSTRUCTED, no longer
+  ASSUMED-only:
+
+  ```
+  share_t = mean(INGLABO)_t [COP/person/mo] × employed_t [persons]
+            / (PIB_nominal_q(t) [billions COP] / 3 × 1e9 [COP/mo])
+  ```
+
+  mean(INGLABO) preferred over sum (GEIH expansion factors unreliable);
+  employed = DANE labour-market `employed` ×1000 (FULL window). Mean level
+  ≈ 0.293 (plausible). Caveats recorded in `calibration.json`: mean over
+  income earners × total employed (unpaid workers ⇒ mild upward level
+  bias); PIB seasonally adjusted vs unadjusted GEIH/employed; household
+  income / national-accounts GDP mixed estimand (user-approved); 43-month
+  span; κ/ξ ASSUMED per interpolated-series policy. Legacy `--labour-share
+  proxy|tbd` retained.
+
+## ILO ILOSTAT (SUPERSEDED for this estimand — legacy global)
 
 Base API: `https://rplumber.ilo.org/data/indicator/`  
 Format: `?id=<INDICATOR>&format=json`  
@@ -18,7 +101,7 @@ Verified: ✅ curl probe returns data (see fetch_data.py)
 
 **Monthly unemployment workaround:** Use OECD Harmonised Unemployment Rates (HUR) for monthly global aggregate — see OECD section below.
 
-## OECD
+## OECD (SUPERSEDED for this estimand — legacy global/US)
 
 Base API: `https://sdmx.oecd.org/public/rest/data/`  
 Probe: network access available but OECD SDMX API has changed structure in 2024.  
@@ -54,7 +137,7 @@ Fallback: download from `https://stats.oecd.org` data explorer.
 
 **Coverage note:** BOTZ inception 2016-09-12. **Window confirmed (grill 2026-12-03): 2016-10 → 2026-09, W=120, zero backfill.** The 2014-01 start is retired; `fetch_data.py` defaults updated (`WINDOW_START`/`WINDOW_END`).
 
-## Recommended series per Z
+## Recommended series per Z (legacy global — SUPERSEDED; see Colombia table above)
 
 | Z | j series | series_id | a series | series_id |
 |---|---|---|---|---|
@@ -65,7 +148,11 @@ Fallback: download from `https://stats.oecd.org` data explorer.
 
 Pairs whose a-series is TBD (STAN `K_ai/K`, AEI-as-time-series) are **simulation-only** until resolved — no TBD series enters any runner (`z_convex_in_s/DESCRIPTION.md`).
 
-## Deflators (grill 2026-12-03 R3 Q4)
+## Deflators (grill 2026-12-03 R3 Q4) — US policy RETIRED for Colombia estimand
+
+> **SUPERSEDED (2026-12-10):** for the selected COLOMBIA estimand these US
+> deflators are replaced by Banrep IPC 15000 (worker) and PIB 15151/15152
+> GDP deflator (firm). Retained below for the legacy global/US modes.
 
 ILO wage series are **nominal**; the spec's Π j is the **real** wage. Policy:
 

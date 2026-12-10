@@ -177,6 +177,81 @@ def fetch_unemployment():
     return _f()
 
 
+def fetch_employed():
+    """DANE GEIH national monthly EMPLOYED COUNT (Poblacion ocupada),
+    unit = thousands_of_people (verified 2026-12-10). FULL window coverage
+    (published series, unlike GEIH microdata). Used for the Q4 labour-share
+    construction: wage bill = mean(INGLABO) x employed persons."""
+    def _f():
+        try:
+            body = {"indicator_code": "employed",
+                    "territory_level": "national", "period_type": "monthly",
+                    "domain": "total", "from_date": "2016-10-01",
+                    "to_date": "2026-09-30", "per_page": 100}
+            rows, page, total_pages = [], 1, 1
+            while page <= total_pages:
+                resp = _post("/co/dane/labour-market/v1", dict(body, page=page),
+                             f"dane_employed_p{page}")
+                d = resp["data"]
+                rows += d.get("results", [])
+                total_pages = int(d.get("total_pages", 1))
+                page += 1
+            rows = [r for r in rows if r.get("value") is not None]
+            rows.sort(key=lambda r: r["period"])
+            units = {r.get("unit") for r in rows}
+            if units != {"thousands_of_people"}:
+                raise CromaError(f"unexpected employed units: {units}")
+            return {"source": "real",
+                    "provider": "Croma DANE GEIH labour-market (national monthly employed count)",
+                    "endpoint": "/co/dane/labour-market/v1",
+                    "periods": [r["period"][:7] for r in rows],
+                    "values": [float(r["value"]) for r in rows], "freq": "M",
+                    "unit": "thousands_of_people", "n_obs": len(rows)}
+        except Exception as e:
+            return {"source": "unavailable", "error": repr(e)[:300]}
+    return _f()
+
+
+def fetch_pib_real_monthly():
+    """Banrep PIB REAL (15152) quarterly -> monthly linear interpolation
+    (limit_area='inside'; fetch starts 2016-01 so anchors bracket the window
+    => FULL 120-month coverage, no backfill/tail-fill). Unit: billions COP
+    (miles de millones), constant 2015 prices. Used for the Q2 Colombian-
+    exposure factor on the a-side: a_t = (X_t/X_0)*(PIB_real_t/PIB_real_0)."""
+    def _f():
+        try:
+            resp = _post("/co/banrep/series/v1",
+                         {"series_code": PIB_REAL, "from_date": "2016-01-01",
+                          "to_date": "2026-09-30"}, "banrep_pib_real")
+            obs = [o for o in resp["data"].get("observations", [])
+                   if o.get("value") is not None]
+            obs.sort(key=lambda o: o["date"])
+            qs = pd.Series([float(o["value"]) for o in obs],
+                           index=pd.PeriodIndex([o["date"][:7] for o in obs],
+                                                freq="M"))
+            # interpolate over the FULL anchor span FIRST (anchors from
+            # 2016-03 bracket the window start), then slice the window —
+            # reindexing first would drop pre-window anchors and turn
+            # 2016-10/11 into leading NaNs under limit_area='inside'.
+            full = pd.period_range(qs.index[0], _months()[-1], freq="M")
+            ms = (qs.reindex(full).interpolate("linear", limit_area="inside")
+                    .reindex(_months()))
+            ok = ms.notna()
+            ms = ms[ok]
+            return {"source": "real",
+                    "provider": "Croma Banrep PIB real 15152 (quarterly->monthly, inside-interp)",
+                    "endpoint": "/co/banrep/series/v1", "series_code": PIB_REAL,
+                    "periods": [str(p) for p in ms.index],
+                    "values": [float(v) for v in ms.values], "freq": "M",
+                    "unit": "billions COP (2015 prices)", "n_obs": int(ok.sum()),
+                    "note": "quarterly anchors at quarter-end months; monthly "
+                            "linear interpolation strictly inside anchor span "
+                            "(no backfill/tail-fill)"}
+        except Exception as e:
+            return {"source": "unavailable", "error": repr(e)[:300]}
+    return _f()
+
+
 def fetch_ipc():
     """Banrep IPC monthly index (series 15000, base dic/2018=100)."""
     def _f():
@@ -220,7 +295,9 @@ def fetch_gdp_deflator():
             qvals = [series[PIB_NOMINAL][q] / series[PIB_REAL][q] * 100.0
                      for q in common]
             qs = pd.Series(qvals, index=pd.PeriodIndex(qperiods, freq="M"))
-            ms = qs.reindex(_months()).interpolate("linear")
+            full = pd.period_range(qs.index[0], _months()[-1], freq="M")
+            ms = (qs.reindex(full).interpolate("linear", limit_area="inside")
+                    .reindex(_months()))
             ok = ms.notna()
             ms = ms[ok]
             return {"source": "real",
