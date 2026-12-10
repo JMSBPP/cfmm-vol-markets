@@ -6,19 +6,37 @@ assumed (value + reason), proxy, or sim-only.
 
 j-source config (USER DECISION 2026-12-10, relayed by coordinator):
   J_SOURCE = "COLOMBIA_CROMA" -> DEFAULT.  Estimand is COLOMBIA via the Croma
-                                 API (https://api.croma.run; key in repo-root
-                                 .env VOL_MARKETS_CROMA_API_KEY, gitignored,
-                                 never printed/committed).  Subagent A OWNS
-                                 the Croma fetcher + j/deflator series
-                                 discovery; this module refuses to calibrate
-                                 until A's manifest is published (fail LOUD,
-                                 no silent substitution, no parallel fetcher).
-                                 Colombian CPI replaces CPIAUCSL/GDPDEF.
-                                 BOTZ may stay as tradable a-proxy with an
-                                 explicit GEO-MISMATCH caveat; ANBERD does
-                                 not cover Colombia -> options reported in
-                                 DESCRIPTION.md / croma_probe.md, user choice
-                                 required (no silent substitution).
+                                 API.  Subagent A OWNS the Croma fetcher
+                                 (runner/croma.py) + series discovery.  B
+                                 wires through croma_raw.py: A's exact
+                                 parsers served EXCLUSIVELY from A's stable
+                                 RAW snapshots infra/data/raw/zconvex/
+                                 (no network, no credentials, no parallel
+                                 fetcher; missing snapshot = fail LOUD).
+                                 Coordinator-approved fallback 2026-12-10
+                                 until A publishes infra/data/croma/
+                                 manifest.json (then switch + re-verify).
+                                 Mapping (A's j_side_colombia): firm j1 =
+                                 GEIH INGLABO mean / GDP deflator (PIB
+                                 15151/15152); worker j2 = INGLABO mean /
+                                 IPC 15000; worker j1 = 1 - TD/100 (B model
+                                 employment semantics, same GEIH TD series
+                                 as A); firm j2 labour share = NO published
+                                 series -> ASSUMED TBD GAP (A's policy, no
+                                 invented proxy).  Wage j: quarterly->monthly
+                                 interpolation -> kappa/xi ASSUMED (A's
+                                 rel=2.5 scale-aware rule), mu/theta/v0
+                                 data-calibrated; GEIH coverage only
+                                 2023-01..2026-09 (short history, no
+                                 backfill).  Colombian IPC/GDP deflator
+                                 (Banrep PIB 15151/15152, IPC 15000) replace
+                                 CPIAUCSL/GDPDEF on the WAGE j-side ONLY.
+                                 BOTZ a-side stays NOMINAL (manifest
+                                 botz.deflator=NONE in colombia_croma mode),
+                                 a tradable proxy with explicit GEO+CURRENCY
+                                 mismatch caveat; US ANBERD stays the
+                                 labeled pilot state (NOT final) pending
+                                 user Q2 (no silent substitution).
   J_SOURCE = "US_FRED"        -> SUPERSEDED pilot record only (FRED US series;
                                  kept as reversible config for reproducibility
                                  of the pre-decision pilot; NOT final).
@@ -78,7 +96,10 @@ DT = 1.0 / 12.0
 
 # ---- PROVISIONAL config: pending user confirmation via coordinator ----
 J_SOURCE = os.environ.get("J_SOURCE", "COLOMBIA_CROMA")  # USER DECISION 2026-12-10; env override for pilot reproducibility (US_FRED superseded / GLOBAL_ASSUMED)
-J_SOURCE_STATUS = "USER DECISION 2026-12-10: estimand COLOMBIA via Croma; awaiting subagent A fetcher/manifest"
+J_SOURCE_STATUS = ("USER DECISION 2026-12-10: estimand COLOMBIA via Croma; "
+                   "wired to A's RAW snapshots via croma_raw.py (read-only, "
+                   "no network); A's committed manifest pending — switch + "
+                   "re-verify when the coordinator relays its SHA")
 
 # Expected location of A's Croma manifest (A owns the fetcher; candidates
 # checked in order; schema to be confirmed when A publishes).  READ-ONLY.
@@ -113,6 +134,15 @@ SIM_ONLY_A = dict(mu=0.02, theta=0.06 ** 2, kappa=3.0, xi=XI_SCALE * 0.06,
                   v0=0.06 ** 2, rho_ja=-0.2)
 GLOBAL_ASSUMED_J = dict(mu=0.02, theta=0.02 ** 2, kappa=2.0, xi=XI_SCALE * 0.02,
                         v0=0.02 ** 2)
+# A's ASSUMED_J policy (runner/calibrate.py, read-only): quarterly->monthly
+# interpolated wage j keeps data-calibrated mu/theta/v0, but kappa/xi are
+# interpolation artifacts -> ASSUMED scale-aware with rel = xi/sqrt(theta)
+# of A's assumed wage dynamics (0.05/0.02 = 2.5), kappa = 2.0.
+COLOMBIA_INTERP_KAPPA = 2.0
+COLOMBIA_INTERP_XI_REL = 2.5
+# A's ASSUMED_J["labour_share"]: no published Colombian labour-share series.
+COLOMBIA_LABOUR_SHARE_ASSUMED = dict(mu=0.0, theta=0.0009, kappa=2.0, xi=0.08,
+                                     v0=0.0009)
 A0_BOTZ = 0.10        # assumed automation-intensity level for BOTZ proxy
                       # (chosen so simulated a-support fits the validated box;
                       # 0.30 clipped 21-44% of cells -> rejected)
@@ -254,11 +284,24 @@ def envelope_check(par: dict, obs: pd.Series, seed: int) -> dict:
     Simulated from the first observed level over the observed span; heuristic
     PASS at >= 0.90 inside (5% tails each side => ~90% expected under the
     calibrated model). Real data = calibration + validation envelope ONLY.
+
+    v0 SEEDING (methodological fix 2026-12-10): the envelope simulates from
+    the FIRST observed level, so its initial variance must be the volatility
+    at the START of the span (head-6 squared increments), NOT the tail-6 v0
+    used for the forward kernel simulation (which projects from 'now').
+    Using tail v0 here understates early-sample vol for series whose vol
+    declined over the window (Colombian GEIH wages: head vol ~8-12x tail),
+    making the early envelope too narrow -> spurious FAIL.  The kernel's
+    forward-sim v0 is UNCHANGED (tail-6).  Both values are reported.
     """
     obs = obs.dropna()
     months = ((obs.index[-1].year - obs.index[0].year) * 12
               + obs.index[-1].month - obs.index[0].month + 1)
-    paths = _sim_levels(par, float(obs.iloc[0]), months, seed)
+    dx = np.diff(np.log(obs.values))
+    v0_head = float(np.mean(dx[:6] ** 2) / DT) if len(dx) >= 6 else par["v0"]
+    p_env = dict(par)
+    p_env["v0"] = v0_head
+    paths = _sim_levels(p_env, float(obs.iloc[0]), months, seed)
     idx = np.array([(d.year - obs.index[0].year) * 12
                     + d.month - obs.index[0].month for d in obs.index])
     q05 = np.quantile(paths[:, idx], 0.05, axis=0)
@@ -268,6 +311,9 @@ def envelope_check(par: dict, obs: pd.Series, seed: int) -> dict:
     return dict(n_obs=int(len(obs)), inside_fraction=frac,
                 pass_=bool(frac >= 0.90), n_paths=1000,
                 span=[str(obs.index[0].date()), str(obs.index[-1].date())],
+                v0_head_envelope=v0_head, v0_tail_forward=par["v0"],
+                v0_seeding="envelope seeds head-6 vol (sim starts at first obs); "
+                           "kernel forward-sim v0 = tail-6 (unchanged)",
                 rule="obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)")
 
 
@@ -285,20 +331,91 @@ def calibrate() -> dict:
            "notes": []}
 
     # ---------------- j series ----------------
+    co_gdpdef_m = co_ipc_m = None
     if J_SOURCE == "COLOMBIA_CROMA":
+        import croma_raw
+        cr = croma_raw.install()
         man = _find_croma_manifest()
-        if man is None:
-            raise RuntimeError(
-                "J_SOURCE=COLOMBIA_CROMA (user decision 2026-12-10) but subagent A's "
-                "Croma fetcher/manifest is not published yet (checked: "
-                + ", ".join(CROMA_MANIFEST_CANDIDATES) + "). Refusing to calibrate: "
-                "no silent substitution, no parallel fetcher (A owns Croma access). "
-                "See croma_probe.md for B's read-only AR-series probe findings.")
-        raise NotImplementedError(
-            f"A's Croma manifest found at {man}: wire the Colombian series mapping "
-            "once A publishes the manifest schema (j series + Colombian CPI deflator). "
-            "Fail-loud by design until then.")
-    if J_SOURCE == "US_FRED":
+        unemp = cr.fetch_unemployment()
+        wage = cr.fetch_geih_wage("mean")
+        ipc = cr.fetch_ipc()
+        gdpdef = cr.fetch_gdp_deflator()
+        for nm, d in (("GEIH unemployment TD", unemp),
+                      ("GEIH INGLABO mean", wage),
+                      ("Banrep IPC 15000", ipc),
+                      ("Banrep PIB 15151/15152 deflator", gdpdef)):
+            if d.get("source") != "real":
+                raise RuntimeError(
+                    f"COLOMBIA_CROMA: {nm} unavailable: {d.get('error')} — "
+                    "fail loud, no silent substitution (B reads A's RAW "
+                    "snapshots only; A owns Croma access)")
+
+        def _ser(d, nm):
+            return pd.Series(d["values"],
+                             index=pd.PeriodIndex(d["periods"], freq="M")
+                             .to_timestamp(), name=nm)
+
+        u, w = _ser(unemp, "TD"), _ser(wage, "INGLABO_mean")
+        co_ipc_m, co_gdpdef_m = _ser(ipc, "IPC15000"), _ser(gdpdef, "GDPdef_CO")
+        # A's j_side_colombia construction: real wage = w/d*d0, d0 = first
+        # valid deflator on the wage months (linear-interp deflator).
+        d_prod = co_gdpdef_m.reindex(w.index).interpolate("linear")
+        d_cons = co_ipc_m.reindex(w.index).interpolate("linear")
+        rp = (w / d_prod * float(d_prod.dropna().iloc[0])).dropna()
+        rc = (w / d_cons * float(d_cons.dropna().iloc[0])).dropna()
+        emp = 1.0 - u / 100.0
+        jdefs = {
+            "firm_j1_real_product_wage": (
+                window_slice(rp),
+                "Croma DANE GEIH INGLABO mean (quarterly->monthly, coverage "
+                "2023-01..2026-09) / Colombian GDP deflator (Banrep PIB "
+                "15151/15152) * d0 — A's j_side_colombia mapping",
+                "estimated-interp"),
+            "firm_j2_labour_share": (
+                None,
+                "GAP: no published Colombian labour-share series (A's "
+                "finding); ASSUMED TBD, same policy as A — no invented "
+                "proxy; optional sum(INGLABO)/PIB-nominal proxy NOT used "
+                "pending user decision",
+                "assumed"),
+            "worker_j1_employment": (
+                window_slice(emp),
+                "Croma DANE GEIH national monthly unemployment TD -> "
+                "L = 1 - TD/100 (B model employment semantics; same TD "
+                "series as A's worker unemp j)",
+                "estimated"),
+            "worker_j2_real_consumption_wage": (
+                window_slice(rc),
+                "Croma DANE GEIH INGLABO mean / Banrep IPC 15000 * d0 "
+                "(consumption wage; A's j_side_colombia mapping)",
+                "estimated-interp"),
+        }
+        out["croma_wiring"] = dict(
+            transport="croma_raw.py: A's parsers served from A's stable RAW "
+                      "snapshots (no network, no credentials, no parallel "
+                      "fetcher); missing snapshot = fail loud",
+            raw_dir=croma_raw.RAW_DIR,
+            manifest=man or "not found — coordinator-approved RAW fallback",
+            manifest_commit="d189994e (A: Colombia Croma estimand wiring + "
+                            "shared series manifest; 44 sanitized snapshots)",
+            snapshots_consumed=croma_raw.consumed(),
+            geih_coverage=wage.get("coverage_span"),
+            wage_n_real_anchors=wage.get("n_real_anchors"),
+            gdpdef_span=[co_gdpdef_m.index[0].strftime("%Y-%m"),
+                         co_gdpdef_m.index[-1].strftime("%Y-%m")])
+        out["notes"].append(
+            "COLOMBIA PILOT (pre-union): j calibrated on Colombian Croma "
+            "series via A's mapping. COVERAGE GAPS: GEIH INGLABO wage only "
+            "2023-01..2026-09 (monthly anchors 2023-02..2026-08, 15 "
+            "quarters; no backfill); GDP deflator 2016-12..2026-09 (2-month "
+            "leading gap vs window). Firm labour-share j2 ASSUMED interim "
+            "(Q4 APPROVED: constructed wage-bill/nominal-PIB, A building; "
+            "replace once published). a-side BOTZ NOMINAL (manifest "
+            "botz.deflator=NONE) + US-ANBERD keep geographic/currency-"
+            "mismatch caveats; Q2 APPROVED Colombian-exposure normalization "
+            "(real PIB 15152) pending A's shared series — PROVISIONAL until "
+            "published.")
+    elif J_SOURCE == "US_FRED":
         wage = fetch_fred("CES0500000003")
         gdpdef = to_monthly(fetch_fred("GDPDEF"))
         cpi = fetch_fred("CPIAUCSL")
@@ -338,10 +455,46 @@ def calibrate() -> dict:
         if s is not None:
             s = s.dropna()
             par = heston_mom(s.values)
+            if tag == "estimated-interp":
+                # A's _interp_j_assume policy: quarterly->monthly wage
+                # kappa/xi are interpolation artifacts -> ASSUMED
+                # scale-aware; mu/theta/v0 stay data-calibrated.
+                k_est, x_est = par["kappa"], par["xi"]
+                par["kappa"] = COLOMBIA_INTERP_KAPPA
+                par["xi"] = COLOMBIA_INTERP_XI_REL * float(np.sqrt(par["theta"]))
+                par["flags"] = par.get("flags", []) + [
+                    f"kappa/xi ASSUMED (quarterly->monthly interpolation "
+                    f"artifact, A policy): kappa={COLOMBIA_INTERP_KAPPA}, "
+                    f"xi={COLOMBIA_INTERP_XI_REL}*sqrt(theta) (rel from A "
+                    f"ASSUMED_J 0.05/0.02); estimated-unused "
+                    f"kappa={k_est:.4g} xi={x_est:.4g}",
+                    "Feller violated at assumed kappa/xi (kernel full "
+                    "truncation v>=0 keeps it stable)",
+                    "GEIH INGLABO coverage 2023-01..2026-09 only — short "
+                    "history flagged, no backfill. USER Q3 APPROVED "
+                    "2026-12-10: kept as-is (43 mo); rationale: AI is "
+                    "recent, pre-2023 wage obs uninformative for the "
+                    "automation estimand; mu/theta/v0 data-calibrated, "
+                    "kappa/xi ASSUMED + short_history flags"]
             par.update(source=src, tag=tag, span=[str(s.index[0].date()),
                                                  str(s.index[-1].date())],
                        level0=float(s.iloc[0]))
             s.to_csv(_cache(f"cal_{name}.csv"))
+        elif J_SOURCE == "COLOMBIA_CROMA" and name == "firm_j2_labour_share":
+            par = dict(COLOMBIA_LABOUR_SHARE_ASSUMED, source=src, tag="assumed",
+                       flags=["GAP (interim): no published Colombian "
+                              "labour-share series; ASSUMED (A's ASSUMED_J "
+                              "policy)",
+                              "USER Q4 APPROVED 2026-12-10: labour share "
+                              "becomes a CONSTRUCTED estimand = wage bill / "
+                              "nominal PIB (A builds; prefer mean INGLABO x "
+                              "employed if DANE TO available). Replace this "
+                              "ASSUMED block with A's constructed series "
+                              "once published (consume via manifest, do not "
+                              "fork); same short_history/ASSUMED-moment "
+                              "policy. sum(INGLABO)/PIB mixed-estimand proxy "
+                              "remains REJECTED"],
+                       level0=1.0)
         else:
             par = dict(GLOBAL_ASSUMED_J, source=src, tag="assumed",
                        flags=["fully assumed (global estimand, no live WLD data)"],
@@ -350,14 +503,55 @@ def calibrate() -> dict:
 
     # ---------------- a series ----------------
     botz = window_slice(fetch_botz())
-    gdpdef_m = to_monthly(fetch_fred("GDPDEF")) if J_SOURCE == "US_FRED" else None
-    cpi_m = fetch_fred("CPIAUCSL") if J_SOURCE == "US_FRED" else None
+    if J_SOURCE == "US_FRED":
+        gdpdef_m = to_monthly(fetch_fred("GDPDEF"))
+        cpi_m = fetch_fred("CPIAUCSL")
+    elif J_SOURCE == "COLOMBIA_CROMA":
+        # MANIFEST ALIGNMENT (infra/data/croma/manifest.json, A d189994e):
+        # botz.deflator = "NONE in colombia_croma mode (US deflator policy
+        # retired)".  The Colombian GDP/IPC deflators apply to the WAGE
+        # j-side ONLY (real product / consumption wage), NOT to the BOTZ
+        # a-side proxy.  BOTZ stays a nominal USD price index, rebased to 1
+        # at window start; geo/currency mismatch flagged.  (B's earlier
+        # Colombia wiring deflated BOTZ by Colombian deflators — corrected
+        # to the authoritative shared contract 2026-12-10.)
+        gdpdef_m = cpi_m = None
+    else:
+        gdpdef_m = cpi_m = None
     if gdpdef_m is not None:
         botz_real_firm = botz / gdpdef_m.reindex(botz.index).interpolate() * 100
         botz_real_worker = botz / cpi_m.reindex(botz.index).interpolate() * 100
     else:
         botz_real_firm = botz / botz.iloc[0]
         botz_real_worker = botz / botz.iloc[0]
+    if J_SOURCE == "COLOMBIA_CROMA":
+        firm_a2_src = ("BOTZ monthly close, NOMINAL (no deflator per shared "
+                       "manifest botz.deflator=NONE in colombia_croma mode), "
+                       "rebased /botz[0]; PROXY (price, not quantity) for "
+                       "K_ai/K; GEO+CURRENCY MISMATCH: US-listed USD global "
+                       "robotics ETF vs Colombian COP estimand. USER Q2 "
+                       "APPROVED 2026-12-10: international index stays; "
+                       "Colombian-exposure normalization a_t=(X_t/X_0)*"
+                       "(PIB_CO_t/PIB_CO_0) (Banrep REAL PIB 15152, rebased "
+                       "at window start) implemented by A in the shared "
+                       "fetcher/calibrate — B consumes via manifest once "
+                       "published; PROVISIONAL nominal until then. NVDA "
+                       "later sensitivity; intensity form (divide by PIB) "
+                       "later sensitivity")
+        worker_a1_src = ("AEI(t) has NO time series (AR2018 w24196 "
+                         "cross-section only) -> BOTZ NOMINAL price PROXY "
+                         "(no deflator per manifest), rebased /botz[0], "
+                         "labeled; not the AEI estimand; GEO+CURRENCY "
+                         "MISMATCH caveat. USER Q2 APPROVED 2026-12-10: "
+                         "Colombian-exposure normalization (real PIB 15152) "
+                         "pending A's shared series; PROVISIONAL nominal "
+                         "until published")
+    else:
+        firm_a2_src = ("BOTZ monthly close / GDPDEF * 100 (price proxy for "
+                       "K_ai/K; PROXY flagged, not a quantity)")
+        worker_a1_src = ("AEI(t) has NO time series (AR2018 w24196 "
+                         "cross-section only) -> BOTZ/CPIAUCSL price "
+                         "PROXY, labeled; not the AEI estimand")
 
     anberd = fetch_anberd_share()
     # annual MoM on observed years (dt=1); kappa assumed, xi scale-aware
@@ -379,6 +573,16 @@ def calibrate() -> dict:
                              "used only for rho_ja overlap + validation envelope",
                              f"no backfill before {anberd.index[0].strftime('%Y-%m')}; "
                              f"no tail fill after {anberd.index[-1].strftime('%Y-%m')}"])
+    if J_SOURCE == "COLOMBIA_CROMA":
+        anberd_par["flags"].append(
+            "GEOGRAPHIC MISMATCH: US ANBERD share used for the COLOMBIA "
+            "estimand — labeled pilot proxy, NOT a Colombian series. USER "
+            "Q2 RESOLVED 2026-12-10: a-side stays international index "
+            "(BOTZ primary); wb_rd/wb_patents/secop_ai SHELVED as later "
+            "robustness; ENTIC ruled out (2024 cross-section). "
+            "Colombian-exposure normalization (real PIB 15152) to be "
+            "consumed from A's shared series/manifest once published; "
+            "PROVISIONAL until then; no silent substitution")
     anberd_monthly = anberd.resample("MS").interpolate("linear")
     anberd_monthly.to_csv(_cache("cal_anberd_monthly.csv"))
     anberd.to_csv(_cache("cal_anberd_annual.csv"))
@@ -390,8 +594,7 @@ def calibrate() -> dict:
             **{k: SIM_ONLY_A[k] for k in ("mu", "theta", "kappa", "xi", "v0")}),
         "firm_a2_K_ai_over_K_botz": dict(
             sim_only=False, series=botz_real_firm,
-            source="BOTZ monthly close / GDPDEF * 100 (price proxy for K_ai/K; "
-                   "PROXY flagged, not a quantity)", a0=A0_BOTZ),
+            source=firm_a2_src, a0=A0_BOTZ),
         "firm_a3_I_ai_over_I_anberd": dict(
             sim_only=False, par=anberd_par, monthly=anberd_monthly,
             source="OECD ANBERD USA (C26+J)/_T current-price BERD share "
@@ -400,9 +603,7 @@ def calibrate() -> dict:
             a0=float(ANBERD_SCALE * anberd.iloc[0])),
         "worker_a1_AEI_botz_proxy": dict(
             sim_only=False, series=botz_real_worker,
-            source="AEI(t) has NO time series (AR2018 w24196 cross-section only) "
-                   "-> BOTZ/CPIAUCSL price PROXY, labeled; not the AEI estimand",
-            a0=A0_BOTZ),
+            source=worker_a1_src, a0=A0_BOTZ),
         "worker_a2_I_ai_over_I_anberd": dict(
             sim_only=False, par=anberd_par, monthly=anberd_monthly,
             source="same ANBERD USA share as firm_a3",

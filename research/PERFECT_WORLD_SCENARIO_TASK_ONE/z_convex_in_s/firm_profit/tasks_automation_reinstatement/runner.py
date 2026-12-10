@@ -17,6 +17,10 @@ Pipeline per run:
      t=1..120 only (deterministic t=0 excluded), post-clip, simulated paths
      only, across that Z-level's runs (firm: 6, worker: 4).  FINAL pool =
      UNION over all 30 runs (A 20 + B 10), same t=1..120 convention.
+     NORMALIZATION (user Q1 APPROVED 2026-12-10): per-run s_t/s_0 before
+     pooling/Z/certs (re-levels B only; A's closed-form s_0=1 identity).
+     Pool WINSORIZED at p99.5 for CONSTANTS + GRID CAP only (ruling 4);
+     run artifacts keep unwinsorized normalized s.
   -> RV_i = sum over 120 increments (dln s_i)^2 ; VarZ_i = var_t Z(s_i)
   -> certificates (Bool, consumed by LAWS.bend checkers):
        convexity: 2nd DIVIDED differences >= -tol on a QUANTILE-SPACED grid
@@ -71,6 +75,13 @@ RUNS = {
     "z1xu3xj2xa2": ("worker_income", "worker_j2_real_consumption_wage", "worker_a2_I_ai_over_I_anberd"),
 }
 B_SWITCH = 0.8
+# Grid numerics (cert fix 2026-12-10): near-duplicate quantile points amplify
+# float64 rounding of Z into divided-difference noise ~ eps*|Z|/spacing.
+# With tol = 1e-10*max(1,mean|Z|), spacings below ~1e-5 relative can push a
+# mathematically-convex Z past -tol (observed: worker V at the winsorize-cap
+# point mass, spacing 2.7e-7 -> d2 = -1.63e-10 < -1.04e-10).  Enforce a
+# minimum RELATIVE spacing instead of loosening tol.
+MIN_REL_SPACING = 1e-5
 
 
 def z_profit(s, c):
@@ -87,8 +98,12 @@ def quantile_grid(sp, n=4001):
 
     n points at quantiles of the pooled s distribution, endpoints extended
     1% beyond pooled min/max.  Degenerate (duplicate) quantiles are deduped;
-    if dedup leaves too few points, top up log-spaced (ruling: log-spaced
-    where quantiles degenerate).  Returns (grid, kind).
+    a minimum RELATIVE spacing (MIN_REL_SPACING) is then enforced so float
+    noise in divided differences stays well below the convexity tol — the
+    winsorize p99.5 cap creates a point mass whose neighbouring quantile can
+    land ~1e-7 away (cert numerics fix 2026-12-10; tol NOT loosened).  If
+    dedup leaves too few points, top up log-spaced (ruling: log-spaced where
+    quantiles degenerate).  Returns (grid, kind).
     """
     lo, hi = float(sp.min()) * 0.99, float(sp.max()) * 1.01
     q = np.quantile(sp, np.linspace(0.0, 1.0, n))
@@ -97,7 +112,17 @@ def quantile_grid(sp, n=4001):
     if g.size < n // 2:  # heavily degenerate -> log-spaced fallback
         g = np.unique(np.concatenate(([lo], np.geomspace(max(lo, 1e-12), hi, n), [hi])))
         kind = "log-spaced (quantiles degenerate)"
-    return g, kind
+    # enforce minimum relative spacing (keep endpoints; ~4001 pts retained)
+    keep = [float(g[0])]
+    for x in g[1:]:
+        if x - keep[-1] >= MIN_REL_SPACING * max(1.0, abs(float(x))):
+            keep.append(float(x))
+    if keep[-1] < float(g[-1]):
+        if float(g[-1]) - keep[-1] < MIN_REL_SPACING * max(1.0, abs(float(g[-1]))):
+            keep[-1] = float(g[-1])  # replace near-duplicate last interior pt
+        else:
+            keep.append(float(g[-1]))
+    return np.asarray(keep), kind
 
 
 def convexity_cert(zfun, grid):
@@ -127,35 +152,57 @@ def main():
         J, A = K.simulate_pair(pj, pa, pair["rho_ja"], seed=SEED_BASE + i)
         jc = np.clip(J, *M.SUPPORT_J)
         ac = np.clip(A, *M.SUPPORT_A)
-        s = M.mrs(jc, ac)
-        assert np.isfinite(s).all() and (s > 0).all(), f"{rid}: s invalid"
+        s_raw = M.mrs(jc, ac)
+        assert np.isfinite(s_raw).all() and (s_raw > 0).all(), f"{rid}: s invalid"
+        # ---- Q1 APPROVED (user 2026-12-10): per-run s_t/s_0 normalization.
+        # Re-levels B only (A's closed-form s has s_0 = 1 identity).  t=0 is
+        # deterministic (j_0=1, a_0 fixed) -> s_0 identical across paths.
+        # RV is invariant (dln s unchanged by a per-run constant); the pool
+        # and Z constants live on the NORMALIZED support shared with A.
+        s0 = float(s_raw[0, 0])
+        assert np.all(s_raw[:, 0] == s0), f"{rid}: t=0 s not deterministic"
+        s = s_raw / s0
         sim[rid] = dict(zl=zl, jn=jn, an=an, J=J, A=A, jc=jc, ac=ac, s=s,
+                        s_raw=s_raw, s0=s0,
                         clip_j=float(((J != jc)).mean()),
                         clip_a=float(((A != ac)).mean()),
                         seed=SEED_BASE + i)
 
     # ---- pooled constants per Z-level (fixed rule) ----
+    co = cal["j_source"] == "COLOMBIA_CROMA"
+    pilot_label = ("COLOMBIA estimand — PROVISIONAL own-branch constants, "
+                   "pre-union (final = UNION over all 30 runs' FINAL "
+                   "Colombian sims)" if co else
+                   "US-j PILOT — SUPERSEDED by Colombia decision (user "
+                   "2026-12-10); reproducibility record only")
     pooled = {}
     for zl in ("firm_profit", "worker_income"):
         # stochastic levels t=1..120 only (coordinator ruling 2026-12-10:
         # deterministic t=0 excluded from the pool)
-        sp = np.concatenate([sim[r]["s"][:, 1:].ravel() for r in ids
-                             if sim[r]["zl"] == zl])
+        sp_raw = np.concatenate([sim[r]["s"][:, 1:].ravel() for r in ids
+                                 if sim[r]["zl"] == zl])
+        # ---- ruling 4 / Q1 (user 2026-12-10): winsorize the pool at p99.5
+        # for CONSTANTS + GRID CAP only (run artifacts keep unwinsorized s).
+        # c=p95 and s*=median are invariant to a p99.5 cap by construction;
+        # the cap binds the grid's upper tail (fat-tail hygiene).
+        w995 = float(np.percentile(sp_raw, 99.5))
+        sp = np.minimum(sp_raw, w995)
         c = float(np.percentile(sp, 95))
         s_star = float(np.median(sp))
         grid, grid_kind = quantile_grid(sp)
         pooled[zl] = dict(c=c, s_star=s_star, b=B_SWITCH,
+                          winsor_p99_5=w995,
+                          n_winsorized=int((sp_raw > w995).sum()),
+                          raw_pool_max=float(sp_raw.max()),
+                          normalization="per-run s_t/s_0 (Q1 approved "
+                                        "2026-12-10; B re-leveled, A s0=1)",
                           grid=[float(grid[0]), float(grid[-1])],
                           grid_kind=grid_kind, grid_n=int(grid.size),
                           grid_values=[float(x) for x in grid],
                           n_s_values=int(sp.size),
-                          status="PROVISIONAL — own-branch pool, pre-union. "
-                                 "User Q1 ANSWERED 2026-12-10: estimand "
-                                 "COLOMBIA via Croma (this US-j pilot is "
-                                 "SUPERSEDED). Final Z constants = UNION pool "
-                                 "over all 30 runs' FINAL Colombian sims, "
-                                 "t=1..120, quantile grid (coordinator "
-                                 "2026-12-10).",
+                          status=pilot_label + " — t=1..120, normalized "
+                                 "s_t/s_0, pool winsorized p99.5, quantile "
+                                 "grid (coordinator rulings 2026-12-10).",
                           pooling="stochastic levels t=1..120 of all N*121 "
                                   "simulated s across this Z-level's runs, "
                                   "post-clip, simulated paths only; "
@@ -165,9 +212,14 @@ def main():
         # persist post-clip per-path s arrays for independent union verification
         np.savez_compressed(
             os.path.join(BRANCH_DIRS[zl], "s_arrays.npz"),
-            **{r: sim[r]["s"] for r in ids if sim[r]["zl"] == zl})
-        json.dump(dict(status="PROVISIONAL pre-union (US-j pilot SUPERSEDED; "
-                       "final = Colombian sims)", n_paths=K.N_PATHS,
+            **{k: v for r in ids if sim[r]["zl"] == zl
+               for k, v in ((r, sim[r]["s"]),
+                            (r + "__raw", sim[r]["s_raw"]))})
+        json.dump(dict(status=pilot_label,
+                       normalization="keys=run_id are NORMALIZED s_t/s_0 "
+                                     "(Q1 approved 2026-12-10); "
+                                     "'<run_id>__raw' keys keep "
+                                     "pre-normalization s", n_paths=K.N_PATHS,
                        w_levels=K.W_LEVELS, w_increments=K.W_INCREMENTS,
                        dtype="float64",
                        content="post-clip simulated s per run (keys=run_id), "
@@ -175,6 +227,7 @@ def main():
                                "(deterministic t=0 excluded, coordinator "
                                "2026-12-10)",
                        runs={r: dict(seed=sim[r]["seed"],
+                                     s0=sim[r]["s0"],
                                      clip_j=sim[r]["clip_j"],
                                      clip_a=sim[r]["clip_a"])
                              for r in ids if sim[r]["zl"] == zl}),
@@ -236,6 +289,10 @@ def main():
                    varz_mean=float(VarZ.mean()), varz_std=float(VarZ.std(ddof=1)),
                    s_min=float(s.min()), s_max=float(s.max()),
                    s_mean=float(s.mean()),
+                   s0=d["s0"],
+                   median_s_over_s0=float(np.median(s)),
+                   frac_s_above_s_star=(float((s[:, 1:] > pc["s_star"]).mean())
+                                        if zl == "worker_income" else None),
                    clip_j_frac=d["clip_j"], clip_a_frac=d["clip_a"],
                    n_paths=K.N_PATHS, w_levels=K.W_LEVELS,
                    w_increments=K.W_INCREMENTS)
@@ -252,6 +309,8 @@ def main():
                     rho_ja=cal["pairs"][rid]["rho_ja"],
                     rho_ja_flag=cal["pairs"][rid]["rho_flag"],
                     rho_leverage=0.0, seed=d["seed"],
+                    normalization="s_t/s_0 per run (Q1 approved 2026-12-10)",
+                    s0=d["s0"],
                     model_params=cal["assumed_model_params"],
                     pooled_constants=pc,
                     headline_policy="simulation-only; valid runs only")
@@ -260,7 +319,7 @@ def main():
         json.dump(res, open(os.path.join(rd, "results.json"), "w"), indent=2)
         np.savez_compressed(os.path.join(rd, "paths.npz"),
                             j=d["J"], a=d["A"], j_clip=d["jc"], a_clip=d["ac"],
-                            s=s, Z=Z, RV=RV, VarZ=VarZ)
+                            s=s, s_raw=d["s_raw"], Z=Z, RV=RV, VarZ=VarZ)
         if not valid:
             reasons = []
             if not conv_ok:
@@ -274,7 +333,11 @@ def main():
                 reasons.append("metadata missing")
             if varz_degenerate:
                 reasons.append("VarZ degenerate (Z flat over run support) — "
-                               "corr(VarZ,RV) undefined")
+                               "corr(VarZ,RV) undefined"
+                               + ("; worker V kink: run's normalized s never "
+                                  "crosses s* (all at/below -> V==1)"
+                                  if zl == "worker_income"
+                                  and float(s.max()) <= pc["s_star"] else ""))
             json.dump(dict(run_id=rid, reasons=reasons, date=date),
                       open(os.path.join(rd, "REASON.json"), "w"), indent=2)
         with open(os.path.join(rd, "summary.md"), "w") as f:
@@ -282,7 +345,9 @@ def main():
                     f"(p={res['corr_pearson_p']:.3g}), Spearman {res['corr_spearman']:.4f}"
                     if pr else "UNDEFINED (VarZ degenerate)")
             f.write(f"# {rid} — {'VALID' if valid else 'INVALID'} "
-                    "(PILOT, pre-union-constants; US-j SUPERSEDED by Colombia decision)\n\n"
+                    f"({pilot_label})\n\n"
+                    f"- normalization: s_t/s_0, s0={d['s0']:.6g} "
+                    "(Q1 approved 2026-12-10)\n"
                     f"- Z-level: {zl}; j: {d['jn']}; a: {d['an']}\n"
                     f"- corr(Var Z, RV): {rtxt}\n"
                     f"- RV dispersion std/mean: {disp:.4f} "
@@ -302,11 +367,17 @@ def main():
         valid = {r: v for r, v in rr.items() if v["valid"]}
         lines = [f"# {zl} / tasks_automation_reinstatement — branch summary",
                  "",
-                 "**PILOT RECORD — pre-union-constants; US-j SUPERSEDED.** User",
-                 "decided 2026-12-10 the estimand is COLOMBIA via Croma. Z constants",
-                 "below are PROVISIONAL (own-branch pool, t=1..120, quantile grid).",
-                 "Final headline will be regenerated with UNION-pooled constants",
-                 "over all 30 runs' FINAL Colombian sims (coordinator 2026-12-10).",
+                 f"**{pilot_label}.**",
+                 "User decisions 2026-12-10: Q1 per-run s_t/s_0 normalization",
+                 "APPROVED (implemented); pool winsorized p99.5 for constants +",
+                 "grid cap (ruling 4); Q2 a-side international index (BOTZ;",
+                 "Colombian-exposure normalization pending A's shared series);",
+                 "Q3 GEIH short history kept (AI recent, pre-2023 wage obs",
+                 "uninformative); Q4 labour share = constructed wage-bill /",
+                 "nominal PIB (A building; ASSUMED until published). Constants",
+                 "below: own-branch pool, t=1..120, normalized, winsorized,",
+                 "quantile grid. Final headline regenerated with UNION",
+                 "constants over all 30 FINAL sims (coordinator sequence).",
                  "", f"Date: {date}  ·  agent: {AGENT}  ·  session: {SESSION}",
                  "", "Model: Acemoglu & Restrepo (2022), Econometrica 90(5), 1973-2016.",
                  "s = numeric MRS of the task-economy equilibrium (model.py, validated",
