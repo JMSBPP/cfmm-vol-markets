@@ -28,29 +28,34 @@ printed/committed).
 
 Not relevant: Supersociedades, Rama Judicial, poverty/municipal endpoints.
 
-## Automation (a-series) gap — NO silent substitution
+## Automation (a-series) gap — RESOLVED (USER Q2, 2026-12-10)
 
 **No Colombian ANBERD / robot-stock equivalent exists in the catalog.**
-Options for a3 (I_ai/I) and the a-mapping, **user/coordinator decision required**:
+**USER Q2 RESOLVED 2026-12-10:** the a-side stays an INTERNATIONAL index —
+BOTZ primary (NOMINAL USD per manifest `botz.deflator=NONE`, geo+currency
+mismatch caveat), ANBERD retained as labeled proxy with geo-mismatch caveat.
+Colombian-exposure normalization `a_t=(X_t/X_0)·(PIB_CO_t/PIB_CO_0)` (Banrep
+REAL PIB 15152, rebased at window start) is **A's implementation**; B consumes
+via the manifest when published — PROVISIONAL nominal until then. NVDA later
+sensitivity; Anthropic private → no series. wb_patents/wb_rd/secop_ai SHELVED
+as later robustness; intensity form (÷PIB) later sensitivity. **ENTIC RULED
+OUT** (2024 cross-section, not a monthly series); EMICRON not used. STAN
+K_ai/L and K_ai/K remain TBD → firm a1 stays sim-only (labeled).
 
-1. **Keep US ANBERD share (and/or BOTZ) as a GLOBAL TECHNOLOGY proxy** with an
-   explicit geographic-mismatch caveat (coordinator already approved BOTZ as
-   tradable a-proxy with caveat; ANBERD-as-global-tech is the analogous option).
-2. **ENTIC household AI-use (`IV10R30C1`)** — Colombian, but household-level
-   and annual (interpolation to monthly would be ASSUMED and flagged).
-3. **EMICRON `ict` module** — Colombian micro-business adoption; coverage
-   limited to microenterprises.
-4. **sim-only a** (fully ASSUMED dynamics, labeled).
-
-STAN K_ai/L and K_ai/K remain TBD → firm a1 stays sim-only (labeled).
-
-## Wiring contract (B side)
+## Wiring contract (B side) — LIVE @ manifest d189994e
 
 `calibrate.py` default `J_SOURCE="COLOMBIA_CROMA"` (user decision 2026-12-10).
-It **fails loudly** (`RuntimeError`) until A publishes a Croma manifest at one
-of: `infra/data/croma/manifest.json`, `infra/data/raw/zconvex/croma_manifest.json`,
-`infra/data/raw/croma/manifest.json` (schema to be confirmed when A publishes;
-then `NotImplementedError` until the series mapping is wired). `US_FRED`
-remains as an env-overridable (`J_SOURCE=US_FRED`) **SUPERSEDED pilot** mode;
-`GLOBAL_ASSUMED` unchanged. Colombian CPI replaces CPIAUCSL/GDPDEF; anything
-not estimable from Colombian sources stays explicitly ASSUMED.
+A's manifest is PUBLISHED at `infra/data/croma/manifest.json` @ **d189994e**
+(44 sanitized RAW snapshots). B consumes it READ-ONLY via **`croma_raw.py`**:
+monkey-patches `croma._post` to serve the committed RAW snapshots (matched by
+request path+body, full `{request,status,response}`), reusing A's exact
+parsers (`fetch_unemployment`, `fetch_geih_wage`, `fetch_ipc`,
+`fetch_gdp_deflator`) — **zero network, zero quota, no forked mappings, no
+writes into A's cache**. 20 snapshots consumed, all status 200.
+`US_FRED` remains an env-overridable (`J_SOURCE=US_FRED`) **SUPERSEDED pilot**
+mode; `GLOBAL_ASSUMED` unchanged. Colombian IPC 15000 / GDP deflator
+(PIB 15151/15152) apply to the WAGE j-side ONLY; BOTZ stays NOMINAL per
+manifest; anything not estimable from Colombian sources stays explicitly
+ASSUMED (firm j2 labour share interim until A's Q4 constructed series).
+Coverage GAPs flagged, zero backfill: GEIH wage 2023-01..2026-09 (43 mo,
+15 real anchors); GDP deflator 2016-12..2026-09 (2-month leading gap).

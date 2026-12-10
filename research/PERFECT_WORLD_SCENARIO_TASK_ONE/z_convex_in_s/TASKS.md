@@ -12,15 +12,23 @@ Tracking: issue #201, PR #202.
   - **B — AR model:** tasks_automation_reinstatement under both Z candidates;
         numerical MRS solver (no closed form), own calibration phase; 10 runs.
         **[x] B 2026-12-10 (subagent-B):** solver validated ALL_PASS (V1–V6,
-        validation.md); calibration envelope ALL 8 PASS; ANBERD corrected to
-        ANNUAL 2014–2023 (CSV), ξ=6√θ scale-aware; 10/10 pilot runs VALID
-        (121 levels / 120 increments, t=1..120 pool, quantile cert grid —
-        coordinator rulings 2026-12-10). **USER Q1 ANSWERED 2026-12-10:
-        estimand COLOMBIA via Croma** — US-j pilot SUPERSEDED; default
-        J_SOURCE=COLOMBIA_CROMA fails loudly until A's fetcher/manifest
-        (croma_probe.md). Union dry-run done (read-only); s/s0-normalization
-        vs winsorization vs per-U constants HELD for user. Final union
-        re-pool awaits final Colombian sims from both agents.
+        validation.md); ANBERD corrected to ANNUAL 2014–2023 (CSV), ξ=6√θ
+        scale-aware. **USER estimand COLOMBIA via Croma** — US-j pilot
+        SUPERSEDED. Colombia WIRED to A's manifest @ d189994e via
+        `croma_raw.py` (RAW-only, zero network); envelope ALL 7 PASS (v0
+        head-seeding fix); BOTZ NOMINAL per manifest (ann-vol 0.2461 ≈ 0.247
+        anchor). **USER Q1–Q4 ALL APPROVED 2026-12-10:** per-run s_t/s_0
+        normalization IMPLEMENTED (B re-leveled, A s0=1 identity); pool
+        winsorized p99.5 constants/grid-cap only; a-side international index
+        (Q2 exposure normalization pending A); GEIH 43-mo short history kept
+        (Q3); labour share constructed wage-bill/PIB pending A (Q4, ASSUMED
+        interim). Cert-grid min-relative-spacing fix (winsorize-cap
+        near-duplicate → divided-diff noise; tol unchanged). **10/10
+        COLOMBIA normalized runs VALID** (firm r +0.19..+0.56, worker
+        −0.08..+0.31; PROVISIONAL own-branch constants). Union preview:
+        firm c=2.3466 s*=0.9184; worker c=14.8565 s*=0.9291 — all 10 B runs
+        non-degenerate. FINAL union re-pool awaits A's FINAL 20 s-arrays
+        (coordinator relays SHA).
 - [ ] Resolve TBD series before real-data runs of those pairs: STAN ICT
       capital share (K_ai/K), AEI time-series construction (w24196 weights ×
       employment-by-occupation). Until then those pairs are simulation-only.
@@ -69,10 +77,33 @@ only, and every corr headline is simulation-only and labeled.
 - [x] j-source findings: ILO WLD aggregates gone (rplumber probe); OECD SDMX
       wd-JSON truncates observations → csv fetches; provenance snapshot in
       `infra/data/raw/zconvex/` (runtime `cache/` is gitignored).
-- [ ] A final 20 run outputs: HELD — user Q1 ANSWERED 2026-12-10
-      (COLOMBIA via Croma); awaits A's Croma fetcher + final Colombian sims,
-      then B READ-ONLY union pool of all 30 runs' s arrays (t=1..120,
-      quantile grid — coordinator 2026-12-10) → coordinator relays FINAL
-      constants (identical across 30 runs) → both regenerate certs + corr.
-      Pilot constants PROVISIONAL only. Normalization/winsorization choice
-      HELD for user (B diagnostic: dryrun_s_diagnostics.md).
+- [x] **A FINAL-ELIGIBLE 20 Colombian s-arrays (user Q1–Q4 implemented,
+      2026-12-10):** per-run s_t/s_0 normalization (identity, s0=1);
+      CO-exposure a-side `a=(X/X0)*(PIB_real/PIB_real_0)` on ALL 12 BOTZ
+      cells (Banrep 15152, base 2016-10, 120/120 months, ZERO coverage
+      delta); constructed labour share j1 = mean(INGLABO)×employed/PIB
+      nominal (43 mo, level ≈ 0.293, κ/ξ ASSUMED flagged); GEIH short
+      history kept (Q3); 8 TBD cells (K_ai/K, AEI) ASSUMED sim-only;
+      winsorize p99.5 for constants/grid-cap ONLY. 20/20 VALID,
+      CD ρ→0 limit 10/10 pass, envelopes 12 ok / 8 n-a. s_paths.npz +
+      s_manifest.json committed in-repo for B's READ-ONLY union pool
+      (A12 firm + A8 worker; slice [:,1:]). **Z constants/certs/corr in
+      these run dirs are PROVISIONAL (A-only pilot)** — finals HELD for
+      B's union pooled_constants.json relayed by the coordinator.
+- [ ] A FINAL certs + corr + summaries: regenerate on B's relayed union
+      constants (B's divided-diff cert form, tol 1e-10), commit as FINAL.
+- [ ] Later sensitivities (user-shelved 2026-12-10, parameterized):
+      a-side intensity form `a=(X/X0)/(PIB/PIB0)`; nominal-PIB 15151
+      CO factor; NVDA instead of BOTZ; `--ai-proxy wb_rd|wb_patents|secop_ai`
+      Colombia robustness; `--labour-share proxy|tbd` legacy.
+- [ ] (superseded planning note) A final 20 run outputs were HELD — user estimand COLOMBIA via Croma;
+      A's Croma fetcher + manifest PUBLISHED @ d189994e (B wired read-only).
+      Awaits A's FINAL 20 Colombian s-arrays committed in-repo (coordinator
+      relays SHA) + Q2-exposure-normalized a-side + Q4-constructed labour
+      share, then B UNION pool of all 30 runs' s arrays (t=1..120, per-run
+      s_t/s_0 normalized, winsorized p99.5, quantile grid w/ min-spacing —
+      coordinator rulings + user Q1 2026-12-10) → ONE pooled_constants.json
+      per Z → coordinator relays FINAL constants (identical across 30 runs)
+      → both regenerate certs + corr. Own-branch constants PROVISIONAL only.
+      Normalization/winsorization APPROVED + IMPLEMENTED in B (Q1); preview
+      diagnostics: dryrun_s_diagnostics.md / dryrun_union_report.json.

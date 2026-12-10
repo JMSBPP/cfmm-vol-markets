@@ -86,18 +86,52 @@ V5 certifies the signs + 100% binding on the box.
 ## Calibration (`calibrate.py` → calibration.json; raw cache in `data/`)
 
 **ESTIMAND DECISION (USER, 2026-12-10, relayed by coordinator): COLOMBIA via
-the Croma API — NOT US FRED.** Default `J_SOURCE="COLOMBIA_CROMA"`; it fails
-LOUDLY until subagent A (who owns the Croma fetcher + j/deflator discovery)
-publishes a manifest — no parallel fetcher, no silent substitution. B's
-read-only AR-series probe is documented in **`croma_probe.md`** (GEIH
-labour-market monthly TD/TO → worker j1; Banrep CPI code 15000 → Colombian
-deflator; GEIH `INGLABO` microdata → wages; ENTIC `IV10R30C1` household AI-use
-/ EMICRON `ict` as Colombian automation-proxy candidates). **ANBERD does not
-cover Colombia** — a3 options (keep US ANBERD/BOTZ as global-tech proxy with
-geo-mismatch caveat / ENTIC / EMICRON / sim-only) are WITH THE USER; nothing
-substituted silently. BOTZ may remain a tradable a-proxy with an explicit
-geographic-mismatch caveat (coordinator-approved). Colombian CPI replaces
-CPIAUCSL/GDPDEF; anything not estimable from Colombian sources stays ASSUMED.
+the Croma API — NOT US FRED.** Default `J_SOURCE="COLOMBIA_CROMA"`. A's
+shared fetcher + series manifest is PUBLISHED (`infra/data/croma/manifest.json`
+@ **d189994e**, 44 sanitized RAW snapshots). B consumes it READ-ONLY via
+**`croma_raw.py`**: monkey-patches `croma._post` to serve the committed RAW
+snapshots (matched by request path+body), reusing A's exact parsers — zero
+network, zero quota, no forked mappings, no writes into A's cache. B's
+read-only AR-series probe is documented in **`croma_probe.md`**. ANBERD does
+not cover Colombia; ENTIC ruled out (2024 cross-section).
+
+**USER DECISIONS Q1–Q4 (2026-12-10, all approved):**
+- **Q1 (a):** per-run `s_t/s_0` normalization IMPLEMENTED canonically in
+  runner.py (re-levels B only; A's closed-form s_0=1 identity). Pool
+  WINSORIZED at p99.5 for CONSTANTS + GRID CAP only (ruling 4); run
+  artifacts keep unwinsorized normalized s.
+- **Q2:** a-side stays an INTERNATIONAL index (BOTZ primary; NVDA later
+  sensitivity; Anthropic private → no series). Colombian-exposure
+  normalization `a_t=(X_t/X_0)·(PIB_CO_t/PIB_CO_0)` (Banrep REAL PIB 15152,
+  rebased at window start) is A's implementation; B consumes via manifest
+  when published — PROVISIONAL nominal until then. wb_patents/wb_rd/secop_ai
+  SHELVED as later robustness; intensity form (÷PIB) later sensitivity.
+- **Q3:** GEIH INGLABO short history 2023-01..2026-09 (43 mo) kept as-is;
+  μ/θ/v0 data-calibrated, κ/ξ ASSUMED + `short_history` flags (AI is recent;
+  pre-2023 wage obs uninformative).
+- **Q4:** labour share becomes a CONSTRUCTED estimand = wage bill / nominal
+  PIB (A builds; prefer mean INGLABO × employed if DANE TO available).
+  firm_j2 stays ASSUMED interim until A publishes; `sum(INGLABO)/PIB`
+  mixed-estimand proxy REJECTED.
+
+**Colombia j/a mapping (implemented, calibrated 2026-12-10):**
+
+| series | source (Croma unless noted) | deflator | status |
+|---|---|---|---|
+| firm j1 real product wage | GEIH INGLABO mean (43 mo, 15 real anchors) | GDP deflator = PIB nominal 15151 / PIB real 15152 (q→mo inside-interp) | estimated-interp; envelope 1.000 (n=43) |
+| firm j2 labour share | ASSUMED interim (Q4 constructed pending A) | none | assumed (μ=0, θ=0.0009, κ=2, ξ=0.08) |
+| worker j1 employment | DANE TD → 1−TD/100 (120 mo) | none | estimated; envelope 1.000 |
+| worker j2 real consumption wage | GEIH INGLABO mean | IPC 15000 | estimated-interp; envelope 1.000 (n=43) |
+| firm a1 K_ai/L | STAN TBD | — | SIM-ONLY (labeled) |
+| firm a2 K_ai/K | BOTZ monthly close (yfinance, B's fetcher) | **NONE — nominal USD** per manifest `botz.deflator=NONE` | proxy-estimated; GEO+CURRENCY mismatch caveat; envelope 0.975; ann-vol √θ=0.2461 ≈ manifest 0.247 anchor |
+| firm a3 / worker a2 I_ai/I | OECD ANBERD USA (C26+J)/_T annual 2014–2023 | none (share) | estimated μ/θ + ASSUMED κ/ξ=6√θ; geo-mismatch caveat; envelope 1.000 (n=10) |
+| worker a1 AEI(t) | no series (AR2018 w24196 cross-section) → BOTZ nominal | NONE | proxy-estimated; envelope 0.9583 |
+
+Coverage GAPs flagged, zero backfill: GEIH wage 2023-01..2026-09 (43 monthly
+anchors 2023-02..2026-08); GDP deflator 2016-12..2026-09 (2-month leading
+gap, quarterly→monthly inside-interp). Colombian IPC/GDP deflators apply to
+the WAGE j-side ONLY. ρ_ja now DATA-ESTIMATED for BOTZ pairs (full nominal
+overlap): e.g. z2xu3xj1xa2 +0.066, z1xu3xj2xa2 −0.567; others ASSUMED −0.2.
 
 **The US-j calibration below is the SUPERSEDED PILOT RECORD** (kept
 reproducible via `J_SOURCE=US_FRED` env override; `GLOBAL_ASSUMED` also
@@ -133,12 +167,19 @@ the full 2016-10..2026-09 window is SIMULATED from calibrated params.
 For every real-calibrated series, Heston levels simulated from the first
 observed level (seed 20261210+i) must contain ≥90% of observations inside the
 simulated [q05,q95] envelope (ANBERD checked at annual July anchors).
-**ALL 8 PASS** (2026-12-10): firm j1 0.992 (n=120), firm j2 0.907 (n=118),
-worker j1 0.992 (n=119), worker j2 0.992 (n=120), firm a2 BOTZ 0.992 (n=120),
-firm a3 ANBERD 1.000 (n=10), worker a1 AEI-proxy 0.958 (n=120), worker a2
-ANBERD 1.000 (n=10). Results in `calibration.json["envelope"]`.
+**v0 seeding (methodological fix 2026-12-10):** the backtest seeds v0 from
+the HEAD-6 squared increments (start of the observed window); the forward
+kernel keeps the TAIL-6 v0 (end of window, forward-looking). Both values
+reported (`v0_head_envelope`, `v0_tail_forward`). Before the fix firm_j1
+failed at 0.8837 (tail-v0 mismatch at window start); after: 1.0 PASS.
+**COLOMBIA: ALL 7 ENVELOPES PASS** (2026-12-10): firm j1 1.000 (n=43),
+worker j1 1.000 (n=120), worker j2 1.000 (n=43), firm a2 BOTZ nominal 0.975
+(n=120), firm a3 ANBERD 1.000 (n=10), worker a1 AEI-proxy 0.9583 (n=120),
+worker a2 ANBERD 1.000 (n=10). firm j2 labour share ASSUMED → no envelope.
+Results in `calibration.json["envelope"]` (criterion inside_fraction ≥ 0.90;
+the envelope is a validation heuristic, NOT a run-validity gate).
 Data-independent solver validation V1–V6 (above) stands after the Colombia
-pivot; the envelope must be re-run on Colombian data.
+pivot. (Superseded US-j envelopes: all 8 passed 0.907–1.000.)
 
 Heston method-of-moments (documented heuristic, all noise flagged):
 μ=mean(Δln x)/dt; θ=var(Δln x)/dt; κ=−ln(max(ρ1,0.02))/dt from lag-1 autocorr
@@ -154,45 +195,52 @@ handled.
 ## Z forms + pooled constants (fixed rule; UNION pooling pending)
 
 - firm: `Π(s) = max_{x∈[0,1]} {s·x − (c/2)x²}`, x*=min(s/c,1); convex, C¹.
-  **PROVISIONAL c = p95(own-branch pooled s) = 0.638934**.
+  **PROVISIONAL c = p95(own-branch pooled normalized s) = 1.055511**.
 - worker: `V(s) = max{1, 1 + b·(s − s*)}`, b=0.8 fixed; kink at
-  **PROVISIONAL s* = median(own-branch pooled s) = 0.567928**.
-- Pooling definition (coordinator ruling 2026-12-10): **stochastic levels
+  **PROVISIONAL s* = median(own-branch pooled normalized s) = 0.905468**.
+- Pooling definition (coordinator ruling 2026-12-10 + user Q1): per-run
+  `s_t/s_0` normalization BEFORE pooling/Z/certs; **stochastic levels
   t=1..120 only** (deterministic t=0 EXCLUDED), post-clip, simulated paths
   only, across that Z-level's runs (firm 6 → 720000 values; worker 4 →
-  480000). **Cert grid = QUANTILE-SPACED** (4001 quantiles of pooled s,
-  endpoints ±1%, deduped; log-spaced fallback where quantiles degenerate).
-  Uniform-over-support was REJECTED (vacuous under A's fat-tailed union
-  support). Per-run min grid spacing within [p1,p99] is reported in
-  certificates.json. Constants + full grid in `pooled_constants.json`.
+  480000); pool WINSORIZED at p99.5 for CONSTANTS + GRID CAP only
+  (c=p95 and s*=median invariant to the cap by construction). **Cert grid =
+  QUANTILE-SPACED** (4001 quantiles of pooled s, endpoints ±1%, deduped;
+  log-spaced fallback where quantiles degenerate) with a **minimum RELATIVE
+  spacing 1e-5** (cert numerics fix 2026-12-10: the winsorize cap creates a
+  point mass whose neighbouring quantile landed 2.7e-7 away, amplifying
+  float noise in divided differences past tol — worker d2.min −1.63e-10 <
+  −1.04e-10 at the cap tail, NOT the kink; fix drops 2 near-duplicate points,
+  d2.min → −5.9e-12, tol UNCHANGED 1e-10·max(1,mean|Z|)). Per-run min grid
+  spacing within [p1,p99] reported in certificates.json. Constants + full
+  grid in `pooled_constants.json` (incl. winsor_p99_5, n_winsorized,
+  raw_pool_max).
 - **UNION POOLING:** the FINAL Z(s) must be identical across all 30 runs
-  (A's ces+CD 20 + AR 10), same t=1..120 convention. `union_pool.py`
-  (read-only dry-run against A's `/tmp` scratch arrays, both j-modes) is
-  implemented; final pass awaits FINAL COLOMBIAN sims from both agents +
-  A's in-repo arrays. Own-branch post-clip s arrays persisted in
-  `s_arrays.npz` (+ manifest) per branch dir. Pilot corr numbers are the
-  PILOT RECORD, pre-union-constants.
-- **Dry-run findings (PROVISIONAL, `dryrun_union_report.json`,
-  `dryrun_s_diagnostics.md`):** A's unclipped closed-form s has extreme tails
-  (worker us max 2.74e6); union constants c≈2.5–18.3, s*≈0.76–0.88 vs B-only
-  c≈0.64/0.65, s*≈0.57. Consequence: under union s*, ALL B firm runs have
-  frac(s>0.77)=0 → V≡1 → VarZ degenerate → INVALID (runner now guards this
-  explicitly, never a nan headline). Quantile grid DOES resolve every run's
-  support (≈1000–1600 pts within each B run's [p1,p99]). **HELD for user:**
-  winsorization vs per-run s/s0 normalization vs per-U constants. Diagnostic:
-  per-run s/s0 normalization moves B medians to 0.96–1.02, aligning with A's
-  ≈0.97–1.2 bulk (`dryrun_s0_normalization_preview.json`).
+  (A's ces+CD 20 + AR 10), same t=1..120 + normalization + winsorize
+  conventions. `union_pool.py --dry-run` pools A's scratch manifests
+  (read-only) + B's normalized arrays; FINAL pass awaits A's FINAL 20
+  s-arrays committed in-repo (coordinator relays SHA) + A's Q2-exposure /
+  Q4-constructed series. Own-branch normalized s arrays persisted in
+  `s_arrays.npz` (keys=run_id NORMALIZED; `<rid>__raw` pre-normalization for
+  audit) + manifest per branch dir.
+- **PROVISIONAL COLOMBIA union preview (`dryrun_union_report.json`,
+  `dryrun_s_diagnostics.md`):** firm A12+B6 n=2,160,000 → **c=2.346606,
+  s*=0.918391**, winsor p99.5=7.79853 (n_wins=10800), grid
+  [5.21e-05, 7.87652] 3974 pts; worker A8+B4 n=1,440,000 → **c=14.856484,
+  s*=0.929083**, winsor p99.5=668.825 (n_wins=7200), grid
+  [2.09e-04, 675.513] 3967 pts. Normalization RESOLVES the old degeneracy:
+  B medians move to 0.78–1.00, aligned with A's bulk; ALL 10 B runs
+  non-degenerate under union constants (firm max 1.08–1.39 < c → interior
+  x*; worker all cross the kink, frac(s>s*) 0.14–0.81). Grid resolves every
+  run (1262–2172 pts in [p1,p99], min spacing ≥5.2e-05). A s_0≡1 verified;
+  no issues flagged. global/us modes retained as SUPERSEDED records.
 - **A's read-only normalization-impact estimate (relayed 2026-12-10):**
   A's s0 ≡ 1.0 EXACTLY in all 20 closed-form runs (j0=a0=1 ⇒ CES/CD s0=1),
   so s_t/s0 is an IDENTITY on A — normalization is effectively "B to A's
   unit-level convention". Winsorizing p99.5 constants-only does NOT move
-  c=p95 or s*=median (grid hygiene only). A's worker c=p95≈37 is tail-driven
-  (CES unemp×BOTZ p99≈640), intrinsic to the estimand — coordinator keeps
-  c=p95 as-is (large c ⇒ x* interior, economically coherent, no INVALID
-  risk). Pooling must use BOTH B dirs per Z (firm A12+B6, worker A8+B4) —
-  `union_pool.py load_b` already selects the per-Z directory. Normalization
-  remains UNIMPLEMENTED pending user approval; Colombia refresh will pool
-  A's Colombia pilot arrays, not the us/global scratch.
+  c=p95 or s*=median (grid hygiene only). A's worker c=p95 is tail-driven,
+  intrinsic to the estimand — coordinator keeps c=p95 as-is (large c ⇒ x*
+  interior, economically coherent, no INVALID risk). Pooling uses BOTH B
+  dirs per Z (firm A12+B6, worker A8+B4).
 
 ## Runs (10) and code layout
 
@@ -218,3 +266,14 @@ dispersion 0.19–0.99 (gate ≥0.10). Firm Pearson r: j1×a1 0.485, j1×a2 0.73
 j1×a3 0.234, j2×a1 0.306, j2×a2 0.651, j2×a3 0.209 (ANBERD runs shifted by
 the annual-ξ correction). Worker: j1×a1 −0.035, j1×a2 0.248, j2×a1 0.061,
 j2×a2 0.155. See branch summary.md (PILOT RECORD).
+
+**COLOMBIA normalized runs 2026-12-10 (PROVISIONAL own-branch constants,
+pre-union; Q1 normalization + p99.5 winsorize + min-spacing grid fix):
+10/10 VALID.** Convexity PASS (firm d2.min=0; worker −5.9e-12 vs tol
+−1.04e-10), Jensen 121/121, RV dispersion 0.34–0.71 (gate ≥0.10). Firm
+Pearson r: j1×a1 0.264, j1×a2 0.556, j1×a3 0.187, j2×a1 0.354, j2×a2 0.548,
+j2×a3 0.371. Worker: j1×a1 0.048, j1×a2 0.308, j2×a1 −0.077, j2×a2 0.278.
+All positive except worker j2×a1 (−0.077, near zero). corr(Var Z, RV) is
+simulation-only; real data = calibration + envelope only. These are NOT the
+finals: FINAL = union constants over all 30 runs once A's FINAL 20 arrays
+land (coordinator relays SHA).
