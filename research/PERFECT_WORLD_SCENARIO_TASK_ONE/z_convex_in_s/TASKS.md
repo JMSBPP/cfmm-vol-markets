@@ -37,6 +37,8 @@ only, and every corr headline is simulation-only and labeled.
 - [ ] `bend PROOF.bend --verdict` unavailable: needs Lean toolchain
       `leanprover/lean4:v4.34.0` (installed elan has v4.36.0). Standard gate
       is green; install the pinned toolchain when kernel verdicts are wanted.
-- [ ] Watch PR #202 CI after the rebase onto fresh develop (build/forge/
-      submodule-gates were red on the stale base; rebase pushed 02ac97b).
+- [x] Watch PR #202 CI after the rebase onto fresh develop — **all green**
+      on head `f12d06b` (2026-12-04): approve, build, forge, plank,
+      submodule-gates, gate all SUCCESS. Stale-base reds confirmed fixed by
+      the rebase. PR #202 ready for merge into `develop`.
 - [ ] Full 36-key run-id injectivity check in runner before committing outputs.
