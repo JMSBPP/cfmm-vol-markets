@@ -1,0 +1,5 @@
+use std::core::ops::neg_u256;
+
+const YingYang = u256;
+const Ying = fn () YingYang {1};
+const Yang = fn() YingYang {neg_u256(1)};

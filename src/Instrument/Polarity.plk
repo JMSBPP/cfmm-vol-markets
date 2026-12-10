@@ -1,0 +1,28 @@
+use custom_utils::numerics::YingYang::YingYang;
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
+use Instrument::Density::Density;
+
+// (5) isLong            1bit      8bits      : long==1 means liquidity is removed, long==0 -> liquidity is added
+
+// \(d: * \to \{-1,1\} \mid \mathbb{B} \)
+// This is. The range of polarity is \(\{-1,1\}\) when is incorporated on the actuator. And is \(\mathbb{B}\) in the case of \(I_{\texttt{panoptic}}\) when entering the word
+
+const Polarity = fn (X: type) type {
+      if X == panoptic {
+      	 struct {
+	 	range: bool
+	 }
+      }
+
+      if X == Density {
+      	 struct {
+	 	range: YingYang
+	 }
+      }
+};
+
+
+// ======================== OUTPUT =========================================
+const PanopticAdditive = fn() Polarity(panoptic) {struct {range: false}};
+const PanopticSubstractive = fn () Polarity(panoptic) {struct {range: true}};
+

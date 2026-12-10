@@ -1,0 +1,35 @@
+use Instrument::Signal::Signal;
+use Instrument::Bandwidth::Bandwidth;
+use Variance::InputVariance::InputVariance;
+
+// (4) optionRatio       7bits     1bits      : number of contracts per leg
+
+// \(\ell\, (i_k , \iota \, (\Delta i))\) : [0,1]
+
+const Density = struct {
+      anchor: Signal,
+      bandwidth: Bandwidth
+};
+
+const geometric = struct {};
+
+const Xi = u256;
+const DensityParams = fn( D: type) type {
+      if D == geometric {
+      	 struct {
+	 	base: Xi
+	 }
+      }
+
+      else {
+      	   struct {}
+      }
+};
+
+// \(\ell \, (\xi, \iota) =  \frac{\xi}{1 - \xi}\)
+const GeometricDensity = fn (D: DensityParams(geometric)) Density {};
+
+// ========================== OUTPUT ==========================================
+// \(\ell_j^{\star} \Big (\cdot;  (\sigma_K , W_{\texttt{idx}} )\Big ) = \ell_j^{\star} ((s_K)_{j}^{\star}, \iota_j^{\star})\)
+
+const tbd_density = fn( input_sigma : InputVariance(Signal)) Density {};

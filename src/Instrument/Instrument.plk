@@ -1,10 +1,10 @@
 use custom_utils::more_regions::storage;
 use custom_utils::cfmm_types::Tick::Tick;
 use custom_utils::cfmm_types::TickSpacing::{
-    tickSpacingOn, tickSpacingWord
+    tickSpacingOn, tickSpacingWord, notYetTickSpacing
 };
 use Exposure::Exposure::{
-    Range, tickRangeFromTickWords
+    Range, tickRangeFromTickWords, Exposure
 };
 use Instrument::InstrumentMemory::InstrumentMemory;
 use std::slice::at;
@@ -17,6 +17,51 @@ use std::constructor::return_runtime;
 
 init {return_runtime();}
 run {@evm_stop();}
+
+
+const InstrumentWord = u256;
+use custom_utils::cfmm_types::Market::MarketId;
+use custom_utils::cfmm_types::TickSpacing::TickSpacing;
+use custom_utils::cfmm_types::Asset::Asset;
+use std::option::Option;
+use Instrument::Ensemble::Ensemble;
+use Variance::InputVariance::InputVariance;
+use Instrument::Signal::Signal;
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
+
+// \(\mathcal{I}_{(\, \texttt{protocol}, \, z\, , \, M(x)\, )} \, \Big (\mathcal{E} , \cdots\, \Big)\)
+const InstrumentV2 = fn (protocol: type ,asset :Asset, marketId : MarketId) type {
+      struct (protocol) {
+      	     asset: Asset,
+	     market: MarketId,
+	     ensemble: Ensemble,
+	     add: Option(u256) // here goes vegoid for Panoptic V2
+     }
+};
+
+// TODO: To be filled in \((\omega_{\iota}, \omega_{s_K})\)
+const InstrumentParams = struct{};
+// \(\mathcal{I}_{(\, \texttt{protocol}, \, z\, , \, M(x)\, )} \Big (\mathcal{E}\, \Big (\sigma_K, W\Big)\, ;\, N_{\sigma}\Big )\)
+
+const tbd_instrument =  fn (input_sigma: InputVariance(Signal), N_s : Exposure) InstrumentV2 {
+      
+};
+
+const TickSpacingOnInstrument = fn(instrument: $I) TickSpacing {
+      // todo: This is a placeholder
+      notYetTickSpacing()     
+};
+
+const protocolOnInstrument = fn(self: $I) type {
+      // TODO: This is a placeholder 
+      panoptic                 
+};
+
+const marketOnInstrument = fn (self: $I) MarketId {
+      //TODO:  This is a place holder
+      0
+};
+
 
 
 // cast keccak vol-markets.Instrument

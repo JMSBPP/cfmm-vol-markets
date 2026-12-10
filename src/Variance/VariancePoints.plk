@@ -1,6 +1,5 @@
-
-use custom_utils::cfmm_types::Tick;
-use custom_utils::numerics::bps;
+use custom_utils::cfmm_types::Tick::Tick;
+use custom_utils::numerics::bps::bps;
 
 
 const VariancePoints = fn (comptime over: type) type {

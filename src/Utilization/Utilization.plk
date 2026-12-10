@@ -4,6 +4,7 @@ use custom_utils::more_regions::storage;
 // cast keccak VolMarkets.Utilization
 const UTILIZATION_SLOT = 0xdaa705725c2db7b807882e3904ec3835c1d1761711ea65dae9c5a8db23d37810;
 
+// \(\nu \)
 const Utilization = u256;
 const NotUtilized = fn () Utilization {0};
 

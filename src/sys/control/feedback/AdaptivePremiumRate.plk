@@ -1,0 +1,16 @@
+
+
+use Variance::RealizedVariance::RealizedVariance;
+use Instrument::Signal::Signal;
+
+// \(\phi_{\mathcal{F}} \, (\sigma_{RV})\)
+// TODO: Algebra sigmoid params
+
+const AdaptivePremiumRateParams = fn (X: type) type {
+      if X == RealizedVariance(Signal) {
+      	 struct {}
+      }
+      else {
+      	   struct{}
+      }
+};

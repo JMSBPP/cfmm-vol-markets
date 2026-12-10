@@ -144,3 +144,8 @@ const tickSpacingOnExternal = fn (src: u256, on: type) TickSpacing {
 };
 
 
+use custom_utils::cfmm_types::Market::MarketId;
+
+const LiveTickSpacing = fn (protocol: type, marketId :MarketId) TickSpacing {
+      notYetTickSpacing()
+};

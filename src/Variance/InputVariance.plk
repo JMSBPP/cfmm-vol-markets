@@ -2,6 +2,12 @@ use custom_utils::cfmm_types::Tick::{
     AbsDiffTick, AccTick, AvgTickOn, Tick, TickOn, PrevTickOn, TickWord
 };
 
+use custom_utils::time::Window::{
+    WindowV2, SomeWindowTimestampToWindow, WindowTimestamp,
+    NotImplementedWindowTimestamp, NotImplementedWindowV2
+};
+
+
 use Variance::TickVariance::{
     TickVarianceValue, ZeroTickVarianceValue, TickVarianceValueWord,
     TickVarianceValueFromWord, NotImplementedTickVarianceValue
@@ -22,11 +28,7 @@ const TICK_INPUT_VARIANCE_SLOT = 0x6b827ad632ecf60331e85cc2c782328bb7e165faecae8
 // One can not simply say a  x % volatility/variance. It needs to land such value to a time span
 // That is the role of windows, Thus we must include window on the type
 
-use TickMoments::Window::{
-    WindowV2, SomeWindowTimestampToWindow, WindowTimestamp,
-    NotImplementedWindowTimestamp, NotImplementedWindowV2
-};
-
+// \(\sigma_{K} \, (W) = \prod_{W_{\texttt{idx}} = W_0}^{W_{\texttt{len}}} \, \mathbb{I}_{W_{\texttt{len}} > W_{\texttt{idx}}} \, \sigma_K\)
 const InputVariance = fn (comptime over: type) type {
       if over == Tick {
       	 struct {

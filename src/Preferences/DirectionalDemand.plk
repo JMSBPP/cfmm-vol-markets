@@ -1,0 +1,13 @@
+use std::constructor::return_runtime;
+// TODO: To be removed once integration
+init {return_runtime();}
+
+use Instrument::Signal::SignalSensitivity;
+
+
+// \(\delta_s: * \to \frac{\Delta \pi_{\sigma}}{\Delta s_{Y/X}} \)
+const DirectionalDemand = fn (X: type) type {
+      struct {
+      	     demand: SignalSensitivity
+      }
+};

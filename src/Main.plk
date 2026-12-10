@@ -29,7 +29,7 @@ use custom_utils::cfmm_types::SqrtPrice::{
     EqSqrtPrice, nullSqrtPrice, slot0SqrtPriceOnLocalAsset,
     sqrtPriceFromTick, sqrtPriceWord
 };
-use TickMoments::Window::{
+use custom_utils::time::Window::{
     SET_WINDOW_SELECTOR, Window, WindowCalldata, WindowInitialized,
     WindowNotInitialized, build_window, state_to_word, store_window,
     window_idx
@@ -66,7 +66,7 @@ use ProtocolSync::AlignCalldata::{
 use ProtocolSync::AlignTick::{
     ALIGNER_SLOT, SET_TICK_ALIGNER_SELECTOR, requestTickAlignment
 };
-use Controllers::Controller::{CONTROLLER_SLOT, SET_CONTROLLER_SELECTOR};
+use sys::controller::{CONTROLLER_SLOT, SET_CONTROLLER_SELECTOR};
 
 use Premium::PremiumRate::{
     SET_PREMIUM_RATE_SELECTOR, READ_PREMIUM_RATE_SELECTOR,

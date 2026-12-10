@@ -4,15 +4,43 @@ init {return_runtime();}
 
 
 use Variance::VarianceLeg::{
-    VarianceLegPair, fixedLegIdx, variableLegIdx
+    VarianceLegPair, VarianceLeg
 };
+use Variance::RealizedVariance::RealizedVariance;
+use Variance::InputVariance::InputVariance;
+use Variance::VariancePoints::VariancePoints;
+use Instrument::Signal::Signal;
 use Exposure::Exposure::Exposure;
 
 
-const VarianceClaim = fn ( U : VarianceLegPair ) type {
-      struct {
-      	     fixedLeg: @get_field (U, fixedLegIdx()),
-	     variableLeg: @get_field(U, variableLegIdx()),
-	     notional: Exposure
-      }      
+// \( \varphi_{\sigma} \, \Big ( N_{\sigma}, \sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\, \Big)\equiv \Big( \, N_{\sigma}, \, \psi_{\sigma} \Big (\sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\Big) \Big )\) 
+const VarianceClaim = fn ( U : type ) type {
+      if U == VarianceLegPair {
+      	 struct {
+      	     	fixedLeg: VarianceLeg(InputVariance(Signal)),
+	     	variableLeg: VarianceLeg(RealizedVariance(Signal)),
+	     	notional: Exposure
+          }
+    }
+    else {
+    	 @compile_error("Unsupported underlying U");
+    }
 };
+
+// \(\psi_{\sigma} : \sigma_{\texttt{RV}} (W)\,  \times \, \sigma_{K} \, (W) \, \to \, \sigma_{\texttt{bps}} \)
+// \(\sigma_{\texttt{bps}}: \mathbb{F}\)
+
+const VarianceResponse = fn ( V_V :type ) type {
+      if V_V == VarianceLegPair {
+      	 struct {
+	 	diff: VariancePoints(Signal)
+         }
+      }
+      else {
+      	   @compile_error("Unsupported VarianceResponse constructor");
+      } 
+};
+
+// \(\hat{\psi}_{\sigma} \Big (\sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\Big)= \Big (\sigma_{\texttt{RV}} (W) \,  - \, \sigma_{K} \, (W)\Big)\)
+
+const VarianceLinearSpread = fn (V_V: VarianceLegPair) VarianceResponse(VarianceLegPair) {};

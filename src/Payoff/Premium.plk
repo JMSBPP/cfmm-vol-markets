@@ -1,0 +1,6 @@
+use std::core::uint::u24;
+
+// \(\phi\)
+const PremiumRate = struct {
+      rateValue: u24  
+};

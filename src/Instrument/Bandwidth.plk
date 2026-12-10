@@ -1,0 +1,43 @@
+use std::constructor::return_runtime;
+init {return_runtime();}
+
+use std::core::uint::u24;
+use Instrument::Signal::Signal;
+use Instrument::Actuator::Actuator;
+use Variance::InputVariance::InputVariance;
+use std::option::Option;
+
+// (9) width            12bits     36bits     : width; defined as (tickUpper - tickLower) / tickSpacing
+// \(\iota (\Delta_i)\)
+const Bandwidth =  struct {
+      	  value: u24
+};
+
+
+// ======================================== OUTPUT ================================================
+// \(m^{\texttt{L} \to c|p} : \pi^{\texttt{L}} \, \bigg (L_{1/2} \Big (\sqrt{p_k} , \iota_{ij} (\Delta_{\texttt{tick}}\, ; \,m^{\texttt{L} \to c|p})\bigg) \overbrace{=}^{\texttt{replicates}} \, \pi^{c | p} \, (\sqrt{p_k})\)
+//\( m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big) = \Big ( \frac{1\, + \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}{1\, - \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}\Big )^{2} \to \iota (\Delta i, m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big))\)
+
+
+// \(\iota (\Delta i, m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big))\)
+
+const tbd__bandwidth = fn(var_s: InputVariance(Signal)) Bandwidth {};
+// > Notice that \(\iota (\Delta i, m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big))\) does not enter the ensemble \(\mathcal{E}\) since it needs to be weighted as the ensemble has 4 Actuators and this is the Bandwidth of one actuator.
+
+// Once the weighted is assigned it enters the Density \(\ell^{j}\) of the \(j-\)-th actuator, and this last can enter the ensemble\(\mathcal{E}\)
+
+// Then. Define: \(\omega_{\iota} : \iota \times j \, \to \, \ell^{\cdot (j)}\, (\cdot, \omega_{\iota} \, \iota \, (j))\)
+const BandwidthWeight =  fn (A: Actuator) type {
+      struct {
+      	     w: Option(u256)
+      }
+};
+
+
+// \(\omega^{\star}_{\iota} \, (j) \, :* \to \omega_{\iota}\)
+// TODO: This is to be refiened
+
+const TargetBandwidthWeight = fn( A: Actuator, params: type) BandwidthWeight(A) {};
+
+// \(\, \iota_j^{\star}| \, \ell^{\cdot (j)}\,(\cdot,  \iota_j \, (\Delta i ; \omega^{\star}_{\iota} (j)) ) = \ell^{\cdot (j)} (\cdot , \iota_j^{\star})\)
+const TargetActuatorBandwidth = fn(A: Actuator) Bandwidth {};

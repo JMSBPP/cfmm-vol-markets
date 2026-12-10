@@ -1,0 +1,41 @@
+use std::option::Option;
+use custom_utils::cfmm_types::TickSpacing::TickSpacing;
+use custom_utils::cfmm_types::Tick::Tick;
+use Variance::InputVariance::InputVariance;
+
+use Instrument::Actuator::Actuator;
+
+// \(s_{Y/X}\)
+const Signal = Tick;
+// \(\Delta s\)
+const SignalStep = TickSpacing;
+
+// \(\delta_s\)
+// greeks::"Delta"
+const SignalSensitivity = u256;
+
+// \(\kappa_{\sigma}\)
+// greeks::"Gamma"
+const SignalCurvature = u256;
+// \(\delta_s \, \Big (\iota (\Delta i, m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big))\Big)\)
+
+const tbd__signalSensitivity = fn (input_sigma : InputVariance(Signal)) SignalSensitivity {
+
+};
+
+// Define: \(\omega_{s_K} : s_K \times j \, \to \, \ell^{\cdot (j)}\, (\cdot, \omega_{s_K} \, s_K \, (j))\)
+
+const AnchorSignalWeight =  fn (A: Actuator) type {
+      struct {
+      	     w: Option(u256)
+      }
+};
+
+// \(* \to \omega^{\star}_{s_K}\)
+
+const TargetAnchorSignalWeight = fn (A: Actuator, params: type) AnchorSignalWeight(A) {};
+
+// \(s_K \, (\Delta s; \omega_{s_K}, j) = \omega_{s_K} (j) \, s_K \, (j)\)
+
+const AnchoredActuatorSignal = fn (A: Actuator) Signal {};
+

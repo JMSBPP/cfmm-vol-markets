@@ -61,8 +61,6 @@
 	\end{aligned}
 \]
 
-Then for a single Tx we are engineering this payoff assuming the tick path accrues over the span of a single Tx once we do this we are building the entry point to this
-
 
 \[
 	\begin{aligned}
@@ -75,39 +73,23 @@ Then for a single Tx we are engineering this payoff assuming the tick path accru
 \]	
 
 
-Let's fix a window W but its constructor can allow for multiple ways to define them
 
 
-\[
-	\begin{aligned}
-		\pi^{\sigma}_{\text{no fee}} \, &\leftarrow \, \pi^{\sigma}_{\text{no fee}} (\texttt{Tx})
-	\end{aligned}
-\]
+.spec/
+   behavior/
+       observe {
+            signal
+            realizedVariance
+			realizedPayoff
+       }
 
+       input {
+	   inputVariance
+	   DirectionalDemand
+	   ConvexityDemand
+	   Exposure
+        }
 
-From that Tx we can build a test using test-driven-development, and then we start the engineering of plank until that tests lands green
+filter {
 
-# TODO
-
-1. **A1 locked** — closed form \(G(\iota)\,\sigma_{\texttt{RV}}^{2}\) (see lock file). Remaining:
-1.1 **A2 step sum along the path** — look up \(L(i(t))\), multiply by squared move, sum.
-1.2 **A3 option on variance** — \(\Delta Q_v\,(\sigma_{\texttt{RV}}^{2}-\sigma_K^{2})^{+}\).
-
-2. What does fees add to the model ?
-3. Derive and find \(\sigma_{\texttt{IV}} = 2 \, \phi \sqrt{\frac{V}{L_{1/2}}}\)
-
-4. Make a big justfile command that compiles all gams files and this goes on CI too ?
-
-
-
-TODAY ...
-
-
-1. Refactor TickRealizedVariance test to have the Differential test structure
-2. Import the Algebra oracle and integrate it on the test
-3. Integrate TickRealizedVariance on the Observer
-4. GREEN TickRealizedVarianceTest
-5. Create entry point for Input volatility
-6. Refactor exposure to acccoung for vegaNotional
-7. Draft test for optionClearingHouse/Panoptic__Premium == targetVariancePremium
-
+}

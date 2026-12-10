@@ -11,7 +11,12 @@ const variableLegIdx = fn () u256 {1};
 const fixed = struct {};
 const variable = struct{};
 
-const VarianceLegPair = tuple {VarianceLeg(InputVariance(Tick)), VarianceLeg(RealizedVariance(Tick))};
+// \((\sigma_K (W) , \sigma_{\texttt{RV}} (W))\)
+const VarianceLegPair = struct {
+      pair: tuple {VarianceLeg(InputVariance(Tick)), VarianceLeg(RealizedVariance(Tick))}
+};
+
+// \(\sigma_K (W) \mid \sigma_{\texttt{RV}} \, (W)\)
 
 const VarianceLeg = fn (comptime Vl: type) type {
       if Vl == InputVariance(Tick) {
@@ -30,3 +35,5 @@ const VarianceLeg = fn (comptime Vl: type) type {
       	   @compile_error("VarianceLeg constructor type not supported");
       }
 };
+
+
