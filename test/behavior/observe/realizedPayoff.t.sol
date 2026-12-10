@@ -125,7 +125,23 @@ contract ObserveRealizedPayoffTest is BaseTest {
 	args.premiumRate = uint24(bound(args.premiumRate, 0, SwapMath.MAX_SWAP_FEE - 1));
 	IPremiumRateSetter(ctx.io).setPremiumRate(args.premiumRate);
 	args.premiumRate = IPremiumRate(ctx.io).readPremiumRate();
+	// FixedTickSpacing (below) writes LOCKED_TICK_SPACING to storage; seed the same value
+	// here so marketKey.tickSpacing matches storage rather than reading an unset 0,
+	// which reverts TickSpacingNotOnStorage.
+	ITickSpacing(ctx.io).set_tick_spacing(LOCKED_TICK_SPACING);
 	args.tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+
+	// Wire the market environment, then refresh the market key from storage. FullContext (on
+	// the property below) only runs inside test(), so before this the stored positionManager is
+	// address(0) (initializeAMMPool yields market id 0 -> startReplication MarketNotAssigned),
+	// and globalContext carries an empty pair, so a key copied earlier has zero currencies and
+	// toId() addresses a pool that was never initialized (slot0 reads back 0).
+	IMarketBuilder(ctx.io).setPair(underlying, numeraire, true);
+	IEnv(ctx.io).setPoolManager(ctx.poolManager);
+	IEnv(ctx.io).setPositionManager(ctx.positionManager);
+	ctx.marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
+	ctx.marketKeyPeriphery = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKeyPeriphery));
+
 	ctx.marketKey.tickSpacing = int24(args.tickSpacing);
 	ctx.marketKey.hooks =  IHooks(noFeeVarianceClaimController);
 	ctx.marketKey.fee = args.premiumRate;
