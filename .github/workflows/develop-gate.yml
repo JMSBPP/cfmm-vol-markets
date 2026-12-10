@@ -116,15 +116,13 @@ jobs:
           }
 
       # Protocol forks are links in .ref/protocol_references.ref. Forge only needs
-      # solady, forge-std, plank-*, and cfmm-types. Block cfmm-types' nested v4-hooks
-      # before recursive lib/ so that tree cannot pull protocol forks back in.
+      # solady, forge-std, and plank-*. lib/cfmm-types was retired in #196 (its gitlink
+      # and .gitmodules entry are gone), so initializing it here aborted the job with
+      # "pathspec 'lib/cfmm-types' did not match any file(s)" before any test ran.
       - run: |
           # Persistent self-hosted runner caches submodule URLs in .git/config; `update --init`
           # reads that, NOT .gitmodules. Sync first so a repointed URL is honored.
           git submodule sync --recursive
-          git submodule update --init lib/cfmm-types
-          git -C lib/cfmm-types config submodule.lib/v4-hooks-public.update none
-          git submodule update --init --recursive lib/cfmm-types
           git submodule update --init --recursive -- lib/
       - run: just plank-toolchain
       # node_modules supplies @perfect-abstractions/compose (foundry.toml remap).

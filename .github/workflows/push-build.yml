@@ -161,9 +161,6 @@ jobs:
           # Sync FIRST. This runner is persistent and caches submodule URLs in .git/config,
           # NOT .gitmodules, so a repointed URL 404s on the stale cached one without this.
           git submodule sync --recursive
-          git submodule update --init lib/cfmm-types
-          git -C lib/cfmm-types config submodule.lib/v4-hooks-public.update none
-          git submodule update --init --recursive lib/cfmm-types
           git submodule update --init --recursive -- lib/
 
       - name: Plank toolchain

@@ -15,16 +15,9 @@
 [submodule "spec"]
 	path = spec
 	url = https://github.com/d2p-finance/cfmm-vol-markets-spec.git
-[submodule "refs"]
-	path = refs
-	url = https://github.com/d2p-finance/cfmm-refs.git
 [submodule "evm-spec-bridge"]
 	path = evm-spec-bridge
 	url = https://github.com/d2p-finance/evm-spec-bridge.git
-[submodule "data"]
-	path = data
-	url = https://github.com/JMSBPP/vol_markets_data.git
-	branch = main
 [submodule "lib/solady"]
 	path = lib/solady
 	url = https://github.com/Vectorized/solady
