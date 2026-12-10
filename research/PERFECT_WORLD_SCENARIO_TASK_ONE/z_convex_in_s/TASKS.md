@@ -95,7 +95,10 @@ only, and every corr headline is simulation-only and labeled.
 - [ ] Later sensitivities (user-shelved 2026-12-10, parameterized):
       a-side intensity form `a=(X/X0)/(PIB/PIB0)`; nominal-PIB 15151
       CO factor; NVDA instead of BOTZ; `--ai-proxy wb_rd|wb_patents|secop_ai`
-      Colombia robustness; `--labour-share proxy|tbd` legacy.
+      Colombia robustness; `--labour-share proxy|tbd` legacy; uniform
+      ξ=2.5√θ across interpolated j-kinds (vs current per-kind ASSUMED
+      policy: labour_share 2.6667√θ, wage 2.5√θ — coordinator ruling
+      2026-12-10: KEEP per-kind, documented in calibration diagnostics).
 - [ ] (superseded planning note) A final 20 run outputs were HELD — user estimand COLOMBIA via Croma;
       A's Croma fetcher + manifest PUBLISHED @ d189994e (B wired read-only).
       Awaits A's FINAL 20 Colombian s-arrays committed in-repo (coordinator
