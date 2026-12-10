@@ -131,7 +131,11 @@ jobs:
           # v4-core) still initializes.
           git submodule update --init -- lib/panoptic-v2-core
           git -C lib/panoptic-v2-core config submodule.lib/panoptic-helper.update none
-          git submodule update --init --recursive -- lib/
+          # --force is load-bearing: actions/checkout's `clean -ffdx` wipes submodule
+          # working trees but leaves .git/modules, so HEAD already matches the recorded
+          # SHA and a plain update silently skips them, leaving empty dirs and
+          # "Source ... not found" at compile time. --force re-checks-out regardless.
+          git submodule update --init --recursive --force -- lib/
       - run: just plank-toolchain
       # node_modules supplies @perfect-abstractions/compose (foundry.toml remap).
       - run: npm ci --ignore-scripts
