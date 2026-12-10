@@ -15,6 +15,8 @@ import pandas as pd
 from typing import Optional
 
 W = 120  # window length (10yr * 12mo) — LAWS.window_is_120
+WINDOW_START = "2016-10"  # grill 2026-12-03: BOTZ inception 2016-09-12 forces start; zero backfill
+WINDOW_END = "2026-09"
 
 
 def _synthetic_ar1(
@@ -23,7 +25,7 @@ def _synthetic_ar1(
     phi: float = 0.95,
     sigma: float = 0.01,
     seed: int = 0,
-    start: str = "2014-01",
+    start: str = WINDOW_START,
 ) -> pd.Series:
     """AR(1) synthetic series as fallback."""
     rng = np.random.default_rng(seed)
@@ -35,7 +37,7 @@ def _synthetic_ar1(
     return pd.Series(x, index=index)
 
 
-def fetch_ilo_unemployment(start: str = "2014-01", end: str = "2024-01") -> pd.Series:
+def fetch_ilo_unemployment(start: str = WINDOW_START, end: str = WINDOW_END) -> pd.Series:
     """
     ILO ILOSTAT global unemployment rate.
     Series: UNE_DEAP_SEX_AGE_EDU_RT_A, SEX=SEX_T, AGE=AGE_AGGREGATE_TOTAL
@@ -65,7 +67,7 @@ def fetch_ilo_unemployment(start: str = "2014-01", end: str = "2024-01") -> pd.S
         return _synthetic_ar1(n=W, mu=0.05, phi=0.97, sigma=0.002, seed=1, start=start)
 
 
-def fetch_ilo_wages(start: str = "2014-01", end: str = "2024-01") -> pd.Series:
+def fetch_ilo_wages(start: str = WINDOW_START, end: str = WINDOW_END) -> pd.Series:
     """
     ILO ILOSTAT mean nominal wages (global).
     Series: EAR_INEE_SEX_ECO_CUR_NB_A
@@ -94,7 +96,7 @@ def fetch_ilo_wages(start: str = "2014-01", end: str = "2024-01") -> pd.Series:
         return _synthetic_ar1(n=W, mu=1000.0, phi=0.98, sigma=5.0, seed=2, start=start)
 
 
-def fetch_botz(start: str = "2014-01", end: str = "2024-01") -> pd.Series:
+def fetch_botz(start: str = WINDOW_START, end: str = WINDOW_END) -> pd.Series:
     """
     BOTZ ETF monthly closing price (Global X Robotics & AI ETF).
     Uses yfinance. Falls back to synthetic GBM.
@@ -116,7 +118,7 @@ def fetch_botz(start: str = "2014-01", end: str = "2024-01") -> pd.Series:
         return pd.Series(prices, index=index, name="botz")
 
 
-def fetch_ai_investment_share(start: str = "2014-01", end: str = "2024-01") -> pd.Series:
+def fetch_ai_investment_share(start: str = WINDOW_START, end: str = WINDOW_END) -> pd.Series:
     """
     AI investment share I_ai/I.
     Ideal source: OECD Going Digital / ICT investment share.
@@ -124,3 +126,40 @@ def fetch_ai_investment_share(start: str = "2014-01", end: str = "2024-01") -> p
     Fallback: synthetic upward-trending AR(1).
     """
     return _synthetic_ar1(n=W, mu=0.08, phi=0.99, sigma=0.003, seed=4, start=start)
+
+
+def fetch_fred_deflator(
+    series_id: str = "CPIAUCSL",
+    start: str = WINDOW_START,
+    end: str = WINDOW_END,
+) -> pd.Series:
+    """
+    US price deflator from FRED (no API key: fredgraph.csv endpoint).
+    Policy (grill 2026-12-03 R3 Q4, see z_convex_in_s/DESCRIPTION.md):
+      GDPDEF  — GDP deflator, quarterly→monthly interp; Π product wage W/P.
+      CPIAUCSL — CPI-U, monthly; worker consumption wage W/P_c.
+      PCEPI   — PCE price index, monthly; documented alternative for both.
+    Labour share / unemployment are ratios/rates: NO deflator.
+    Caveat: US deflators vs WLD ILO j-series — geographic mismatch, documented;
+    US j-series alternatives listed in SERIES_IDS.md (FRED section).
+    """
+    try:
+        import io
+        import requests
+        url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}".format(series_id)
+        r = requests.get(url, timeout=15)
+        r.raise_for_status()
+        df = pd.read_csv(io.StringIO(r.text), index_col=0, parse_dates=True)
+        s = df.iloc[:, 0].astype(float)
+        s = s.resample("MS").mean().interpolate("linear")  # quarterly→monthly if needed
+        s = s.loc[start:end]
+        s.index = s.index.to_period("M").astype(str)
+        s.name = series_id.lower()
+        return s
+    except Exception:
+        # fallback: smooth synthetic price index, ~2%/yr drift
+        rng = np.random.default_rng(5)
+        log_infl = rng.normal(0.02 / 12, 0.002, W)
+        idx = 100.0 * np.exp(np.cumsum(log_infl))
+        index = pd.period_range(start=start, periods=W, freq="M").astype(str)
+        return pd.Series(idx, index=index, name=series_id.lower())

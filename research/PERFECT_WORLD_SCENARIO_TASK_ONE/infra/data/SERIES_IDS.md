@@ -52,7 +52,7 @@ Fallback: download from `https://stats.oecd.org` data explorer.
 |---|---|---|---|---|
 | `a_botz` | `BOTZ` | Yahoo Finance (yfinance) | Daily → resample monthly | Inception 2016-09-12 |
 
-**Coverage note:** BOTZ inception 2016-09-12. For W=120 months (10yr) starting 2014-01, the first ~32 months require synthetic backfill or start date adjustment to 2016-10.
+**Coverage note:** BOTZ inception 2016-09-12. **Window confirmed (grill 2026-12-03): 2016-10 → 2026-09, W=120, zero backfill.** The 2014-01 start is retired; `fetch_data.py` defaults updated (`WINDOW_START`/`WINDOW_END`).
 
 ## Recommended series per Z
 
@@ -62,3 +62,29 @@ Fallback: download from `https://stats.oecd.org` data explorer.
 | Profit Π | ILO labour share | `LAP_2GDP_NOC_RT_A` | ANBERD R&D share | `ANBERD.B_C.TOTAL.TOTAL` |
 | Worker lifetime | ILO unemployment | `UNE_DEAP_SEX_AGE_EDU_RT` | BOTZ ETF | `BOTZ` (yfinance) |
 | Worker lifetime | OECD HUR monthly | `OECD.TOTAL.HUR` | AEI × employment | `w24196` weights |
+
+Pairs whose a-series is TBD (STAN `K_ai/K`, AEI-as-time-series) are **simulation-only** until resolved — no TBD series enters any runner (`z_convex_in_s/DESCRIPTION.md`).
+
+## Deflators (grill 2026-12-03 R3 Q4)
+
+ILO wage series are **nominal**; the spec's Π j is the **real** wage. Policy:
+
+| Key | FRED ID | Cadence | Use |
+|---|---|---|---|
+| `defl_gdp` | `GDPDEF` | Quarterly → monthly interp | Π product wage W/P (output deflator) |
+| `defl_cpi` | `CPIAUCSL` | Monthly | Worker consumption wage W/P_c |
+| `defl_pce` | `PCEPI` | Monthly | Documented alternative for both |
+
+- Labour share (`LAP_2GDP_NOC_RT_A`) and unemployment rates: ratios/rates — **no deflator**.
+- BOTZ is deflated by the same deflator as j in its run (consistent MRS numeraire).
+- Fetch: `fetch_fred_deflator(series_id)` in `fetch_data.py` (fredgraph.csv, no API key).
+
+**Geographic-mismatch caveat:** these deflators are **US**, while the ILO j-series above are **WLD** (global). Documented, not hidden. US-consistent j alternatives (same FRED endpoint):
+
+| j role | US FRED series | Cadence |
+|---|---|---|
+| Wage level | `CES0500000003` (avg hourly earnings, all private) | Monthly |
+| Labour share | `PRS85006173` (nonfarm business labour share) | Quarterly |
+| Unemployment | `UNRATE` | Monthly |
+
+Choosing US j-series removes the mismatch but changes the estimand from global to US — a modeling decision for the calibration phase (TASKS.md), not a silent substitution.
