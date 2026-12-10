@@ -1,42 +1,42 @@
 {
- "headline_corr_varZ_rvS": -0.009439719867747847,
+ "headline_corr_varZ_rvS": 0.08491911024792156,
  "headline_label": "SIMULATION-ONLY (real-data multi-path strategy not gated)",
- "rv_s_mean": 0.7538804289213407,
- "rv_s_std": 0.17787636718586747,
- "var_z_mean": 0.2042348038555154,
+ "rv_s_mean": 0.8690278560364343,
+ "rv_s_std": 0.19463892558216295,
+ "var_z_mean": 1.369383341487936,
  "s_support": [
-  0.05478757310461302,
-  21.860712980976114
+  0.06878082700188899,
+  103.52013075702332
  ],
- "s_mean": 1.2508571181072672,
+ "s_mean": 1.8618906287254016,
  "variance_swap": {
-  "fair_strike_K_var": 0.7538804289213407,
-  "payoff_mean": 6.661338147750939e-17,
-  "payoff_std": 0.17787636718586747,
-  "payoff_skew": 0.7731055372074837,
-  "payoff_q05": -0.24801187049585852,
-  "payoff_q95": 0.3260558695395971,
-  "annualized_RV_mean": 0.07538804289213406
+  "fair_strike_K_var": 0.8690278560364343,
+  "payoff_mean": -8.215650382226158e-17,
+  "payoff_std": 0.19463892558216295,
+  "payoff_skew": 0.7185580976014704,
+  "payoff_q05": -0.2717116711105479,
+  "payoff_q95": 0.36206811845925435,
+  "annualized_RV_mean": 0.08690278560364342
  },
  "validation_envelope": {
   "status": "ok",
-  "n_common_months": 43,
+  "n_common_months": 117,
   "realized_s": {
-   "rv_available_window": 0.20176918811178823,
-   "n_increments": 42,
-   "rv_scaled_to_120mo": 0.5764833946051093
+   "rv_available_window": 0.7321156545526077,
+   "n_increments": 116,
+   "rv_scaled_to_120mo": 0.7573610219509735
   },
   "realized_s_range": [
-   0.8615125538979913,
-   1.4475022176658512
+   0.960799860760495,
+   3.3555385483843887
   ],
   "sim_rv_s_range": [
-   0.06667073759941711,
-   0.7597299108657073
+   0.41546168778685444,
+   1.7964731818898985
   ],
   "sim_s_range": [
-   0.05478757310461302,
-   21.860712980976114
+   0.06878082700188899,
+   103.52013075702332
   ],
   "rv_contains_realized": [
    true
@@ -46,6 +46,6 @@
   ],
   "note": "like-for-like window (first n_common-1 increments), no scaling"
  },
- "rho_ja_used": -0.0008322770393167463,
+ "rho_ja_used": 0.03380969029157758,
  "rho_ja_shrink": 0.0
 }

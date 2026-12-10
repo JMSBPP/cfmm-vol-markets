@@ -1,6 +1,6 @@
 {
  "rho_probe": -1e-08,
- "max_rel_deviation_vs_cd": 4.061949233227241e-08,
- "pass": true,
+ "max_rel_deviation_vs_cd": NaN,
+ "pass": false,
  "note": "CES rho->0 must reproduce CD s=a/j (alpha=0.5)"
 }

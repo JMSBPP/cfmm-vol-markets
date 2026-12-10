@@ -1,51 +1,51 @@
 {
- "headline_corr_varZ_rvS": -0.020397796298564336,
+ "headline_corr_varZ_rvS": NaN,
  "headline_label": "SIMULATION-ONLY (real-data multi-path strategy not gated)",
- "rv_s_mean": 3.008125856263013,
- "rv_s_std": 0.66197478972771,
- "var_z_mean": 58.69201866925711,
+ "rv_s_mean": NaN,
+ "rv_s_std": NaN,
+ "var_z_mean": 17858123.189571116,
  "s_support": [
-  0.0012172275941348641,
-  598.4427158658044
+  0.0,
+  1006003.9590007999
  ],
- "s_mean": 2.8798639033832205,
+ "s_mean": 36.13473353231406,
  "variance_swap": {
-  "fair_strike_K_var": 3.008125856263013,
-  "payoff_mean": 2.1471713296250527e-16,
-  "payoff_std": 0.66197478972771,
-  "payoff_skew": 0.7235386139716912,
-  "payoff_q05": -0.925926685728064,
-  "payoff_q95": 1.1992694151486156,
-  "annualized_RV_mean": 0.3008125856263013
+  "fair_strike_K_var": NaN,
+  "payoff_mean": NaN,
+  "payoff_std": NaN,
+  "payoff_skew": NaN,
+  "payoff_q05": NaN,
+  "payoff_q95": NaN,
+  "annualized_RV_mean": NaN
  },
  "validation_envelope": {
-  "status": "ok",
-  "n_common_months": 43,
+  "status": "VIOLATION",
+  "n_common_months": 74,
   "realized_s": {
-   "rv_available_window": 0.8070767524471529,
-   "n_increments": 42,
-   "rv_scaled_to_120mo": 2.3059335784204373
+   "rv_available_window": 1973.4873439751454,
+   "n_increments": 73,
+   "rv_scaled_to_120mo": 3244.0887846166775
   },
   "realized_s_range": [
-   0.7422038805238396,
-   2.095262670147557
+   0.00016912578226068643,
+   81808.53266167165
   ],
   "sim_rv_s_range": [
-   0.2989400365433316,
-   4.254479805350916
+   NaN,
+   NaN
   ],
   "sim_s_range": [
-   0.0012172275941348641,
-   598.4427158658044
+   0.0,
+   1006003.9590007999
   ],
   "rv_contains_realized": [
-   true
+   false
   ],
   "s_range_contains_realized": [
    true
   ],
   "note": "like-for-like window (first n_common-1 increments), no scaling"
  },
- "rho_ja_used": -0.0008322770393167463,
+ "rho_ja_used": -0.014104106107346076,
  "rho_ja_shrink": 0.0
 }

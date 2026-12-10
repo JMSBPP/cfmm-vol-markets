@@ -133,6 +133,20 @@ def _resolve_a_source(asrc, aname, j_mode, ai_proxy):
     a-side cell with a proxy (K_ai/L and I_ai/I); K_ai/K and AEI stay TBD
     (sim-only). wb_rd/wb_patents/secop_ai SHELVED as later Colombia
     robustness (parameterized). Legacy modes keep their old mapping."""
+    if j_mode == "colombia_committed":
+        # Milestone 8 (A3): ALL FOUR a-cells have committed sources — K_ai/K
+        # (PIM v2 x m_AI=.02) and AEI are NO LONGER TBD sim-only. I_ai/I is
+        # SECOP II / FBKF (Q5 PRIMARY), not BOTZ; K_ai/L stays BOTZ + CO
+        # exposure (Q2). --ai-proxy is ignored in this mode.
+        if "K_ai/L" in aname:
+            return "botz"
+        if "K_ai/K" in aname:
+            return "kaik"
+        if "I_ai/I" in aname:
+            return "iaii"
+        if "AEI" in aname:
+            return "aei"
+        return asrc
     if j_mode != "colombia_croma":
         if asrc == "rd_share":
             return "anberd_us" if j_mode == "us_fred" else "msti"
@@ -152,6 +166,14 @@ def build_configs(j_mode, constants, ai_proxy="botz", labour_share_mode="constru
             a_source = _resolve_a_source(asrc, aname, j_mode, ai_proxy)
             if j_mode == "colombia_croma" and a_source == "botz":
                 aname = aname.split(" (")[0] + " (BOTZ proxy, CO-exposure normalized)"
+            if j_mode == "colombia_committed":
+                aname = aname.split(" (")[0] + {
+                    "botz": " (BOTZ proxy, CO-exposure normalized, committed)",
+                    "kaik": " (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
+                    "iaii": " (SECOP II / FBKF, committed)",
+                    "aei": " (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
+                }[a_source]
+                defl = None  # US deflator policy RETIRED for this estimand
             if j_mode == "colombia_croma" and defl is not None:
                 defl = None  # US deflator policy RETIRED for this estimand
             for u in ("ces", "cobb_douglas"):
@@ -190,7 +212,7 @@ def pilot_constants(j_mode, ai_proxy="botz", labour_share_mode="constructed"):
         pooled = []
         for (ji, ai, jname, aname, jkind, asrc, defl) in pairs:
             asrc = _resolve_a_source(asrc, aname, j_mode, ai_proxy)
-            if j_mode == "colombia_croma" and defl is not None:
+            if j_mode in ("colombia_croma", "colombia_committed") and defl is not None:
                 defl = None
             cfg = {"z": z, "z_idx": Z_IDX[z], "j_idx": ji, "a_idx": ai,
                    "j_kind": jkind, "j_mode": j_mode,
@@ -305,7 +327,16 @@ def main():
     manifest = {
         "purpose": "union pooling of simulated s across all 30 "
                    "runs (A 20 + B 10) -> canonical c=p95, s*=median, grids",
-        "status": ("PROVISIONAL Z CONSTANTS ONLY — s arrays FINAL-ELIGIBLE "
+        "status": ("PROVISIONAL Z CONSTANTS ONLY — colombia_committed "
+                   "ZERO-NETWORK wiring (Q14a employee wage FULL 120mo "
+                   "single-source DANE-direct, Q17 APPROVED; Q2a D1/PIB "
+                   "labour share; Q5 SECOP II I_ai/I; Q13a AEI with Q18 "
+                   "APPROVED exp transform, tag aei_exp_transform_ASSUMED "
+                   "retained). Constants are A-only pilot pending B's union "
+                   "pool (A20+B10); FINAL runs / B AR re-run / re-pool 30 / "
+                   "certs HELD for the user at the coverage table."
+                   if args.pilot and args.j_mode == "colombia_committed" else
+                   "PROVISIONAL Z CONSTANTS ONLY — s arrays FINAL-ELIGIBLE "
                    "(user Q1-Q4 approved 2026-12-10: per-run s_t/s0 "
                    "normalization; CO-exposure a-side via Banrep real PIB "
                    "15152; constructed labour share j1; GEIH short history "
@@ -391,7 +422,9 @@ def main():
     lines = ["# Closed-form branches (subagent A) — summary", "",
              f"j_mode: {args.j_mode}"
              + (f" (ai_proxy={args.ai_proxy}, labour_share={args.labour_share})"
-                if args.j_mode == "colombia_croma" else " (SUPERSEDED mode)"),
+                if args.j_mode == "colombia_croma" else
+                " (ZERO-NETWORK committed snapshots; Q14a/Q2a/Q5/Q13a wiring)"
+                if args.j_mode == "colombia_committed" else " (SUPERSEDED mode)"),
              f"constants: {json.dumps({z: {k: constants[z][k] for k in ('c', 's_star', 'b') if k in constants[z]} for z in constants})}",
              "",
              "| run_id | Z | U | dir | valid | corr (SIM-ONLY) | RV disp | envelope |",
@@ -413,9 +446,112 @@ def main():
                "unchanged (constants-independent): s_manifest.json + per-run "
                "s_paths.npz.")]
     (root / "summary_closed_form.md").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
+    if args.j_mode == "colombia_committed":
+        cov = _coverage_table(cfgs, results, root)
+        with open(root / "summary_closed_form.md", "a") as fh:
+            fh.write("\n" + cov + "\n")
+        print("\n" + cov)
     print(f"\ns manifest: {root / 's_manifest.json'}")
     return 0 if len(valid) == 20 else 1
+
+
+def _coverage_table(cfgs, results, root):
+    """REAL/DERIVED/ASSUMED coverage per j/a per cell (milestone 8 requirement).
+
+    Reads each run's calibration.json provenance.coverage blocks. ASSUMED
+    months are EXCLUDED from calibration spans (never backfilled) and listed
+    here; Q18 exp transform is user-APPROVED (tag aei_exp_transform_ASSUMED
+    retained — level modeling assumption).
+    """
+    lines = ["## Coverage table — REAL / DERIVED / ASSUMED per j/a per cell",
+             "",
+             "Status legend: REAL = committed monthly observations; DERIVED =",
+             "constructed/interpolated from REAL anchors; DERIVED-PARTIAL =",
+             "DERIVED with an ASSUMED anchor (m_AI=.02, never FITS). ASSUMED",
+             "months are EXCLUDED from the calibration span (no backfill) and",
+             "listed below. κ/ξ: real-calibrated for monthly-REAL series;",
+             "ASSUMED scale-aware for interpolated series (B's fix: j wage",
+             "2.5√θ, j share 2.6667√θ, a-side 6√θ; κ=2).",
+             "",
+             "| run_id | Z | U | j cell | j status | j months (excl) | j κ/ξ | a cell | a status | a months (excl) | a κ/ξ |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    seen_pairs = {}
+    for cfg, r in zip(cfgs, results):
+        calib = json.loads((Path(r["dir"]) / "calibration.json").read_text())
+        jc = calib["j_side"]["provenance"].get("coverage", {})
+        ac = calib["a_side"]["provenance"].get("coverage", {})
+
+        def cell(c, name):
+            n = c.get("n_months", "?")
+            ex = len(c.get("excluded_assumed_months", [])) + \
+                len(c.get("excluded_zero_months", []))
+            excl = f"{n} (−{ex})" if ex else str(n)
+            return (name, c.get("status", "?"), excl,
+                    c.get("kappa_xi", "?"))
+        jn, js_, je, jk = cell(jc, cfg["j_name"])
+        an, as_, ae, ak = cell(ac, cfg["a_name"].split(" (")[0])
+        lines.append(f"| {r['run_id']} | {cfg['z']} | {cfg['u']} | {jn} | {js_} "
+                     f"| {je} | {jk} | {an} | {as_} | {ae} | {ak} |")
+        key = (cfg["z"], cfg["j_idx"], cfg["a_idx"])
+        if key not in seen_pairs:
+            seen_pairs[key] = (cfg, jc, ac)
+    invalid = [(cfg, r) for cfg, r in zip(cfgs, results) if not r["valid"]]
+    if invalid:
+        lines += ["", "### INVALID runs (excluded from headline)", ""]
+        for cfg, r in sorted(invalid, key=lambda t: t[1]["run_id"]):
+            rj = Path(r["dir"]) / "REASON.json"
+            fc = []
+            if rj.is_file():
+                fc = json.loads(rj.read_text()).get("failed_certificates", [])
+            lines.append(f"- run {r['run_id']} ({cfg['z']}/{cfg['u']}/"
+                         f"{Path(r['dir']).name}): failed certificates: "
+                         f"{', '.join(fc) or '?'}")
+        lines += ["",
+                  "Diagnosed cause (all INVALID cells in this PROVISIONAL set "
+                  "are SECOP II I_ai/I): the committed Q5 PRIMARY series is a "
+                  "lumpy procurement-flow share — 77 non-contiguous nonzero "
+                  "months with order-of-magnitude jumps — so real-calibrated "
+                  "theta ~ 80 (annualized vol ~ 894%). Closed-form log-Euler "
+                  "paths then underflow to s = 0 exactly (log 0 undefined -> "
+                  "RV/corr nan) or explode (s ~ 2e4); rv_dispersion (and CD "
+                  "cd_limit_check) certificates fail LOUDLY. No silent "
+                  "flooring, clipping or backfill applied. FINAL treatment of "
+                  "I_ai/I is a USER decision (keep excluded; or rule an "
+                  "alternative — e.g. the Q2 BOTZ proxy used in "
+                  "colombia_croma, or an aggregation/smoothing that would "
+                  "change the estimand).", ""]
+    lines += ["", "### Excluded months & flags (per pair, both U variants share calibration)", ""]
+    for key, (cfg, jc, ac) in seen_pairs.items():
+        lines.append(f"- **{cfg['z']} j{cfg['j_idx']}a{cfg['a_idx']}** "
+                     f"({cfg['j_name']} × {cfg['a_name'].split(' (')[0]}):")
+        for side, c in (("j", jc), ("a", ac)):
+            exa = c.get("excluded_assumed_months", [])
+            exz = c.get("excluded_zero_months", [])
+            if exa:
+                lines.append(f"  - {side}: {len(exa)} ASSUMED months excluded: "
+                             f"{exa[0]}..{exa[-1]}")
+            if exz:
+                lines.append(f"  - {side}: {len(exz)} zero months excluded from "
+                             f"log-calibration (TRUE zeros, not missing): "
+                             f"{exz[0]}..{exz[-1]}")
+            fl = c.get("flags", [])
+            if fl:
+                lines.append(f"  - {side} flags: {', '.join(fl)}")
+    lines += ["",
+              "Q18 APPROVED (user): exp transform user-sanctioned, tag kept. "
+              "Q17 APPROVED: wage j FULL 120mo single-source DANE-direct. "
+              "Q11 m_AI sweep + Q12a "
+              "NVDA/HS6-847950 sensitivity are POST-FINAL (TASKS.md).",
+              "",
+              "Directory names are legacy (run-id keyed, LAWS.one_output_per_run); "
+              "the actual a-source per run is in config.json — e.g. "
+              "j0a1_unemp_iaii_botz now hosts SECOP II committed (Q5 PRIMARY), "
+              "j1a1_wage_iaii_rd / j1a2_share_iaii_rd likewise.",
+              "",
+              "Headline corr(Var Z, RV(s)) remains SIMULATION-ONLY in every "
+              "artifact; real data enters calibration.json / validation "
+              "envelope only."]
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":

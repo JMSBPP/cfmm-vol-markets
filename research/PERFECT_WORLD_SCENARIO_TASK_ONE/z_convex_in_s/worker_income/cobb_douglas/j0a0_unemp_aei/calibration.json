@@ -18,9 +18,9 @@
   },
   "provenance": {
    "source": "real-calibrated",
-   "series": "Croma DANE GEIH labour-market (national monthly TD)",
+   "series": "DANE GEIH national monthly TD (committed snapshot croma_dane_unemp_p1/p2)",
    "notes": [
-    "Colombian national monthly TD (percent)",
+    "Colombian national monthly TD (percent), committed",
     "real monthly \u2014 kappa/xi data-calibrated"
    ],
    "months_used": 120,
@@ -28,59 +28,158 @@
     "2016-10",
     "2026-09"
    ],
-   "estimand": "Colombia (Croma)"
+   "coverage": {
+    "status": "REAL",
+    "n_months": 120,
+    "span": [
+     "2016-10",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [],
+    "kappa_xi": "real-calibrated",
+    "flags": []
+   },
+   "estimand": "Colombia (committed snapshots)"
   }
  },
  "a_side": {
   "params": {
-   "mu": 0.02,
-   "kappa": 2.0,
-   "theta": 0.04,
-   "xi": 0.3,
-   "note": "TBD AI-capital series (STAN K_ai/L, K_ai/K, AEI): assumed ~20%/yr vol, 2%/yr drift; sim-only",
+   "mu": 0.006221229702797955,
+   "kappa": 12.0,
+   "theta": 0.004037458960855041,
+   "xi": 0.41793953905240017,
+   "v0": 0.004037458960855041,
    "x0": 1.0,
-   "v0": 0.04,
-   "source": "assumed"
+   "diagnostics": {
+    "n_increments": 56,
+    "acf1_var_proxy": 0.10283335605399933,
+    "kappa_unclamped": 27.29574604029984,
+    "xi_unclamped": 0.41793953905240017,
+    "clamped": true
+   },
+   "source": "real-calibrated"
   },
   "provenance": {
-   "source": "assumed",
-   "reason": "TBD series (STAN K_ai/L, K_ai/K or AEI time-series) \u2014 sim-only per settled design; no TBD series enters the runner"
+   "source": "real-calibrated",
+   "series": "AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed, Q13a)",
+   "notes": [
+    "Q13a AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed)",
+    "57 DERIVED (2022-01..2026-09, DANE-direct head+Q16a tail); 63 ASSUMED CNO-70 early window EXCLUDED from calibration span",
+    "Q18 APPROVED (user) a_t = exp(AEI_t - AEI_0) on the 57 DERIVED months (2022-01..2026-09); log-increments = delta AEI exactly; tag aei_exp_transform_ASSUMED kept (level modeling assumption, user-sanctioned; no affine shift)",
+    "63 ASSUMED CNO-70 months 2016-10..2021-12 EXCLUDED from calibration span (Q15b hunt exhausted; never backfilled)"
+   ],
+   "vol_understatement": false,
+   "months_used": 57,
+   "n_observed_months": 57,
+   "window": [
+    "2022-01",
+    "2026-09"
+   ],
+   "coverage": {
+    "status": "DERIVED",
+    "n_months": 57,
+    "span": [
+     "2022-01",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [
+     "2016-10",
+     "2016-11",
+     "2016-12",
+     "2017-01",
+     "2017-02",
+     "2017-03",
+     "2017-04",
+     "2017-05",
+     "2017-06",
+     "2017-07",
+     "2017-08",
+     "2017-09",
+     "2017-10",
+     "2017-11",
+     "2017-12",
+     "2018-01",
+     "2018-02",
+     "2018-03",
+     "2018-04",
+     "2018-05",
+     "2018-06",
+     "2018-07",
+     "2018-08",
+     "2018-09",
+     "2018-10",
+     "2018-11",
+     "2018-12",
+     "2019-01",
+     "2019-02",
+     "2019-03",
+     "2019-04",
+     "2019-05",
+     "2019-06",
+     "2019-07",
+     "2019-08",
+     "2019-09",
+     "2019-10",
+     "2019-11",
+     "2019-12",
+     "2020-01",
+     "2020-02",
+     "2020-03",
+     "2020-04",
+     "2020-05",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2020-09",
+     "2020-10",
+     "2020-11",
+     "2020-12",
+     "2021-01",
+     "2021-02",
+     "2021-03",
+     "2021-04",
+     "2021-05",
+     "2021-06",
+     "2021-07",
+     "2021-08",
+     "2021-09",
+     "2021-10",
+     "2021-11",
+     "2021-12"
+    ],
+    "excluded_zero_months": [],
+    "kappa_xi": "real-calibrated",
+    "flags": [
+     "aei_exp_transform_ASSUMED",
+     "q18_user_approved",
+     "aei_crosswalk_averaged",
+     "aei_cno_sena1970_unmappable_ASSUMED"
+    ]
+   },
+   "raw_record": {
+    "provider": "Q13a AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed)",
+    "committed_snapshot": true
+   }
   }
  },
- "estimand": "Colombia (Croma API)",
+ "estimand": "Colombia (committed snapshots, zero network)",
  "rho_ja": {
-  "value": -0.3,
-  "source": "assumed",
-  "note": "at least one side assumed -> not empirically identified"
+  "value": -0.2223394124517482,
+  "source": "real-calibrated",
+  "n_common_increments": 56
  },
  "rho_leverage": -0.5,
  "rho_ces": null,
  "rho_ces_note": null,
  "z_constants": {
-  "c": 17.912610675442092,
-  "s_star": 0.9677008680278897,
+  "c": 6.969420547954063,
+  "s_star": 0.09253862927678758,
   "b": 0.8,
-  "winsorize_cap_p99_5": 888.8584688771838,
-  "grid_provenance": {
-   "repo_path": "firm_profit/tasks_automation_reinstatement/union_pooled_constants.json",
-   "sha256": "3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5",
-   "manifest_commit": "e05ece88b7c676e020137f0c17955f770a793e13",
-   "grid_n": 3967,
-   "grid_lo": 0.00020902446702738737,
-   "grid_hi": 897.7470535659556,
-   "grid_kind": "quantile",
-   "relayed_by": "coordinator 2026-12-10 (PROCEED ruling; snapshot protocol; path relative to z_convex_in_s/)"
-  },
-  "source": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10",
-  "pooling": "UNION: A 12 firm / 8 worker (in-repo FINAL, unclipped closed-form) + B 6 firm / 4 worker (post-clip AR normalized); stochastic t=1..120",
-  "n_winsorized": 7200,
-  "raw_pool_max": 2491226.652470384,
-  "degeneracy_guards": {
-   "frac_above_s_star_A_aggregate": 0.5837510416666667,
-   "frac_above_s_star_B_aggregate": 0.33249791666666667,
-   "frac_at_or_above_c_A_aggregate": 0.075,
-   "frac_at_or_above_c_B_aggregate": 0.0
-  }
+  "winsorize_cap_p99_5": 173.40996561936387,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 960000
  },
  "s_normalization": "per-path s_t/s0 (user Q1 ruling 4, 2026-12-10); identity for closed-form (s0=1); RV/corr on as-consumed s",
  "a_co_exposure": null,

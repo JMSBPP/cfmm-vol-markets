@@ -1,27 +1,51 @@
 {
- "headline_corr_varZ_rvS": 0.0935555137970023,
+ "headline_corr_varZ_rvS": 0.11552010208528847,
  "headline_label": "SIMULATION-ONLY (real-data multi-path strategy not gated)",
- "rv_s_mean": 10.049167762881098,
- "rv_s_std": 1.8557687039159925,
- "var_z_mean": 3127930.1827046704,
+ "rv_s_mean": 7.335819548595433,
+ "rv_s_std": 1.435530963835299,
+ "var_z_mean": 862008.7346938212,
  "s_support": [
-  0.00021113582528018926,
-  164593.13695764975
+  0.0014732189523019446,
+  108124.67269058667
  ],
- "s_mean": 184.45984515745755,
+ "s_mean": 93.07110499522099,
  "variance_swap": {
-  "fair_strike_K_var": 10.049167762881098,
-  "payoff_mean": -1.7692514120426495e-15,
-  "payoff_std": 1.8557687039159925,
-  "payoff_skew": 0.49096998801140235,
-  "payoff_q05": -2.766617675463396,
-  "payoff_q95": 3.317928627849007,
-  "annualized_RV_mean": 1.0049167762881097
+  "fair_strike_K_var": 7.335819548595433,
+  "payoff_mean": -8.277822871605168e-16,
+  "payoff_std": 1.435530963835299,
+  "payoff_skew": 0.5238359539576777,
+  "payoff_q05": -2.086709672975697,
+  "payoff_q95": 2.5642587999008932,
+  "annualized_RV_mean": 0.7335819548595433
  },
  "validation_envelope": {
-  "status": "not-applicable",
-  "note": "a-side assumed (TBD); no real anchor for this pair"
+  "status": "ok",
+  "n_common_months": 57,
+  "realized_s": {
+   "rv_available_window": 2.7707167540509987,
+   "n_increments": 56,
+   "rv_scaled_to_120mo": 5.93725018725214
+  },
+  "realized_s_range": [
+   1.0,
+   4.510900325028018
+  ],
+  "sim_rv_s_range": [
+   1.0653802651667765,
+   8.311985545545108
+  ],
+  "sim_s_range": [
+   0.0014732189523019446,
+   108124.67269058667
+  ],
+  "rv_contains_realized": [
+   true
+  ],
+  "s_range_contains_realized": [
+   true
+  ],
+  "note": "like-for-like window (first n_common-1 increments), no scaling"
  },
- "rho_ja_used": -0.3,
+ "rho_ja_used": -0.2223394124517482,
  "rho_ja_shrink": 0.0
 }

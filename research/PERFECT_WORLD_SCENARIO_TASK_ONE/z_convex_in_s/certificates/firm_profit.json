@@ -1,17 +1,18 @@
 {
  "law": "z_convex_in_s",
  "grid": {
-  "type": "union-relayed quantile (B's FINAL UNION pool, as given)",
+  "type": "quantile",
   "n_requested": 4001,
-  "relayed": true,
-  "n_unique": 3974,
-  "lo": 0.00012192706456472935,
-  "hi": 15.926103681573624
+  "relayed": false,
+  "n_unique": 3975,
+  "lo": 0.0019738906014243477,
+  "hi": 42.87013989033208
  },
  "tolerance": 1e-10,
  "second_difference_type": "diff of first divided differences (B's runner.convexity_cert; sign-equivalent to 2nd divided difference, spacing>0)",
- "min_second_difference": -5.484501741648273e-14,
+ "min_second_difference": -5.639932965095795e-14,
  "second_diff_nonneg": [
+  true,
   true,
   true,
   true,
@@ -3988,119 +3989,75 @@
  "resolution": {
   "per_support": [
    {
-    "p1": 0.039141734634209564,
-    "p99": 23.716600234539698,
-    "n_grid_inside": 3953,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.05198888159482145,
+    "p99": 102.03383373284225,
+    "n_grid_inside": 3964,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    },
    {
-    "p1": 0.20940162060780118,
-    "p99": 4.751057637258444,
-    "n_grid_inside": 3697,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.23569065187958965,
+    "p99": 9.854083974714868,
+    "n_grid_inside": 3736,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    },
    {
-    "p1": 0.0233386767491855,
-    "p99": 3.6938503612783196,
-    "n_grid_inside": 3821,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.09576924326021583,
+    "p99": 9.570492250245737,
+    "n_grid_inside": 3825,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    },
    {
-    "p1": 0.14459164854807538,
-    "p99": 1.9094855514904472,
-    "n_grid_inside": 3444,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.31260208222149544,
+    "p99": 3.0084135067496915,
+    "n_grid_inside": 3282,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    },
    {
-    "p1": 0.04095720077131487,
-    "p99": 22.17265094563213,
-    "n_grid_inside": 3951,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.062119312637987895,
+    "p99": 96.01259733195408,
+    "n_grid_inside": 3961,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    },
    {
-    "p1": 0.19796743394800748,
-    "p99": 4.428071904134674,
-    "n_grid_inside": 3697,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.2792362782720862,
+    "p99": 9.49970351710723,
+    "n_grid_inside": 3687,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    },
    {
-    "p1": 0.03054387853120655,
-    "p99": 26.739654620207606,
-    "n_grid_inside": 3959,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.2078026104456467,
+    "p99": 4.689260513457308,
+    "n_grid_inside": 3591,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    },
    {
-    "p1": 0.20221661012851988,
-    "p99": 4.848542208346794,
-    "n_grid_inside": 3708,
-    "min_spacing": 1.7260650890471574e-05,
-    "resolved": true
-   },
-   {
-    "p1": 0.018913782516996148,
-    "p99": 4.525964706665361,
-    "n_grid_inside": 3865,
-    "min_spacing": 1.7260650890471574e-05,
-    "resolved": true
-   },
-   {
-    "p1": 0.12334106521590404,
-    "p99": 2.1607894314777942,
-    "n_grid_inside": 3541,
-    "min_spacing": 1.7260650890471574e-05,
-    "resolved": true
-   },
-   {
-    "p1": 0.03934019985267491,
-    "p99": 30.207772884126456,
-    "n_grid_inside": 3952,
-    "min_spacing": 1.7260650890471574e-05,
-    "resolved": true
-   },
-   {
-    "p1": 0.1945428271210071,
-    "p99": 4.98046951290535,
-    "n_grid_inside": 3721,
-    "min_spacing": 1.7260650890471574e-05,
+    "p1": 0.4517414705505101,
+    "p99": 2.1828047413035865,
+    "n_grid_inside": 2846,
+    "min_spacing": 0.00023759368655040802,
     "resolved": true
    }
   ],
-  "min_in_support_spacing": 1.7260650890471574e-05,
+  "min_in_support_spacing": 0.00023759368655040802,
   "all_resolved": true
  },
  "all_pass": true,
  "z": "firm_profit",
  "z_constants": {
-  "c": 3.1850059780728475,
-  "s_star": 0.9273332153357632,
+  "c": 4.96882283522335,
+  "s_star": 0.7051469587797142,
   "b": 0.8,
-  "winsorize_cap_p99_5": 15.768419486706557,
-  "grid_provenance": {
-   "repo_path": "firm_profit/tasks_automation_reinstatement/union_pooled_constants.json",
-   "sha256": "3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5",
-   "manifest_commit": "e05ece88b7c676e020137f0c17955f770a793e13",
-   "grid_n": 3974,
-   "grid_lo": 0.00012192706456472935,
-   "grid_hi": 15.926103681573624,
-   "grid_kind": "quantile",
-   "relayed_by": "coordinator 2026-12-10 (PROCEED ruling; snapshot protocol; path relative to z_convex_in_s/)"
-  },
-  "source": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10",
-  "pooling": "UNION: A 12 firm / 8 worker (in-repo FINAL, unclipped closed-form) + B 6 firm / 4 worker (post-clip AR normalized); stochastic t=1..120",
-  "n_winsorized": 10800,
-  "raw_pool_max": 598.4427158658044,
-  "degeneracy_guards": {
-   "frac_above_s_star_A_aggregate": 0.5070986111111111,
-   "frac_above_s_star_B_aggregate": 0.4858027777777778,
-   "frac_at_or_above_c_A_aggregate": 0.075,
-   "frac_at_or_above_c_B_aggregate": 0.0
-  }
+  "winsorize_cap_p99_5": 42.445683059734726,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 1440000
  }
 }

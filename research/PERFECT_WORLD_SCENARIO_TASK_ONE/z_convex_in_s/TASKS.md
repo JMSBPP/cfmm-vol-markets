@@ -171,7 +171,50 @@ SERIES_IDS.md + `geih_sentinel_fix_diffs.json`. Future parsers MUST NOT regress.
       CUOC-2026 manual line 665) may exist in DANE physical/legacy archives.
       If ever located, it could lift the 63 ASSUMED AEI months to DERIVED.
       Coordinator 2026-12-10: note only, do NOT hunt further now.
-- [ ] **NEXT:** 20 PROVISIONAL runs + coverage table (REAL/DERIVED/ASSUMED per
-      j/a series) + TASKS Q11 m_AI sweep post-FINAL, Q12a NVDA/HS6 sensitivities.
-      Runs stay PROVISIONAL until user declares FINAL; B reruns AR10 → one
-      re-pool of 30 → FINAL certs/corr → CI → user decides PR #202 merge.
+- [x] **NEXT (done by A3, see below):** 20 PROVISIONAL runs + coverage table
+      (REAL/DERIVED/ASSUMED per j/a series) + TASKS Q11 m_AI sweep post-FINAL,
+      Q12a NVDA/HS6 sensitivities. Runs stay PROVISIONAL until user declares
+      FINAL; B reruns AR10 → one re-pool of 30 → FINAL certs/corr → CI → user
+      decides PR #202 merge.
+
+## Subagent A3 status (2026-12-10, replaces A2 which died at resume)
+
+- [x] **m8 `39d6e5c1`** `runner/committed_data.py` ZERO-NETWORK loaders (12,
+      all finite; evidence `raw/zconvex/committed_loaders_evidence.json`);
+      runs read committed RAW snapshots only — no Croma budget, no /tmp.
+      SERIES_IDS.md + GEIH_MANIFEST.md consumption sections.
+- [x] **Q17 APPROVED (user) `2edf387c`** wage j tail swap Croma→DANE-direct:
+      FULL 120mo SINGLE-SOURCE employee P6500 (2016-10..2026-09); seam max
+      0.135% < 1% gate re-verified at swap (`wage_tail_dane_vs_croma_seam.json`,
+      42/42); head 78 + INGLABO sensitivity UNTOUCHED (pandemic gap documented,
+      never interpolated). Reproducible `runner/wage_q17_swap.py`; evidence
+      block `q17_tail_swap` in wage_j_evidence.json.
+- [x] **Q18 APPROVED (user)** `a_t = exp(AEI_t − AEI_0)` on the 57 DERIVED AEI
+      months (2022-01..2026-09); log-increments = ΔAEI exactly, no affine
+      shift. Tag `aei_exp_transform_ASSUMED` RETAINED (level modeling
+      assumption, now user-sanctioned; flag `q18_user_approved`). 63 CNO-70
+      months stay ASSUMED sim-only, excluded from calibration.
+- [x] **m9 (this commit)** `colombia_committed` j/a wiring + 20 PROVISIONAL
+      runs + coverage table. co_exposure (×CO real PIB 15152) BOTZ-only;
+      κ/ξ real-calibrated on monthly-REAL spans, ASSUMED scale-aware where
+      interpolated (κ=2; ξ: a 6√θ, wage 2.5√θ, share 2.6667√θ); ASSUMED/zero
+      months EXCLUDED from calibration (AEI 63, SECOP 43 zeros, labour share
+      3 nowcast_tail). `--ai-proxy` ignored in committed mode (Q5 PRIMARY).
+      Legacy DIR_NAMES kept (LAWS.one_output_per_run); superseded
+      colombia_croma runs overwritten in place; actual a_source in config.json.
+      **Verdict: 12/20 VALID** (both Z certificates all_pass; envelopes ok on
+      all 12). **8 INVALID = ALL SECOP II I_ai/I cells** (runs 2,5,8,11,19,22,
+      25,28; rv_dispersion [+ cd_limit_check on CD]): lumpy procurement-flow
+      share, 77 non-contiguous nonzero months, order-of-magnitude jumps →
+      real-calibrated θ≈80 (ann. vol ≈894%) → closed-form log-Euler paths
+      underflow to s=0 (log 0 → RV/corr nan) or explode; certificates fail
+      LOUDLY, no silent flooring/backfill. **FINAL I_ai/I treatment = USER
+      decision** (keep excluded / Q2 BOTZ proxy as in croma / aggregation
+      that changes the estimand). Details: summary_closed_form.md coverage
+      table + INVALID section; per-run REASON.json.
+- [ ] **HELD for user at the coverage table:** FINAL 20 runs; B AR2022 10-run
+      rerun on committed wiring; ONE re-pool of 30; FINAL certs/corr; CI;
+      PR #202 merge (user's). Q11 m_AI sweep {.01,.05,.10,.25,.50,1} and
+      Q12a NVDA + HS6 847950 sensitivities remain POST-FINAL (parameterized
+      above; never FITS).
+

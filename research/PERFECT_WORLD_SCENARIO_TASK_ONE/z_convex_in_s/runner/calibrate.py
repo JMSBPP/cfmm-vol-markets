@@ -93,8 +93,14 @@ RHO_LEV = -0.5          # within-series leverage, assumed (archive convention)
 #   global_assumed  <- SUPERSEDED for this estimand (retained for reference).
 #   us_fred         <- SUPERSEDED for this estimand (retained for reference).
 # The US-vs-global open question is RETIRED by the Colombia decision.
-J_MODES = ("colombia_croma", "global_assumed", "us_fred")
+J_MODES = ("colombia_committed", "colombia_croma", "global_assumed", "us_fred")
 SUPERSEDED_J_MODES = ("global_assumed", "us_fred")
+# colombia_committed (milestone 8+, A3): ZERO-NETWORK j/a from the committed
+# sha256-provenanced RAW snapshots (runner/committed_data.py). SUPERSEDES the
+# live-Croma j-side wiring for the PROVISIONAL runs: Q14a employee P6500 wages
+# (FULL 120mo REAL), Q2a labour share D1/PIB, DANE GEIH TD unemployment.
+# colombia_croma retained (legacy live wiring; INGLABO wages / constructed
+# labour share — superseded estimands).
 US_J_FRED = {
     "real_product_wage":       {"series": "CES0500000003", "deflator": "GDPDEF",
                                 "note": "US avg hourly earnings / GDPDEF"},
@@ -521,6 +527,127 @@ def j_side_colombia(j_kind, labour_share_mode="constructed"):
                              "optional proxy GEIH sum(INGLABO)/PIB nominal available "
                              "via --labour-share proxy (mixed estimand, flagged)"],
                    "estimand": "Colombia (Croma), labour-share GAP"}, None, None
+    raise ValueError(j_kind)
+
+
+def j_side_colombia_committed(j_kind):
+    """Colombian j-side from COMMITTED snapshots (milestone 8; ZERO network).
+
+    Series (all committed, sha256-provenanced; see SERIES_IDS.md loader table):
+      unemployment_rate      DANE GEIH national monthly TD, 120mo REAL ->
+                             kappa/xi DATA-calibrated (real monthly).
+      real_consumption_wage  Q14a employee P6500 fex / IPC15000, 120mo REAL
+                             (IPC monthly REAL) -> kappa/xi DATA-calibrated.
+      real_product_wage      Q14a employee P6500 nominal / GDP deflator
+                             (15151/15152 quarterly->monthly interp) ->
+                             kappa/xi ASSUMED scale-aware (xi=2.5*sqrt(theta)).
+      labour_share           Q2a j1 = D1/PIB (DANE PIB Enfoque Ingreso),
+                             quarterly->monthly inside-interp; 117 REAL-anchored
+                             months calibrated, 3 ASSUMED nowcast_tail months
+                             (2026-07/08/09 hold 2026Q2) EXCLUDED — no backfill;
+                             kappa/xi ASSUMED scale-aware (xi=2.6667*sqrt(theta)).
+    Q17 APPROVED (user): wage j tail Croma->DANE single-source swap DONE
+    (runner/wage_q17_swap.py): FULL 120mo single-source DANE-direct; seam
+    max rel diff 0.135% < 1% gate (wage_tail_dane_vs_croma_seam.json).
+    """
+    import committed_data as cdata
+    if j_kind == "unemployment_rate":
+        rec = cdata.unemployment()
+        vals = np.asarray(rec["values"], float)
+        vals = vals / vals[0]
+        p = heston_moments(vals)
+        p["source"] = "real-calibrated"
+        return p, {"source": "real-calibrated", "series": rec["provider"],
+                   "notes": ["Colombian national monthly TD (percent), committed",
+                             "real monthly — kappa/xi data-calibrated"],
+                   "months_used": len(vals),
+                   "window": [rec["periods"][0], rec["periods"][-1]],
+                   "coverage": {"status": "REAL", "n_months": len(vals),
+                                "span": [rec["periods"][0], rec["periods"][-1]],
+                                "excluded_assumed_months": [],
+                                "kappa_xi": "real-calibrated", "flags": []},
+                   "estimand": "Colombia (committed snapshots)"}, vals, rec["periods"]
+    if j_kind in ("real_product_wage", "real_consumption_wage"):
+        rec = (cdata.wage_product() if j_kind == "real_product_wage"
+               else cdata.wage_consumption())
+        vals = np.asarray(rec["values"], float)
+        vals = vals / vals[0]
+        p = heston_moments(vals)
+        interp = bool(rec.get("interpolated_deflator"))
+        if interp:
+            p = _interp_j_assume(p, j_kind)
+        p["source"] = "real-calibrated"
+        dmode = "GDP deflator 15151/15152 (quarterly->monthly interp)" if interp \
+            else "IPC 15000 monthly (REAL)"
+        notes = [f"Q14a employee P6500 (P6430 in {{1,2,3}}, Cabecera+Resto, fex) "
+                 f"real wage, deflator: {dmode}",
+                 "FULL 120mo REAL SINGLE-SOURCE DANE-direct (Q17 APPROVED "
+                 "tail swap; seam max 0.135% < 1% gate)",
+                 "CAVEAT: employee wage excludes ~55% self-employed/informal "
+                 "(Q14a ruling); INGLABO = sensitivity only (pandemic gap "
+                 "2020-03..07 never interpolated)",
+                 "DBL_MAX sentinel 2017-09..12 guarded (|v|>=1e30 -> missing)"]
+        if interp:
+            notes.append("GDP deflator quarterly->monthly interpolation; "
+                         "kappa/xi ASSUMED scale-aware (xi=2.5*sqrt(theta)); "
+                         "mu/theta/v0 data-calibrated")
+        else:
+            notes.append("real monthly (IPC monthly REAL) — kappa/xi "
+                         "data-calibrated")
+        return p, {"source": "real-calibrated", "series": rec["provider"],
+                   "notes": notes, "months_used": len(vals),
+                   "window": [rec["periods"][0], rec["periods"][-1]],
+                   "deflator": "gdp" if interp else "ipc",
+                   "coverage": {"status": "REAL",
+                                "n_months": len(vals),
+                                "span": [rec["periods"][0], rec["periods"][-1]],
+                                "excluded_assumed_months": [],
+                                "kappa_xi": ("ASSUMED-scale-aware" if interp
+                                             else "real-calibrated"),
+                                "flags": (["gdp_deflator_quarterly_interp"]
+                                          if interp else []) +
+                                         ["q14a_employee_p6500",
+                                          "q17_dane_direct_tail_swap_APPROVED",
+                                          "excludes_self_employed_informal"]},
+                   "estimand": "Colombia (committed snapshots), Q14a"}, vals, rec["periods"]
+    if j_kind == "labour_share":
+        rec = cdata.labour_share()
+        flags = rec.get("flags", {})
+        # EXCLUDE ASSUMED months (nowcast_tail hold 2026Q2) from the
+        # calibration span — no backfill, never silently filled.
+        keep = [i for i, per in enumerate(rec["periods"])
+                if not any("ASSUMED" in f for f in flags.get(per, []))]
+        excluded = [per for i, per in enumerate(rec["periods"]) if i not in keep]
+        vals = np.asarray([rec["values"][i] for i in keep], float)
+        periods = [rec["periods"][i] for i in keep]
+        vals = vals / vals[0]
+        p = heston_moments(vals)
+        p = _interp_j_assume(p, "labour_share")
+        p["source"] = "real-calibrated"
+        return p, {"source": "real-calibrated",
+                   "series": "Q2a labour share j1 = D1/PIB (DANE PIB Enfoque "
+                             "Ingreso, committed labour_share_monthly.json)",
+                   "notes": [
+                       "user Q2a: GROSS D1/PIB (old net ~.293 was a different "
+                       "estimand); (D1+B3)/PIB = sensitivity only",
+                       "quarterly->monthly quarter-anchored linear interp "
+                       "(50 exact quarterly anchors, sha f9d2d2a3 MATCH)",
+                       f"{len(excluded)} ASSUMED nowcast_tail months "
+                       f"{excluded} (IIItrim2026 HTTP404 -> hold 2026Q2) "
+                       "EXCLUDED from calibration span — no backfill",
+                       "kappa/xi ASSUMED scale-aware (xi=2.6667*sqrt(theta)); "
+                       "mu/theta/v0 data-calibrated"],
+                   "months_used": len(vals),
+                   "window": [periods[0], periods[-1]],
+                   "coverage": {"status": "DERIVED",
+                                "n_months": len(vals),
+                                "span": [periods[0], periods[-1]],
+                                "excluded_assumed_months": excluded,
+                                "kappa_xi": "ASSUMED-scale-aware",
+                                "flags": ["q2a_D1_over_PIB",
+                                          "quarterly_monthly_interp",
+                                          "nowcast_tail_hold_2026Q2_ASSUMED"]},
+                   "estimand": "Colombia (committed snapshots), Q2a"}, vals, periods
     raise ValueError(j_kind)
 
 

@@ -1,11 +1,11 @@
 {
  "purpose": "union pooling of simulated s across all 30 runs (A 20 + B 10) -> canonical c=p95, s*=median, grids",
- "status": "FINAL \u2014 constants relayed from B's union pool",
- "generated_at": "2026-12-10T14:11:19Z",
- "j_mode": "colombia_croma",
+ "status": "PROVISIONAL Z CONSTANTS ONLY \u2014 colombia_committed ZERO-NETWORK wiring (Q14a employee wage FULL 120mo single-source DANE-direct, Q17 APPROVED; Q2a D1/PIB labour share; Q5 SECOP II I_ai/I; Q13a AEI with Q18 APPROVED exp transform, tag aei_exp_transform_ASSUMED retained). Constants are A-only pilot pending B's union pool (A20+B10); FINAL runs / B AR re-run / re-pool 30 / certs HELD for the user at the coverage table.",
+ "generated_at": "2026-12-10T20:24:23Z",
+ "j_mode": "colombia_committed",
  "constants_source": {
-  "firm_profit": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10",
-  "worker_income": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10"
+  "firm_profit": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "worker_income": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)"
  },
  "clip_policy": "closed-form branch applies NO clip to s (s>0 by log-Euler construction); only x*=clip(s/c,0,1) inside Pi. Arrays are s as fed to Z.",
  "array_spec": {
@@ -29,7 +29,7 @@
    "z": "firm_profit",
    "u": "ces",
    "j": "real_product_wage",
-   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized)",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
    "dir": "firm_profit/ces/j0a0_wage_kail_botz",
    "s_path": "firm_profit/ces/j0a0_wage_kail_botz/s_paths.npz",
    "valid": true
@@ -39,7 +39,7 @@
    "z": "firm_profit",
    "u": "cobb_douglas",
    "j": "real_product_wage",
-   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized)",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
    "dir": "firm_profit/cobb_douglas/j0a0_wage_kail_botz",
    "s_path": "firm_profit/cobb_douglas/j0a0_wage_kail_botz/s_paths.npz",
    "valid": true
@@ -49,7 +49,7 @@
    "z": "firm_profit",
    "u": "ces",
    "j": "real_product_wage",
-   "a": "K_ai/K (TBD)",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
    "dir": "firm_profit/ces/j0a1_wage_kaik",
    "s_path": "firm_profit/ces/j0a1_wage_kaik/s_paths.npz",
    "valid": true
@@ -59,29 +59,9 @@
    "z": "firm_profit",
    "u": "cobb_douglas",
    "j": "real_product_wage",
-   "a": "K_ai/K (TBD)",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
    "dir": "firm_profit/cobb_douglas/j0a1_wage_kaik",
    "s_path": "firm_profit/cobb_douglas/j0a1_wage_kaik/s_paths.npz",
-   "valid": true
-  },
-  {
-   "run_id": 2,
-   "z": "firm_profit",
-   "u": "ces",
-   "j": "real_product_wage",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "firm_profit/ces/j0a2_wage_iaii",
-   "s_path": "firm_profit/ces/j0a2_wage_iaii/s_paths.npz",
-   "valid": true
-  },
-  {
-   "run_id": 8,
-   "z": "firm_profit",
-   "u": "cobb_douglas",
-   "j": "real_product_wage",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "firm_profit/cobb_douglas/j0a2_wage_iaii",
-   "s_path": "firm_profit/cobb_douglas/j0a2_wage_iaii/s_paths.npz",
    "valid": true
   },
   {
@@ -89,7 +69,7 @@
    "z": "firm_profit",
    "u": "ces",
    "j": "labour_share",
-   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized)",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
    "dir": "firm_profit/ces/j1a0_share_kail",
    "s_path": "firm_profit/ces/j1a0_share_kail/s_paths.npz",
    "valid": true
@@ -99,7 +79,7 @@
    "z": "firm_profit",
    "u": "cobb_douglas",
    "j": "labour_share",
-   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized)",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
    "dir": "firm_profit/cobb_douglas/j1a0_share_kail",
    "s_path": "firm_profit/cobb_douglas/j1a0_share_kail/s_paths.npz",
    "valid": true
@@ -109,7 +89,7 @@
    "z": "firm_profit",
    "u": "ces",
    "j": "labour_share",
-   "a": "K_ai/K (TBD)",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
    "dir": "firm_profit/ces/j1a1_share_kaik",
    "s_path": "firm_profit/ces/j1a1_share_kaik/s_paths.npz",
    "valid": true
@@ -119,29 +99,9 @@
    "z": "firm_profit",
    "u": "cobb_douglas",
    "j": "labour_share",
-   "a": "K_ai/K (TBD)",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
    "dir": "firm_profit/cobb_douglas/j1a1_share_kaik",
    "s_path": "firm_profit/cobb_douglas/j1a1_share_kaik/s_paths.npz",
-   "valid": true
-  },
-  {
-   "run_id": 5,
-   "z": "firm_profit",
-   "u": "ces",
-   "j": "labour_share",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "firm_profit/ces/j1a2_share_iaii_rd",
-   "s_path": "firm_profit/ces/j1a2_share_iaii_rd/s_paths.npz",
-   "valid": true
-  },
-  {
-   "run_id": 11,
-   "z": "firm_profit",
-   "u": "cobb_douglas",
-   "j": "labour_share",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "firm_profit/cobb_douglas/j1a2_share_iaii_rd",
-   "s_path": "firm_profit/cobb_douglas/j1a2_share_iaii_rd/s_paths.npz",
    "valid": true
   },
   {
@@ -149,7 +109,7 @@
    "z": "worker_income",
    "u": "ces",
    "j": "unemployment_rate",
-   "a": "AEI(t) (TBD)",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
    "dir": "worker_income/ces/j0a0_unemp_aei",
    "s_path": "worker_income/ces/j0a0_unemp_aei/s_paths.npz",
    "valid": true
@@ -159,29 +119,9 @@
    "z": "worker_income",
    "u": "cobb_douglas",
    "j": "unemployment_rate",
-   "a": "AEI(t) (TBD)",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
    "dir": "worker_income/cobb_douglas/j0a0_unemp_aei",
    "s_path": "worker_income/cobb_douglas/j0a0_unemp_aei/s_paths.npz",
-   "valid": true
-  },
-  {
-   "run_id": 19,
-   "z": "worker_income",
-   "u": "ces",
-   "j": "unemployment_rate",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "worker_income/ces/j0a1_unemp_iaii_botz",
-   "s_path": "worker_income/ces/j0a1_unemp_iaii_botz/s_paths.npz",
-   "valid": true
-  },
-  {
-   "run_id": 25,
-   "z": "worker_income",
-   "u": "cobb_douglas",
-   "j": "unemployment_rate",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "worker_income/cobb_douglas/j0a1_unemp_iaii_botz",
-   "s_path": "worker_income/cobb_douglas/j0a1_unemp_iaii_botz/s_paths.npz",
    "valid": true
   },
   {
@@ -189,7 +129,7 @@
    "z": "worker_income",
    "u": "ces",
    "j": "real_consumption_wage",
-   "a": "AEI(t) (TBD)",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
    "dir": "worker_income/ces/j1a0_wage_aei",
    "s_path": "worker_income/ces/j1a0_wage_aei/s_paths.npz",
    "valid": true
@@ -199,31 +139,10 @@
    "z": "worker_income",
    "u": "cobb_douglas",
    "j": "real_consumption_wage",
-   "a": "AEI(t) (TBD)",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
    "dir": "worker_income/cobb_douglas/j1a0_wage_aei",
    "s_path": "worker_income/cobb_douglas/j1a0_wage_aei/s_paths.npz",
    "valid": true
-  },
-  {
-   "run_id": 22,
-   "z": "worker_income",
-   "u": "ces",
-   "j": "real_consumption_wage",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "worker_income/ces/j1a1_wage_iaii_rd",
-   "s_path": "worker_income/ces/j1a1_wage_iaii_rd/s_paths.npz",
-   "valid": true
-  },
-  {
-   "run_id": 28,
-   "z": "worker_income",
-   "u": "cobb_douglas",
-   "j": "real_consumption_wage",
-   "a": "I_ai/I (BOTZ proxy, CO-exposure normalized)",
-   "dir": "worker_income/cobb_douglas/j1a1_wage_iaii_rd",
-   "s_path": "worker_income/cobb_douglas/j1a1_wage_iaii_rd/s_paths.npz",
-   "valid": true
   }
- ],
- "repo_artifacts": "FULL FINAL artifacts per run (runner.py, config.json, calibration.json, stats.json, certificates.json, z_paths.npz, summary.md, + limit_check.json for Cobb-Douglas; s_paths.npz unchanged from 5eb6e3c7, byte-identical). Constants FINAL = B's UNION pool (A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 (manifest_commit e05ece88), relayed by coordinator 2026-12-10; cert grids used EXACTLY as relayed (grid_provenance in each config.json; grid lives in B's committed file, never duplicated here)."
+ ]
 }

@@ -1,55 +1,59 @@
 {
  "j_side": {
   "params": {
-   "mu": 0.06871374837914747,
+   "mu": 0.012370736850721514,
    "kappa": 2.0,
-   "theta": 0.004522525232980358,
-   "xi": 0.1793325944565767,
-   "v0": 0.004522525232980358,
+   "theta": 0.015922182656250183,
+   "xi": 0.3364883504669981,
+   "v0": 0.015922182656250183,
    "x0": 1.0,
    "diagnostics": {
-    "n_increments": 42,
-    "acf1_var_proxy": -0.046644012065146,
-    "kappa_unclamped": 46.94427606513776,
-    "xi_unclamped": 0.5870972041204415,
-    "clamped": true,
+    "n_increments": 116,
+    "acf1_var_proxy": 0.7869441205836325,
+    "kappa_unclamped": 2.8751764338710855,
+    "xi_unclamped": 0.35137468080076645,
+    "clamped": false,
     "kappa_xi_assumed": true,
     "kappa_xi_assumed_rule": "xi=2.6667*sqrt(theta) (scale-aware); kappa=2.0",
-    "kappa_estimated_unused": 12.0,
-    "xi_estimated_unused": 0.5870972041204415
+    "kappa_estimated_unused": 2.8751764338710855,
+    "xi_estimated_unused": 0.35137468080076645
    },
    "source": "real-calibrated"
   },
   "provenance": {
    "source": "real-calibrated",
-   "series": "CONSTRUCTED labour share (user Q4) = mean(INGLABO) x employed / PIB nominal",
-   "construction": {
-    "formula": "share_t = (mean_INGLABO_t [COP/person/month] * employed_t [persons]) / (PIB_nom_q(t) [billions COP] / 3 * 1e9 [COP/month])",
-    "wage": "GEIH microdata mean INGLABO, quarterly->monthly inside-interp (2023-02..2026-08)",
-    "employed": "DANE labour-market 'employed' (Poblacion ocupada), thousands_of_people x1000, monthly FULL window",
-    "pib": "Banrep 15151 nominal quarterly (billions COP, seasonally adjusted) -> monthly flow /3, inside-interp",
-    "mean_level": 0.29296060727114015
-   },
+   "series": "Q2a labour share j1 = D1/PIB (DANE PIB Enfoque Ingreso, committed labour_share_monthly.json)",
    "notes": [
-    "user Q4 APPROVED construction ('use the estimand'); j1 no longer ASSUMED-only",
-    "CAVEAT: mean INGLABO is over GEIH cases with labour income; x TOTAL employed assumes all employed earn the mean (unpaid workers in count, not in mean) \u2014 mild upward level bias",
-    "CAVEAT: PIB nominal seasonally adjusted; GEIH wage and employed NOT adjusted \u2014 mixed seasonal treatment",
-    "CAVEAT: household labour income / national-accounts GDP \u2014 mixed-estimand construction, user-approved",
-    "quarterly->monthly; kappa/xi ASSUMED per interpolated-series policy; mu/theta/v0 data-calibrated",
-    "user Q3 rationale: AI is recent; pre-2023 wage observations carry no information for this estimand"
+    "user Q2a: GROSS D1/PIB (old net ~.293 was a different estimand); (D1+B3)/PIB = sensitivity only",
+    "quarterly->monthly quarter-anchored linear interp (50 exact quarterly anchors, sha f9d2d2a3 MATCH)",
+    "3 ASSUMED nowcast_tail months ['2026-07', '2026-08', '2026-09'] (IIItrim2026 HTTP404 -> hold 2026Q2) EXCLUDED from calibration span \u2014 no backfill",
+    "kappa/xi ASSUMED scale-aware (xi=2.6667*sqrt(theta)); mu/theta/v0 data-calibrated"
    ],
-   "months_used": 43,
-   "n_real_anchors": 15,
-   "coverage_span": [
-    "2023-01",
-    "2026-09"
-   ],
-   "short_history": "GEIH microdata covers 2023-01..2026-09 only; share calibrated on the covered span (43 mo), no backfill (user Q3: keep)",
+   "months_used": 117,
    "window": [
-    "2023-02",
-    "2026-08"
+    "2016-10",
+    "2026-06"
    ],
-   "estimand": "Colombia (Croma), constructed labour share"
+   "coverage": {
+    "status": "DERIVED",
+    "n_months": 117,
+    "span": [
+     "2016-10",
+     "2026-06"
+    ],
+    "excluded_assumed_months": [
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "kappa_xi": "ASSUMED-scale-aware",
+    "flags": [
+     "q2a_D1_over_PIB",
+     "quarterly_monthly_interp",
+     "nowcast_tail_hold_2026Q2_ASSUMED"
+    ]
+   },
+   "estimand": "Colombia (committed snapshots), Q2a"
   }
  },
  "a_side": {
@@ -71,10 +75,10 @@
   },
   "provenance": {
    "source": "real-calibrated",
-   "series": "BOTZ ETF monthly close (tradable AI-capital proxy)",
+   "series": "BOTZ ETF monthly close (committed; tradable AI-capital proxy)",
    "notes": [
-    "yfinance BOTZ monthly close",
-    "Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/PIB_real_0), Banrep 15152, rebased at 2016-10",
+    "yfinance BOTZ monthly close (committed botz.json)",
+    "Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/PIB_real_0), Banrep 15152 committed, rebased at 2016-10",
     "Colombian estimand x US-listed BOTZ \u2014 geo/currency mismatch caveat"
    ],
    "vol_understatement": false,
@@ -84,29 +88,37 @@
     "2016-10",
     "2026-09"
    ],
+   "coverage": {
+    "status": "REAL",
+    "n_months": 120,
+    "span": [
+     "2016-10",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [],
+    "excluded_zero_months": [],
+    "kappa_xi": "real-calibrated",
+    "flags": [
+     "botz_legacy_automation_not_genAI",
+     "geo_currency_mismatch"
+    ]
+   },
    "raw_record": {
-    "provider": "yfinance BOTZ monthly close",
-    "fetched_at": "2026-12-10T11:59:11Z"
+    "provider": "yfinance BOTZ monthly close (committed botz.json)",
+    "committed_snapshot": true
    },
    "co_exposure": {
-    "source": "real",
+    "source": "real-committed",
     "formula": "a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0)",
-    "pib_series": "Banrep 15152 REAL (billions COP, 2015 prices)",
-    "base_period": "2016-10",
-    "n_months": 120,
-    "interpolation": "quarterly->monthly linear, limit_area=inside (anchors from 2016-03 bracket the window => full 120-month coverage; no backfill/tail-fill)",
-    "user_decision": "Q2 2026-12-10: international AI index stays, Colombian-exposure normalization REQUIRED",
-    "sensitivities_later": [
-     "nominal 15151 factor",
-     "intensity form a=(X/X0)/(PIB/PIB0)",
-     "NVDA (yfinance) instead of BOTZ"
-    ],
-    "x_series": "BOTZ ETF monthly close (tradable AI-capital proxy)",
+    "pib_series": "Banrep 15152 REAL (committed snapshot, quarterly->monthly inside-interp)",
+    "x_series": "BOTZ ETF monthly close (committed; tradable AI-capital proxy)",
     "x_base_period": "2016-10",
     "x_rebase": "window start",
-    "n_common_months": 120
+    "n_common_months": 120,
+    "user_decision": "Q2 2026-12-10: CO-exposure normalization REQUIRED for the international index"
    },
-   "geo_mismatch_caveat": "GEO + CURRENCY MISMATCH: Colombian j-side x BOTZ (US-listed, USD-denominated global AI/robotics ETF). BOTZ is a tradable AI-capital proxy, NOT a Colombian series; no Colombian AI-capital equivalent exists in Croma. NOT deflated by a US deflator for this estimand (US deflator policy retired).",
+   "geo_mismatch_caveat": "GEO + CURRENCY MISMATCH: Colombian j-side x BOTZ (US-listed, USD-denominated global AI/robotics ETF). BOTZ is a tradable AI-capital proxy, NOT a Colombian series; no Colombian AI-capital equivalent exists. NOT deflated by a US deflator for this estimand (US deflator policy retired).",
+   "proxy_validity_caveat": "BOTZ = legacy automation/robotics, NOT generative AI (research_notes/LITERATURE_AI_LABOUR.md: Bonilla BIS WP1048 vacancies -0.35pp/SD; Kugler EER2026; UNAL AIOE wage .181***; Acemoglu TFP<=0.71%/10yr)",
    "sanity_anchor": {
     "botz_ann_vol_realized": 0.24752022190092346,
     "expected_approx": 0.247,
@@ -115,59 +127,35 @@
    }
   }
  },
- "estimand": "Colombia (Croma API)",
+ "estimand": "Colombia (committed snapshots, zero network)",
  "rho_ja": {
-  "value": -0.0008322770393167463,
+  "value": 0.03380969029157758,
   "source": "real-calibrated",
-  "n_common_increments": 42
+  "n_common_increments": 116
  },
  "rho_leverage": -0.5,
  "rho_ces": null,
  "rho_ces_note": null,
  "z_constants": {
-  "c": 3.1850059780728475,
-  "s_star": 0.9273332153357632,
+  "c": 4.96882283522335,
+  "s_star": 0.7051469587797142,
   "b": 0.8,
-  "winsorize_cap_p99_5": 15.768419486706557,
-  "grid_provenance": {
-   "repo_path": "firm_profit/tasks_automation_reinstatement/union_pooled_constants.json",
-   "sha256": "3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5",
-   "manifest_commit": "e05ece88b7c676e020137f0c17955f770a793e13",
-   "grid_n": 3974,
-   "grid_lo": 0.00012192706456472935,
-   "grid_hi": 15.926103681573624,
-   "grid_kind": "quantile",
-   "relayed_by": "coordinator 2026-12-10 (PROCEED ruling; snapshot protocol; path relative to z_convex_in_s/)"
-  },
-  "source": "FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10",
-  "pooling": "UNION: A 12 firm / 8 worker (in-repo FINAL, unclipped closed-form) + B 6 firm / 4 worker (post-clip AR normalized); stochastic t=1..120",
-  "n_winsorized": 10800,
-  "raw_pool_max": 598.4427158658044,
-  "degeneracy_guards": {
-   "frac_above_s_star_A_aggregate": 0.5070986111111111,
-   "frac_above_s_star_B_aggregate": 0.4858027777777778,
-   "frac_at_or_above_c_A_aggregate": 0.075,
-   "frac_at_or_above_c_B_aggregate": 0.0
-  }
+  "winsorize_cap_p99_5": 42.445683059734726,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 1440000
  },
  "s_normalization": "per-path s_t/s0 (user Q1 ruling 4, 2026-12-10); identity for closed-form (s0=1); RV/corr on as-consumed s",
  "a_co_exposure": {
-  "source": "real",
+  "source": "real-committed",
   "formula": "a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0)",
-  "pib_series": "Banrep 15152 REAL (billions COP, 2015 prices)",
-  "base_period": "2016-10",
-  "n_months": 120,
-  "interpolation": "quarterly->monthly linear, limit_area=inside (anchors from 2016-03 bracket the window => full 120-month coverage; no backfill/tail-fill)",
-  "user_decision": "Q2 2026-12-10: international AI index stays, Colombian-exposure normalization REQUIRED",
-  "sensitivities_later": [
-   "nominal 15151 factor",
-   "intensity form a=(X/X0)/(PIB/PIB0)",
-   "NVDA (yfinance) instead of BOTZ"
-  ],
-  "x_series": "BOTZ ETF monthly close (tradable AI-capital proxy)",
+  "pib_series": "Banrep 15152 REAL (committed snapshot, quarterly->monthly inside-interp)",
+  "x_series": "BOTZ ETF monthly close (committed; tradable AI-capital proxy)",
   "x_base_period": "2016-10",
   "x_rebase": "window start",
-  "n_common_months": 120
+  "n_common_months": 120,
+  "user_decision": "Q2 2026-12-10: CO-exposure normalization REQUIRED for the international index"
  },
  "kernel": "joint Heston, log-Euler x / moment-matched CIR v",
  "N": 1000,

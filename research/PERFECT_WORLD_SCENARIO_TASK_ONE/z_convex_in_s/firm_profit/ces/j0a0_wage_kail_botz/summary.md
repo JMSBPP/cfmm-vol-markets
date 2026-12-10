@@ -1,55 +1,57 @@
-# Run 0 — firm_profit / ces / real_product_wage x K_ai/L (BOTZ proxy, CO-exposure normalized)
+# Run 0 — firm_profit / ces / real_product_wage x K_ai/L (BOTZ proxy, CO-exposure normalized, committed)
 
 ## Metadata
 - model: Anthropic Claude (subagent A; exact model id not exposed to subagent)
 - session: OptChat parent chat — issue #201 / PR #202 (research/perfect-world-scenario-impl)
-- date: 2026-12-10T14:11:18Z
+- date: 2026-12-10T20:24:23Z
 - agent: subagent-A (closed-form CES + Cobb-Douglas branches)
 - run_id: 0 (scheme ((z*3+u)*2+j)*3+a)
-- j_mode: colombia_croma
+- j_mode: colombia_committed
 - seed: 42, N=1000, W=120, dt=1/12
 
 ## Headline (SIMULATION-ONLY)
-corr(Var Z, RV(s)) across 1000 paths = **-0.0192**
+corr(Var Z, RV(s)) across 1000 paths = **+0.0976**
 
 Real-data multi-path strategy is not yet gated (grill R3 Q3); this number is a property of the simulated ensemble, not an empirical claim.
 
 ## Canonical Z(s) (coordinator-approved, shared A/B)
-Pi(s) = max_{x in [0,1]} {s x - (c/2) x^2}, c = 3.185006 (p95 pooled simulated s)
-constants source: FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10
+Pi(s) = max_{x in [0,1]} {s x - (c/2) x^2}, c = 4.968823 (p95 pooled simulated s)
+constants source: PROVISIONAL pilot by A (testing only — replace with B's relayed constants for final runs)
 
 ## Calibration (real data = calibration + validation only)
 - j (real_product_wage): real-calibrated
-  - GEIH INGLABO mean deflated by Colombian gdp (Croma Banrep PIB 15151/15152 GDP deflator (quarterly->monthly))
-  - quarterly->monthly interpolation; kappa/xi ASSUMED
-  - US deflator policy RETIRED for this estimand
-- a (K_ai/L (BOTZ proxy, CO-exposure normalized)): real-calibrated
-  - yfinance BOTZ monthly close
-  - Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/PIB_real_0), Banrep 15152, rebased at 2016-10
+  - Q14a employee P6500 (P6430 in {1,2,3}, Cabecera+Resto, fex) real wage, deflator: GDP deflator 15151/15152 (quarterly->monthly interp)
+  - FULL 120mo REAL SINGLE-SOURCE DANE-direct (Q17 APPROVED tail swap; seam max 0.135% < 1% gate)
+  - CAVEAT: employee wage excludes ~55% self-employed/informal (Q14a ruling); INGLABO = sensitivity only (pandemic gap 2020-03..07 never interpolated)
+  - DBL_MAX sentinel 2017-09..12 guarded (|v|>=1e30 -> missing)
+  - GDP deflator quarterly->monthly interpolation; kappa/xi ASSUMED scale-aware (xi=2.5*sqrt(theta)); mu/theta/v0 data-calibrated
+- a (K_ai/L (BOTZ proxy, CO-exposure normalized, committed)): real-calibrated
+  - yfinance BOTZ monthly close (committed botz.json)
+  - Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/PIB_real_0), Banrep 15152 committed, rebased at 2016-10
   - Colombian estimand x US-listed BOTZ — geo/currency mismatch caveat
 
 | side | mu | kappa | theta | xi | source |
 |---|---|---|---|---|---|
-| j | 0.0676 | 2.000 | 0.001403 | 0.094 | real-calibrated |
+| j | 0.0340 | 2.000 | 0.028604 | 0.423 | real-calibrated |
 | a | 0.1135 | 12.000 | 0.060193 | 1.500 | real-calibrated |
 
-rho_ja = 0.0492 (real-calibrated), rho_lev = -0.5 (assumed)
+rho_ja = 0.0489 (real-calibrated), rho_lev = -0.5 (assumed)
 rho_CES = -1.0 — literature-calibrated: sigma=0.5 midpoint of 0.4-0.6 (Acemoglu-Restrepo 2018, Oberfield-Raval 2014); not point-identified from prices alone; sensitivity = follow-up
 
 ## Certificates (Bool, LAWS.bend shape)
-- z_convex_in_s: union-relayed quantile (B's FINAL UNION pool, as given) grid [0.0001, 15.9261] n=3974, min d2=-5.485e-14, min in-support spacing=1.726e-05, all_pass=True
+- z_convex_in_s: quantile grid [0.0020, 1672.6986] n=4003, min d2=-1.553e-13, min in-support spacing=3.730e-04, all_pass=True
 - jensen_gap_nonneg: 10/10 batches, all_pass=True
-- rv_nondegenerate: std/mean=0.2324 (>= 0.1), all_pass=True
+- rv_nondegenerate: std/mean=0.2210 (>= 0.1), all_pass=True
 - s_from_simulated_j_a: True
 - metadata_present: True
 
 ## Validation envelope (real anchor)
 - status: ok — like-for-like window (first n_common-1 increments), no scaling
-- realized RV(s) over 42 increments = 0.751398 inside simulated [0.300525, 2.702073]: True; s-range containment: True
+- realized RV(s) over 119 increments = 3.382107 inside simulated [1.935983, 7.091815]: True; s-range containment: True
 
 ## Variance-swap stats (simulation-only)
-- fair strike K_var = 2.83752 (annualized RV mean 0.28375)
-- payoff std 0.65946, skew +0.751, q05/q95 -0.91574/+1.16868
+- fair strike K_var = 3.89366 (annualized RV mean 0.38937)
+- payoff std 0.86055, skew +0.649, q05/q95 -1.23305/+1.62630
 
 ## Status: VALID
 

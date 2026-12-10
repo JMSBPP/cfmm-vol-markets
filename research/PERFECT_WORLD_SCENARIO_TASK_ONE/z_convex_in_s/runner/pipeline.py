@@ -40,6 +40,8 @@ META_BASE = {
 
 def _a_side(cfg):
     """Return (params, provenance, real_values_or_None, real_periods)."""
+    if cfg.get("j_mode") == "colombia_committed":
+        return _a_side_committed(cfg)
     src = cfg["a_source"]
     if src == "assumed_tbd":
         p = cal.assumed_params("tbd")
@@ -172,6 +174,168 @@ def _a_side(cfg):
     return p, prov, vals, periods
 
 
+def _a_side_committed(cfg):
+    """a-side from COMMITTED snapshots (milestone 8; ZERO network, zero Croma).
+
+    Sources: botz (K_ai/L proxy), kaik (K_ai/K PIM v2 x m_AI=.02), iaii
+    (I_ai/I SECOP II / FBKF), aei (AEI(t) AIOE x GEIH shares).
+    co_exposure (x CO real PIB 15152) ONLY for botz (international index);
+    kaik/iaii/aei are already Colombian -> x0=1 normalize only.
+    kappa/xi: monthly-REAL (BOTZ, AEI DERIVED span) data-calibrated;
+    interpolated / DERIVED-PARTIAL (kaik PIM anchors, iaii quarterly FBKF
+    denom) ASSUMED scale-aware (B's fix: kappa=2, xi=6*sqrt(theta)).
+    Q18 APPROVED (user 2026-12-10): aei a_t = exp(AEI_t - AEI_0) on the
+    57 DERIVED months only; log-increments = delta AEI exactly; tag
+    aei_exp_transform_ASSUMED RETAINED (modeling assumption about levels,
+    now user-sanctioned). ASSUMED months (AEI 63 CNO-70, SECOP 43 zeros)
+    are EXCLUDED from the calibration span — never backfilled.
+    """
+    import committed_data as cdata
+    src = cfg["a_source"]
+    if src == "botz":
+        rec = cdata.botz()
+        label = "BOTZ ETF monthly close (committed; tradable AI-capital proxy)"
+    elif src == "kaik":
+        rec = cdata.kaik()
+        label = ("K_ai/K = (K_ICT/K)_PIM v2 x m_AI=0.02 (committed, "
+                 "DERIVED-PARTIAL, never FITS)")
+    elif src == "iaii":
+        rec = cdata.iaii()
+        label = "I_ai/I = SECOP II AI procurement / FBKF (committed, Q5 PRIMARY)"
+    elif src == "aei":
+        rec = cdata.aei()
+        label = "AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed, Q13a)"
+    else:
+        raise ValueError(src)
+    vals = np.asarray(rec["values"], dtype=float)
+    periods = list(rec["periods"])
+    n_obs = len(vals)
+    notes = [rec["provider"]]
+    if rec.get("note"):
+        notes.append(rec["note"])
+    flags = []
+    excluded_assumed = list(rec.get("assumed_months", []))
+    excluded_zeros = list(rec.get("zero_months", []))
+    co_prov = None
+    if src == "aei":
+        # Q18 APPROVED exp transform (user 2026-12-10; tag retained — it
+        # remains a modeling assumption about levels, now user-sanctioned).
+        # AEI is NEGATIVE (standardized exposure index) -> np.log undefined.
+        # a_t = exp(AEI_t - AEI_0): monotone, log-increments = delta AEI
+        # exactly, no arbitrary shift. 57 DERIVED months only.
+        vals = np.exp(vals - vals[0])
+        flags += ["aei_exp_transform_ASSUMED", "q18_user_approved",
+                  "aei_crosswalk_averaged",
+                  "aei_cno_sena1970_unmappable_ASSUMED"]
+        notes.append("Q18 APPROVED (user) a_t = exp(AEI_t - AEI_0) on the 57 "
+                     "DERIVED months (2022-01..2026-09); log-increments = "
+                     "delta AEI exactly; tag aei_exp_transform_ASSUMED kept "
+                     "(level modeling assumption, user-sanctioned; no affine "
+                     "shift)")
+        notes.append(f"{len(excluded_assumed)} ASSUMED CNO-70 months "
+                     "2016-10..2021-12 EXCLUDED from calibration span "
+                     "(Q15b hunt exhausted; never backfilled)")
+    if src == "kaik":
+        flags += ["m_AI_0.02_ASSUMED_anchored", "DERIVED_PARTIAL_never_FITS",
+                  "pim_v2_quarterly_annual_interp"]
+        notes.append("m_AI=0.02 ASSUMED-anchored (Q10a; never FITS); constant "
+                     "m_AI cancels in a_t/a0 + Heston log-increments; Q11 "
+                     "m_AI sweep POST-FINAL sensitivity (TASKS.md)")
+    if src == "iaii":
+        flags += ["secop_prehistory_zero", "fbkf_quarterly_denom_interp"]
+        notes.append(f"{len(excluded_zeros)} zero months (26 pre-history "
+                     "secop_prehistory_zero + 17 in-window zero-procurement) "
+                     "are TRUE zeros, EXCLUDED from log-calibration span; "
+                     "increments across excluded months span >1 month "
+                     "(documented gap caveat)")
+    if src == "botz":
+        # Q2 CO-exposure normalization — committed PIB real 15152 (zero network)
+        import pandas as pd
+        d = cdata.pib_real_monthly()
+        fac = pd.Series(d["values"], index=pd.PeriodIndex(d["periods"], freq="M"))
+        fac = fac / float(fac.iloc[0])
+        idx = pd.PeriodIndex(periods, freq="M")
+        vs = pd.Series(vals, index=idx)
+        fs = fac.reindex(idx)
+        common = idx[vs.notna().values & fs.notna().values]
+        if len(common) < 24:
+            return None, {"source": "fetch_failed",
+                          "error": f"CO-factor/X overlap only {len(common)} months (<24)",
+                          "policy": "loud failure — no silent fallback"}, None, None
+        vc = vs.reindex(common)
+        fc = fs.reindex(common)
+        vals = (vc / float(vc.iloc[0]) * (fc / float(fc.iloc[0]))).values
+        periods = [str(p) for p in common]
+        n_obs = min(n_obs, len(common))
+        co_prov = {"source": "real-committed",
+                   "formula": "a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0)",
+                   "pib_series": "Banrep 15152 REAL (committed snapshot, "
+                                 "quarterly->monthly inside-interp)",
+                   "x_series": label, "x_base_period": periods[0],
+                   "x_rebase": "window start",
+                   "n_common_months": int(len(common)),
+                   "user_decision": "Q2 2026-12-10: CO-exposure normalization "
+                                    "REQUIRED for the international index"}
+        notes.append("Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/"
+                     "PIB_real_0), Banrep 15152 committed, rebased at " + periods[0])
+        flags += ["botz_legacy_automation_not_genAI", "geo_currency_mismatch"]
+    vals = vals / vals[0]  # normalize x0 = 1 (ratio estimand; s0 = 1)
+    p = cal.heston_moments(vals[:n_obs])
+    p["source"] = "real-calibrated"
+    kx = "real-calibrated"
+    if rec.get("interpolated"):
+        # B's fix (same rule as the annual a-side): interpolation makes the
+        # variance-proxy autocorrelation an artifact -> kappa/xi ASSUMED,
+        # scale-aware xi = 6*sqrt(theta); mu/theta/v0 stay data-calibrated.
+        est_k, est_x = p["kappa"], p["xi"]
+        p["kappa"] = cal.ASSUMED_A_TBD["kappa"]
+        p["xi"] = float(6.0 * np.sqrt(p["theta"]))
+        p["diagnostics"]["kappa_xi_assumed"] = True
+        p["diagnostics"]["xi_assumed_rule"] = "6.0 * sqrt(theta) (scale-aware)"
+        p["diagnostics"]["kappa_estimated_unused"] = est_k
+        p["diagnostics"]["xi_estimated_unused"] = est_x
+        kx = "ASSUMED-scale-aware"
+        notes.append("kappa/xi ASSUMED (interpolation artifact; B's fix; "
+                     "xi = 6*sqrt(theta), scale-aware); mu/theta/v0 from real moments")
+    status = ("DERIVED-PARTIAL" if src == "kaik" else
+              "DERIVED" if src == "aei" else "REAL")
+    prov = {"source": "real-calibrated", "series": label,
+            "notes": notes, "vol_understatement": bool(rec.get("interpolated")),
+            "months_used": len(vals), "n_observed_months": n_obs,
+            "window": [periods[0], periods[-1]],
+            "coverage": {"status": status, "n_months": n_obs,
+                         "span": [periods[0], periods[-1]],
+                         "excluded_assumed_months": excluded_assumed,
+                         "excluded_zero_months": excluded_zeros,
+                         "kappa_xi": kx, "flags": flags},
+            "raw_record": {"provider": rec.get("provider"),
+                           "committed_snapshot": True}}
+    if co_prov is not None:
+        prov["co_exposure"] = co_prov
+    if src == "botz":
+        prov["geo_mismatch_caveat"] = (
+            "GEO + CURRENCY MISMATCH: Colombian j-side x BOTZ (US-listed, "
+            "USD-denominated global AI/robotics ETF). BOTZ is a tradable "
+            "AI-capital proxy, NOT a Colombian series; no Colombian "
+            "AI-capital equivalent exists. NOT deflated by a US deflator "
+            "for this estimand (US deflator policy retired).")
+        prov["proxy_validity_caveat"] = (
+            "BOTZ = legacy automation/robotics, NOT generative AI "
+            "(research_notes/LITERATURE_AI_LABOUR.md: Bonilla BIS WP1048 "
+            "vacancies -0.35pp/SD; Kugler EER2026; UNAL AIOE wage .181***; "
+            "Acemoglu TFP<=0.71%/10yr)")
+        prov["notes"].append("Colombian estimand x US-listed BOTZ — "
+                             "geo/currency mismatch caveat")
+        rv = cal.realized_rv_log(vals)
+        ann_vol = float(np.sqrt(rv["rv_available_window"] * 12.0
+                                / max(rv["n_increments"], 1)))
+        prov["sanity_anchor"] = {
+            "botz_ann_vol_realized": ann_vol, "expected_approx": 0.247,
+            "within_30pct": bool(abs(ann_vol - 0.247) / 0.247 <= 0.30),
+            "note": "B-provided sanity anchor; flag only, not a certificate"}
+    return p, prov, vals, periods
+
+
 def _align(drec, periods):
     import pandas as pd
     s = pd.Series(drec["values"], index=pd.PeriodIndex(drec["periods"], freq="M"))
@@ -180,6 +344,8 @@ def _align(drec, periods):
 
 def _j_side(cfg):
     mode = cfg["j_mode"]
+    if mode == "colombia_committed":
+        return cal.j_side_colombia_committed(cfg["j_kind"])
     if mode == "colombia_croma":
         return cal.j_side_colombia(cfg["j_kind"],
                                    cfg.get("labour_share_mode", "tbd"))
@@ -393,7 +559,9 @@ def run_one(cfg, outdir):
 
     calibration = {"j_side": {"params": pj, "provenance": pj_prov},
                    "a_side": {"params": pa, "provenance": pa_prov},
-                   "estimand": ("Colombia (Croma API)" if cfg["j_mode"] == "colombia_croma"
+                   "estimand": ("Colombia (committed snapshots, zero network)"
+                                if cfg["j_mode"] == "colombia_committed" else
+                                "Colombia (Croma API)" if cfg["j_mode"] == "colombia_croma"
                                 else "SUPERSEDED non-Colombia mode (reference only)"),
                    "rho_ja": rho_prov,
                    "rho_leverage": cal.RHO_LEV,

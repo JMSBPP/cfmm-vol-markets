@@ -1,50 +1,55 @@
-# Run 24 — worker_income / cobb_douglas / unemployment_rate x AEI(t) (TBD)
+# Run 24 — worker_income / cobb_douglas / unemployment_rate x AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)
 
 ## Metadata
 - model: Anthropic Claude (subagent A; exact model id not exposed to subagent)
 - session: OptChat parent chat — issue #201 / PR #202 (research/perfect-world-scenario-impl)
-- date: 2026-12-10T14:11:18Z
+- date: 2026-12-10T20:24:23Z
 - agent: subagent-A (closed-form CES + Cobb-Douglas branches)
 - run_id: 24 (scheme ((z*3+u)*2+j)*3+a)
-- j_mode: colombia_croma
+- j_mode: colombia_committed
 - seed: 66, N=1000, W=120, dt=1/12
 
 ## Headline (SIMULATION-ONLY)
-corr(Var Z, RV(s)) across 1000 paths = **+0.1228**
+corr(Var Z, RV(s)) across 1000 paths = **+0.1677**
 
 Real-data multi-path strategy is not yet gated (grill R3 Q3); this number is a property of the simulated ensemble, not an empirical claim.
 
 ## Canonical Z(s) (coordinator-approved, shared A/B)
-V(s) = max{1, 1 - b s* + b s}, b = 0.8, s* = 0.967701 (median pooled simulated s)
-constants source: FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10
+V(s) = max{1, 1 - b s* + b s}, b = 0.8, s* = 0.092539 (median pooled simulated s)
+constants source: PROVISIONAL pilot by A (testing only — replace with B's relayed constants for final runs)
 
 ## Calibration (real data = calibration + validation only)
 - j (unemployment_rate): real-calibrated
-  - Colombian national monthly TD (percent)
+  - Colombian national monthly TD (percent), committed
   - real monthly — kappa/xi data-calibrated
-- a (AEI(t) (TBD)): assumed
+- a (AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)): real-calibrated
+  - Q13a AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed)
+  - 57 DERIVED (2022-01..2026-09, DANE-direct head+Q16a tail); 63 ASSUMED CNO-70 early window EXCLUDED from calibration span
+  - Q18 APPROVED (user) a_t = exp(AEI_t - AEI_0) on the 57 DERIVED months (2022-01..2026-09); log-increments = delta AEI exactly; tag aei_exp_transform_ASSUMED kept (level modeling assumption, user-sanctioned; no affine shift)
+  - 63 ASSUMED CNO-70 months 2016-10..2021-12 EXCLUDED from calibration span (Q15b hunt exhausted; never backfilled)
 
 | side | mu | kappa | theta | xi | source |
 |---|---|---|---|---|---|
 | j | -0.0074 | 12.000 | 0.161635 | 1.500 | real-calibrated |
-| a | 0.0200 | 2.000 | 0.040000 | 0.300 | assumed |
+| a | 0.0062 | 12.000 | 0.004037 | 0.418 | real-calibrated |
 
-rho_ja = -0.3000 (assumed), rho_lev = -0.5 (assumed)
+rho_ja = -0.2223 (real-calibrated), rho_lev = -0.5 (assumed)
 
 ## Certificates (Bool, LAWS.bend shape)
-- z_convex_in_s: union-relayed quantile (B's FINAL UNION pool, as given) grid [0.0002, 897.7471] n=3967, min d2=-3.503e-12, min in-support spacing=6.081e-05, all_pass=True
+- z_convex_in_s: quantile grid [0.0363, 236.0369] n=4003, min d2=-1.290e-12, min in-support spacing=2.471e-04, all_pass=True
 - jensen_gap_nonneg: 10/10 batches, all_pass=True
-- rv_nondegenerate: std/mean=0.1749 (>= 0.1), all_pass=True
+- rv_nondegenerate: std/mean=0.1821 (>= 0.1), all_pass=True
 - s_from_simulated_j_a: True
 - metadata_present: True
-- CD/CES rho->0 limit: max rel dev 5.785e-08, pass=True
+- CD/CES rho->0 limit: max rel dev 5.454e-08, pass=True
 
 ## Validation envelope (real anchor)
-- status: not-applicable — a-side assumed (TBD); no real anchor for this pair
+- status: ok — like-for-like window (first n_common-1 increments), no scaling
+- realized RV(s) over 56 increments = 0.692679 inside simulated [0.314906, 2.835362]: True; s-range containment: True
 
 ## Variance-swap stats (simulation-only)
-- fair strike K_var = 2.53574 (annualized RV mean 0.25357)
-- payoff std 0.44353, skew +0.432, q05/q95 -0.69351/+0.75847
+- fair strike K_var = 1.85327 (annualized RV mean 0.18533)
+- payoff std 0.33741, skew +0.472, q05/q95 -0.51136/+0.55809
 
 ## Status: VALID
 

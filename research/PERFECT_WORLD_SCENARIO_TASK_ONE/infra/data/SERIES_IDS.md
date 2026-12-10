@@ -215,15 +215,16 @@ in-window zero-procurement months. Zeros are TRUE zeros, not missing data;
 they are excluded from the log-calibration span (log 0 undefined), never
 backfilled, and listed in the run coverage table.
 
-**AEI NEGATIVE + Q18 PROVISIONAL transform:** AEI(t) = AIOE × GEIH fex
+**AEI NEGATIVE + Q18 APPROVED transform:** AEI(t) = AIOE × GEIH fex
 occupation shares is a standardized exposure index and takes NEGATIVE values
 (−.3314..−.2535 over the 57 DERIVED months), which breaks `heston_moments`
-(np.log). **Q18 (user ruling PENDING):** provisional mapping
+(np.log). **Q18 APPROVED (user 2026-12-10):** mapping
 `a_t = exp(AEI_t − AEI_0)` on the 57 DERIVED months only — log-increments =
-ΔAEI exactly, monotone, no arbitrary shift, no affine alternative. Tagged
-`aei_exp_transform_ASSUMED` in calibration.json/provenance. The 63 ASSUMED
-CNO-70 months (2016-10..2021-12) stay excluded from calibration. FINAL AEI
-runs await the user's Q18 decision.
+ΔAEI exactly, monotone, no arbitrary shift, no affine alternative. Tag
+`aei_exp_transform_ASSUMED` RETAINED in calibration.json/provenance (it
+remains a modeling assumption about levels, now user-sanctioned; flag
+`q18_user_approved`). The 63 ASSUMED
+CNO-70 months (2016-10..2021-12) stay excluded from calibration.
 
 ## Deflators (grill 2026-12-03 R3 Q4) — US policy RETIRED for Colombia estimand
 

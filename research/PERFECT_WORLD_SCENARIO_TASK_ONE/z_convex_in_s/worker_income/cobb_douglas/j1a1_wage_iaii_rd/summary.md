@@ -1,56 +1,59 @@
-# Run 28 — worker_income / cobb_douglas / real_consumption_wage x I_ai/I (BOTZ proxy, CO-exposure normalized)
+# Run 28 — worker_income / cobb_douglas / real_consumption_wage x I_ai/I (SECOP II / FBKF, committed)
 
 ## Metadata
 - model: Anthropic Claude (subagent A; exact model id not exposed to subagent)
 - session: OptChat parent chat — issue #201 / PR #202 (research/perfect-world-scenario-impl)
-- date: 2026-12-10T14:11:19Z
+- date: 2026-12-10T20:24:23Z
 - agent: subagent-A (closed-form CES + Cobb-Douglas branches)
 - run_id: 28 (scheme ((z*3+u)*2+j)*3+a)
-- j_mode: colombia_croma
+- j_mode: colombia_committed
 - seed: 70, N=1000, W=120, dt=1/12
 
 ## Headline (SIMULATION-ONLY)
-corr(Var Z, RV(s)) across 1000 paths = **-0.1023**
+corr(Var Z, RV(s)) across 1000 paths = **+nan**
 
 Real-data multi-path strategy is not yet gated (grill R3 Q3); this number is a property of the simulated ensemble, not an empirical claim.
 
 ## Canonical Z(s) (coordinator-approved, shared A/B)
-V(s) = max{1, 1 - b s* + b s}, b = 0.8, s* = 0.967701 (median pooled simulated s)
-constants source: FINAL UNION pool (B; A20+B10) union_pooled_constants.json sha256 3b6f43f5ea4140cc2b97c10d4ec9306b545dbc9a93dcfa18b7c55360848f78f5 manifest_commit e05ece88; relayed by coordinator 2026-12-10
+V(s) = max{1, 1 - b s* + b s}, b = 0.8, s* = 0.092539 (median pooled simulated s)
+constants source: PROVISIONAL pilot by A (testing only — replace with B's relayed constants for final runs)
 
 ## Calibration (real data = calibration + validation only)
 - j (real_consumption_wage): real-calibrated
-  - GEIH INGLABO mean deflated by Colombian ipc (Croma Banrep IPC series 15000 (monthly, dic/2018=100))
-  - quarterly->monthly interpolation; kappa/xi ASSUMED
-  - US deflator policy RETIRED for this estimand
-- a (I_ai/I (BOTZ proxy, CO-exposure normalized)): real-calibrated
-  - yfinance BOTZ monthly close
-  - Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/PIB_real_0), Banrep 15152, rebased at 2016-10
-  - Colombian estimand x US-listed BOTZ — geo/currency mismatch caveat
+  - Q14a employee P6500 (P6430 in {1,2,3}, Cabecera+Resto, fex) real wage, deflator: IPC 15000 monthly (REAL)
+  - FULL 120mo REAL SINGLE-SOURCE DANE-direct (Q17 APPROVED tail swap; seam max 0.135% < 1% gate)
+  - CAVEAT: employee wage excludes ~55% self-employed/informal (Q14a ruling); INGLABO = sensitivity only (pandemic gap 2020-03..07 never interpolated)
+  - DBL_MAX sentinel 2017-09..12 guarded (|v|>=1e30 -> missing)
+  - real monthly (IPC monthly REAL) — kappa/xi data-calibrated
+- a (I_ai/I (SECOP II / FBKF, committed)): real-calibrated
+  - Q5 PRIMARY a2 I_ai/I = SECOP II AI procurement / FBKF (committed)
+  - 77 REAL-flow months (2018-12..2026-09); 43 pre-history true zeros EXCLUDED from log-calibration span; quarterly FBKF denom interp
+  - 43 zero months (26 pre-history secop_prehistory_zero + 17 in-window zero-procurement) are TRUE zeros, EXCLUDED from log-calibration span; increments across excluded months span >1 month (documented gap caveat)
+  - kappa/xi ASSUMED (interpolation artifact; B's fix; xi = 6*sqrt(theta), scale-aware); mu/theta/v0 from real moments
 
 | side | mu | kappa | theta | xi | source |
 |---|---|---|---|---|---|
-| j | 0.0634 | 2.000 | 0.001108 | 0.083 | real-calibrated |
-| a | 0.1135 | 12.000 | 0.060193 | 1.500 | real-calibrated |
+| j | 0.0387 | 12.000 | 0.028244 | 1.443 | real-calibrated |
+| a | 0.3337 | 2.000 | 79.932046 | 53.643 | real-calibrated |
 
-rho_ja = 0.0135 (real-calibrated), rho_lev = -0.5 (assumed)
+rho_ja = 0.1973 (real-calibrated), rho_lev = -0.5 (assumed)
 
 ## Certificates (Bool, LAWS.bend shape)
-- z_convex_in_s: union-relayed quantile (B's FINAL UNION pool, as given) grid [0.0002, 897.7471] n=3967, min d2=-3.503e-12, min in-support spacing=6.081e-05, all_pass=True
+- z_convex_in_s: quantile grid [0.0000, 7894.1187] n=3435, min d2=-3.009e-14, min in-support spacing=4.941e-324, all_pass=True
 - jensen_gap_nonneg: 10/10 batches, all_pass=True
-- rv_nondegenerate: std/mean=0.2313 (>= 0.1), all_pass=True
+- rv_nondegenerate: std/mean=0.0000 (>= 0.1), all_pass=False
 - s_from_simulated_j_a: True
 - metadata_present: True
-- CD/CES rho->0 limit: max rel dev 2.685e-08, pass=True
+- CD/CES rho->0 limit: max rel dev nan, pass=False
 
 ## Validation envelope (real anchor)
-- status: ok — like-for-like window (first n_common-1 increments), no scaling
-- realized RV(s) over 42 increments = 0.189238 inside simulated [0.078637, 0.843049]: True; s-range containment: True
+- status: VIOLATION — like-for-like window (first n_common-1 increments), no scaling
+- realized RV(s) over 76 increments = 502.472002 inside simulated [nan, nan]: False; s-range containment: True
 
 ## Variance-swap stats (simulation-only)
-- fair strike K_var = 0.72278 (annualized RV mean 0.07228)
-- payoff std 0.16721, skew +0.756, q05/q95 -0.23569/+0.29919
+- fair strike K_var = nan (annualized RV mean nan)
+- payoff std nan, skew +nan, q05/q95 +nan/+nan
 
-## Status: VALID
+## Status: INVALID — see REASON.json
 
-Artifacts: config.json, calibration.json, stats.json, certificates.json, z_paths.npz (Z float32, rv_s/var_z float64), s_paths.npz (s float64, (1000,121), no clip on closed-form s; for B's union pooling), limit_check.json
+Artifacts: config.json, calibration.json, stats.json, certificates.json, z_paths.npz (Z float32, rv_s/var_z float64), s_paths.npz (s float64, (1000,121), no clip on closed-form s; for B's union pooling), limit_check.json, REASON.json

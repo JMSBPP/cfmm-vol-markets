@@ -1,0 +1,20 @@
+{
+ "run_id": 22,
+ "status": "INVALID",
+ "failed_certificates": [
+  "rv_dispersion"
+ ],
+ "excluded_from_headline": true,
+ "meta": {
+  "model": "Anthropic Claude (subagent A; exact model id not exposed to subagent)",
+  "session": "OptChat parent chat \u2014 issue #201 / PR #202 (research/perfect-world-scenario-impl)",
+  "agent": "subagent-A (closed-form CES + Cobb-Douglas branches)",
+  "date": "2026-12-10T20:24:23Z",
+  "run_id": 22,
+  "z": "worker_income",
+  "u": "ces",
+  "j": "real_consumption_wage",
+  "a": "I_ai/I (SECOP II / FBKF, committed)",
+  "j_mode": "colombia_committed"
+ }
+}
