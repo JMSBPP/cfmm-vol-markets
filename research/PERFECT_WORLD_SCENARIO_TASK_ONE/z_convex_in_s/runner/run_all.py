@@ -35,13 +35,16 @@ Legacy a-side mapping (SUPERSEDED modes): global_assumed -> OECD MSTI;
 us_fred -> ANBERDi4 USA (July-anchor interpolation, NO tail-fill,
 kappa/xi ASSUMED — B's fixes).
 
-Canonical Z constants (coordinator 2026-12-10, UNION POOLING): constants
-must be IDENTICAL across all 30 runs (A's 20 + B's 10). Sequence: user Q1
+Canonical Z constants (coordinator 2026-12-10, UNION POOLING; Q19a user
+ruling 2026-12-10 shrinks the FINAL pool to 22 = A's 12 VALID + B's 10
+AR2022; the 8 SECOP I_ai/I INVALID cells stay EXCLUDED as documented data
+findings, no flooring/clipping/proxy substitution): constants must be
+IDENTICAL across all 22 FINAL runs. Sequence: user Q1
 (j-source) -> A sims persist post-clip s arrays (s_paths.npz per run +
 s_manifest.json) -> B READ-ONLY loads A's s arrays, pools the union of all
-30 runs, recomputes c = p95, s* = median, grids -> coordinator relays final
-constants -> A regenerates certs + corr. --pilot here is PROVISIONAL
-testing only.
+22 runs, recomputes c = p95, s* = median, grids -> coordinator relays final
+constants (sha256-gated) -> A regenerates certs + corr. --pilot here is
+PROVISIONAL testing only.
 
 a-side source for I_ai/I flips with j-mode for geographic consistency:
   global_assumed -> OECD-aggregate MSTI BERD/GERD
@@ -51,6 +54,7 @@ Run-id injectivity (LAWS.one_output_per_run): ((z*3+u)*2+j)*3+a, asserted
 distinct across all 20 runs before any output is written.
 """
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -261,6 +265,38 @@ def _exec(cfg_and_dir):
     return pipeline.run_one(cfg, outdir)
 
 
+def _pool_entry(c, r, root):
+    """Pool-prep entry for one VALID run (Q19a): sha256 of the UNCLIPPED
+    float64 (1000,121) s levels npz + array checks + j/a provenance.
+    B pools t=1..120 via [:,1:] (coordinator ruling 2026-12-10)."""
+    d = Path(r["dir"])
+    npz = d / "s_paths.npz"
+    s = np.load(npz)["s"]
+    calib = json.loads((d / "calibration.json").read_text())
+    prov = {}
+    for side in ("j", "a"):
+        p = calib[f"{side}_side"]["provenance"]
+        cov = p.get("coverage", {})
+        prov[side] = {"source": p.get("source"),
+                      "status": cov.get("status"),
+                      "n_months": cov.get("n_months"),
+                      "kappa_xi": cov.get("kappa_xi"),
+                      "flags": cov.get("flags", [])}
+    return {"run_id": r["run_id"], "z": c["z"], "u": c["u"],
+            "j": c["j_name"], "a": c["a_name"],
+            "j_idx": c["j_idx"], "a_idx": c["a_idx"],
+            "dir": str(d.relative_to(root)),
+            "s_path": str(npz.relative_to(root)),
+            "valid": r["valid"],
+            "sha256_s_npz": hashlib.sha256(npz.read_bytes()).hexdigest(),
+            "array_checks": {"dtype": str(s.dtype), "shape": list(s.shape),
+                             "all_finite": bool(np.isfinite(s).all()),
+                             "strictly_positive": bool((s > 0).all()),
+                             "s0_equals_1": bool(np.all(s[:, 0] == 1.0)),
+                             "unclipped_levels_t0_t120": True},
+            "provenance": prov}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--j-mode", choices=cal.J_MODES, required=True)
@@ -321,20 +357,34 @@ def main():
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
         results = list(ex.map(_exec, jobs))
 
-    # s-array manifest (coordinator requirement 2026-12-10): B READ-ONLY
-    # loads these s arrays (A UNCLIPPED closed-form; B post-clip AR) to pool
-    # the UNION of all 30 runs.
+    # s-array manifest (coordinator requirement 2026-12-10; Q19a pool-prep):
+    # B READ-ONLY loads these s arrays (A UNCLIPPED closed-form; B post-clip
+    # AR) to pool the UNION of the 22 FINAL runs (12 A VALID + 10 B AR2022).
+    excluded = []
+    for c, r in zip(cfgs, results):
+        if not r["valid"]:
+            rj = Path(r["dir"]) / "REASON.json"
+            fc = (json.loads(rj.read_text()).get("failed_certificates", [])
+                  if rj.is_file() else [])
+            excluded.append({"run_id": r["run_id"], "z": c["z"], "u": c["u"],
+                             "dir": str(Path(r["dir"]).relative_to(root)),
+                             "failed_certificates": fc})
     manifest = {
-        "purpose": "union pooling of simulated s across all 30 "
-                   "runs (A 20 + B 10) -> canonical c=p95, s*=median, grids",
+        "purpose": "union pooling of simulated s across the 22 FINAL runs "
+                   "(Q19a: A 12 VALID + B 10 AR2022) -> canonical c=p95, "
+                   "s*=median, grids",
         "status": ("PROVISIONAL Z CONSTANTS ONLY — colombia_committed "
                    "ZERO-NETWORK wiring (Q14a employee wage FULL 120mo "
                    "single-source DANE-direct, Q17 APPROVED; Q2a D1/PIB "
                    "labour share; Q5 SECOP II I_ai/I; Q13a AEI with Q18 "
                    "APPROVED exp transform, tag aei_exp_transform_ASSUMED "
-                   "retained). Constants are A-only pilot pending B's union "
-                   "pool (A20+B10); FINAL runs / B AR re-run / re-pool 30 / "
-                   "certs HELD for the user at the coverage table."
+                   "retained). Constants are A-only pilot; USER GO FINAL "
+                   "(Q19a 2026-12-10): FINAL pool = 22 (12 A VALID + 10 B "
+                   "AR2022); 8 SECOP I_ai/I INVALID cells stay EXCLUDED as "
+                   "documented data findings (REASON.json kept; no "
+                   "flooring/clipping/proxy substitution). FINAL 12 re-run "
+                   "GATED on sha256 match of B2's frozen "
+                   "union_pooled_constants.json (mismatch = STOP)."
                    if args.pilot and args.j_mode == "colombia_committed" else
                    "PROVISIONAL Z CONSTANTS ONLY — s arrays FINAL-ELIGIBLE "
                    "(user Q1-Q4 approved 2026-12-10: per-run s_t/s0 "
@@ -358,7 +408,9 @@ def main():
         "union_pooling_alignment": {
             "convention": "RULING (coordinator 2026-12-10): union pooling "
                           "EXCLUDES the deterministic t=0; pool stochastic "
-                          "levels t=1..120 only, across all 30 runs.",
+                          "levels t=1..120 only, across the 22 FINAL runs "
+                          "(Q19a: 12 A VALID + 10 B AR2022; 8 SECOP INVALID "
+                          "excluded).",
             "A_closed_form": "UNCLIPPED s, (1000,121) LEVELS t=0..120; "
                              "pooler slices [:, 1:] (120 levels). Z itself "
                              "consumes every level incl. t=0.",
@@ -376,12 +428,25 @@ def main():
                          "spacing>0); every run's [p1,p99] resolved; min "
                          "in-support spacing reported in certificates.json",
         },
-        "entries": [{"run_id": r["run_id"], "z": c["z"], "u": c["u"],
-                     "j": c["j_name"], "a": c["a_name"],
-                     "dir": str(Path(r["dir"]).relative_to(root)),
-                     "s_path": str((Path(r["dir"]) / "s_paths.npz").relative_to(root)),
-                     "valid": r["valid"]}
+        "entries": [_pool_entry(c, r, root)
                     for c, r in zip(cfgs, results) if r["valid"]],
+        "q19a_ruling": {
+            "approved_by_user": "2026-12-10",
+            "decision": "8 SECOP II I_ai/I INVALID cells stay EXCLUDED as "
+                        "documented data findings (REASON.json kept; no "
+                        "flooring/clipping/proxy substitution)",
+            "excluded_runs": excluded,
+        },
+        "final_pool_plan": {
+            "n_runs": 22,
+            "composition": "12 A VALID closed-form + 10 B AR2022",
+            "per_z": {"firm_profit": "8A+6B=14",
+                      "worker_income": "4A+4B=8"},
+            "pooling": "t=1..120 via [:,1:], per-run s_t/s0 normalized",
+            "constants": "winsor p99.5 GRID-ONLY; c=p95(s), s*=median(s)",
+            "gate": "FINAL 12 re-run gated on sha256 match of B2's frozen "
+                    "union_pooled_constants.json (mismatch = STOP)",
+        },
     }
     (root / "s_manifest.json").write_text(json.dumps(manifest, indent=1))
 
@@ -441,7 +506,7 @@ def main():
               ("Constants PROVISIONAL (A-only pilot); s arrays for B's "
                "read-only union pooling: s_manifest.json + per-run s_paths.npz."
                if args.pilot else
-               "Constants FINAL — B's UNION pool (all 30 runs) relayed by the "
+               "Constants FINAL — B's UNION pool (22 runs, Q19a) relayed by the "
                "coordinator; cert grids used EXACTLY as relayed. s arrays "
                "unchanged (constants-independent): s_manifest.json + per-run "
                "s_paths.npz.")]

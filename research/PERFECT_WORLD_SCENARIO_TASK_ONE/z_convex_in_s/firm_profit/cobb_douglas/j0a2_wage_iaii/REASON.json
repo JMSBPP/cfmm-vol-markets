@@ -10,7 +10,7 @@
   "model": "Anthropic Claude (subagent A; exact model id not exposed to subagent)",
   "session": "OptChat parent chat \u2014 issue #201 / PR #202 (research/perfect-world-scenario-impl)",
   "agent": "subagent-A (closed-form CES + Cobb-Douglas branches)",
-  "date": "2026-12-10T20:24:23Z",
+  "date": "2026-12-10T20:36:03Z",
   "run_id": 8,
   "z": "firm_profit",
   "u": "cobb_douglas",
