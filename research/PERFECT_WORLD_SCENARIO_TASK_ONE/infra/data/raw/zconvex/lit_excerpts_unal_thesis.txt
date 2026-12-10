@@ -1,0 +1,24 @@
+--- unal_transformacion_digital.txt lines 1258-1280 ---
+      2. Educación requerida: Representa el nivel medio de educación necesario para cada
+         ocupación, basado en datos de la Red de Información Ocupacional (O*NET). Esta
+         información se contrasta con datos de escolaridad de la GEIH.
+
+      3. Crecimiento del empleo: Representa el cambio porcentual en el número de personas
+         ocupadas en la ocupación i durante el periodo de estudio.
+
+El AIOEi , como se ha mencionado anteriormente, es el Índice de Exposición Ocupacional a
+la Inteligencia Artificial para la ocupación i. El término base habij se refiere al conjunto de
+habilidades base promedio que se requiere en el desempeño cada ocupación; refleja la combi-
+nación general de competencias requeridas para una ocupación, derivada de la combinación
+de entre las 52 habilidades humanas que O*NET utiliza. Se obtiene como la suma ponderada
+de la prevalencia (Ljk ) e importancia (Ijk ) del listado de habilidades de una ocupación. Por
+su parte, λj representa los efectos fijos para cada Subgrupo Principal Ocupacional, captu-
+rando caracterı́sticas invariables de cada ocupación que pueden influir en los salarios.
+
+Al realizar la estimación de la regresión 5-2 para el conjunto de variables dependientes se
+obtienen los resultados de la Tabla 5-1. La relación entre el AIOE y el salario mediano (co-
+lumna 1), indica que las ocupaciones con mayor exposición a la IA tienden a tener salarios
+más altos. El coeficiente de AIOE se interpreta como una semi-elasticidad: por cada aumen-
+to unitario en AIOE, se espera que el salario medio aumente en aproximadamente 18.1 %.
+Esto podrı́a implicar que los trabajos más expuestos a la IA actualmente son más valorados
+en el mercado laboral posiblemente debido a su complejidad y al nivel de habilidad requerido.

@@ -1,0 +1,23 @@
+{
+ "request": {
+  "path": "/global/extract/markdown/v1",
+  "body": {
+   "url": "https://www.elibrary.imf.org/view/journals/001/2023/216/001.2023.issue-216-en.xml",
+   "scope": "main",
+   "include_metadata": true
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "url": "https://www.elibrary.imf.org/view/journals/001/2023/216/001.2023.issue-216-en.xml",
+   "markdown": "IMF Working Papers Volume 2023 Issue 216: Labor Market Exposure to AI: Cross-country Differences and Distributional Implications (2023) \n\n# Labor Market Exposure to AI: Cross-country Differences and Distributional Implications \n\nAuthors:\n\nCarlo Pizzinelli\n\n Carlo Pizzinelli https://isni.org/isni/0000000404811396 International Monetary Fund Search for other papers by Carlo Pizzinelli in Current site Google Scholar Close \n\nAugustus J Panton\n\n Augustus J Panton Search for other papers by Augustus J Panton in Current site Google Scholar Close \n\nMs. Marina Mendes Tavares\n\n Ms. Marina Mendes Tavares Search for other papers by Ms. Marina Mendes Tavares in Current site Google Scholar Close \n\nMauro Cazzaniga\n\n Mauro Cazzaniga Search for other papers by Mauro Cazzaniga in Current site Google Scholar Close \n\n, and \n\nLongji Li\n\n Longji Li Search for other papers by Longji Li in Current site Google Scholar Close \n\n Publication Date: \n: 04 Oct 2023 \n\n Volume/Issue: \n: Volume 2023: Issue 216 \n\n Language: \n: English \n\n Pages: \n: 58 \n\n DOI: \n: https://doi.org/10.5089/9798400254802.001 \n\n Publication Date: \n: 04 Oct 2023 \n\nThis paper examines the impact of Artificial Intelligence (AI) on labor markets in both Advanced Economies (AEs) and Emerging Markets (EMs). We propose an extension to a standard measure of AI exposure, accounting for AI's potential as either a complement or a substitute for labor, where complementarity reflects lower risks of job displacement. We analyze worker-level microdata from 2 AEs (US and UK) and 4 EMs (Brazil, Colombia, India, and South Africa), revealing substantial variations in unadjusted AI exposure across countries. AEs face higher exposure than EMs due to a higher employment share in professional and managerial occupations. However, when accounting for potential complementarity, differences in exposure across countries are more muted. Within countries, common patterns emerge in AEs and EMs. Women and highly educated workers face greater occupational exposure to AI, at both high and low complementarity. Workers in the upper tail of the earnings distribution are more likely to be in occupations with high exposure but also high potential complementarity.\n\n## Labor Market Exposure to AI: Cross-country Differences and Distributional Implications",
+   "metadata": {
+    "title": "IMF Working Papers Volume 2023 Issue 216: Labor Market Exposure to AI: Cross-country Differences and Distributional Implications (2023)",
+    "author": "Carlo Pizzinelli",
+    "published_at": null,
+    "image": "https://www.elibrary.imf.org/cover/journals/001/2023/216/cover-en.jpg"
+   }
+  }
+ }
+}

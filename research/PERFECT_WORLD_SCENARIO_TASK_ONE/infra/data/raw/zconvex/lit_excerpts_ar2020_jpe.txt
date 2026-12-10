@@ -1,0 +1,22 @@
+--- ar2020_jpe.txt lines 10-30 ---
+
+                                                 Abstract
+
+           As robots and automation technologies take over tasks performed by labor, there is in-
+       creasing concern about the future of jobs and wages. We analyze the effect of the increase
+       in industrial robot usage between 1990 and 2007 on US labor markets. Using a model in
+       which robots compete against workers, we show that advances in robotics technology may
+       reduce employment and wages. The local labor market impacts of robots can be estimated
+       by regressing the changes in employment and wages on exposure to robots in each local
+       labor market—defined from industry-level advances in robotics technology and the local dis-
+       tribution of employment across industries. Using this approach, we estimate robust negative
+       effects of robots on employment and wages across commuting zones. We bolster this evidence
+       by showing that the commuting zones most exposed to robots in the post-1990 era do not
+       exhibit any differential trends before 1990. The impact of robots is distinct from other types
+       of capital and technologies. According to our estimates, one more robot per thousand work-
+       ers reduces the employment to population ratio by about 0.2 percentage points and wages
+       by 0.42 percent.
+           Keywords: automation, industrial robots, employment, jobs, labor, wages.
+           JEL Classification: J23, J24.
+
+

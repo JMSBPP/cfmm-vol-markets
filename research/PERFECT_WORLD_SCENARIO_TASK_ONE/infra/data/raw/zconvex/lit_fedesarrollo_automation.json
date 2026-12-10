@@ -1,0 +1,23 @@
+{
+ "request": {
+  "path": "/global/extract/markdown/v1",
+  "body": {
+   "url": "https://www.fedesarrollo.org.co/publicaciones/automation-of-the-labor-force-and-informality-with-focus-on-the-colombian-case",
+   "scope": "main",
+   "include_metadata": true
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "url": "https://www.fedesarrollo.org.co/publicaciones/automation-of-the-labor-force-and-informality-with-focus-on-the-colombian-case",
+   "markdown": "Automation of the labor force and informality with focus on the Colombian case | Fedesarrollo\n\n# Automation of the labor force and informality with focus on the Colombian case\n\nAutomation of the labor force and informality with focus on the Colombian case\n\nEste estudio examina el posible impacto de la automatización en los empleos colombianos, haciendo hincapié en la economía informal. Los resultados sugieren que las máquinas podrían reemplazar aproximadamente el 57% de los empleos en el país en los próximos 10 a 20 años, con niveles de riesgo variables para trabajadores informales, formales y empleados en empresas formales e informales. Identificamos un mayor riesgo para trabajadores más jóvenes y mujeres, subrayando la importancia de medidas específicas para estos grupos demográficos en el futuro.\n\nFernández, Cristina · Suescún, Cecilia\n\nJulio de 2023\n\n## Resumen\n\nEste estudio explora el posible impacto de la automatización en los empleos en Colombia, con un enfoque específico en la economía informal. Para ello, aplicamos las probabilidades de automatización de Frey y Osborne (2017) y del BID (2019), así como las intensidades de tareas rutinarias de Mihaylov y Tijdens (2019) al contexto colombiano. Estimamos que las máquinas podrían reemplazar alrededor del 57% de los empleos en Colombia en los próximos 10 a 20 años. Observamos que el porcentaje de ocupaciones de alto riesgo para los trabajadores informales es ligeramente mayor que para los trabajadores formales, pero el riesgo es ligeramente menor para los trabajadores en empresas informales en comparación con los de empresas formales. Los resultados también resaltan hallazgos divergentes según la metodología utilizada, con algunos indicando que los trabajadores informales ocupan más empleos automatizables, mientras que otros sugieren lo contrario. Los trabajadores más jóvenes y las mujeres son identificados como grupos que enfrentan un mayor riesgo de automatización, enfatizando la necesidad de prestar atención específica a estos demográficos en el futuro.\n\n## Abstract\n\nThis study explores the potential impact of automation on jobs in Colombia, with a specific focus on the informal economy. To do this, we apply Frey and Osborne (2017) and IADB (2019) automation probabilities and Mihaylov and Tijdens (2019) routine task intensities to the Colombian context. We estimate that machines could replace around 57% of Colombian jobs within the next 10 to 20 years. We find that the percentage of high-risk occupations for informal workers is slightly higher than for formal workers, but the risk is slightly lower for workers in informal firms compared to those in formal firms. The results also highlight divergent findings depending on the methodology used, with some indicating that informal workers hold more automatable jobs, while others suggest the opposite. Younger workers and women are identified as groups facing a higher risk of automation, emphasizing the need for targeted attention to these demographics in the future.\n\nFernández, C. & Suescún, C. (2023). Automation of the labor force and informality with focus on the Colombian case. Bogotá: Fedesarrollo, 43 p.\n\nFinanciación\n\nProject Untangled, European Union\n\nE24, J23, J24, O33\n\nCalle 78 No. 9-91, Bogotá, Colombia\n\n+57 (601) 325 9777 (+576013259777)",
+   "metadata": {
+    "title": "Automation of the labor force and informality with focus on the Colombian case | Fedesarrollo",
+    "author": "Fernández, Cristina, Suescún, Cecilia",
+    "published_at": "2023-07-01T05:00:00.000Z",
+    "image": "https://prod-dspace-fedesarrollo.infotegra.com/server/api/core/bitstreams/17b0ff52-d43b-48ba-8c3b-3c4e489247ae/content"
+   }
+  }
+ }
+}

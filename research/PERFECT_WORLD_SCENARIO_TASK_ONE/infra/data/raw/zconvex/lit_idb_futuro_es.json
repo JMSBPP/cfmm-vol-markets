@@ -1,0 +1,23 @@
+{
+ "request": {
+  "path": "/global/extract/markdown/v1",
+  "body": {
+   "url": "https://publications.iadb.org/es/el-futuro-del-trabajo-en-america-latina-y-el-caribe-cual-es-el-impacto-de-la-automatizacion-en-el",
+   "scope": "main",
+   "include_metadata": true
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "url": "https://publications.iadb.org/es/el-futuro-del-trabajo-en-america-latina-y-el-caribe-cual-es-el-impacto-de-la-automatizacion-en-el",
+   "markdown": "El futuro del trabajo en América Latina y el Caribe: ¿Cuál es el impacto de la automatización en el empleo y los salarios?\n\n# El futuro del trabajo en América Latina y el Caribe: ¿Cuál es el impacto de la automatización en el empleo y los salarios?\n\nAutor\n\n Ripani, Laura ; Soler, Nicolás ; Kugler, Adriana ; Kugler, Maurice ; Rodrigo, Rodimiro \n\nFecha de emisión Diciembre 2020\n\n English Ver en línea Descarga \n\n Spanish Ver en línea Descarga \n\nFuturo del Trabajo;\n\nInteligencia Artificial;\n\nFuerza Laboral;\n\nTasa de Desempleo;\n\nTecnología Exponencial;\n\nMercado Laboral;\n\nSalario;\n\nCódigo JEL\n\nF16 - Trade and Labor Market Interactions;\n\nJ01 - Labor Economics: General;\n\nJ23 - Labor Demand;\n\nJ20 - Demand and Supply of Labor: General;\n\nJ30 - Wages, Compensation, and Labor Costs: General\n\nCategoría\n\nHasta hace poco, América Latina y el Caribe había quedado al margen del debate sobre los profundos cambios que está experimentando el mercado laboral global debido a la incorporación de la robótica y la inteligencia artificial. Una de las razones principales es que, al menos hasta antes de la pandemia de la COVID-19, la adopción tecnológica en nuestros países había sido relativamente lenta. Sin embargo, las nuevas tecnologías adoptadas en países desarrollados están teniendo un impacto en los mercados laborales de nuestra región. Las transacciones internacionales de bienes y servicios que caracterizan a las economías globalizadas hacen que se deba tomar en consideración no solo la automatización en un país determinado, sino también en un marco global. Esta sexta entrega de la serie \"El futuro del trabajo en América Latina y el Caribe\" explora cómo el comercio internacional está transmitiendo los efectos de la automatización en economías desarrolladas hacia nuestros países. La publicación destaca que la introducción de robots en Estados Unidos ha afectado negativamente el nivel de empleo y los salarios de los trabajadores en Colombia y Brasil, mientras que el empleo en México, que está íntimamente conectado con la economía estadounidense, ha aumentado. Entre todos estos efectos heterogéneos, las firmas pequeñas, los jóvenes y las mujeres son los más afectados por este fenómeno. Te invitamos a descargar este estudio para conocer más sobre las oportunidades y riesgos que presenta la automatización de los procesos en países desarrollados para nuestra región. Para saber más, visita https://www.iadb.org/futurodeltrabajo",
+   "metadata": {
+    "title": "El futuro del trabajo en América Latina y el Caribe: ¿Cuál es el impacto de la automatización en el empleo y los salarios?",
+    "author": "Inter-American Development Bank",
+    "published_at": "2020-12-22T00:00:00.000Z",
+    "image": null
+   }
+  }
+ }
+}
