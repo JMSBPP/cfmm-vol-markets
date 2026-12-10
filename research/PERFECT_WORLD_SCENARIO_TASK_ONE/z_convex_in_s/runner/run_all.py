@@ -580,11 +580,13 @@ def _coverage_table(cfgs, results, root):
                   "paths then underflow to s = 0 exactly (log 0 undefined -> "
                   "RV/corr nan) or explode (s ~ 2e4); rv_dispersion (and CD "
                   "cd_limit_check) certificates fail LOUDLY. No silent "
-                  "flooring, clipping or backfill applied. FINAL treatment of "
-                  "I_ai/I is a USER decision (keep excluded; or rule an "
-                  "alternative — e.g. the Q2 BOTZ proxy used in "
-                  "colombia_croma, or an aggregation/smoothing that would "
-                  "change the estimand).", ""]
+                  "flooring, clipping or backfill applied. USER RULED Q19(a) "
+                  "(2026-12-10): these 8 cells stay EXCLUDED as documented "
+                  "data findings (REASON.json kept; no flooring/clipping/"
+                  "proxy substitution). FINAL pool = 22 (12 A VALID + 10 B "
+                  "AR2022). Quarterly-aggregated SECOP I_ai/I sensitivity "
+                  "(tests the monthly-resolution lumpiness hypothesis) is "
+                  "POST-FINAL (TASKS.md).", ""]
     lines += ["", "### Excluded months & flags (per pair, both U variants share calibration)", ""]
     for key, (cfg, jc, ac) in seen_pairs.items():
         lines.append(f"- **{cfg['z']} j{cfg['j_idx']}a{cfg['a_idx']}** "
@@ -605,8 +607,17 @@ def _coverage_table(cfgs, results, root):
     lines += ["",
               "Q18 APPROVED (user): exp transform user-sanctioned, tag kept. "
               "Q17 APPROVED: wage j FULL 120mo single-source DANE-direct. "
-              "Q11 m_AI sweep + Q12a "
-              "NVDA/HS6-847950 sensitivity are POST-FINAL (TASKS.md).",
+              "Q19(a) APPROVED (user 2026-12-10): 8 SECOP I_ai/I INVALID "
+              "cells stay EXCLUDED as documented data findings (REASON.json "
+              "kept; no flooring/clipping/proxy substitution); FINAL pool "
+              "shrinks to 22 = 12 A VALID + 10 B AR2022 (firm 8A+6B=14, "
+              "worker 4A+4B=8); winsor p99.5 GRID-ONLY, c=p95(s), "
+              "s*=median(s); FINAL 12 re-run GATED on sha256 match of B2's "
+              "frozen union_pooled_constants.json (mismatch = STOP). "
+              "POST-FINAL sensitivities (TASKS.md): Q11 m_AI sweep "
+              "{.01,.05,.10,.25,.50,1}; Q12a NVDA/HS6-847950; "
+              "quarterly-aggregated SECOP I_ai/I (tests monthly-resolution "
+              "lumpiness hypothesis).",
               "",
               "Directory names are legacy (run-id keyed, LAWS.one_output_per_run); "
               "the actual a-source per run is in config.json — e.g. "

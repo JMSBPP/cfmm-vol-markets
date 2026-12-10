@@ -208,13 +208,29 @@ SERIES_IDS.md + `geih_sentinel_fix_diffs.json`. Future parsers MUST NOT regress.
       share, 77 non-contiguous nonzero months, order-of-magnitude jumps →
       real-calibrated θ≈80 (ann. vol ≈894%) → closed-form log-Euler paths
       underflow to s=0 (log 0 → RV/corr nan) or explode; certificates fail
-      LOUDLY, no silent flooring/backfill. **FINAL I_ai/I treatment = USER
-      decision** (keep excluded / Q2 BOTZ proxy as in croma / aggregation
-      that changes the estimand). Details: summary_closed_form.md coverage
+      LOUDLY, no silent flooring/backfill. **USER RULED Q19(a) APPROVED
+      (2026-12-10): the 8 cells stay EXCLUDED as documented data findings**
+      (REASON.json kept; no flooring/clipping/proxy substitution).
+      Details: summary_closed_form.md coverage
       table + INVALID section; per-run REASON.json.
-- [ ] **HELD for user at the coverage table:** FINAL 20 runs; B AR2022 10-run
-      rerun on committed wiring; ONE re-pool of 30; FINAL certs/corr; CI;
-      PR #202 merge (user's). Q11 m_AI sweep {.01,.05,.10,.25,.50,1} and
-      Q12a NVDA + HS6 847950 sensitivities remain POST-FINAL (parameterized
-      above; never FITS).
+- [x] **Q19(a) APPROVED + GO FINAL (user 2026-12-10):** 8 SECOP I_ai/I
+      INVALID cells stay EXCLUDED as documented data findings (REASON.json
+      kept; no flooring/clipping/proxy substitution). FINAL pool shrinks to
+      **22 = 12 A VALID + 10 B AR2022** (firm 8A+6B=14, worker 4A+4B=8);
+      winsor p99.5 GRID-ONLY, c=p95(s), s*=median(s).
+- [x] **pool-prep `60445370`** s_manifest.json: 12 VALID entries with
+      run_id, j/a cell (+indices), utility, dir/s_path, **sha256 of each
+      float64 (1000,121) UNCLIPPED levels npz**, array checks (finite,
+      strictly positive, s0=1), j/a provenance; q19a_ruling.excluded_runs
+      (8 ids + failed certs); final_pool_plan. npz byte-identical to
+      fdc2a494. B pools t=1..120 via [:,1:] (same format as before).
+- [ ] **FINAL 12 — GATED, not run yet:** must run against B2's frozen
+      `union_pooled_constants.json` (22-run pool); coordinator relays the
+      constants SHA; re-run gated on **sha256 match, mismatch = STOP**.
+      Then FINAL certs/corr → CI → PR #202 merge (user's). No polling.
+- [ ] **POST-FINAL sensitivities (never FITS; parameterized):**
+      Q11 m_AI sweep {.01,.05,.10,.25,.50,1}; Q12a NVDA + HS6 847950;
+      **quarterly-aggregated SECOP I_ai/I sensitivity (tests the
+      monthly-resolution lumpiness hypothesis behind the 8 INVALID cells;
+      Q19a user-ordered 2026-12-10)**.
 

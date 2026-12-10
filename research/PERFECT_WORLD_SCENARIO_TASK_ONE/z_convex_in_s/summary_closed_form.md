@@ -75,7 +75,7 @@ ASSUMED scale-aware for interpolated series (B's fix: j wage
 - run 25 (worker_income/cobb_douglas/j0a1_unemp_iaii_botz): failed certificates: rv_dispersion, cd_limit_check
 - run 28 (worker_income/cobb_douglas/j1a1_wage_iaii_rd): failed certificates: rv_dispersion, cd_limit_check
 
-Diagnosed cause (all INVALID cells in this PROVISIONAL set are SECOP II I_ai/I): the committed Q5 PRIMARY series is a lumpy procurement-flow share — 77 non-contiguous nonzero months with order-of-magnitude jumps — so real-calibrated theta ~ 80 (annualized vol ~ 894%). Closed-form log-Euler paths then underflow to s = 0 exactly (log 0 undefined -> RV/corr nan) or explode (s ~ 2e4); rv_dispersion (and CD cd_limit_check) certificates fail LOUDLY. No silent flooring, clipping or backfill applied. FINAL treatment of I_ai/I is a USER decision (keep excluded; or rule an alternative — e.g. the Q2 BOTZ proxy used in colombia_croma, or an aggregation/smoothing that would change the estimand).
+Diagnosed cause (all INVALID cells in this PROVISIONAL set are SECOP II I_ai/I): the committed Q5 PRIMARY series is a lumpy procurement-flow share — 77 non-contiguous nonzero months with order-of-magnitude jumps — so real-calibrated theta ~ 80 (annualized vol ~ 894%). Closed-form log-Euler paths then underflow to s = 0 exactly (log 0 undefined -> RV/corr nan) or explode (s ~ 2e4); rv_dispersion (and CD cd_limit_check) certificates fail LOUDLY. No silent flooring, clipping or backfill applied. USER RULED Q19(a) (2026-12-10): these 8 cells stay EXCLUDED as documented data findings (REASON.json kept; no flooring/clipping/proxy substitution). FINAL pool = 22 (12 A VALID + 10 B AR2022). Quarterly-aggregated SECOP I_ai/I sensitivity (tests the monthly-resolution lumpiness hypothesis) is POST-FINAL (TASKS.md).
 
 
 ### Excluded months & flags (per pair, both U variants share calibration)
@@ -118,7 +118,7 @@ Diagnosed cause (all INVALID cells in this PROVISIONAL set are SECOP II I_ai/I):
   - a: 43 zero months excluded from log-calibration (TRUE zeros, not missing): 2016-10..2026-04
   - a flags: secop_prehistory_zero, fbkf_quarterly_denom_interp
 
-Q18 APPROVED (user): exp transform user-sanctioned, tag kept. Q17 APPROVED: wage j FULL 120mo single-source DANE-direct. Q11 m_AI sweep + Q12a NVDA/HS6-847950 sensitivity are POST-FINAL (TASKS.md).
+Q18 APPROVED (user): exp transform user-sanctioned, tag kept. Q17 APPROVED: wage j FULL 120mo single-source DANE-direct. Q19(a) APPROVED (user 2026-12-10): 8 SECOP I_ai/I INVALID cells stay EXCLUDED as documented data findings (REASON.json kept; no flooring/clipping/proxy substitution); FINAL pool shrinks to 22 = 12 A VALID + 10 B AR2022 (firm 8A+6B=14, worker 4A+4B=8); winsor p99.5 GRID-ONLY, c=p95(s), s*=median(s); FINAL 12 re-run GATED on sha256 match of B2's frozen union_pooled_constants.json (mismatch = STOP). POST-FINAL sensitivities (TASKS.md): Q11 m_AI sweep {.01,.05,.10,.25,.50,1}; Q12a NVDA/HS6-847950; quarterly-aggregated SECOP I_ai/I (tests monthly-resolution lumpiness hypothesis).
 
 Directory names are legacy (run-id keyed, LAWS.one_output_per_run); the actual a-source per run is in config.json — e.g. j0a1_unemp_iaii_botz now hosts SECOP II committed (Q5 PRIMARY), j1a1_wage_iaii_rd / j1a2_share_iaii_rd likewise.
 

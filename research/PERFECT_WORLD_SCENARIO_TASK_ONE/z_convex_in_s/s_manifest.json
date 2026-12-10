@@ -1,7 +1,7 @@
 {
  "purpose": "union pooling of simulated s across the 22 FINAL runs (Q19a: A 12 VALID + B 10 AR2022) -> canonical c=p95, s*=median, grids",
  "status": "PROVISIONAL Z CONSTANTS ONLY \u2014 colombia_committed ZERO-NETWORK wiring (Q14a employee wage FULL 120mo single-source DANE-direct, Q17 APPROVED; Q2a D1/PIB labour share; Q5 SECOP II I_ai/I; Q13a AEI with Q18 APPROVED exp transform, tag aei_exp_transform_ASSUMED retained). Constants are A-only pilot; USER GO FINAL (Q19a 2026-12-10): FINAL pool = 22 (12 A VALID + 10 B AR2022); 8 SECOP I_ai/I INVALID cells stay EXCLUDED as documented data findings (REASON.json kept; no flooring/clipping/proxy substitution). FINAL 12 re-run GATED on sha256 match of B2's frozen union_pooled_constants.json (mismatch = STOP).",
- "generated_at": "2026-12-10T20:36:03Z",
+ "generated_at": "2026-12-10T20:37:05Z",
  "j_mode": "colombia_committed",
  "constants_source": {
   "firm_profit": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
