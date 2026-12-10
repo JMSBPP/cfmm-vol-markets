@@ -1,0 +1,79 @@
+// Test harness exposing the UD60x18 numerics module over the EVM ABI so Foundry
+// can differential-test it against the Solidity reference (vendored PRB-Math).
+// Selector dispatch mirrors src/Main.plk. Not part of the protocol surface.
+use std::constructor::return_runtime;
+use custom_utils::numerics::UD60x18::{
+    BASE, fromUintToUD60x18, fromUD60x18ToUint, LN_10001_UD60x18,
+    mulUD60x18, divUD60x18, exp2UD60x18, expUD60x18, log2UD60x18, lnUD60x18
+};
+
+init { return_runtime(); }
+
+run {
+    let selector = @evm_shr(224, @evm_calldataload(0));
+    let ret = @malloc_uninit(32);
+
+    // cast sig "base()"
+    if selector == 0x5001f3b5 {
+        @mstore32(ret, BASE);
+        @evm_return(ret, 32);
+    }
+    // cast sig "fromUintToUD60x18(uint256)"
+    else if selector == 0xdee821fc {
+        let n = @evm_calldataload(4);
+        @mstore32(ret, fromUintToUD60x18(n));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fromUD60x18ToUint(uint256)"
+    else if selector == 0x03da8e2c {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, fromUD60x18ToUint(x));
+        @evm_return(ret, 32);
+    }
+    // cast sig "ln10001()"
+    else if selector == 0x50b58dd3 {
+        @mstore32(ret, LN_10001_UD60x18());
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulUD60x18(uint256,uint256)"
+    else if selector == 0x47e339a9 {
+        let x = @evm_calldataload(4);
+        let y = @evm_calldataload(36);
+        @mstore32(ret, mulUD60x18(x, y));
+        @evm_return(ret, 32);
+    }
+    // cast sig "divUD60x18(uint256,uint256)"
+    else if selector == 0x45d9ee1f {
+        let x = @evm_calldataload(4);
+        let y = @evm_calldataload(36);
+        @mstore32(ret, divUD60x18(x, y));
+        @evm_return(ret, 32);
+    }
+    // cast sig "exp2UD60x18(uint256)"
+    else if selector == 0xfc5a9fd9 {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, exp2UD60x18(x));
+        @evm_return(ret, 32);
+    }
+    // cast sig "expUD60x18(uint256)"
+    else if selector == 0xa96ad6d2 {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, expUD60x18(x));
+        @evm_return(ret, 32);
+    }
+    // cast sig "log2UD60x18(uint256)"
+    else if selector == 0xbf8508b0 {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, log2UD60x18(x));
+        @evm_return(ret, 32);
+    }
+    // cast sig "lnUD60x18(uint256)"
+    else if selector == 0xa510009e {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, lnUD60x18(x));
+        @evm_return(ret, 32);
+    }
+
+    // Unknown selector.
+    @evm_revert(ret, 0);
+}

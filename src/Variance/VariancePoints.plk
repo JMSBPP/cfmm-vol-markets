@@ -1,6 +1,7 @@
 use custom_utils::cfmm_types::Tick::Tick;
 use custom_utils::numerics::bps::bps;
-
+use custom_utils::numerics::UD60x18::UD60x18;
+use custom_utils::economics::price::Price;
 
 const VariancePoints = fn (comptime over: type) type {
       if over == Tick {
@@ -8,4 +9,24 @@ const VariancePoints = fn (comptime over: type) type {
 	 	pts: bps
 	 }
       }
+
+      else if over == Price {
+      	 struct {
+	 	pts: bps
+	 }
+      }
+
+      else {
+      	   struct {}
+      }
+
 };
+
+const VariancePointsPriceFromRaw = fn ( pts : bps) VariancePoints(Price) {
+      let mut resVariancePointsPriceFromRaw : VariancePoints(Price) = @uninit(VariancePoints(Price));
+      resVariancePointsPriceFromRaw = @set_field(resVariancePointsPriceFromRaw, "pts", pts);
+      resVariancePointsPriceFromRaw
+};
+
+const PriceVariancePointsValue = fn (self: VariancePoints(Price)) bps { @get_field(self, "pts")};
+const TickVariancePointsValue = fn (self: VariancePoints(Tick)) bps { @get_field(self, "pts")};

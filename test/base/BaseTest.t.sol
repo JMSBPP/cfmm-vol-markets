@@ -37,9 +37,15 @@ import {Currency as CurrencyPeriphery} from "v4-periphery/PositionDescriptor.sol
 import {IHooks as IHooksPeriphery} from "v4-periphery/libraries/PathKey.sol";
 import {PoolIdLibrary} from "v4-periphery/lens/ReservesLens.sol";
 import {TickMath} from "v4-core/libraries/TickMath.sol";
+import {FullMath} from "v4-core/libraries/FullMath.sol";
+import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
+
 
 
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
+import {IEnv} from "@app/IEnv.sol";
+import {ISysExt} from "@type-interfaces/sys/ISysExt.sol";
+import {ISys} from "@type-interfaces/sys/ISys.sol";
 
 uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
 
@@ -58,28 +64,19 @@ interface IMarketLens {
     function getMarketKey() external returns(bytes memory);
 }
 
-interface IEnv {
-    function setIO(address) external;
-    function IO() external returns(address);
-    function setPoolManager(address) external;
-    function setPositionManager(address) external;
 
-    // todo: this is tmp
-    function setTickAligner(address) external;
+
+
+struct FuzzInputsCommon {
+    uint256 windowLen; // \(T\)
+    uint24 tickSpacing;  // \(\Delta_i\)
+    UD60x18 inputVarianceVal; // \(\sigma_K\)
+    int24 tickStrike;  // \(i_K\)
+    uint24 premiumRate; // \(\phi\)
 }
+    
 
 
-interface ISysSetter{
-    function setSys(address) external;
-}
-
-interface IStateObserverSetter {
-    function setStateObserver(address) external;
-    function setSys(address) external;
-    function getSys() external;
-}
-
-struct FuzzInputsCommon { uint256 windowIdx;uint256 windowLen;uint24 tickSpacing; uint24 premiumRate;}
     /* IInputVariance.VarianceContractInputTerms varianceContractInputTerms;} */
 
 function emptyVarianceContractInputTerms () pure returns(IInputVariance.VarianceContractInputTerms memory) {
@@ -92,7 +89,7 @@ function emptyVarianceContractInputTerms () pure returns(IInputVariance.Variance
 	});
 }
 
-function emptyArgs () pure returns(FuzzInputsCommon memory args) {args.windowIdx = 0;args.windowLen = 0; args.tickSpacing = uint24(0); args.premiumRate = uint24(0);}
+function emptyArgs () pure returns(FuzzInputsCommon memory args) {args.windowLen = 0; args.tickSpacing = uint24(0); args.inputVarianceVal = ud(0); args.tickStrike = int24(0); args.premiumRate = uint24(0);}
 
 /* args.varianceContractInputTerms = emptyVarianceContractInputTerms();} */
 
@@ -101,6 +98,7 @@ struct TickDisturbance {int24 prevTick;int24 newTick;}
 function emptyTickDisturbance () pure returns(TickDisturbance memory resTickDisturbance) {
     resTickDisturbance = TickDisturbance(int24(0),int24(0));
 }
+
 
 struct ControlContext {
     address sys;
@@ -131,17 +129,6 @@ function empty () pure returns (Context memory ctx) {
 }
 
 
-function stepWindow(Context memory ctx) pure returns (Context memory resCtx) {
-    resCtx = ctx;
-    resCtx.doneIterating = ctx.args.windowLen <= ctx.args.windowIdx; 
-    if (!resCtx.doneIterating) { resCtx.args.windowIdx = ctx.args.windowIdx + 1;}
-}
-
-function endWindowCycleIfDone(Context memory ctx) pure {
-    if (ctx.doneIterating) {return;}
-}
-
-
 uint256 constant ANVIL_CHAIN_ID = 31337;
 address constant SYSTEM = 0x8888888888888888888888888888888888888888;
 // cast keccak "Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"
@@ -166,9 +153,9 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    deployCodeTo(stateObserver, compilePlank("src/sys/observer.plk"));
 	    deployCodeTo(commander, compilePlank("src/sys/commander.plk"));
 	    _controlCtx = ControlContext(system, stateObserver, commander);
-	    ISysSetter(globalContext.io).setSys(_controlCtx.sys);
-	    IStateObserverSetter(_controlCtx.sys).setStateObserver(_controlCtx.observer);
-	    ISysSetter(_controlCtx.observer).setSys(_controlCtx.sys);
+	    ISysExt(globalContext.io).setSys(_controlCtx.sys);
+	    ISys(_controlCtx.sys).setStateObserver(_controlCtx.observer);
+	    ISysExt(_controlCtx.observer).setSys(_controlCtx.sys);
 	    // ISysSetter(_controlCtx.commander).setSys(_controlCtx.sys);
 	    IEnv(_controlCtx.sys).setIO(globalContext.io);
 	    IEnv(_controlCtx.sys).setPoolManager(globalContext.poolManager);
@@ -202,13 +189,18 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	}
  
 	modifier FullContext (Context memory ctx) {
-	    IMarketBuilder(ctx.io).setPair(underlying,numeraire,true);
+	    IEnv(ctx.io).setPair(underlying,numeraire,true);
 	    IEnv(ctx.io).setPoolManager(ctx.poolManager);
 	    IEnv(ctx.io).setPositionManager(ctx.positionManager);
-	    PoolKey memory marketKey = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKey));
-	    PoolKeyPeriphery memory marketKeyPeriphery = abi.decode(IMarketLens(ctx.io).getMarketKey(), (PoolKeyPeriphery));
+	    PoolKey memory marketKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
+	    PoolKeyPeriphery memory marketKeyPeriphery = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKeyPeriphery));
 	    globalContext.marketKey = marketKey;
             globalContext.marketKeyPeriphery = marketKeyPeriphery;
+	    _;
+	}
+
+	modifier FixedWindow(Context memory ctx, uint256 windowLen) {
+	    IWindow(ctx.io).set_window(windowLen);
 	    _;
 	}
 
@@ -270,6 +262,23 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    int24 newTick = normTickVal(tickOnRun, ITickSpacing(ctx.io).read_tick_spacing());
 	    int24 prevTick =  ITick(ctx.io).read_tick();
 	    resCtx.shock = TickDisturbance(prevTick,newTick);
+    }
+
+    /* function beforeShock */
+    /* function afterShock()	 */
+    /* 	function shockPath(Context memory ctx, function (bytes memory) external returns(bytes memory)) internal { */
+    /* 	uint256 windowIdx = 0; */
+    /* 	do { */
+	    
+    /* 	    windowIdx++; */
+    /* 	} while (windowIdx <= ctx.args.windowLen); */
+	
+    /* } */
+
+    function genTickStrike (Context memory ctx) internal returns(Context memory){ 
+	Context memory resCtx = ctx;
+	resCtx.args.tickStrike = int24(bound(vm.randomInt(), int256(usableMin(int24(resCtx.args.tickSpacing))), int256(usableMax(int24(resCtx.args.tickSpacing)))));
+	return resCtx;
     }
 
     ///@dev error to supply

@@ -38,6 +38,15 @@ const WindowFromRaw = fn (len: WindowLen, idx: WindowIdx) WindowV2{
       }     
 };
 
+
+const TemporalWindow = fn  (T: u256) WindowV2 {
+      WindowV2 {
+      	       len: T,
+	       idx: @evm_timestamp()
+      }
+};
+
+
 const WindowLenOnWindow = fn (self: WindowV2)  WindowLen {
       @get_field(self, "len")    
 };
@@ -135,6 +144,7 @@ const WindowFromRegion = fn(region: type) WindowV2 {
         window = @set_field(window, "idx", @evm_and(word, LOW_128_MASK));
     }
 
+ 
     window
 };
 
@@ -275,6 +285,13 @@ const WindowLenFromRegion = fn(region: type) WindowLen {
       resWindowLenFromRegion
 
 };
+
+const ReturnWindowLen = fn (Wl :WindowLen) never {
+      let retMemBuffer: membytes = membytes_new(32);
+      membytes_write(retMemBuffer,0,Wl);
+      @evm_return(retMemBuffer.ptr,retMemBuffer.length);
+};
+
 const NoWindowDelta = fn () u256 {0};
 const WindowDelta = fn (W:WindowV2) u256 { @evm_sub(W.len,W.idx)};
 

@@ -8,7 +8,7 @@ import {LiveContext} from "@script/deploy/deploy.s.sol";
 import {ITick, usableMax, usableMin} from "@type-interfaces/cfmm_types/ITick.sol";
 import {ITickSpacing} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
 import {IWindow} from "@type-interfaces/time/IWindow.sol";
-import {IExecFrame} from "@test/integrations/protocols/reactive/socket.t.sol";
+import {ISocket} from "@type-interfaces/sys/observer/ISocket.sol";
 import {SocketContext} from "@script/protocol_interactions/Reactive/deploy.s.sol";
 
 uint256 constant SEPOLIA_CHAIN_ID = 11155111;
@@ -87,12 +87,12 @@ contract VolMarketsStateTestAndScript is Script, Test ,LiveContext {
     // note: this requires rpc-url to be lasna or reactive
     function queryIsSocketListening() public {
 	  vm.broadcast(vm.envUint("TESTNET_PRIVATE_KEY"));
-	  IExecFrame(getSocketContext().execFrame).listening();
+	  ISocket(getSocketContext().execFrame).listening();
     }
     
     function queryRemainingEvtsOnSocket() public {
 	 vm.broadcast(vm.envUint("TESTNET_PRIVATE_KEY"));
-	 IExecFrame(getSocketContext().execFrame).remainingStateUpdatesToListen();
+	 ISocket(getSocketContext().execFrame).remainingStateUpdatesToListen();
     }
 	    
 }

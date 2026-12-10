@@ -1,0 +1,11 @@
+MulRayUpTest
+├── When x is zero or y is zero
+│   └── It should return zero.
+├── When y equals BASE_RAY
+│   └── It should return x.
+├── When the product is not divisible by RAY
+│   └── It should round up.
+├── When the product is divisible by RAY
+│   └── It should equal mulRayDown.
+└── When the product x times y overflows u256
+    └── It should revert.

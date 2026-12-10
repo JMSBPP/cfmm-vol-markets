@@ -1,0 +1,11 @@
+ExpUD60x18Test
+├── When x is zero
+│   └── It should return BASE (e^0 = 1).
+├── When x is one
+│   └── It should return the PRB e * BASE = 2718281828459045234 (one ulp below correctly-rounded e).
+├── When x is small
+│   └── It should return a value greater than BASE.
+├── When x is just below the bound
+│   └── It should succeed (largest admissible input).
+└── Revert when x is at or above the bound
+    └── It should revert.

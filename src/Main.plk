@@ -3,6 +3,11 @@ use std::slice::{new,len};
 use std::regions::{
     memory, calldata
 };
+use std::membytes::{
+    membytes, membytes_new, membytes_write, membytes_read_u256
+};
+
+use std::option::unwrap;
 
 use custom_utils::more_regions::storage;
 use custom_utils::eth::NO_VALUE;
@@ -45,17 +50,21 @@ use Variance::RealizedVariance::{
 };
 
 use custom_utils::cfmm_types::Asset::{
-    AssetCalldata, storeAsset,
-    SET_PAIR_SELECTOR, SELECT_ASSET_SELECTOR
+    AssetPairCalldata, StoreAssetPair,
+    SET_PAIR_SELECTOR, SELECT_ASSET_SELECTOR,
+    ASSET_SELECTOR, AssetOn, ReturnAsset
 };
+
 use custom_utils::cfmm_types::Market::{
     MarketMemory, MarketKeyMemoryFrom, GET_MARKET_KEY_SELECTOR
 };
 
 use sys::sys::{
-    SYS_SLOT, SET_SYS_SELECTOR
+    SYS_SLOT, SET_SYS_SELECTOR, sysOn
 };
-use sys::observer::UPDATE_TICK_SELECTOR;
+use sys::observer::{
+    UPDATE_TICK_SELECTOR, STATE_OBSERVER_SELECTOR
+};
 
 // TODO: To be replaced by sys
 use ProtocolSync::AlignCalldata::{
@@ -113,7 +122,7 @@ run {
 
     // ===================== TICK ===============================
     if selector == READ_TICK_SELECTOR {
-       if @evm_extcodesize(@evm_sload(SYS_SLOT)) > 0 {
+       if @evm_extcodesize(sysOn(storage)) > 0 {
        	  let buff: u256 = @malloc_uninit(4);
 	  @mstore4(buff, READ_TICK_SELECTOR);
 	  let retBuff: u256 = @malloc_uninit(32);
@@ -196,7 +205,7 @@ run {
 	 else if NeqSqrtPrice(currentSlot0SqrtPriceOnPoolManager, nullSqrtPrice()) {
 	   let updatedTickAvg : TickAverage(WindowInitialized) = update_average(storage,tick);
 	   let mut prevTick: Tick = TickOn(storage);
-	   if @evm_extcodesize(@evm_sload(SYS_SLOT)) > 0 {
+	   if @evm_extcodesize(sysOn(storage)) > 0 {
 	      	 let buff: u256 = @malloc_uninit(4);
 	      	 @mstore4(buff, READ_TICK_SELECTOR);
 	      	 let retBuff: u256 = @malloc_uninit(32);
@@ -213,7 +222,7 @@ run {
 	   }
 	   if NeqTick(prevTick, tick) {
 	      let alignTickCalldata: AlignCalldata = completeAlignTickCalldata(partialAlignTickCalldata(prevTick), tick);
-	      if @evm_extcodesize(@evm_sload(SYS_SLOT)) > 0 {
+	      if @evm_extcodesize(sysOn(storage)) > 0 {
 	      	 let buff: u256 = @malloc_uninit(68);
 	      	 @mstore4(buff, UPDATE_TICK_SELECTOR);
 	      	 @mstore32(buff +% 4, TickWord(prevTick));
@@ -257,12 +266,50 @@ run {
     else if selector == SET_TICK_SPACING_SELECTOR {
       	 let tickSpacingCalldata: TickSpacingCalldata = (tickSpacingVal(@evm_calldataload(4)),);
 	 let tickSpacing: TickSpacing = build_tickSpacing(tickSpacingCalldata);
-	 store_tickSpacing(tickSpacing,storage);
+	 let sys: u256 = sysOn(storage);
+        if @evm_extcodesize(sys) > 0 {
+	   // set the window on the observer of sys
+	   // Then ask for it
+	   let querySysObserverMemBuff: membytes = membytes_new(36);
+	   @mstore4(querySysObserverMemBuff.ptr,STATE_OBSERVER_SELECTOR);
+	   @evm_staticcall(@evm_gas(),sys,querySysObserverMemBuff.ptr,4,querySysObserverMemBuff.ptr+%4,32);
+	   let observer : u256 = unwrap(membytes_read_u256(querySysObserverMemBuff,4));
+	   let setTickSpacingSelector: u256 = selector;
+	   @mstore4(querySysObserverMemBuff.ptr, setTickSpacingSelector);
+	   membytes_write(querySysObserverMemBuff,4,tickSpacingWord(tickSpacing));
+	   if !@evm_call(@evm_gas(), observer,NO_VALUE,querySysObserverMemBuff.ptr,36,0,0) {
+	      // cast sig "FailedToSetTickSpacingOnObserver()"	      
+	      @mstore4(querySysObserverMemBuff.ptr, 0x6b8ac3fe);   	
+	      @evm_revert(querySysObserverMemBuff.ptr,4);
+	   }
+	   
+	 }
+ 	 store_tickSpacing(tickSpacing,storage);
 	 @evm_return(@malloc_uninit(0), 0);
     }
 
     // ===================== WINDOW ===============================
     else if selector == SET_WINDOW_SELECTOR {
+    	 // TODO: This is stale
+	 let sys: u256 = sysOn(storage);
+	 let windowLen: u256 = @evm_calldataload(4);
+        if @evm_extcodesize(sys) > 0 {
+	   // set the window on the observer of sys
+	   // Then ask for it
+	   let querySysObserverMemBuff: membytes = membytes_new(36);
+	   @mstore4(querySysObserverMemBuff.ptr,STATE_OBSERVER_SELECTOR);
+	   @evm_staticcall(@evm_gas(),sys,querySysObserverMemBuff.ptr,4,querySysObserverMemBuff.ptr+%4,32);
+	   let observer : u256 = unwrap(membytes_read_u256(querySysObserverMemBuff,4));
+	   let setWindowSelector: u256 = selector;
+	   @mstore4(querySysObserverMemBuff.ptr, setWindowSelector);
+	   membytes_write(querySysObserverMemBuff,4,windowLen);
+	   if !@evm_call(@evm_gas(), observer,NO_VALUE,querySysObserverMemBuff.ptr,36,0,0) {
+	      // cast sig "FailedToSetWindowLenOnObserver()"	      
+	      @mstore4(querySysObserverMemBuff.ptr, 0x850900af);   	
+	      @evm_revert(querySysObserverMemBuff.ptr,4);
+	   }
+	}
+	
        let windowCalldata: WindowCalldata = (
            @evm_calldataload(4),
            state_to_word(WindowNotInitialized)
@@ -275,8 +322,20 @@ run {
     // ===================== ASSET / PAIR ===============================
     else if selector == SET_PAIR_SELECTOR {
     	 let asstIdx: u256 = @evm_calldataload(68);
-    	 let assetCalldata: AssetCalldata = (@evm_calldataload(4),@evm_calldataload(36), if asstIdx == 0 {false} else {true});
-	 storeAsset(assetCalldata,storage);
+    	 let assetCalldata: AssetPairCalldata = (@evm_calldataload(4),@evm_calldataload(36), if asstIdx == 0 {false} else {true});
+	 let sys: u256 = sysOn(storage);
+	 if @evm_extcodesize(sys) > 0 {
+	    let setPairSelector: u256 = selector;
+	    let setPairMemBuff: membytes = membytes_new(4+%(32*3));
+	    @mstore4(setPairMemBuff.ptr, setPairSelector);
+	    membytes_write(setPairMemBuff,4,(@evm_calldataload(4),@evm_calldataload(36),@evm_calldataload(68)));
+	    if !@evm_call(@evm_gas(),sys,NO_VALUE,setPairMemBuff.ptr,setPairMemBuff.length,0,0) {
+	       // cast sig "FailedToSetPairOnSys()"
+	       @mstore4(setPairMemBuff.ptr,0xb921fe3c);
+	       @evm_revert(setPairMemBuff.ptr,4);
+	    }
+	 } 
+	 StoreAssetPair(assetCalldata,storage);
 	 let retBuff: u256 = @malloc_zeroed(32);
 	 @evm_return(retBuff,32);
     }
@@ -295,6 +354,10 @@ run {
     // TODO: This integrates with instrument to set the asset there
     // one can pass an address or a relative position on the market key
     	 @evm_return(@malloc_uninit(0), 0);    	 
+    }
+
+    else if selector == ASSET_SELECTOR {
+    	 ReturnAsset(AssetOn(storage));
     }
 
     // ===================== PREMIUM ===============================
@@ -400,8 +463,21 @@ run {
 	 @mstore4(ret, SAVE_INSTRUMENT_SELECTOR);
 	 @evm_return(ret, 32);
     }
-    
-    else {
+
+
+    // ===================================== INPUT ======================================
+
+
+// else if selector == INPUT_VARIANCE_SELECTOR {													 
+// 	  let inputTickVarianceValue : TickVarianceValue = TickVarianceValueFromUD60x18(@evm_calldataload(4));						 
+// 	  let inputTickVarianceWindow: WindowV2 = ArbitraryTimeWindow();	  									 
+	 //  let inputTickVariance: InputVariance(Tick) = InputVarianceFromArgs(inputTickVarianceValue, inputTickVarianceWindow);				 
+	  // let inputPremiaLabsIvCalldata : InputPremiaLabsImpliedVariance = PremiaLabsInputImpliedVarianceFromInputVariance(inputTickVariance);		 
+	  // emit(inputPremiaLabsIvCalldata);														 
+	  // let premiaIntegrationMeasuredImpliedVariance : ImpliedVariance(Tick) = PremiumLabsImpliedVariance(inputPremiaLabsIvCalldata);			 
+// }
+
+   else {
       @evm_revert(@malloc_uninit(0), 0);
     }
 }    

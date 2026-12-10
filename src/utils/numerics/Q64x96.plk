@@ -1,6 +1,187 @@
-use std::core::uint::u160;
+use custom_utils::math::{fullMulDivN, revert_empty};
+
+const Q96 = 0x0000000000000000000000000000000000000001000000000000000000000000;
 
 // =========================== INPUT: Q64_96 =================================
 
 // ============================ OUTPUT: Q64_96 =================================
-const Q64_96 = u160;
+// bunni carries Q64.96 values as full 256-bit words: signed intermediates use
+// two's-complement int256 semantics and exp/ln range reduction needs the wide
+// word, so the carrier alias is u256 (maintainer decision: the u160 alias was
+// wrong). Unsigned Q64.96 magnitudes still fit in 160 bits; fromUintToQ64x96
+// keeps the 2^64 integer-part bound of the format.
+const Q64x96 = u256;
+
+// ============================================================================
+// bunni-v2 (MIT) ExpMath / FullMathX96 / Q96 helpers, ported to Plank.
+// https://github.com/timeleaplabs/bunni-v2  (src/lib/{ExpMath,FullMathX96,Math}.sol)
+//
+// Q96-scaled values are carried as raw u256 words; signed intermediates use
+// two's-complement int256 semantics via @evm_sar/@evm_sdiv/@evm_slt/@evm_sgt.
+// WAD-denominated helpers (getSqrtPriceAtTickWad, LN_Q96_DIV_WAD,
+// HALF_LN_TICK_BASE) are intentionally excluded.
+// ============================================================================
+
+/// @dev The raw u256 word of a Q64x96 (identity; the carrier IS the word).
+const Q64x96Word = fn (x: Q64x96) u256 {
+      x
+};
+
+/// @dev Interpret a raw u256 word as Q64x96 (identity; total, no revert).
+const Q64x96FromWord = fn (w: u256) Q64x96 {
+      w
+};
+
+/// @dev Convert an unsigned integer to Q64x96 (`n << 96`); reverts if `n >= 2^64`
+/// (the Q64.96 integer part is 64 bits).
+const fromUintToQ64x96 = fn (n: u256) Q64x96 {
+      if (n >> 64) > 0 { revert_empty(); }
+      n << 96
+};
+
+/// @dev Convert Q64x96 to an unsigned integer, flooring (total, no revert).
+const fromQ64x96ToUint = fn (x: Q64x96) u256 {
+      x >> 96
+};
+
+/// @dev `floor(x * y / 2^96)`; reverts if the result exceeds 256 bits.
+/// (bunni `FullMathX96.fullMulX96` == solady `fullMulDivN(x, y, 96)`)
+const fullMulX96 = fn (x: Q64x96, y: Q64x96) Q64x96 {
+      fullMulDivN(x, y, 96)
+};
+
+/// @dev `ceil(x * y / 2^96)`; reverts on overflow. (bunni `FullMathX96.fullMulX96Up`)
+const fullMulX96Up = fn (x: Q64x96, y: Q64x96) Q64x96 {
+      let z = fullMulX96(x, y);
+      if @evm_mulmod(x, y, Q96) > 0 {
+            if z == @evm_not(0) { revert_empty(); }
+            z +% 1
+      } else {
+            z
+      }
+};
+
+/// @dev `ceil(value / 2^96)`. (bunni `Math.divQ96RoundUp`)
+const divQ96RoundUp = fn (value: Q64x96) u256 {
+      // NOTE: not `(value + Q96-1) >> 96` — the wrapping add corrupts values
+      // within Q96-1 of MAX. Divide first, then round up on a nonzero remainder.
+      let z = value >> 96;
+      if @evm_mod(value, Q96) > 0 { z +% 1 } else { z }
+};
+
+/// @dev `exp(x)` for a Q64.96-scaled int256 `x`, returning a Q64.96 result.
+/// Returns 0 for very negative `x`; reverts if the result overflows.
+/// (bunni `ExpMath.exp`)
+const expQ96 = fn (x: Q64x96) Q64x96 {
+      // x <= -5272010636899917441709581228290  ->  exp underflows to 0
+      if !@evm_sgt(x, -5272010636899917441709581228290) { return 0; }
+      // x >= 8731767617365488262831493909354  ->  result overflows Q64.96
+      if !@evm_slt(x, 8731767617365488262831493909354) { revert_empty(); }
+
+      // Range reduction: k = round((x << 96) / LN2_Q96), then x -= k * LN2_Q96.
+      let k = @evm_sar(96,
+            @evm_sdiv(@evm_shl(96, x), 54916777467707473351141471128)
+            +% 0x800000000000000000000000);
+      let xx = x -% k *% 54916777467707473351141471128;
+
+      // Rational approximation of exp on the reduced range (Remco Bloemen's
+      // method, as used by ABDK / bunni).
+      let mut y = xx +% 1346386616545796478920950773328;
+      y = @evm_sar(96, y *% xx) +% 57155421227552351082224309758442;
+      let mut p = y +% xx -% 94201549194550492254356042504812;
+      p = @evm_sar(96, p *% y) +% 28719021644029726153956944680412240;
+      p = p *% xx +% (4385272521454847904659076985693276 << 96);
+
+      let mut q = xx -% 2855989394907223263936484059900;
+      q = @evm_sar(96, q *% xx) +% 50020603652535783019961831881945;
+      q = @evm_sar(96, q *% xx) -% 533845033583426703283633433725380;
+      q = @evm_sar(96, q *% xx) +% 3604857256930695427073651918091429;
+      q = @evm_sar(96, q *% xx) -% 14423608567350463180887372962807573;
+      q = @evm_sar(96, q *% xx) +% 26449188498355588339934803723976023;
+
+      let r = @evm_sdiv(p, q);
+
+      // Undo the range reduction: result = r * 2^k (k in [-61, 195]).
+      let shift = 117 -% k;
+      let scaled = r *% 1002132753603162656746435578141647308;
+      if !@evm_slt(shift, 0) {
+            @evm_shr(shift, scaled)
+      } else {
+            @evm_shl(0 -% shift, scaled)
+      }
+};
+
+/// @dev `ln(x)` for a Q64.96-scaled `x`, returning a Q64.96 int256 result.
+/// Reverts for `x <= 0`. (bunni `ExpMath.ln`)
+const lnQ96 = fn (x: Q64x96) Q64x96 {
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffff < x) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffff < (x >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffff < (x >> r)) << 5);
+      r = r | (@bool_to_u256(0xffff < (x >> r)) << 4);
+      r = r | (@bool_to_u256(0xff < (x >> r)) << 3);
+      if !@evm_sgt(x, 0) { revert_empty(); }
+      r = r ^ @evm_byte(
+            0x1f & @evm_shr(@evm_shr(r, x), 0x8421084210842108cc6318c6db6d54be),
+            0xf8f9f9faf9fdfafbf9fdfcfdfafbfcfef9fafdfafcfcfbfefafafcfbffffffff);
+
+      // Normalize x into [sqrt(2)/2, sqrt(2)) * 2^96 for the rational approx.
+      let xx = @evm_shr(159, @evm_shl(r, x));
+
+      let mut p = @evm_sar(96, (xx +% 3273285459638523848632254066296) *% xx);
+      p = @evm_sar(96, (p +% 24828157081833163892658089445524) *% xx);
+      p = @evm_sar(96, (p +% 43456485725739037958740375743393) *% xx);
+      p = p -% 11111509109440967052023855526967;
+      p = @evm_sar(96, p *% xx) -% 45023709667254063763336534515857;
+      p = @evm_sar(96, p *% xx) -% 14706773417378608786704636184526;
+      p = p *% xx -% (795164235651350426258249787498 << 96);
+
+      let mut q = xx +% 5573035233440673466300451813936;
+      q = @evm_sar(96, xx *% q) +% 71694874799317883764090561454958;
+      q = @evm_sar(96, xx *% q) +% 283447036172924575727196451306956;
+      q = @evm_sar(96, xx *% q) +% 401686690394027663651624208769553;
+      q = @evm_sar(96, xx *% q) +% 204048457590392012362485061816622;
+      q = @evm_sar(96, xx *% q) +% 31853899698501571402653359427138;
+      q = @evm_sar(96, xx *% q) +% 909429971244387300277376558375;
+
+      p = @evm_sdiv(p, q);
+      p = p *% 439668470185123797622540459591;
+      p = p +% (159 -% r) *% 4350955369971217654477563090224794165364344896676135745069;
+      @evm_sar(96, p)
+};
+
+/// @dev `ln(x)` rounded up (toward +infinity). (bunni `ExpMath.lnRoundingUp`)
+const lnQ96RoundingUp = fn (x: Q64x96) Q64x96 {
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffff < x) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffff < (x >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffff < (x >> r)) << 5);
+      r = r | (@bool_to_u256(0xffff < (x >> r)) << 4);
+      r = r | (@bool_to_u256(0xff < (x >> r)) << 3);
+      if !@evm_sgt(x, 0) { revert_empty(); }
+      r = r ^ @evm_byte(
+            0x1f & @evm_shr(@evm_shr(r, x), 0x8421084210842108cc6318c6db6d54be),
+            0xf8f9f9faf9fdfafbf9fdfcfdfafbfcfef9fafdfafcfcfbfefafafcfbffffffff);
+
+      let xx = @evm_shr(159, @evm_shl(r, x));
+
+      let mut p = @evm_sar(96, (xx +% 3273285459638523848632254066296) *% xx);
+      p = @evm_sar(96, (p +% 24828157081833163892658089445524) *% xx);
+      p = @evm_sar(96, (p +% 43456485725739037958740375743393) *% xx);
+      p = p -% 11111509109440967052023855526967;
+      p = @evm_sar(96, p *% xx) -% 45023709667254063763336534515857;
+      p = @evm_sar(96, p *% xx) -% 14706773417378608786704636184526;
+      p = p *% xx -% (795164235651350426258249787498 << 96);
+
+      let mut q = xx +% 5573035233440673466300451813936;
+      q = @evm_sar(96, xx *% q) +% 71694874799317883764090561454958;
+      q = @evm_sar(96, xx *% q) +% 283447036172924575727196451306956;
+      q = @evm_sar(96, xx *% q) +% 401686690394027663651624208769553;
+      q = @evm_sar(96, xx *% q) +% 204048457590392012362485061816622;
+      q = @evm_sar(96, xx *% q) +% 31853899698501571402653359427138;
+      q = @evm_sar(96, xx *% q) +% 909429971244387300277376558375;
+
+      p = @evm_sdiv(p, q);
+      p = p *% 439668470185123797622540459591;
+      p = p +% (159 -% r) *% 4350955369971217654477563090224794165364344896676135745069;
+      let result = @evm_sar(96, p);
+      if (p & 0xffffffffffffffffffffffff) > 0 { result +% 1 } else { result }
+};

@@ -1,0 +1,167 @@
+use custom_utils::math::{mulDiv, revert_empty};
+
+const UD60x18 = u256;
+
+const BASE = 1_000_000_000_000_000_000;
+const HALF_BASE = 500_000_000_000_000_000;
+const DOUBLE_BASE = 2_000_000_000_000_000_000;
+const LOG2_E = 1_442_695_040_888_963_407;
+
+
+const MAX_EXP_INPUT = 133_084_258_667_509_499_441;
+const MAX_EXP2_INPUT = 192_000_000_000_000_000_000;
+
+
+// PRB convert(uint256) / toUD60x18: overflow guard BEFORE the unchecked multiply.
+// Reverts iff n > MAX_UD60x18 / BASE (PRBMath_UD60x18_Convert_Overflow).
+const fromUintToUD60x18 = fn (n: u256) UD60x18 {
+    let maxUint: u256 = @evm_not(0) </ BASE;
+    if n > maxUint {
+        revert_empty();
+    }
+    n *% BASE
+};
+
+// PRB convert(UD60x18) / fromUD60x18: integer part, rounds down. Total.
+const fromUD60x18ToUint = fn (x: UD60x18) u256 { x </ BASE };
+
+
+const LN_10001_UD60x18 = fn () UD60x18 { 99_995_000_333_302 };
+
+
+const mulUD60x18 = fn (x: UD60x18, y: UD60x18) UD60x18 { mulDiv(x, y, BASE) };
+
+
+const divUD60x18 = fn (x: UD60x18, y: UD60x18) UD60x18 { mulDiv(x, BASE, y) };
+
+// Most-significant-bit index (PRB Common.msb), 8-step binary search.
+const msb = fn (x: u256) u256 {
+    let mut x = x;
+    let mut result = 0;
+    let mut factor = if x > 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF { 128 } else { 0 };
+    x = x >> factor; result = result | factor;
+    factor = if x > 0xFFFFFFFFFFFFFFFF { 64 } else { 0 };
+    x = x >> factor; result = result | factor;
+    factor = if x > 0xFFFFFFFF { 32 } else { 0 };
+    x = x >> factor; result = result | factor;
+    factor = if x > 0xFFFF { 16 } else { 0 };
+    x = x >> factor; result = result | factor;
+    factor = if x > 0xFF { 8 } else { 0 };
+    x = x >> factor; result = result | factor;
+    factor = if x > 0xF { 4 } else { 0 };
+    x = x >> factor; result = result | factor;
+    factor = if x > 0x3 { 2 } else { 0 };
+    x = x >> factor; result = result | factor;
+    result | if x > 1 { 1 } else { 0 }
+};
+
+// PRB Common.prbExp2: 2^x in 192.64-bit fixed point, result cast to UD60x18.
+const prbExp2 = fn (x: u256) u256 {
+    let mut result = 0x800000000000000000000000000000000000000000000000;
+    if (x & 0x8000000000000000) > 0 { result = (result *% 0x16A09E667F3BCC909) >> 64; }
+    if (x & 0x4000000000000000) > 0 { result = (result *% 0x1306FE0A31B7152DF) >> 64; }
+    if (x & 0x2000000000000000) > 0 { result = (result *% 0x1172B83C7D517ADCE) >> 64; }
+    if (x & 0x1000000000000000) > 0 { result = (result *% 0x10B5586CF9890F62A) >> 64; }
+    if (x & 0x800000000000000) > 0 { result = (result *% 0x1059B0D31585743AE) >> 64; }
+    if (x & 0x400000000000000) > 0 { result = (result *% 0x102C9A3E778060EE7) >> 64; }
+    if (x & 0x200000000000000) > 0 { result = (result *% 0x10163DA9FB33356D8) >> 64; }
+    if (x & 0x100000000000000) > 0 { result = (result *% 0x100B1AFA5ABCBED61) >> 64; }
+    if (x & 0x80000000000000) > 0 { result = (result *% 0x10058C86DA1C09EA2) >> 64; }
+    if (x & 0x40000000000000) > 0 { result = (result *% 0x1002C605E2E8CEC50) >> 64; }
+    if (x & 0x20000000000000) > 0 { result = (result *% 0x100162F3904051FA1) >> 64; }
+    if (x & 0x10000000000000) > 0 { result = (result *% 0x1000B175EFFDC76BA) >> 64; }
+    if (x & 0x8000000000000) > 0 { result = (result *% 0x100058BA01FB9F96D) >> 64; }
+    if (x & 0x4000000000000) > 0 { result = (result *% 0x10002C5CC37DA9492) >> 64; }
+    if (x & 0x2000000000000) > 0 { result = (result *% 0x1000162E525EE0547) >> 64; }
+    if (x & 0x1000000000000) > 0 { result = (result *% 0x10000B17255775C04) >> 64; }
+    if (x & 0x800000000000) > 0 { result = (result *% 0x1000058B91B5BC9AE) >> 64; }
+    if (x & 0x400000000000) > 0 { result = (result *% 0x100002C5C89D5EC6D) >> 64; }
+    if (x & 0x200000000000) > 0 { result = (result *% 0x10000162E43F4F831) >> 64; }
+    if (x & 0x100000000000) > 0 { result = (result *% 0x100000B1721BCFC9A) >> 64; }
+    if (x & 0x80000000000) > 0 { result = (result *% 0x10000058B90CF1E6E) >> 64; }
+    if (x & 0x40000000000) > 0 { result = (result *% 0x1000002C5C863B73F) >> 64; }
+    if (x & 0x20000000000) > 0 { result = (result *% 0x100000162E430E5A2) >> 64; }
+    if (x & 0x10000000000) > 0 { result = (result *% 0x1000000B172183551) >> 64; }
+    if (x & 0x8000000000) > 0 { result = (result *% 0x100000058B90C0B49) >> 64; }
+    if (x & 0x4000000000) > 0 { result = (result *% 0x10000002C5C8601CC) >> 64; }
+    if (x & 0x2000000000) > 0 { result = (result *% 0x1000000162E42FFF0) >> 64; }
+    if (x & 0x1000000000) > 0 { result = (result *% 0x10000000B17217FBB) >> 64; }
+    if (x & 0x800000000) > 0 { result = (result *% 0x1000000058B90BFCE) >> 64; }
+    if (x & 0x400000000) > 0 { result = (result *% 0x100000002C5C85FE3) >> 64; }
+    if (x & 0x200000000) > 0 { result = (result *% 0x10000000162E42FF1) >> 64; }
+    if (x & 0x100000000) > 0 { result = (result *% 0x100000000B17217F8) >> 64; }
+    if (x & 0x80000000) > 0 { result = (result *% 0x10000000058B90BFC) >> 64; }
+    if (x & 0x40000000) > 0 { result = (result *% 0x1000000002C5C85FE) >> 64; }
+    if (x & 0x20000000) > 0 { result = (result *% 0x100000000162E42FF) >> 64; }
+    if (x & 0x10000000) > 0 { result = (result *% 0x1000000000B17217F) >> 64; }
+    if (x & 0x8000000) > 0 { result = (result *% 0x100000000058B90C0) >> 64; }
+    if (x & 0x4000000) > 0 { result = (result *% 0x10000000002C5C860) >> 64; }
+    if (x & 0x2000000) > 0 { result = (result *% 0x1000000000162E430) >> 64; }
+    if (x & 0x1000000) > 0 { result = (result *% 0x10000000000B17218) >> 64; }
+    if (x & 0x800000) > 0 { result = (result *% 0x1000000000058B90C) >> 64; }
+    if (x & 0x400000) > 0 { result = (result *% 0x100000000002C5C86) >> 64; }
+    if (x & 0x200000) > 0 { result = (result *% 0x10000000000162E43) >> 64; }
+    if (x & 0x100000) > 0 { result = (result *% 0x100000000000B1721) >> 64; }
+    if (x & 0x80000) > 0 { result = (result *% 0x10000000000058B91) >> 64; }
+    if (x & 0x40000) > 0 { result = (result *% 0x1000000000002C5C8) >> 64; }
+    if (x & 0x20000) > 0 { result = (result *% 0x100000000000162E4) >> 64; }
+    if (x & 0x10000) > 0 { result = (result *% 0x1000000000000B172) >> 64; }
+    if (x & 0x8000) > 0 { result = (result *% 0x100000000000058B9) >> 64; }
+    if (x & 0x4000) > 0 { result = (result *% 0x10000000000002C5D) >> 64; }
+    if (x & 0x2000) > 0 { result = (result *% 0x1000000000000162E) >> 64; }
+    if (x & 0x1000) > 0 { result = (result *% 0x10000000000000B17) >> 64; }
+    if (x & 0x800) > 0 { result = (result *% 0x1000000000000058C) >> 64; }
+    if (x & 0x400) > 0 { result = (result *% 0x100000000000002C6) >> 64; }
+    if (x & 0x200) > 0 { result = (result *% 0x10000000000000163) >> 64; }
+    if (x & 0x100) > 0 { result = (result *% 0x100000000000000B1) >> 64; }
+    if (x & 0x80) > 0 { result = (result *% 0x10000000000000059) >> 64; }
+    if (x & 0x40) > 0 { result = (result *% 0x1000000000000002C) >> 64; }
+    if (x & 0x20) > 0 { result = (result *% 0x10000000000000016) >> 64; }
+    if (x & 0x10) > 0 { result = (result *% 0x1000000000000000B) >> 64; }
+    if (x & 0x8) > 0 { result = (result *% 0x10000000000000006) >> 64; }
+    if (x & 0x4) > 0 { result = (result *% 0x10000000000000003) >> 64; }
+    if (x & 0x2) > 0 { result = (result *% 0x10000000000000001) >> 64; }
+    if (x & 0x1) > 0 { result = (result *% 0x10000000000000001) >> 64; }
+    result = result *% BASE;
+    result >> (191 - (x >> 64))
+};
+
+// 2^x (PRB exp2). Reverts iff x >= 192e18.
+const exp2UD60x18 = fn (x: UD60x18) UD60x18 {
+    if x >= MAX_EXP2_INPUT { revert_empty(); }
+    let x_192x64 = (x << 64) </ BASE;
+    prbExp2(x_192x64)
+};
+
+// e^x (PRB exp) = 2^(x*log2(e)). Reverts iff x >= 133.084258667509499441e18.
+const expUD60x18 = fn (x: UD60x18) UD60x18 {
+    if x >= MAX_EXP_INPUT { revert_empty(); }
+    let doubleUnitProduct = x *% LOG2_E;
+    exp2UD60x18(doubleUnitProduct </ BASE)
+};
+
+// log2(x) (PRB log2). Reverts iff x < 1e18. Integer part via msb, fractional
+// part via 59 fixed halving iterations (delta = 0.5e18 >> i).
+const log2UD60x18 = fn (x: UD60x18) UD60x18 {
+    if x < BASE { revert_empty(); }
+    let n = msb(x </ BASE);
+    let mut result = n * BASE;
+    let mut y = x >> n;
+    if y == BASE { return result; }
+    comptime let mut i = 0;
+    inline while i < 59 {
+        let delta = HALF_BASE >> i;
+        y = (y * y) </ BASE;
+        if y >= DOUBLE_BASE {
+            result = result +% delta;
+            y = y >> 1;
+        }
+        i = i + 1;
+    }
+    result
+};
+
+// ln(x) (PRB ln) = log2(x)*1e18 / log2(e). Reverts iff x < 1e18 (via log2).
+const lnUD60x18 = fn (x: UD60x18) UD60x18 {
+    (log2UD60x18(x) *% BASE) </ LOG2_E
+};

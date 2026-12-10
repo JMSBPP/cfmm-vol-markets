@@ -1,0 +1,11 @@
+Exp2UD60x18Test
+├── When x is zero
+│   └── It should return BASE (2^0 = 1).
+├── When x is a whole number
+│   └── It should return 2^x exactly.
+├── When x is fractional
+│   └── It should return a value between 1 and 2 for x in (0,1).
+├── When x is just below the bound
+│   └── It should succeed (largest admissible input).
+└── Revert when x is at or above the bound
+    └── It should revert.

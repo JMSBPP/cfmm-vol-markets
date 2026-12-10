@@ -2,6 +2,7 @@ use std::option::Option;
 use custom_utils::cfmm_types::TickSpacing::TickSpacing;
 use custom_utils::cfmm_types::Tick::Tick;
 use Variance::InputVariance::InputVariance;
+use custom_utils::numerics::constants::TWO;
 
 use Instrument::Actuator::Actuator;
 
@@ -37,5 +38,20 @@ const TargetAnchorSignalWeight = fn (A: Actuator, params: type) AnchorSignalWeig
 
 // \(s_K \, (\Delta s; \omega_{s_K}, j) = \omega_{s_K} (j) \, s_K \, (j)\)
 
-const AnchoredActuatorSignal = fn (A: Actuator) Signal {};
+// const AnchoredActuatorSignal = fn (A: Actuator) Signal {};
+
+
+const AnchorSignal = Signal;
+// /// TODO: This is tmp as in reality is indexed by actuator
+
+// const DiscountFactor = u256;
+// const AnchorSignalFromInputVariance = fn(var_s: InputVariance(Signal)) AnchorSignal {
+//       // 1. Obtain the discount factor
+//       cmmnVal = checked_mul(TickInputVarianceValue(var_s),sqrt(WindowIdxOnInputVariance(var_s)));
+//       num = 1 + cmmnVal;
+//       dem = 1 - cmmnVal;
+//       let discountFactor:DiscountFactor = @evm_exp(checked_div_up(num.dem),TWO);
+//       let sqrtPrice : SqrtPrice = SqrtPriceOn(uniswap, storage);
+//       TickFromSqrtPrice(checked_div_up(sqrtPrice, discountFactor))
+// };
 

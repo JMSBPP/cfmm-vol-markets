@@ -1,0 +1,11 @@
+Log2UD60x18Test
+├── When x is one
+│   └── It should return zero (log2(1) = 0).
+├── When x is a power of two
+│   └── It should return the exact integer exponent.
+├── When x is not a power of two
+│   └── It should return a fractional value (log2(3) ~ 1.585).
+├── Revert when x is below one
+│   └── It should revert.
+└── Revert when x is zero
+    └── It should revert.

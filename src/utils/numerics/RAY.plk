@@ -1,0 +1,56 @@
+// =========================== RAY ===========================
+// Independent port of angstrom's RayMathLib.sol (SorellaLabs/angstrom, MIT).
+// Reference: test/integrations/languages/plank/numerics/reference/RayMathLib.sol
+//
+// Semantics: exact per-op parity with the reference, bit-for-bit.
+//   - mulRayDown / divRayDown: checked 256-bit multiply (revert on overflow),
+//     floor division; divRayDown reverts on y == 0 (Solidity div-by-zero).
+//   - mulRayUp / divRayUp: solady mulDivUp semantics AS VENDORED IN THIS REPO
+//     (lib/solady): checked 256-bit multiply (revert on overflow), ceil-div,
+//     revert on zero denominator. NOT a 512-bit intermediate -- in this solady
+//     version the 512-bit variant is `fullMulDivUp`, not `mulDivUp`.
+//   - invRayUnchecked: raw EVM div(RAY_2, x); x == 0 returns 0, never reverts.
+//
+// No cross-knowledge of WAD.plk or UD60x18.plk: this file is self-contained.
+// Behavior source: .spec/numerics.spec/RAY.spec/*.btt
+
+const Ray = u256;
+
+// RAY = 10^27
+const BASE_RAY = fn () Ray {
+      1_000_000_000_000_000_000_000_000_000
+};
+
+// RAY_2 = 10^54
+const RAY_2 = fn () Ray {
+      1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000
+};
+
+// floor(x * y / RAY); reverts if x * y overflows 256 bits.
+const mulRayDown = fn (x: Ray, y: Ray) Ray {
+      x * y </ BASE_RAY()
+};
+
+// ceil(x * y / RAY); reverts if x * y overflows 256 bits.
+// Checked mul, then floor-div + unchecked +1 correction (solady mulDivUp parity;
+// the correction cannot wrap: product <= MAX implies quotient <= MAX / RAY).
+const mulRayUp = fn (x: Ray, y: Ray) Ray {
+      let p = x * y;
+      (p </ BASE_RAY()) +% @bool_to_u256(@evm_mod(p, BASE_RAY()) > 0)
+};
+
+// floor(x * RAY / y); reverts if x * RAY overflows 256 bits or y == 0.
+const divRayDown = fn (x: Ray, y: Ray) Ray {
+      x * BASE_RAY() </ y
+};
+
+// ceil(x * RAY / y); reverts if x * RAY overflows 256 bits or y == 0.
+const divRayUp = fn (x: Ray, y: Ray) Ray {
+      let p = x * BASE_RAY();
+      (p </ y) +% @bool_to_u256(@evm_mod(p, y) > 0)
+};
+
+// floor(RAY_2 / x), unchecked: x == 0 returns 0 (EVM div semantics).
+const invRayUnchecked = fn (x: Ray) Ray {
+      @evm_div(RAY_2(), x)
+};

@@ -1,4 +1,7 @@
 
+
+const SQRT_2PI = 2_506628274631000502;
+
 const max = fn(x1 :u256,  x2: u256) u256 {
       if x1 < x2 {
       	 x2
@@ -31,4 +34,464 @@ const smin = fn(x1: u256, x2: u256) u256 {
       }
 };
 
+const revert_empty = fn () never {
+      @evm_revert(@malloc_uninit(0), 0);
+};
+/// @title Contains 512-bit math functions
+const mulDiv = fn (a: u256, b: u256, denominator: u256) u256 {
+      let mut prod0 = a *% b;
+      let mm = @evm_mulmod(a, b, @evm_not(0));
+      let mut prod1 = mm -% prod0 -% if mm < prod0 { 1 } else { 0 };
 
+      if prod1 == 0 {
+      	 if denominator == 0 {
+	    revert_empty();
+	 }
+	 return prod0 </ denominator;
+      }
+
+      if denominator <= prod1 {
+      	 revert_empty();
+      }
+
+      let remainder = @evm_mulmod(a, b, denominator);
+
+      prod1 = prod1 -% if remainder > prod0 { 1 } else { 0 };
+      prod0 = prod0 -% remainder;
+
+      let mut twos = denominator & (~denominator + 1);
+      let mut denom = denominator </ twos;
+
+      prod0 = prod0 </ twos;
+
+      twos = (0 -% twos) </ twos +% 1;
+      prod0 = prod0 | (prod1 *% twos);
+
+      let mut inv = (3 *% denom) ^ 2;
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+      inv = inv *% (2 -% (denom *% inv));
+
+      return prod0 *% inv;
+};
+
+
+/// @dev Returns the square root of `x`, rounded down.
+//
+// Recreated from solady `FixedPointMathLib.sqrt` (MIT License), Copyright (c) 2022 solady:
+// https://github.com/Vectorized/solady/blob/main/src/utils/FixedPointMathLib.sol
+// Uses raw `@evm_div` (not `</`): solady relies on EVM `div(0, 0) == 0` when `x == 0`.
+const sqrt = fn (x: u256) u256 {
+      // `floor(sqrt(2**15)) = 181`. The "correct" value is 1, but this saves a multiplication later.
+      let mut z: u256 = 181;
+
+      // Initial estimate for the Babylonian method: pick `r` so `y = x >> r` is in `[256, 256 * 2**16)`.
+      // With a bad start the correct # of bits grows ~linearly per iteration instead of ~quadratically.
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffffff < x) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffffff < (x >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffffff < (x >> r)) << 5);
+      r = r | (@bool_to_u256(0xffffff < (x >> r)) << 4);
+      z = z << (r >> 1);
+
+      // Now `z*z*y <= x < z*z*(y+1)` with `y` in `[256, 256 * 2**16)` (or `x < 256`, checked exhaustively).
+      // Estimate `sqrt(y)` by `181 * (y + 65536) / 2**18`; no overflow risk since `y < 2**136`.
+      z = (z *% ((x >> r) +% 65536)) >> 18;
+
+      // Worst-case multiplicative error is 2.84, so 7 Babylonian iterations suffice.
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+      z = (z +% @evm_div(x, z)) >> 1;
+
+      // If `x+1` is a perfect square, Babylonian cycles between `floor(sqrt(x))` and `ceil(sqrt(x))`;
+      // this ensures we return floor.
+      z -% @bool_to_u256(@evm_div(x, z) < z)
+};
+
+// ============================================================================
+// Solady FixedPointMathLib (MIT), Copyright (c) 2022 solady:
+// https://github.com/Vectorized/solady/blob/main/src/utils/FixedPointMathLib.sol
+//
+// Ported EXCLUDING every WAD-denominated helper (mulWad/down/up, divWad*,
+// wadMul/wadDiv, sqrtWad, cbrtWad, rpowWad, lnWad, expWad, powWad, log2Wad,
+// wadPow, fromWad/toWad, etc.) and the scientific-notation packSci/unpackSci.
+// All functions operate on raw u256 words; signed variants interpret the word
+// as two's-complement int256 via @evm_slt/@evm_sgt/@evm_sar/@evm_sdiv.
+//
+// Naming note: this repo's `mulDiv` above is the 512-bit full-precision
+// variant (== solady `fullMulDiv` == v4 `FullMath.mulDiv`). Solady's *checked*
+// 256-bit `mulDiv`/`mulDivUp` are ported here as `mulDivChecked`/`mulDivUpChecked`
+// to avoid the collision.
+// ============================================================================
+
+/// @dev Returns `x == y` for the 512-bit products `a*b` and `x*y`, without
+/// computing the full products. (solady `fullMulEq`)
+const fullMulEq = fn (a: u256, b: u256, x: u256, y: u256) bool {
+      (@evm_mul(a, b) == @evm_mul(x, y))
+        and (@evm_mulmod(a, b, @evm_not(0)) == @evm_mulmod(x, y, @evm_not(0)))
+};
+
+/// @dev Alias of the 512-bit `mulDiv` above, named as in solady. (solady `fullMulDiv`)
+const fullMulDiv = fn (x: u256, y: u256, d: u256) u256 {
+      mulDiv(x, y, d)
+};
+
+/// @dev 512-bit `x*y/d` with NO overflow/zero checks (raw EVM div/mod, so
+/// `d == 0` yields 0 rather than reverting). (solady `fullMulDivUnchecked`)
+const fullMulDivUnchecked = fn (x: u256, y: u256, d: u256) u256 {
+      let z = x *% y;
+      let mm = @evm_mulmod(x, y, @evm_not(0));
+      let p1 = mm -% z -% @bool_to_u256(mm < z);
+      let t = d & (0 -% d);
+      let r = @evm_mulmod(x, y, d);
+      let odd = @evm_div(d, t);
+      let mut inv = (3 *% odd) ^ 2;
+      inv = inv *% (2 -% odd *% inv);
+      inv = inv *% (2 -% odd *% inv);
+      inv = inv *% (2 -% odd *% inv);
+      inv = inv *% (2 -% odd *% inv);
+      inv = inv *% (2 -% odd *% inv);
+      let lo = @evm_div(z -% r, t);
+      let hi = (p1 -% @bool_to_u256(r > z)) *% (@evm_div(0 -% t, t) +% 1);
+      (hi | lo) *% ((2 -% odd *% inv) *% inv)
+};
+
+/// @dev 512-bit `x*y/d` rounded up; reverts on overflow or `d == 0`.
+/// (solady `fullMulDivUp`; v4 `FullMath.mulDivRoundingUp`)
+const fullMulDivUp = fn (x: u256, y: u256, d: u256) u256 {
+      let z = mulDiv(x, y, d);
+      if @evm_mulmod(x, y, d) > 0 {
+            if z == @evm_not(0) { revert_empty(); }
+            z +% 1
+      } else {
+            z
+      }
+};
+
+/// @dev v4 name for `fullMulDivUp`.
+const mulDivRoundingUp = fn (x: u256, y: u256, d: u256) u256 {
+      fullMulDivUp(x, y, d)
+};
+
+/// @dev 512-bit `x*y >> n`, reverting if the result exceeds 256 bits.
+/// `n` is masked to 8 bits (solady cleans its `uint8 n` the same way).
+/// (solady `fullMulDivN`)
+const fullMulDivN = fn (x: u256, y: u256, n: u256) u256 {
+      let k = n & 0xff;
+      let z = x *% y;
+      if (x == 0) or (@evm_div(z, x) == y) {
+            z >> k
+      } else {
+            let mm = @evm_mulmod(x, y, @evm_not(0));
+            let p1 = mm -% z -% @bool_to_u256(mm < z);
+            if (p1 >> k) > 0 { revert_empty(); }
+            let hi = p1 << (256 -% k);
+            hi +% (z >> k)
+      }
+};
+
+/// @dev solady `mulDiv`: `floor(x*y/d)`; reverts if the 256-bit product `x*y`
+/// overflows, or `d == 0`. Named `*Checked` because the repo's `mulDiv` is the
+/// 512-bit variant (solady `fullMulDiv`) that the price chain depends on.
+const mulDivChecked = fn (x: u256, y: u256, d: u256) u256 {
+      let z = x *% y;
+      let ok = (x == 0) or (@evm_div(z, x) == y);
+      if (d == 0) or !ok { revert_empty(); }
+      @evm_div(z, d)
+};
+
+/// @dev solady `mulDivUp`: `ceil(x*y/d)`; reverts if the 256-bit product `x*y`
+/// overflows, or `d == 0`.
+const mulDivUpChecked = fn (x: u256, y: u256, d: u256) u256 {
+      let z = x *% y;
+      let ok = (x == 0) or (@evm_div(z, x) == y);
+      if (d == 0) or !ok { revert_empty(); }
+      @evm_div(z, d) +% @bool_to_u256(@evm_mod(z, d) > 0)
+};
+
+/// @dev Modular inverse of `a` mod `n` (extended Euclid); 0 if none exists.
+/// (solady `invMod`)
+const invMod = fn (a: u256, n: u256) u256 {
+      let mut g = n;
+      let mut r = @evm_mod(a, n);
+      let mut x: u256 = 0;
+      let mut y: u256 = 1;
+      while r != 0 {
+            // NOTE: every `let` must bind an expression evaluated BEFORE any
+            // reassignment: under the sona backend `let t = g` aliases g's
+            // slot, so a later `g = ...` would corrupt t (compiler bug).
+            let q = @evm_div(g, r);
+            let nr = g -% r *% q;
+            let ny = x -% y *% q;
+            // NOTE: the same aliasing hits plain variable-to-variable copies.
+            // `g = r` makes g alias r's slot, so the following `r = nr` writes
+            // through to g as well (and likewise `x = y` then `y = ny`). The
+            // gcd then collapses to 0 and invMod returns 0 for every input.
+            // The `+% 0` no-ops are load-bearing: they force a fresh value so
+            // copy-propagation cannot alias the two slots. Do not "simplify".
+            g = r +% 0;
+            r = nr +% 0;
+            x = y +% 0;
+            y = ny +% 0;
+      }
+      if g == 1 {
+            x +% (@bool_to_u256(@evm_slt(x, 0)) *% n)
+      } else {
+            0
+      }
+};
+
+/// @dev `x/d` rounded up; reverts on `d == 0`. (solady `divUp`)
+const divUp = fn (x: u256, d: u256) u256 {
+      if d == 0 { revert_empty(); }
+      @evm_div(x, d) +% @bool_to_u256(@evm_mod(x, d) > 0)
+};
+
+/// @dev `max(0, x - y)`. (solady `zeroFloorSub` / `saturatingSub`)
+const zeroFloorSub = fn (x: u256, y: u256) u256 {
+      if x > y { x -% y } else { 0 }
+};
+
+/// @dev Alias of `zeroFloorSub`. (solady `saturatingSub`)
+const saturatingSub = fn (x: u256, y: u256) u256 {
+      zeroFloorSub(x, y)
+};
+
+/// @dev `min(MAX, x + y)`. (solady `saturatingAdd`)
+const saturatingAdd = fn (x: u256, y: u256) u256 {
+      let s = x +% y;
+      if s < x { @evm_not(0) } else { s }
+};
+
+/// @dev `min(MAX, x * y)`. (solady `saturatingMul`)
+const saturatingMul = fn (x: u256, y: u256) u256 {
+      let p = x *% y;
+      if (x == 0) or (@evm_div(p, x) == y) { p } else { @evm_not(0) }
+};
+
+/// @dev `condition ? x : y`. (solady `ternary`, u256 overload)
+const ternary = fn (condition: bool, x: u256, y: u256) u256 {
+      if condition { x } else { y }
+};
+
+/// @dev `x != 0 ? x : y`. (solady `coalesce`)
+const coalesce = fn (x: u256, y: u256) u256 {
+      if x != 0 { x } else { y }
+};
+
+/// @dev `(x + y) / 2` without overflow. (solady `avg`)
+const avg = fn (x: u256, y: u256) u256 {
+      (x & y) +% ((x ^ y) >> 1)
+};
+
+/// @dev Signed `(x + y) / 2` (arithmetic). (solady `savg`)
+const savg = fn (x: u256, y: u256) u256 {
+      (@evm_sar(1, x) +% @evm_sar(1, y)) +% (x & y & 1)
+};
+
+/// @dev `|x|` for two's-complement int256. (solady `abs`)
+const abs = fn (x: u256) u256 {
+      let s = @evm_sar(255, x);
+      (x +% s) ^ s
+};
+
+/// @dev `|x - y|` unsigned. (solady `dist`)
+const dist = fn (x: u256, y: u256) u256 {
+      if x > y { x -% y } else { y -% x }
+};
+
+/// @dev `|x - y|` signed. (solady `sdist`)
+const sdist = fn (x: u256, y: u256) u256 {
+      if @evm_sgt(x, y) { x -% y } else { y -% x }
+};
+
+/// @dev Clamp `x` into `[lo, hi]` (unsigned). (solady `clamp`)
+const clamp = fn (x: u256, lo: u256, hi: u256) u256 {
+      let z = if lo > x { lo } else { x };
+      if hi < z { hi } else { z }
+};
+
+/// @dev Clamp `x` into `[lo, hi]` (signed). (solady `sclamp`)
+const sclamp = fn (x: u256, lo: u256, hi: u256) u256 {
+      let z = if @evm_sgt(lo, x) { lo } else { x };
+      if @evm_slt(hi, z) { hi } else { z }
+};
+
+/// @dev `x` is even. (solady `isEven`)
+const isEven = fn (x: u256) bool {
+      (x & 1) == 0
+};
+
+/// @dev `x!`; reverts for `x >= 58` (58! overflows 256 bits). (solady `factorial`)
+const factorial = fn (x: u256) u256 {
+      if x >= 58 { revert_empty(); }
+      let mut z: u256 = 1;
+      let mut i = x;
+      while i != 0 {
+            z = z *% i;
+            i = i -% 1;
+      }
+      z
+};
+
+/// @dev `floor(log2(x))`; 0 for `x == 0`. (solady `log2`)
+const log2 = fn (x: u256) u256 {
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffff < x) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffff < (x >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffff < (x >> r)) << 5);
+      r = r | (@bool_to_u256(0xffff < (x >> r)) << 4);
+      r = r | (@bool_to_u256(0xff < (x >> r)) << 3);
+      r | @evm_byte(
+            0x1f & @evm_shr(@evm_shr(r, x), 0x8421084210842108cc6318c6db6d54be),
+            0x0706060506020504060203020504030106050205030304010505030400000000)
+};
+
+/// @dev `ceil(log2(x))`; 0 for `x == 0`. (solady `log2Up`)
+const log2Up = fn (x: u256) u256 {
+      let r = log2(x);
+      r +% @bool_to_u256((1 << r) < x)
+};
+
+/// @dev `floor(log10(x))`; 0 for `x == 0`. (solady `log10`)
+const log10 = fn (x: u256) u256 {
+      let mut r: u256 = 0;
+      let mut xx = x;
+      if xx >= 100000000000000000000000000000000000000 { xx = @evm_div(xx, 100000000000000000000000000000000000000); r = 38; }
+      if xx >= 100000000000000000000 { xx = @evm_div(xx, 100000000000000000000); r = r +% 20; }
+      if xx >= 10000000000 { xx = @evm_div(xx, 10000000000); r = r +% 10; }
+      if xx >= 100000 { xx = @evm_div(xx, 100000); r = r +% 5; }
+      r +% @bool_to_u256(xx > 9) +% @bool_to_u256(xx > 99)
+        +% @bool_to_u256(xx > 999) +% @bool_to_u256(xx > 9999)
+};
+
+/// @dev `ceil(log10(x))`; 0 for `x == 0`. (solady `log10Up`)
+const log10Up = fn (x: u256) u256 {
+      let r = log10(x);
+      r +% @bool_to_u256(@evm_exp(10, r) < x)
+};
+
+/// @dev `floor(log256(x))`; 0 for `x == 0`. (solady `log256`)
+const log256 = fn (x: u256) u256 {
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffff < x) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffff < (x >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffff < (x >> r)) << 5);
+      r = r | (@bool_to_u256(0xffff < (x >> r)) << 4);
+      (r >> 3) | @bool_to_u256(0xff < (x >> r))
+};
+
+/// @dev `ceil(log256(x))`; 0 for `x == 0`. (solady `log256Up`)
+const log256Up = fn (x: u256) u256 {
+      let r = log256(x);
+      r +% @bool_to_u256((1 << (r << 3)) < x)
+};
+
+/// @dev `floor(x^(1/3))`. (solady `cbrt`)
+const cbrt = fn (x: u256) u256 {
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffff < x) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffff < (x >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffff < (x >> r)) << 5);
+      r = r | (@bool_to_u256(0xffff < (x >> r)) << 4);
+      r = r | (@bool_to_u256(0xff < (x >> r)) << 3);
+      let mut z = @evm_div(
+            (0xf << @bool_to_u256(0xf < (x >> r))) << @evm_div(r, 3),
+            7 ^ @evm_mod(r, 3));
+      z = (@evm_div(x, z *% z) +% z +% z) </ 3;
+      z = (@evm_div(x, z *% z) +% z +% z) </ 3;
+      z = (@evm_div(x, z *% z) +% z +% z) </ 3;
+      z = (@evm_div(x, z *% z) +% z +% z) </ 3;
+      z = (@evm_div(x, z *% z) +% z +% z) </ 3;
+      z = (@evm_div(x, z *% z) +% z +% z) </ 3;
+      z = (@evm_div(x, z *% z) +% z +% z) </ 3;
+      z -% @bool_to_u256(@evm_div(x, z *% z) < z)
+};
+
+/// @dev `floor(sqrt(x*y))` without 512-bit overflow. (solady `mulSqrt`)
+const mulSqrt = fn (x: u256, y: u256) u256 {
+      if x == y { return x; }
+      let p = x *% y;
+      if y == @evm_div(p, x) { return sqrt(p); }
+      let mut z = saturatingMul(sqrt(x) +% 1, sqrt(y) +% 1);
+      let mut q = fullMulDivUnchecked(x, y, z);
+      while q < z {
+            z = avg(z, q);
+            q = fullMulDivUnchecked(x, y, z);
+      }
+      z
+};
+
+/// @dev `x^y` scaled by base `b`: `floor(x^y / b^(y-1))`, rounded to nearest.
+/// Reverts on overflow. (solady `rpow`)
+const rpow = fn (x: u256, y: u256, b: u256) u256 {
+      let mut z = b *% @bool_to_u256(y == 0);
+      if x != 0 {
+            z = if (y & 1) > 0 { x } else { b };
+            let h = b >> 1;
+            let mut xx = x;
+            let mut yy = y >> 1;
+            while yy != 0 {
+                  let sq = xx *% xx;
+                  let sqRound = sq +% h;
+                  if (sqRound < sq) or ((xx >> 128) > 0) { revert_empty(); }
+                  xx = @evm_div(sqRound, b);
+                  if (yy & 1) > 0 {
+                        let zx = z *% xx;
+                        let zxRound = zx +% h;
+                        if (@evm_div(zx, xx) != z) or (zxRound < zx) {
+                              if xx != 0 { revert_empty(); }
+                        }
+                        z = @evm_div(zxRound, b);
+                  }
+                  yy = yy >> 1;
+            }
+      }
+      z
+};
+
+/// @dev Linear interpolation of `a..b` over `t` in `[begin, end]`, clamped.
+/// (solady `lerp`)
+const lerp = fn (a: u256, b: u256, t: u256, begin: u256, end: u256) u256 {
+      let mut tt = t;
+      let mut bb = begin;
+      let mut ee = end;
+      if begin > end { tt = ~t; bb = ~begin; ee = ~end; }
+      if tt <= bb { return a; }
+      if tt >= ee { return b; }
+      if b >= a {
+            a +% mulDiv(b -% a, tt -% bb, ee -% bb)
+      } else {
+            a -% mulDiv(a -% b, tt -% bb, ee -% bb)
+      }
+};
+
+/// @dev Signed linear interpolation (two's-complement int256). (solady `slerp`)
+const slerp = fn (a: u256, b: u256, t: u256, begin: u256, end: u256) u256 {
+      let mut tt = t;
+      let mut bb = begin;
+      let mut ee = end;
+      if @evm_sgt(begin, end) { tt = ~t; bb = ~begin; ee = ~end; }
+      if !@evm_sgt(tt, bb) { return a; }
+      if !@evm_slt(tt, ee) { return b; }
+      if !@evm_slt(b, a) {
+            a +% mulDiv(b -% a, tt -% bb, ee -% bb)
+      } else {
+            a -% mulDiv(a -% b, tt -% bb, ee -% bb)
+      }
+};
+
+// Raw (unchecked / EVM-semantics) arithmetic. Signed and unsigned share the
+// same bit patterns, so one u256 variant covers solady's int256 overloads.
+const rawAdd = fn (x: u256, y: u256) u256 { x +% y };
+const rawSub = fn (x: u256, y: u256) u256 { x -% y };
+const rawMul = fn (x: u256, y: u256) u256 { x *% y };
+const rawDiv = fn (x: u256, d: u256) u256 { @evm_div(x, d) };
+const rawSDiv = fn (x: u256, d: u256) u256 { @evm_sdiv(x, d) };
+const rawMod = fn (x: u256, d: u256) u256 { @evm_mod(x, d) };
+const rawSMod = fn (x: u256, d: u256) u256 { @evm_smod(x, d) };
+const rawAddMod = fn (x: u256, y: u256, d: u256) u256 { @evm_addmod(x, y, d) };
+const rawMulMod = fn (x: u256, y: u256, d: u256) u256 { @evm_mulmod(x, y, d) };

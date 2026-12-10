@@ -3,6 +3,22 @@
 // ============================ OUTPUT: WAD =================================
 const WAD = 0x0000000000000000000000000000000000000000000000000de0b6b3a7640000;
 
-const wad = fn () u256 {
-      WAD
-};
+// const Wad = u256;
+
+
+// const toWad = fn (n: u256) Wad {};
+// const mulWad = fn(v1: wad, v2: wad) Wad {};
+
+// const LN2_WAD = fn () Wad {
+//       693147180559945309
+// }; 
+
+// const LN_10001_WAD = fn () Wad {
+//       99995000333297  //  ln(1.0001)*WAD 
+// };
+
+
+// implement the rest here ... follow mainly solady 
+
+
+ 

@@ -1,0 +1,510 @@
+// Test harness exposing the ported solady FixedPointMathLib (non-WAD) + v4
+// FullMath (src/utils/math.plk) and the bunni-v2 Q64x96/ExpMath helpers
+// (src/utils/numerics/Q64x96.plk) over the EVM ABI, so Foundry can
+// differential-test them against the Solidity references.
+// Selector dispatch mirrors test/harness/numerics/RayHarness.plk.
+// Not part of the protocol surface.
+use std::constructor::return_runtime;
+use custom_utils::math::{
+    min,
+    max,
+    smax,
+    smin,
+    sqrt,
+    fullMulEq,
+    fullMulDiv,
+    fullMulDivUnchecked,
+    fullMulDivUp,
+    mulDivRoundingUp,
+    fullMulDivN,
+    mulDiv,
+    mulDivChecked,
+    mulDivUpChecked,
+    invMod,
+    divUp,
+    zeroFloorSub,
+    saturatingSub,
+    saturatingAdd,
+    saturatingMul,
+    ternary,
+    coalesce,
+    avg,
+    savg,
+    abs,
+    dist,
+    sdist,
+    clamp,
+    sclamp,
+    isEven,
+    factorial,
+    log2,
+    log2Up,
+    log10,
+    log10Up,
+    log256,
+    log256Up,
+    cbrt,
+    mulSqrt,
+    rpow,
+    lerp,
+    slerp,
+    rawAdd,
+    rawSub,
+    rawMul,
+    rawDiv,
+    rawSDiv,
+    rawMod,
+    rawSMod,
+    rawAddMod,
+    rawMulMod
+};
+use custom_utils::numerics::Q64x96::{
+    Q96, Q64x96Word, Q64x96FromWord, fromUintToQ64x96, fromQ64x96ToUint,
+    fullMulX96, fullMulX96Up, divQ96RoundUp, expQ96, lnQ96, lnQ96RoundingUp
+};
+
+init { return_runtime(); }
+
+run {
+    let selector = @evm_shr(224, @evm_calldataload(0));
+    let ret = @malloc_uninit(32);
+
+    // cast sig "min(uint256,uint256)"
+    if selector == 0x7ae2b5c7 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, min(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "max(uint256,uint256)"
+    else if selector == 0x6d5433e6 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, max(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "smax(uint256,uint256)"
+    else if selector == 0xbef7f490 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, smax(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "smin(uint256,uint256)"
+    else if selector == 0x9671ab12 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, smin(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "sqrt(uint256)"
+    else if selector == 0x677342ce {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, sqrt(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fullMulEq(uint256,uint256,uint256,uint256)"
+    else if selector == 0x7e450cb1 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        let a3 = @evm_calldataload(100);
+        @mstore32(ret, @bool_to_u256(fullMulEq(a0,a1,a2,a3)));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fullMulDiv(uint256,uint256,uint256)"
+    else if selector == 0xa8ceabdb {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, fullMulDiv(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fullMulDivUnchecked(uint256,uint256,uint256)"
+    else if selector == 0x7adc87bf {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, fullMulDivUnchecked(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fullMulDivUp(uint256,uint256,uint256)"
+    else if selector == 0x8e6ff39a {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, fullMulDivUp(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulDivRoundingUp(uint256,uint256,uint256)"
+    else if selector == 0x0af8b27f {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, mulDivRoundingUp(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fullMulDivN(uint256,uint256,uint256)"
+    else if selector == 0x909ec8af {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, fullMulDivN(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulDiv(uint256,uint256,uint256)"
+    else if selector == 0xaa9a0912 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, mulDiv(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulDivChecked(uint256,uint256,uint256)"
+    else if selector == 0x7dd4f5aa {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, mulDivChecked(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulDivUpChecked(uint256,uint256,uint256)"
+    else if selector == 0x05299e08 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, mulDivUpChecked(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "invMod(uint256,uint256)"
+    else if selector == 0x1b54f824 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, invMod(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "divUp(uint256,uint256)"
+    else if selector == 0xcbe8623f {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, divUp(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "zeroFloorSub(uint256,uint256)"
+    else if selector == 0xb56962c5 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, zeroFloorSub(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "saturatingSub(uint256,uint256)"
+    else if selector == 0x72875c1c {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, saturatingSub(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "saturatingAdd(uint256,uint256)"
+    else if selector == 0xcecf7adc {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, saturatingAdd(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "saturatingMul(uint256,uint256)"
+    else if selector == 0x4dc09438 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, saturatingMul(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "ternary(bool,uint256,uint256)"
+    else if selector == 0x8a5f132b {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, ternary(a0 != 0, a1, a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "coalesce(uint256,uint256)"
+    else if selector == 0x779f723f {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, coalesce(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "avg(uint256,uint256)"
+    else if selector == 0xdb140068 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, avg(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "savg(uint256,uint256)"
+    else if selector == 0xfedc4bd6 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, savg(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "abs(uint256)"
+    else if selector == 0xc25c347b {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, abs(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "dist(uint256,uint256)"
+    else if selector == 0x6f8d998c {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, dist(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "sdist(uint256,uint256)"
+    else if selector == 0x50ef8d0c {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, sdist(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "clamp(uint256,uint256,uint256)"
+    else if selector == 0x9e422447 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, clamp(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "sclamp(uint256,uint256,uint256)"
+    else if selector == 0x0c3e4f03 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, sclamp(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "isEven(uint256)"
+    else if selector == 0x2a2e1320 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, @bool_to_u256(isEven(a0)));
+        @evm_return(ret, 32);
+    }
+    // cast sig "factorial(uint256)"
+    else if selector == 0x83714834 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, factorial(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "log2(uint256)"
+    else if selector == 0x5456bf13 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, log2(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "log2Up(uint256)"
+    else if selector == 0x647e06a1 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, log2Up(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "log10(uint256)"
+    else if selector == 0xebdae5f9 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, log10(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "log10Up(uint256)"
+    else if selector == 0x5c2ef741 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, log10Up(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "log256(uint256)"
+    else if selector == 0x36cb4c48 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, log256(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "log256Up(uint256)"
+    else if selector == 0x74abd663 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, log256Up(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "cbrt(uint256)"
+    else if selector == 0xf42c56c2 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, cbrt(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulSqrt(uint256,uint256)"
+    else if selector == 0x11522065 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, mulSqrt(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rpow(uint256,uint256,uint256)"
+    else if selector == 0x67b870af {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, rpow(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "lerp(uint256,uint256,uint256,uint256,uint256)"
+    else if selector == 0x3c72751e {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        let a3 = @evm_calldataload(100);
+        let a4 = @evm_calldataload(132);
+        @mstore32(ret, lerp(a0,a1,a2,a3,a4));
+        @evm_return(ret, 32);
+    }
+    // cast sig "slerp(uint256,uint256,uint256,uint256,uint256)"
+    else if selector == 0x88313b71 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        let a3 = @evm_calldataload(100);
+        let a4 = @evm_calldataload(132);
+        @mstore32(ret, slerp(a0,a1,a2,a3,a4));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawAdd(uint256,uint256)"
+    else if selector == 0xe94acd87 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, rawAdd(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawSub(uint256,uint256)"
+    else if selector == 0xef8e7699 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, rawSub(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawMul(uint256,uint256)"
+    else if selector == 0x18dd6d09 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, rawMul(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawDiv(uint256,uint256)"
+    else if selector == 0x81e4ed89 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, rawDiv(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawSDiv(uint256,uint256)"
+    else if selector == 0x6fdab76e {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, rawSDiv(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawMod(uint256,uint256)"
+    else if selector == 0x66cde83c {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, rawMod(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawSMod(uint256,uint256)"
+    else if selector == 0x2fd84b7f {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, rawSMod(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawAddMod(uint256,uint256,uint256)"
+    else if selector == 0x9c7053d0 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, rawAddMod(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "rawMulMod(uint256,uint256,uint256)"
+    else if selector == 0x4a35b30d {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        let a2 = @evm_calldataload(68);
+        @mstore32(ret, rawMulMod(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // cast sig "q96()"
+    else if selector == 0x1426c31a {
+        @mstore32(ret, Q96);
+        @evm_return(ret, 32);
+    }
+    // cast sig "Q64x96Word(uint256)"
+    else if selector == 0xd5557dae {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, Q64x96Word(Q64x96FromWord(a0)));
+        @evm_return(ret, 32);
+    }
+    // cast sig "Q64x96FromWord(uint256)"
+    else if selector == 0x9cfb94c2 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, Q64x96Word(Q64x96FromWord(a0)));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fromUintToQ64x96(uint256)"
+    else if selector == 0x3e862e79 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, Q64x96Word(fromUintToQ64x96(a0)));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fromQ64x96ToUint(uint256)"
+    else if selector == 0x4b2df0d5 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, fromQ64x96ToUint(Q64x96FromWord(a0)));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fullMulX96(uint256,uint256)"
+    else if selector == 0xc7ef6a77 {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, fullMulX96(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "fullMulX96Up(uint256,uint256)"
+    else if selector == 0x44e3fbcf {
+        let a0 = @evm_calldataload(4);
+        let a1 = @evm_calldataload(36);
+        @mstore32(ret, fullMulX96Up(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // cast sig "divQ96RoundUp(uint256)"
+    else if selector == 0xe49fe63a {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, divQ96RoundUp(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "expQ96(uint256)"
+    else if selector == 0xae425102 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, expQ96(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "lnQ96(uint256)"
+    else if selector == 0xf4c3054f {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, lnQ96(a0));
+        @evm_return(ret, 32);
+    }
+    // cast sig "lnQ96RoundingUp(uint256)"
+    else if selector == 0x39fb5733 {
+        let a0 = @evm_calldataload(4);
+        @mstore32(ret, lnQ96RoundingUp(a0));
+        @evm_return(ret, 32);
+    }
+
+    // Unknown selector.
+    @evm_revert(ret, 0);
+}

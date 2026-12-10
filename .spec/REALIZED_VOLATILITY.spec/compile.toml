@@ -13,4 +13,6 @@ files = [
 [plank]
 files = [
   "src/Main.plk",
+  "test/harness/numerics/RayHarness.plk",
+  "test/harness/numerics/UD60x18Harness.plk",
 ]

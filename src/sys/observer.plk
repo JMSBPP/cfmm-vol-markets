@@ -1,7 +1,13 @@
 use std::regions::calldata;
 use std::constructor::return_runtime;
 use custom_utils::cfmm_types::Tick::{
-    Tick, toUpdateTick, TickFrom, TickWord, READ_TICK_SELECTOR
+    Tick, toUpdateTick, TickFrom, TickWord, READ_TICK_SELECTOR,
+    TickFromCalldata
+};
+
+use custom_utils::cfmm_types::TickSpacing::{
+    SET_TICK_SPACING_SELECTOR, TickSpacingCalldata, TickSpacing, tickSpacingVal,
+    build_tickSpacing, store_tickSpacing
 };
 
 use std::option::{
@@ -9,10 +15,12 @@ use std::option::{
 };
 use Utilization::Utilization::Utilization;
 use ProtocolSync::AlignCalldata::AlignCalldata;
-use custom_utils::cfmm_types::Market::MarketKeyMemoryOnExt;
+use custom_utils::cfmm_types::Market::{MarketKeyMemoryOnExt,MarketOnExt,Market, AssetOnMarket};
+use custom_utils::cfmm_types::Asset::Asset;
 use custom_utils::cfmm_types::TickDirection::{
     TickDirection, precedesTick
 };
+
 use custom_utils::cfmm_types::TickDistance::{
     TickDistance, ExposureAndDirectionAwareTickDistance
 };
@@ -20,6 +28,18 @@ use Exposure::Exposure::ArbitraryExposure;
 use Variance::RealizedVariance::{
     RealizedVariance ,StoreTickRealizedVarianceOn, ReturnTickRealizedVariance, TickRealizedVarianceOn,
     TickRealizedVarianceFromWord
+};
+
+use Variance::VariancePoints::VariancePoints;
+use custom_utils::economics::price::Price;
+
+use Variance::ImpliedVariance::{
+    READ_IMPLIED_VARIANCE_SELECTOR, ImpliedVarianceArgs, ImpliedVarianceArgsFromRaw,
+    ImpliedVariance, ImpliedVarianceFromProtocol, ImpliedVarianceId,
+    ImpliedVarianceToPriceVariancePoints, StoreImpliedVarianceArgs,
+    IMPLIED_VARIANCE_ARGS_SELECTOR, ImpliedVarianceArgsOn, ReturnImpliedVarianceArgs,
+    INPUT_IMPLIED_VARIANCE_PARAMS_SELECTOR, ImpliedVarianceParams, InputImpliedVarianceParams,
+    StoreImpliedVarianceParams, InputPremiaLabsImpliedVarianceFromImpliedVarianceArgs
 };
 
 use custom_utils::more_regions::storage;
@@ -30,12 +50,16 @@ use std::membytes::{
 };
 use custom_utils::protocol_integrations::UniswapV4Consumer::{
     uniswap, consumer, UNLOCK_CALLBACK_SELECTOR,
-    UNISWAP_V4_SWAP_SELECTOR,UNLOCK_SELECTOR
+    UNISWAP_V4_SWAP_SELECTOR,UNLOCK_SELECTOR, POOL_MANAGER_SELECTOR
 };
 
 
 use custom_utils::protocol_integrations::AlgebraIntegral::{
     algebra
+};
+
+use custom_utils::protocol_integrations::PremiaLabsConsumer::{
+    premia_labs, IntegratePremiaLabs, InputPremiaLabsImpliedVariance, IntegratedPremiaLabs
 };
 
 use custom_utils::protocol_integrations::AlgebraVolatilityRef::{
@@ -44,13 +68,19 @@ use custom_utils::protocol_integrations::AlgebraVolatilityRef::{
 };
 
 use custom_utils::time::Window:: {
-    WindowIsBeingInitializedOnExt, storeWindowTimeStampOn, WindowTimestampOn
+    WindowIsBeingInitializedOnExt, storeWindowTimeStampOn, WindowTimestampOn,
+    WindowV2, TemporalWindow, storeWindowLen, SET_WINDOW_SELECTOR, WindowLenFromRegion,
+    ReturnWindowLen, WINDOW_DELTA_SELECTOR, WINDOW_LEN_SLOT
 };
 
 
 use sys::sys::{
     sysOn, ReturnSys, storeSysOn, SET_SYS_SELECTOR, SYS_SELECTOR
 };
+
+
+use custom_utils::crypto::Hash;
+
 // cast keccak cfmm-vol-markets.stateObserver
 const STATE_OBSERVER_SLOT = 0x0f482e7bdc26bef81b9cec5110006f4afcd2a8b9268081af498177f525dfbf26;
 // cast sig "setStateObserver(address)"
@@ -168,6 +198,7 @@ const TickShockOn = fn (region: type) TickShock {
 
 const observer = struct {};
 
+// =======================================\(s_t\) ================================================
 const UpdatedObservedTickOnProtocol = fn (origin: type, dst: type, tickShock: TickShock) Tick {
       let mut updatedObservedTickOnProtocol: Tick = toUpdateTick();
       if origin == uniswap {
@@ -223,7 +254,10 @@ const UpdatedObservedTick = fn (origin: type, dst: type, alignCalldata: AlignCal
       UpdatedObservedTickOnProtocol(origin, dst, TickShockFromAlignCalldata(alignCalldata))
 };
 
+// ==================================\(\sigma_{\texttt{RV}}\) ===================================
 
+// cast sig "readTickRealizedVariance()"
+const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x01c12d46;
 const InitializeTickRealizedVolatilityObserver = fn(protocol: type, tickShock : TickShock) void {
       let algebraRef :u256 = setAlgebraVolatilityOn(storage);
       // (32*2) + 4
@@ -270,22 +304,25 @@ const UpdateTickRealizedVolatilityObserver = fn (protocol: type, tickShock: Tick
 	 StoreTickRealizedVarianceOn(updatedTickRealizedVariance, storage);
 };
 
+// ============================= \(\sigma_{\texttt{IV}}\) =======================================
+
+use Instrument::Signal::AnchorSignal;
 
 init {
-    return_runtime();
+     IntegratePremiaLabs();
+     return_runtime();
 }
-// cast sig "readTickRealizedVariance()"
-const READ_TICK_REALIZED_VARIANCE_SELECTOR = 0x01c12d46;
+
 run {
     let selector = @evm_shr(224, @evm_calldataload(0));
-    
-    if selector == READ_TICK_SELECTOR {
-      	 let retBuff: u256 = @malloc_uninit(32);
-	 @mstore32(retBuff, @evm_sload(OBSERVED_TICK_SLOT));
-	 @evm_return(retBuff, 32);
-    }
-
-
+    //==================\(T \vee W\)=========================
+   if selector == SET_WINDOW_SELECTOR {
+      storeWindowLen(storage, @evm_calldataload(4));
+      @evm_return(@malloc_zeroed(0),0);
+   }
+   else if selector == WINDOW_DELTA_SELECTOR {
+     ReturnWindowLen(@evm_sload(WINDOW_LEN_SLOT));       
+   }
 
     else if selector == SET_SYS_SELECTOR {
     	 storeSysOn(storage, @evm_calldataload(4));    	 
@@ -299,6 +336,21 @@ run {
     	 storeWindowTimeStampOn(storage, @evm_calldataload(4));
 	 @evm_return(@malloc_uninit(0), 0);
     }
+    // ===========================\(\Delta_i\)==============================
+    else if selector == SET_TICK_SPACING_SELECTOR {
+    	 let tickSpacingCalldata: TickSpacingCalldata = (tickSpacingVal(@evm_calldataload(4)),);
+	 let tickSpacing: TickSpacing = build_tickSpacing(tickSpacingCalldata);
+	 store_tickSpacing(tickSpacing,storage);
+	 @evm_return(@malloc_uninit(0), 0);
+
+    }    
+    // ============================ \(\hat{s}\) ======================================
+    else if selector == READ_TICK_SELECTOR {
+      	 let retBuff: u256 = @malloc_uninit(32);
+	 @mstore32(retBuff, @evm_sload(OBSERVED_TICK_SLOT));
+	 @evm_return(retBuff, 32);
+    }
+    
     else if selector == UPDATE_TICK_SELECTOR {
     	 // This is received from sys. Thus we can query it
 	 let shock: TickShock = TickShockOn(calldata);
@@ -310,12 +362,76 @@ run {
 	 UpdateTickRealizedVolatilityObserver(algebra, shock, storage);
 	 @evm_return(@malloc_uninit(0), 0);
     }
-
+    
+    // =======================\(\sigma_{\texttt{RV}}\) ==============================
     else if selector == READ_TICK_REALIZED_VARIANCE_SELECTOR {
     	 ReturnTickRealizedVariance (TickRealizedVarianceOn(storage));
      }
-    
-    else {
-      	 @evm_return(@malloc_uninit(0), 0);
-    }
+
+
+    // ===================\(\sigma_{\texttt{iv}}\) ========================
+    // TODO: QUERY can be more appropiate  than READ  
+    else if selector == READ_IMPLIED_VARIANCE_SELECTOR {
+    	  let readImpliedVarianceRetMemBuff: membytes = membytes_new(64);
+    	  let tickStrike : Tick = TickFromCalldata(@evm_calldataload(4),storage);
+   	  let expirationData : WindowV2 = TemporalWindow(@evm_calldataload(36));
+	  let iv_args : ImpliedVarianceArgs = ImpliedVarianceArgsFromRaw(tickStrike, expirationData);   
+	  let resImpliedVariance : ImpliedVariance(Tick) = ImpliedVarianceFromProtocol(premia_labs,iv_args);	
+	  let impliedVarianceId : Hash = ImpliedVarianceId(resImpliedVariance);
+
+	  StoreImpliedVarianceArgs(iv_args, impliedVarianceId);
+
+	  let impliedVariancePts : VariancePoints(Price) = ImpliedVarianceToPriceVariancePoints(resImpliedVariance);
+	  membytes_write(readImpliedVarianceRetMemBuff ,0, impliedVariancePts.pts);
+	  membytes_write(readImpliedVarianceRetMemBuff, 32, impliedVarianceId);
+	  @evm_return(readImpliedVarianceRetMemBuff.ptr,readImpliedVarianceRetMemBuff.length);
+
+     }
+
+     else if selector == IMPLIED_VARIANCE_ARGS_SELECTOR {
+     	  let iv_args : ImpliedVarianceArgs = ImpliedVarianceArgsOn(storage, @evm_calldataload(4));
+	  let inputPremiaLabsImpliedVariance : InputPremiaLabsImpliedVariance =  InputPremiaLabsImpliedVarianceFromImpliedVarianceArgs(iv_args);
+	  
+	  ReturnImpliedVarianceArgs(iv_args);
+     }
+
+     else if selector == INPUT_IMPLIED_VARIANCE_PARAMS_SELECTOR {
+     	    let sys: u256 = sysOn(storage);
+     	    let market : Market = MarketOnExt(sys, storage);
+	    let asset: Asset = AssetOnMarket(market);
+	    let mut updateIvMemBuff : membytes = membytes_new(516);
+	    // cast sig "updateParams(address[],bytes32[],bytes32[],bytes32[],bytes32[],UD60x18)"
+	    @mstore4(updateIvMemBuff.ptr,0xdcd155c2);
+	    // TODO: Very manual encoding since dynamic arrays are not yet supported
+	    membytes_write(updateIvMemBuff,4,0xc0);
+	    membytes_write(updateIvMemBuff,36,0x100);
+	    membytes_write(updateIvMemBuff,68,0x140);
+	    membytes_write(updateIvMemBuff,100,0x180);
+	    membytes_write(updateIvMemBuff,132,0x1c0);
+
+	    membytes_write(updateIvMemBuff,164,10000000000000000);
+	    membytes_write(updateIvMemBuff,196,1);
+	    membytes_write(updateIvMemBuff,228,asset);
+	    membytes_write(updateIvMemBuff,260,1);
+	    membytes_write(updateIvMemBuff,292,@evm_calldataload(4));
+	    membytes_write(updateIvMemBuff,324, 1);
+	    membytes_write(updateIvMemBuff,356, @evm_calldataload(36));
+	    membytes_write(updateIvMemBuff,388, 1);
+	    membytes_write(updateIvMemBuff,420, @evm_calldataload(68));
+	    membytes_write(updateIvMemBuff,452, 1);
+	    membytes_write(updateIvMemBuff,484, @evm_calldataload(100));
+	    // TODO: This is tmp and VULNERABLE
+	    @evm_sstore(@keccak256_cbytes("solidstate.contracts.storage.Ownable"), @evm_caller());
+	    if !@evm_delegatecall(@evm_gas(), IntegratedPremiaLabs(),updateIvMemBuff.ptr,updateIvMemBuff.length,0,0) {
+	       // cast sig "FailedToSyncImpliedVarianceSensor()"
+	       @mstore4(updateIvMemBuff.ptr,0x0160af34);
+	       @evm_revert(updateIvMemBuff.ptr,4);
+	    }
+	    
+     	    @evm_return(@malloc_uninit(0), 0);
+     }
+ 
+     else {
+      	  @evm_return(@malloc_uninit(0), 0);
+     }
 }

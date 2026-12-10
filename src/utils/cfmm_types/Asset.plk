@@ -1,10 +1,18 @@
 use custom_utils::more_regions::storage;
+use std::membytes::{
+    membytes, membytes_new, membytes_write, membytes_read_u256
+};
+use std::option::unwrap;
 
+
+// cast sig "asset()"
+const ASSET_SELECTOR = 0x38d52e0f;
 // cast sig "setPair(address,address,bool)"
 const SET_PAIR_SELECTOR = 0xa782d794;
-
 // cast sig "selectAsset(bytes)"
 const SELECT_ASSET_SELECTOR = 0xf1830ca9;
+
+
 
 // cast keccak cfmm-vol-markets.Numeaire
 const NUMERAIRE_SLOT = 0x8b2aacedf2416f648c46a4af90c7a77fa692fc219cc6fbedc15a941b4b6c6c25;
@@ -20,15 +28,15 @@ const FirstAsset = fn (assetPair: AssetPair) Asset { @get_field(assetPair, 0) };
 const SecondAsset = fn (assetPair: AssetPair) Asset { @get_field(assetPair, 1) };
 
 const AssetPairIdx = bool;
-const AssetCalldata = tuple {Asset, Asset, AssetPairIdx};
+const AssetPairCalldata = tuple {Asset, Asset, AssetPairIdx};
 
 const AssetOnAssetPairFromIdx = fn (self: AssetPair, idx: AssetPairIdx) Asset {
       @get_field(self, @bool_to_u256(idx))
 };
 
 // =========================== INPUT: Asset =================================
-const storeAsset = fn (ac: $AC, on: type) void {
-      if AC == AssetCalldata {
+const StoreAssetPair = fn (ac: $AC, on: type) void {
+      if AC == AssetPairCalldata {
       	 let tmp0: u256 = @get_field(ac, 0);
 	 let tmp1: u256 = @get_field(ac, 1);
 	 let assetIdx: bool = @get_field(ac, 2);
@@ -37,7 +45,25 @@ const storeAsset = fn (ac: $AC, on: type) void {
       }
 };
 
+const ReturnAsset = fn (A: Asset) never {
+      let retAssetMemBuff: membytes = membytes_new(32);
+      membytes_write(retAssetMemBuff,0,A);
+      @evm_return(retAssetMemBuff.ptr,retAssetMemBuff.length);
+};
+
 // ============================ OUTPUT: Asset =================================
+
+const AssetOn = fn (region: type) Asset {
+      @evm_sload(ASSET_SLOT)
+};
+
+const AssetOnExt = fn (src: u256, region: type ) Asset {
+      let assetMemBuff: membytes = membytes_new(36);
+      @mstore4(assetMemBuff.ptr, ASSET_SELECTOR);
+      @evm_staticcall(@evm_gas(), src, assetMemBuff.ptr,4,assetMemBuff.ptr+%4,32);
+      unwrap(membytes_read_u256(assetMemBuff,4))
+};
+ 
 const SortedAssetPair = fn (from: type) AssetPair {
       let mut resPair: AssetPair = (0, 0);
       if from == storage {

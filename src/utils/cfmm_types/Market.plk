@@ -5,11 +5,12 @@ use std::slice:: {
 use std::regions::memory;
 use std::option::Some;
 use custom_utils::cfmm_types::Asset::{
-    Asset, AssetPair, SortedAssetPair
+    Asset, AssetPair, SortedAssetPair, AssetOnExt 
 };
 use custom_utils::cfmm_types::TickSpacing::{
-    tickSpacingOn, tickSpacingWord
+    tickSpacingOn, tickSpacingWord, TickSpacing
 };
+use Premium::PremiumRate::PremiumRate;
 use custom_utils::eth::NO_VALUE;
 use custom_utils::more_regions::storage;
 use custom_utils::protocol_integrations::UniswapV4Consumer::{
@@ -28,6 +29,14 @@ const MARKET_ID_SLOT = 0x629845708237656fb227c981e53149e4e9ac7ef9478732e962eb79c
 // cast sig "getMarketKey()"
 const GET_MARKET_KEY_SELECTOR = 0xe6b12e1e;
 
+const MarketKey = struct {
+      token0: u256,
+      token1: u256,
+      tickSpacing: TickSpacing,
+      premiumRate: PremiumRate,
+      controller: u256
+};
+
 // \(M_A\)
 const Market = struct {
       id : MarketId,
@@ -37,6 +46,9 @@ const Market = struct {
 
 const MarketId = u256;
 
+const AssetOnMarket = fn( M :Market) Asset {
+      @get_field(M, "asset")
+};
 
 const MarketMemory = Slice(memory, u256, Some(5));
 const MarketMemoryLen = fn(M: MarketMemory) u256 {
@@ -50,6 +62,15 @@ const FilledMarketMemory = fn (self: MarketMemory, with: u256, on: MarketMemoryI
 
 const tbd = fn () u256 {0};
 
+const MarketKeyMemoryFromNoController = fn (from: type) MarketMemory {
+      let firstAsset: Asset = @get_field(SortedAssetPair(from), 0);
+      let secondAsset: Asset = @get_field(SortedAssetPair(from), 1);
+      let mut market: MarketMemory = new(memory, (firstAsset, secondAsset, tbd(), tbd(), tbd()));
+      market = FilledMarketMemory(market, @evm_sload(PREMIUM_RATE_SLOT), LP_FEE_POOL_KEY_IDX);
+      market = FilledMarketMemory(market, tickSpacingWord(tickSpacingOn(storage)), TICK_SPACING_POOL_KEY_IDX);
+      market
+};
+
 const MarketKeyMemoryFrom = fn (from: type) MarketMemory {
       let firstAsset: Asset = @get_field(SortedAssetPair(from), 0);
       let secondAsset: Asset = @get_field(SortedAssetPair(from), 1);
@@ -60,6 +81,20 @@ const MarketKeyMemoryFrom = fn (from: type) MarketMemory {
       market
 };
 
+
+const MarketIdOnExt = fn (src: u256, on: type) MarketId {
+      let marketKeyMemory: MarketMemory =  MarketKeyMemoryOnExt(src, on);
+      let marketId: MarketId = @evm_keccak256(marketKeyMemory.ptr,len(marketKeyMemory)*32);
+      marketId
+};
+
+
+const MarketOnExt = fn (src: u256, on: type ) Market {
+      let mut resMarket: Market = @uninit(Market);
+      resMarket = @set_field(resMarket , "id", MarketIdOnExt(src, on));
+      resMarket = @set_field(resMarket , "asset", AssetOnExt(src, on));
+      resMarket
+};
 
 const MarketKeyMemoryOnExt = fn (src: u256, on: type) MarketMemory {
       let mut market: MarketMemory = new(memory, (0, 0, 0, 0, 0));

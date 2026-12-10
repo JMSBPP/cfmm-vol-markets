@@ -1,0 +1,11 @@
+DivRayUpTest
+├── When x is zero
+│   └── It should return zero.
+├── When y equals BASE_RAY
+│   └── It should return x.
+├── When x times RAY is not divisible by y
+│   └── It should round up.
+├── When y is zero
+│   └── It should revert.
+└── When x times RAY overflows u256
+    └── It should revert.

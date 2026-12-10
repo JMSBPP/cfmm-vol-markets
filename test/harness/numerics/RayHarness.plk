@@ -1,0 +1,62 @@
+// Test harness exposing the RAY numerics module over the EVM ABI so Foundry can
+// differential-test it against the Solidity reference (angstrom RayMathLib).
+// Selector dispatch mirrors src/Main.plk. Not part of the protocol surface.
+use std::constructor::return_runtime;
+use custom_utils::numerics::RAY::{
+    BASE_RAY, RAY_2, mulRayDown, mulRayUp, divRayDown, divRayUp, invRayUnchecked
+};
+
+init { return_runtime(); }
+
+run {
+    let selector = @evm_shr(224, @evm_calldataload(0));
+    let ret = @malloc_uninit(32);
+
+    // cast sig "baseRay()"
+    if selector == 0x5afd3eec {
+        @mstore32(ret, BASE_RAY());
+        @evm_return(ret, 32);
+    }
+    // cast sig "ray2()"
+    else if selector == 0x46d951ca {
+        @mstore32(ret, RAY_2());
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulRayDown(uint256,uint256)"
+    else if selector == 0x131b5ba3 {
+        let x = @evm_calldataload(4);
+        let y = @evm_calldataload(36);
+        @mstore32(ret, mulRayDown(x, y));
+        @evm_return(ret, 32);
+    }
+    // cast sig "mulRayUp(uint256,uint256)"
+    else if selector == 0x62d4bbde {
+        let x = @evm_calldataload(4);
+        let y = @evm_calldataload(36);
+        @mstore32(ret, mulRayUp(x, y));
+        @evm_return(ret, 32);
+    }
+    // cast sig "divRayDown(uint256,uint256)"
+    else if selector == 0x2e76a34f {
+        let x = @evm_calldataload(4);
+        let y = @evm_calldataload(36);
+        @mstore32(ret, divRayDown(x, y));
+        @evm_return(ret, 32);
+    }
+    // cast sig "divRayUp(uint256,uint256)"
+    else if selector == 0x719d2676 {
+        let x = @evm_calldataload(4);
+        let y = @evm_calldataload(36);
+        @mstore32(ret, divRayUp(x, y));
+        @evm_return(ret, 32);
+    }
+    // cast sig "invRayUnchecked(uint256)"
+    else if selector == 0xc264e2b8 {
+        let x = @evm_calldataload(4);
+        @mstore32(ret, invRayUnchecked(x));
+        @evm_return(ret, 32);
+    }
+
+    // Unknown selector.
+    @evm_revert(ret, 0);
+}

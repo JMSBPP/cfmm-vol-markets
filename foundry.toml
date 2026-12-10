@@ -18,12 +18,16 @@ fs_permissions = [
     { access = "read", path = "./.bytecode/uniswap-v4" },
     { access = "read", path = "./.bytecode/panoptic" },
     { access = "read", path = "./.bytecode/reactive"},
+    { access = "read", path = "./.bytecode/premia-labs"},
     { access = "read-write", path = "./foundry-scripts/out/deploy" },
     { access = "read-write", path = "./foundry-scripts/out/protocol_interactions/Reactive" }
 ]
 
 remappings = [
-	   "@solady/=lib/solady/src/",
+           "@solady/=lib/solady/src/",
+           "@prb/math/=lib/prb-math/src/",
+            #-------------------self-------------------------
+           "@app/=src/solidity/",
 	   "@type-interfaces/=src/solidity/types-interfaces/",
 	   "@cfmm-vol-markets/=test/base/",
 	   # ------------- language-integrations--------------------------
@@ -32,7 +36,9 @@ remappings = [
 	   # ------------- protocol-integrations -------------------------
 	   "@panoptic-integration/=test/integrations/protocols/panoptic/",
 	   "@uniswap-v4-integration/=test/integrations/protocols/uniswap-v4/",
-	   "@reactive-integration/=test/integrations/protocols/reactive",
+           "@reactive-integration/=test/integrations/protocols/reactive/",
+           # TODO: Is premia not premium
+           "@premia-labs-integration/=test/integrations/protocols/premium-labs/",
 	   # --------------------------------------------------------------
 	   "solady/=lib/solady/src/",
 	   "@perfect-abstractions/compose/=node_modules/@perfect-abstractions/compose/",
