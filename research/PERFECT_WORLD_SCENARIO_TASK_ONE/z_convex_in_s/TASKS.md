@@ -11,6 +11,11 @@ Tracking: issue #201, PR #202.
         monthly log-increment moments; runners; certificates; summaries.
   - **B — AR model:** tasks_automation_reinstatement under both Z candidates;
         numerical MRS solver (no closed form), own calibration phase; 10 runs.
+        **[x] B 2026-12-10 (subagent-B):** solver validated ALL_PASS (V1–V6,
+        validation.md); calibration live (PROVISIONAL US-j, pending user Q1);
+        10/10 pilot runs VALID (pre-union-constants); docs + s_arrays.npz
+        persisted; commits held for Q1; final union re-pool pending A's
+        s-arrays (coordinator 2026-12-10).
 - [ ] Resolve TBD series before real-data runs of those pairs: STAN ICT
       capital share (K_ai/K), AEI time-series construction (w24196 weights ×
       employment-by-occupation). Until then those pairs are simulation-only.
@@ -42,3 +47,24 @@ only, and every corr headline is simulation-only and labeled.
       submodule-gates, gate all SUCCESS. Stale-base reds confirmed fixed by
       the rebase. PR #202 ready for merge into `develop`.
 - [ ] Full 36-key run-id injectivity check in runner before committing outputs.
+
+## Subagent A status (2026-12-10)
+
+- [x] A runner infra: `z_convex_in_s/runner/` (kernel, MRS, canonical Z(s),
+      Bool certs, parameterized j-mode calibration, pipeline, run_all).
+- [x] A 20-run scratch verification BOTH j-modes: 20/20 VALID, envelopes ok,
+      CD ρ→0 limit passes, run-id injectivity asserted (20 keys), standalone
+      per-run launchers reproduce batch results; loud-failure path tested.
+- [x] B's fixes adopted (coordinator relay 2026-12-10): moment-matched CIR
+      v-step; FRED observation_date rename; ANBERDi4 July-anchor interp,
+      NO tail-fill, κ/ξ ASSUMED (scale-aware ξ=6√θ); BOTZ 0.247 ann-vol
+      sanity anchor recorded (realized 0.2462 ✓).
+- [x] s-array persistence for B's UNION pooling: per-run `s_paths.npz`
+      (float64, (1000,121), unclipped closed-form s) + `s_manifest.json`.
+- [x] j-source findings: ILO WLD aggregates gone (rplumber probe); OECD SDMX
+      wd-JSON truncates observations → csv fetches; provenance snapshot in
+      `infra/data/raw/zconvex/` (runtime `cache/` is gitignored).
+- [ ] A final 20 run outputs: HELD for (1) user Q1 j-mode decision, then
+      (2) A sims → B READ-ONLY union pool of all 30 runs' s arrays →
+      coordinator relays FINAL constants (identical across 30 runs) →
+      A regenerates certs + corr. Pilot constants PROVISIONAL only.

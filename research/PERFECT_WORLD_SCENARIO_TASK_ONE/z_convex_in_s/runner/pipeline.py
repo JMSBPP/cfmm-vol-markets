@@ -1,0 +1,479 @@
+"""
+pipeline.py — one run = one (Z, U, j, a) combination, one output directory.
+
+Artifact contract (firm_profit/ces/DESCRIPTION.md):
+  runner.py (thin, per-run) + config.json + calibration.json + stats.json
+  + certificates.json + z_paths.npz + summary.md (+ REASON.json iff INVALID,
+  + limit_check.json for cobb_douglas runs).
+
+Headline corr(Var Z, RV(s)) is SIMULATION-ONLY in every artifact. Real data
+anchors appear only in calibration.json / the validation envelope.
+
+j-source modes (decision WITH THE USER, coordinator 2026-12-10):
+  global_assumed — documented assumed params (ILO WLD aggregates removed).
+  us_fred        — US FRED real j-side; fetch failure fails LOUDLY into
+                   calibration.json + REASON.json (run INVALID). Never a
+                   silent synthetic fallback.
+
+Z(s) forms are the CANONICAL coordinator-approved ones (z_funcs.py); the
+constants (c = p95 pooled s, s* = median pooled s, b = 0.8) arrive via
+config["z_constants"], piloted by subagent B and relayed verbatim.
+"""
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+import calibrate as cal
+import certs
+import kernel
+import mrs
+import z_funcs
+
+META_BASE = {
+    "model": "Anthropic Claude (subagent A; exact model id not exposed to subagent)",
+    "session": "OptChat parent chat — issue #201 / PR #202 (research/perfect-world-scenario-impl)",
+    "agent": "subagent-A (closed-form CES + Cobb-Douglas branches)",
+}
+
+
+def _a_side(cfg):
+    """Return (params, provenance, real_values_or_None, real_periods)."""
+    src = cfg["a_source"]
+    if src == "assumed_tbd":
+        p = cal.assumed_params("tbd")
+        return p, {"source": "assumed", "reason":
+                   "TBD series (STAN K_ai/L, K_ai/K or AEI time-series) — "
+                   "sim-only per settled design; no TBD series enters the runner"}, None, None
+    if src == "botz":
+        rec = cal.fetch_botz()
+        label = "BOTZ ETF monthly close (tradable AI-capital proxy)"
+    elif src == "msti":
+        rec = cal.fetch_msti_rd_share()
+        label = "OECD MSTI BERD/GERD ratio (I_ai/I proxy; global-j consistency)"
+    elif src == "anberd_us":
+        rec = cal.fetch_anberd_us_ict()
+        label = "OECD ANBERDi4 USA (C26+J)/_T BERD share (I_ai/I proxy; US-j consistency)"
+    else:
+        raise ValueError(src)
+    if rec["source"] != "real":
+        p = cal.assumed_params("tbd")
+        return p, {"source": "assumed", "reason":
+                   f"live fetch failed ({rec.get('error', '')}); assumed fallback "
+                   "(a-side only; j-side never falls back silently)"}, None, None
+    vals = np.asarray(rec["values"], dtype=float)
+    periods = rec["periods"]
+    notes = [rec["provider"]]
+    vol_under = False
+    n_obs = len(vals)
+    if rec.get("freq") == "A":
+        vals, periods, note, n_obs = cal.annual_to_monthly(rec)
+        notes.append(note)
+        vol_under = True
+    defl = cfg.get("deflator")
+    if defl:
+        drec = cal.fetch_fred(defl)
+        if drec["source"] == "real":
+            d = _align(drec, periods)
+            vals = vals / d * d[0]
+            notes.append(f"deflated by FRED {defl} (j-side deflator rule)")
+        else:
+            notes.append(f"deflator {defl} unavailable — nominal values used, flagged")
+    vals = vals / vals[0]  # normalize x0 = 1 (ratio estimand; s0 = 1)
+    p = cal.heston_moments(vals[:n_obs])  # calibrate on real-covered span only
+    p["source"] = "real-calibrated"
+    if vol_under:
+        # B's fix (coordinator 2026-12-10): annual->monthly interpolation makes
+        # the variance-proxy autocorrelation an interpolation artifact, so
+        # estimated kappa/xi are unreliable -> ASSUMED, flagged; mu/theta/v0
+        # stay data-moment-calibrated. xi is scale-aware: XI_REL * sqrt(theta)
+        # with XI_REL = 6 = xi/sqrt(theta) of the assumed-TBD calibration
+        # (0.3/sqrt(0.0025)); an absolute xi=0.3 would swamp an interpolated
+        # series with theta ~ 1e-6 and spuriously violate the envelope.
+        est_k, est_x = p["kappa"], p["xi"]
+        p["kappa"] = cal.ASSUMED_A_TBD["kappa"]
+        p["xi"] = float(6.0 * np.sqrt(p["theta"]))
+        p["diagnostics"]["kappa_xi_assumed"] = True
+        p["diagnostics"]["xi_assumed_rule"] = "6.0 * sqrt(theta) (scale-aware)"
+        p["diagnostics"]["kappa_estimated_unused"] = est_k
+        p["diagnostics"]["xi_estimated_unused"] = est_x
+        notes.append("kappa/xi ASSUMED (annual interpolation artifact; B's fix; "
+                     "xi = 6*sqrt(theta), scale-aware); mu/theta/v0 from real moments")
+    prov = {"source": "real-calibrated", "series": label,
+            "notes": notes, "vol_understatement": vol_under,
+            "months_used": len(vals), "n_observed_months": n_obs,
+            "window": [periods[0], periods[-1]],
+            "raw_record": {k: rec.get(k) for k in ("provider", "fetched_at")}}
+    if src == "botz":
+        # B's sanity anchor: BOTZ annualized vol ~24.7%
+        rv = cal.realized_rv_log(vals)
+        ann_vol = float(np.sqrt(rv["rv_available_window"] * 12.0
+                                / max(rv["n_increments"], 1)))
+        prov["sanity_anchor"] = {
+            "botz_ann_vol_realized": ann_vol, "expected_approx": 0.247,
+            "within_30pct": bool(abs(ann_vol - 0.247) / 0.247 <= 0.30),
+            "note": "B-provided sanity anchor; flag only, not a certificate"}
+    return p, prov, vals, periods
+
+
+def _align(drec, periods):
+    import pandas as pd
+    s = pd.Series(drec["values"], index=pd.PeriodIndex(drec["periods"], freq="M"))
+    return s.reindex(pd.PeriodIndex(periods, freq="M")).interpolate("linear").values
+
+
+def _j_side(cfg):
+    mode = cfg["j_mode"]
+    if mode == "global_assumed":
+        p = cal.assumed_params(cfg["j_kind"])
+        return p, {"source": "assumed", "reason":
+                   "ILO WLD world aggregates removed from ILOSTAT API (2026-12-10 "
+                   "probe: no World code in ref_area metadata; legacy SDMX 404). "
+                   "US-series swap is a user calibration decision (SERIES_IDS.md) "
+                   "— global-assumed mode selected."}, None, None
+    if mode == "us_fred":
+        return cal.j_side_us_fred(cfg["j_kind"])
+    raise ValueError(mode)
+
+
+def _loud_failure(cfg, outdir, meta, j_prov):
+    """us_fred fetch failed: record loudly, INVALID, no simulation."""
+    rid = meta["run_id"]
+    (outdir / "calibration.json").write_text(json.dumps(
+        {"j_side": {"params": None, "provenance": j_prov},
+         "status": "FETCH_FAILED — no silent fallback (coordinator policy)"},
+        indent=1))
+    (outdir / "REASON.json").write_text(json.dumps(
+        {"run_id": rid, "status": "INVALID",
+         "failed_certificates": ["j_fetch_failed"],
+         "detail": j_prov, "excluded_from_headline": True, "meta": meta}, indent=1))
+    (outdir / "summary.md").write_text(
+        f"# Run {rid} — INVALID (j-side fetch failed)\n\n"
+        f"- model: {meta['model']}\n- session: {meta['session']}\n"
+        f"- date: {meta['date']}\n- agent: {meta['agent']}\n\n"
+        f"j fetch failed loudly: {j_prov.get('series')}: {j_prov.get('error')}\n"
+        "No synthetic fallback. See calibration.json / REASON.json.\n")
+    return {"run_id": rid, "dir": str(outdir), "valid": False, "corr": None,
+            "rv_dispersion": None, "envelope": "fetch_failed",
+            "a_source": None, "limit_pass": None}
+
+
+def _real_s_envelope(cfg, j_real, j_periods, a_real, a_periods, s_sim, rv_s):
+    """Both sides real: realized s = MRS on aligned, re-normalized months."""
+    import pandas as pd
+    js = pd.Series(j_real, index=pd.PeriodIndex(j_periods, freq="M"))
+    as_ = pd.Series(a_real, index=pd.PeriodIndex(a_periods, freq="M"))
+    common = js.index.intersection(as_.index)
+    if len(common) < 24:
+        return {"status": "insufficient-overlap", "n_common": len(common)}
+    jv = js.reindex(common).values; av = as_.reindex(common).values
+    jv = jv / jv[0]; av = av / av[0]
+    s_real = (mrs.ces_s(jv, av, rho=cal.RHO_CES) if cfg["u"] == "ces"
+              else mrs.cd_s(jv, av))
+    rv_real = cal.realized_rv_log(s_real)
+    n_real = len(common) - 1
+    dlog_s_sim = np.diff(np.log(s_sim), axis=1)
+    rv_like = np.sum(dlog_s_sim[:, :n_real] ** 2, axis=1)
+    inside_rv = bool(rv_like.min() <= rv_real["rv_available_window"]
+                     <= rv_like.max())
+    inside_range = bool(s_sim.min() <= s_real.min() and s_real.max() <= s_sim.max())
+    return {"status": "ok" if (inside_rv and inside_range) else "VIOLATION",
+            "n_common_months": len(common),
+            "realized_s": rv_real,
+            "realized_s_range": [float(s_real.min()), float(s_real.max())],
+            "sim_rv_s_range": [float(rv_like.min()), float(rv_like.max())],
+            "sim_s_range": [float(s_sim.min()), float(s_sim.max())],
+            "rv_contains_realized": [inside_rv],
+            "s_range_contains_realized": [inside_range],
+            "note": "like-for-like window (first n_common-1 increments), no scaling"}
+
+
+def rho_ja_for(cfg, j_real, j_periods, a_real, a_periods):
+    """rho_ja: real-calibrated from aligned log-increments when BOTH sides
+    are real; else ASSUMED. Shared by run_one and the pilot pooler."""
+    if j_real is None or a_real is None:
+        return cal.ASSUMED_RHO_JA, {"value": cal.ASSUMED_RHO_JA,
+                                    "source": "assumed",
+                                    "note": "at least one side assumed -> "
+                                            "not empirically identified"}
+    import pandas as pd
+    js = pd.Series(j_real, index=pd.PeriodIndex(j_periods, freq="M"))
+    as_ = pd.Series(a_real, index=pd.PeriodIndex(a_periods, freq="M"))
+    common = js.index.intersection(as_.index)
+    yj = np.diff(np.log(js.reindex(common).values))
+    ya = np.diff(np.log(as_.reindex(common).values))
+    rho = float(np.clip(np.corrcoef(yj, ya)[0, 1], -0.95, 0.95))
+    return rho, {"value": rho, "source": "real-calibrated",
+                 "n_common_increments": len(yj)}
+
+
+def run_one(cfg, outdir):
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    rid = certs.run_id(cfg["z_idx"], cfg["u_idx"], cfg["j_idx"], cfg["a_idx"])
+    meta = dict(META_BASE, date=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                run_id=rid, z=cfg["z"], u=cfg["u"],
+                j=cfg["j_name"], a=cfg["a_name"], j_mode=cfg["j_mode"])
+
+    pj, pj_prov, j_real, j_periods = _j_side(cfg)
+    if pj is None:  # loud failure (us_fred mode only)
+        return _loud_failure(cfg, outdir, meta, pj_prov)
+    pa, pa_prov, a_real, a_periods = _a_side(cfg)
+
+    both_real = (j_real is not None and a_real is not None)
+    if both_real:
+        # restrict a-side to its real-data-covered span (no ffill tail)
+        n_obs_a = pa_prov.get("n_observed_months", len(a_real))
+        a_real = a_real[:n_obs_a]
+        a_periods = a_periods[:n_obs_a]
+    rho_ja, rho_prov = rho_ja_for(cfg, j_real, j_periods, a_real, a_periods)
+
+    sim = kernel.simulate_pair(pj, pa, rho_ja=rho_ja, rho_lev=cal.RHO_LEV,
+                               seed=42 + rid)
+    j, a = sim["j"], sim["a"]
+    if cfg["u"] == "ces":
+        s = mrs.ces_s(j, a, rho=cal.RHO_CES)
+    else:
+        s = mrs.cd_s(j, a)
+    f = z_funcs.make_z(cfg["z"], cfg["z_constants"])
+    Z = f(s)
+
+    # persist post-clip per-path s (requirement, coordinator 2026-12-10): B
+    # pools the UNION of all 30 runs' s arrays to recompute canonical
+    # constants. Closed-form branch applies NO clip to s (s > 0 by log-Euler
+    # construction; the only clip is x* = clip(s/c, 0, 1) INSIDE Pi).
+    # float64 for exact pooling; shape (N, W+1) = (1000, 121) levels.
+    np.savez_compressed(outdir / "s_paths.npz", s=s, run_id=np.int64(rid))
+
+    dlog_s = np.diff(np.log(s), axis=1)
+    rv_s = np.sum(dlog_s ** 2, axis=1)              # per-path RV over W steps
+    var_z = np.var(Z, axis=1)                       # per-path Var(Z) over window
+    corr = float(np.corrcoef(var_z, rv_s)[0, 1])
+
+    # variance-swap-relevant statistics (simulation-only fair strike)
+    K_var = float(np.mean(rv_s))
+    payoff = rv_s - K_var
+    skew = float(np.mean(((payoff - payoff.mean()) / max(payoff.std(), 1e-30)) ** 3))
+    vswap = {"fair_strike_K_var": K_var,
+             "payoff_mean": float(payoff.mean()),
+             "payoff_std": float(payoff.std()),
+             "payoff_skew": skew,
+             "payoff_q05": float(np.quantile(payoff, 0.05)),
+             "payoff_q95": float(np.quantile(payoff, 0.95)),
+             "annualized_RV_mean": K_var / 10.0}
+
+    # validation envelope
+    if both_real:
+        envelope = _real_s_envelope(cfg, j_real, j_periods, a_real, a_periods,
+                                    s, rv_s)
+    elif a_real is not None:
+        # like-for-like over the REAL-DATA-COVERED span only (exclude any
+        # forward-filled tail: flat ffill months carry no realized variance
+        # and would spuriously violate the envelope).
+        n_obs = pa_prov.get("n_observed_months", len(a_real))
+        n_real = n_obs - 1
+        dlog_a = np.diff(np.log(a), axis=1)
+        rv_loga_sim = np.sum(dlog_a[:, :n_real] ** 2, axis=1)
+        real = cal.realized_rv_log(a_real[:n_obs])
+        inside = bool(rv_loga_sim.min() <= real["rv_available_window"]
+                      <= rv_loga_sim.max())
+        envelope = {"status": "ok" if inside else "VIOLATION",
+                    "realized": real,
+                    "comparison_window_increments": n_real,
+                    "sim_rv_loga_min": float(rv_loga_sim.min()),
+                    "sim_rv_loga_max": float(rv_loga_sim.max()),
+                    "contains_realized": [inside],
+                    "note": "a-side only; j-side assumed so no realized s exists; "
+                            "like-for-like real-covered window, no scaling, "
+                            "ffill tail excluded"}
+    else:
+        envelope = {"status": "not-applicable",
+                    "note": "a-side assumed (TBD); no real anchor for this pair"}
+
+    # certificates
+    s_lo, s_hi = float(s.min()), float(s.max())
+    cvx = certs.convex_grid_cert(f, s_lo, s_hi)
+    jen = certs.jensen_cert_with(f, s, batches=10)
+    rvc = certs.rv_cert(rv_s)
+    swc = certs.s_wiring_cert(cfg["u"])
+    mdc = certs.metadata_cert(meta)
+    cert_bundle = {"run_id": rid, "convexity": cvx, "jensen": jen,
+                   "rv_dispersion": rvc, "s_wiring": swc, "metadata": mdc}
+
+    limit = None
+    if cfg["u"] == "cobb_douglas":
+        s_lim = mrs.ces_s(j, a, rho=cal.RHO_LIMIT_CHECK)
+        rel = float(np.max(np.abs(s_lim - s) / s))
+        limit = {"rho_probe": cal.RHO_LIMIT_CHECK,
+                 "max_rel_deviation_vs_cd": rel,
+                 "pass": bool(rel < 1e-6),
+                 "note": "CES rho->0 must reproduce CD s=a/j (alpha=0.5)"}
+        cert_bundle["cd_limit_check"] = limit
+
+    valid = all(cert_bundle[k]["all_pass"] for k in
+                ("convexity", "jensen", "rv_dispersion", "s_wiring", "metadata"))
+    if limit is not None:
+        valid = valid and limit["pass"]
+
+    calibration = {"j_side": {"params": pj, "provenance": pj_prov},
+                   "a_side": {"params": pa, "provenance": pa_prov},
+                   "rho_ja": rho_prov,
+                   "rho_leverage": cal.RHO_LEV,
+                   "rho_ces": cal.RHO_CES if cfg["u"] == "ces" else None,
+                   "rho_ces_note": cal.RHO_CES_NOTE if cfg["u"] == "ces" else None,
+                   "z_constants": cfg["z_constants"],
+                   "kernel": "joint Heston, log-Euler x / moment-matched CIR v",
+                   "N": kernel.N_PATHS, "W": kernel.W_STEPS, "dt": kernel.DT,
+                   "seed": 42 + rid}
+    stats = {"headline_corr_varZ_rvS": corr,
+             "headline_label": "SIMULATION-ONLY (real-data multi-path strategy not gated)",
+             "rv_s_mean": float(rv_s.mean()), "rv_s_std": float(rv_s.std()),
+             "var_z_mean": float(var_z.mean()),
+             "s_support": [s_lo, s_hi], "s_mean": float(s.mean()),
+             "variance_swap": vswap, "validation_envelope": envelope,
+             "rho_ja_used": sim["rho_ja_used"],
+             "rho_ja_shrink": sim["rho_ja_shrink"]}
+
+    (outdir / "calibration.json").write_text(json.dumps(calibration, indent=1))
+    (outdir / "stats.json").write_text(json.dumps(stats, indent=1))
+    (outdir / "certificates.json").write_text(json.dumps(cert_bundle, indent=1))
+    np.savez_compressed(outdir / "z_paths.npz",
+                        Z=Z.astype(np.float32), rv_s=rv_s, var_z=var_z)
+    if limit is not None:
+        (outdir / "limit_check.json").write_text(json.dumps(limit, indent=1))
+    if not valid:
+        reasons = [k for k in ("convexity", "jensen", "rv_dispersion",
+                               "s_wiring", "metadata")
+                   if not cert_bundle[k]["all_pass"]]
+        if limit is not None and not limit["pass"]:
+            reasons.append("cd_limit_check")
+        (outdir / "REASON.json").write_text(json.dumps(
+            {"run_id": rid, "status": "INVALID", "failed_certificates": reasons,
+             "excluded_from_headline": True, "meta": meta}, indent=1))
+    (outdir / "summary.md").write_text(_summary(cfg, meta, calibration, stats,
+                                                cert_bundle, valid, limit))
+    return {"run_id": rid, "dir": str(outdir), "valid": valid, "corr": corr,
+            "rv_dispersion": rvc["dispersion_std_over_mean"],
+            "envelope": envelope["status"],
+            "a_source": pa_prov["source"],
+            "limit_pass": None if limit is None else limit["pass"]}
+
+
+def _summary(cfg, meta, calibration, stats, cert_bundle, valid, limit):
+    cvx = cert_bundle["convexity"]
+    jen = cert_bundle["jensen"]
+    rvc = cert_bundle["rv_dispersion"]
+    env = stats["validation_envelope"]
+    zc = cfg["z_constants"]
+    lines = [
+        f"# Run {meta['run_id']} — {cfg['z']} / {cfg['u']} / {cfg['j_name']} x {cfg['a_name']}",
+        "",
+        "## Metadata",
+        f"- model: {meta['model']}",
+        f"- session: {meta['session']}",
+        f"- date: {meta['date']}",
+        f"- agent: {meta['agent']}",
+        f"- run_id: {meta['run_id']} (scheme ((z*3+u)*2+j)*3+a)",
+        f"- j_mode: {meta['j_mode']}",
+        f"- seed: {calibration['seed']}, N={calibration['N']}, W={calibration['W']}, dt=1/12",
+        "",
+        "## Headline (SIMULATION-ONLY)",
+        f"corr(Var Z, RV(s)) across {calibration['N']} paths = "
+        f"**{stats['headline_corr_varZ_rvS']:+.4f}**",
+        "",
+        "Real-data multi-path strategy is not yet gated (grill R3 Q3); this "
+        "number is a property of the simulated ensemble, not an empirical claim.",
+        "",
+        "## Canonical Z(s) (coordinator-approved, shared A/B)",
+    ]
+    if cfg["z"] == "firm_profit":
+        lines.append(f"Pi(s) = max_{{x in [0,1]}} {{s x - (c/2) x^2}}, "
+                     f"c = {zc['c']:.6f} (p95 pooled simulated s)")
+    else:
+        lines.append(f"V(s) = max{{1, 1 - b s* + b s}}, b = {zc.get('b', 0.8)}, "
+                     f"s* = {zc['s_star']:.6f} (median pooled simulated s)")
+    lines.append(f"constants source: {zc.get('source', 'unspecified')}")
+    lines += [
+        "",
+        "## Calibration (real data = calibration + validation only)",
+        f"- j ({cfg['j_name']}): {calibration['j_side']['provenance']['source']}",
+    ]
+    jp = calibration["j_side"]["provenance"]
+    if "reason" in jp:
+        lines.append(f"  - {jp['reason']}")
+    for n in jp.get("notes", []):
+        lines.append(f"  - {n}")
+    lines.append(f"- a ({cfg['a_name']}): {calibration['a_side']['provenance']['source']}")
+    for n in calibration["a_side"]["provenance"].get("notes", []):
+        lines.append(f"  - {n}")
+    pa = calibration["a_side"]["params"]
+    pj = calibration["j_side"]["params"]
+    lines += [
+        "",
+        "| side | mu | kappa | theta | xi | source |",
+        "|---|---|---|---|---|---|",
+        f"| j | {pj['mu']:.4f} | {pj['kappa']:.3f} | {pj['theta']:.6f} | {pj['xi']:.3f} | {pj['source']} |",
+        f"| a | {pa['mu']:.4f} | {pa['kappa']:.3f} | {pa['theta']:.6f} | {pa['xi']:.3f} | {pa['source']} |",
+        "",
+        f"rho_ja = {calibration['rho_ja']['value']:.4f} "
+        f"({calibration['rho_ja']['source']}), "
+        f"rho_lev = {calibration['rho_leverage']} (assumed)",
+    ]
+    if cfg["u"] == "ces":
+        lines.append(f"rho_CES = {calibration['rho_ces']} — {calibration['rho_ces_note']}")
+    lines += [
+        "",
+        "## Certificates (Bool, LAWS.bend shape)",
+        f"- z_convex_in_s: grid [{cvx['grid']['lo']:.4f}, {cvx['grid']['hi']:.4f}] "
+        f"n={cvx['grid']['n']}, min d2={cvx['min_second_difference']:.3e}, "
+        f"all_pass={cvx['all_pass']}",
+        f"- jensen_gap_nonneg: {sum(b['gap_nonneg'] for b in jen['batches'])}/10 "
+        f"batches, all_pass={jen['all_pass']}",
+        f"- rv_nondegenerate: std/mean={rvc['dispersion_std_over_mean']:.4f} "
+        f"(>= {rvc['threshold']}), all_pass={rvc['all_pass']}",
+        f"- s_from_simulated_j_a: {cert_bundle['s_wiring']['all_pass']}",
+        f"- metadata_present: {cert_bundle['metadata']['all_pass']}",
+    ]
+    if limit is not None:
+        lines.append(f"- CD/CES rho->0 limit: max rel dev "
+                     f"{limit['max_rel_deviation_vs_cd']:.3e}, pass={limit['pass']}")
+    lines += [
+        "",
+        "## Validation envelope (real anchor)",
+        f"- status: {env['status']}" + (f" — {env['note']}" if "note" in env else ""),
+    ]
+    if "realized" in env:
+        r = env["realized"]
+        lines.append(
+            f"- realized RV(log a) over {env['comparison_window_increments']} "
+            f"increments = {r['rv_available_window']:.6f} "
+            f"inside simulated [{env['sim_rv_loga_min']:.6f}, "
+            f"{env['sim_rv_loga_max']:.6f}]: {env['contains_realized'][0]}")
+    if "realized_s" in env:
+        r = env["realized_s"]
+        lines.append(
+            f"- realized RV(s) over {env['n_common_months'] - 1} increments = "
+            f"{r['rv_available_window']:.6f} "
+            f"inside simulated [{env['sim_rv_s_range'][0]:.6f}, "
+            f"{env['sim_rv_s_range'][1]:.6f}]: {env['rv_contains_realized'][0]}; "
+            f"s-range containment: {env['s_range_contains_realized'][0]}")
+    lines += [
+        "",
+        "## Variance-swap stats (simulation-only)",
+        f"- fair strike K_var = {stats['variance_swap']['fair_strike_K_var']:.5f} "
+        f"(annualized RV mean {stats['variance_swap']['annualized_RV_mean']:.5f})",
+        f"- payoff std {stats['variance_swap']['payoff_std']:.5f}, "
+        f"skew {stats['variance_swap']['payoff_skew']:+.3f}, "
+        f"q05/q95 {stats['variance_swap']['payoff_q05']:+.5f}/"
+        f"{stats['variance_swap']['payoff_q95']:+.5f}",
+        "",
+        f"## Status: {'VALID' if valid else 'INVALID — see REASON.json'}",
+        "",
+        "Artifacts: config.json, calibration.json, stats.json, certificates.json, "
+        "z_paths.npz (Z float32, rv_s/var_z float64), s_paths.npz (s float64, "
+        "(1000,121), no clip on closed-form s; for B's union pooling)"
+        + (", limit_check.json" if limit is not None else "")
+        + (", REASON.json" if not valid else ""),
+    ]
+    return "\n".join(lines) + "\n"

@@ -1,0 +1,33 @@
+{
+ "source": "real",
+ "provider": "OECD MSTI OECD-aggregate BERD/GERD (%GDP ratio)",
+ "substitution_note": "legacy ANBERD B_C.TOTAL.TOTAL key 404s; MSTI BERD/GERD matches 'total R&D share of GERD' reading; csv format (JSON wd serializer truncates)",
+ "periods": [
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024"
+ ],
+ "values": [
+  0.6877206080205823,
+  0.6940390619317209,
+  0.7005630128221689,
+  0.7065798411117352,
+  0.7115116693716029,
+  0.7162747379320659,
+  0.7181217740688834,
+  0.7287616439614135,
+  0.7331861265791296,
+  0.7322454129036864,
+  0.7330374567621898
+ ],
+ "freq": "A",
+ "fetched_at": "2026-12-10T12:10:39Z"
+}
