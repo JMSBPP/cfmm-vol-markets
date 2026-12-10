@@ -1,0 +1,281 @@
+{
+ "title": "Q14a wage j = employee real consumption wage (P6500/IPC15000)",
+ "generated": "2026-12-10T18:29:17Z",
+ "status": "REAL monthly, gap-free 120 mo; PROVISIONAL",
+ "ruling": "USER Q14=(a) APPROVED: employee P6500 fex-weighted mean, P6430 in {1,2,3}, Cabecera+Resto; pandemic coverage .91-.96 REAL, no interpolation; INGLABO demoted to flagged sensitivity.",
+ "estimand_caveat": "excludes ~55% self-employed/informal \u2014 employee wage, not all-worker income",
+ "deflator": {
+  "series": "Banrep 15000 IPC monthly",
+  "base": "dic/2018=100",
+  "endpoint": "/co/banrep/series/v1",
+  "n_obs": 120,
+  "span": [
+   "2016-10",
+   "2026-09"
+  ]
+ },
+ "construction": {
+  "head_78": "committed geih_agg_2016-10..2023-03 p6500_wmean_emp (DANE-direct micro, fex-weighted, positive-only P6500)",
+  "tail_42": "live Croma /co/dane-microdata/query/v1 monthly mean P6500 filters.P6430=[1,2,3], 2023-04..2026-09 (REAL monthly)",
+  "real": "nominal / (IPC/100)"
+ },
+ "seam_check": {
+  "months": [
+   {
+    "month": "2023-01",
+    "dane_direct": 1781110.4636007976,
+    "croma_live": 1780136.5131114281,
+    "abs_rel_diff": 0.0005468220580774414,
+    "croma_cases": 14990
+   },
+   {
+    "month": "2023-02",
+    "dane_direct": 1889632.8278172903,
+    "croma_live": 1887184.6358853197,
+    "abs_rel_diff": 0.001295591342365993,
+    "croma_cases": 15212
+   },
+   {
+    "month": "2023-03",
+    "dane_direct": 1871515.9266841626,
+    "croma_live": 1869371.5227606085,
+    "abs_rel_diff": 0.0011458112073635606,
+    "croma_cases": 15107
+   }
+  ],
+  "max_abs_rel_diff": 0.001295591342365993,
+  "gate": "STOP if > 1%"
+ },
+ "inglabo_sensitivity": {
+  "status": "DEMOTED \u2014 sensitivity run only, never baseline",
+  "pandemic_gap": "2020-03..07 INGLABO ~90-91% missing; wmean on ~9% subset biased ~9% \u2014 NOT REAL; gap documented, no interpolation into baseline (Q14a)",
+  "route": "runner/croma.py fetch_geih_wage (quarterly->monthly, 2023-01..2026-09 only) retained for the flagged sensitivity"
+ },
+ "tail_provenance": [
+  {
+   "month": "2023-04",
+   "cases": 15111,
+   "value_margin_95": 79261.04058562756
+  },
+  {
+   "month": "2023-05",
+   "cases": 15106,
+   "value_margin_95": 124529.80350118897
+  },
+  {
+   "month": "2023-06",
+   "cases": 15258,
+   "value_margin_95": 83788.33462602171
+  },
+  {
+   "month": "2023-07",
+   "cases": 15184,
+   "value_margin_95": 84456.75240977813
+  },
+  {
+   "month": "2023-08",
+   "cases": 15347,
+   "value_margin_95": 85155.35480294436
+  },
+  {
+   "month": "2023-09",
+   "cases": 15231,
+   "value_margin_95": 77924.94239541014
+  },
+  {
+   "month": "2023-10",
+   "cases": 14957,
+   "value_margin_95": 99490.14208098435
+  },
+  {
+   "month": "2023-11",
+   "cases": 14980,
+   "value_margin_95": 92019.93138252785
+  },
+  {
+   "month": "2023-12",
+   "cases": 14555,
+   "value_margin_95": 121572.7406843469
+  },
+  {
+   "month": "2024-01",
+   "cases": 14630,
+   "value_margin_95": 107622.2748410445
+  },
+  {
+   "month": "2024-02",
+   "cases": 15181,
+   "value_margin_95": 84158.8054743834
+  },
+  {
+   "month": "2024-03",
+   "cases": 15029,
+   "value_margin_95": 96431.43520978167
+  },
+  {
+   "month": "2024-04",
+   "cases": 15100,
+   "value_margin_95": 81708.17357112347
+  },
+  {
+   "month": "2024-05",
+   "cases": 15631,
+   "value_margin_95": 79051.28546102402
+  },
+  {
+   "month": "2024-06",
+   "cases": 15355,
+   "value_margin_95": 97358.43917615591
+  },
+  {
+   "month": "2024-07",
+   "cases": 15175,
+   "value_margin_95": 98789.3550047254
+  },
+  {
+   "month": "2024-08",
+   "cases": 15141,
+   "value_margin_95": 99259.96183895599
+  },
+  {
+   "month": "2024-09",
+   "cases": 14691,
+   "value_margin_95": 74187.71600818643
+  },
+  {
+   "month": "2024-10",
+   "cases": 14872,
+   "value_margin_95": 86461.05026278246
+  },
+  {
+   "month": "2024-11",
+   "cases": 14408,
+   "value_margin_95": 86060.44963866669
+  },
+  {
+   "month": "2024-12",
+   "cases": 13835,
+   "value_margin_95": 115174.38510261686
+  },
+  {
+   "month": "2025-01",
+   "cases": 14499,
+   "value_margin_95": 89541.7267050998
+  },
+  {
+   "month": "2025-02",
+   "cases": 14739,
+   "value_margin_95": 68930.98984216368
+  },
+  {
+   "month": "2025-03",
+   "cases": 14717,
+   "value_margin_95": 77867.03413267084
+  },
+  {
+   "month": "2025-04",
+   "cases": 14912,
+   "value_margin_95": 142104.55848344206
+  },
+  {
+   "month": "2025-05",
+   "cases": 15086,
+   "value_margin_95": 101223.61627043765
+  },
+  {
+   "month": "2025-06",
+   "cases": 15140,
+   "value_margin_95": 81036.20849494071
+  },
+  {
+   "month": "2025-07",
+   "cases": 15245,
+   "value_margin_95": 87392.4509774079
+  },
+  {
+   "month": "2025-08",
+   "cases": 15314,
+   "value_margin_95": 71603.1948209102
+  },
+  {
+   "month": "2025-09",
+   "cases": 15256,
+   "value_margin_95": 71260.08876998522
+  },
+  {
+   "month": "2025-10",
+   "cases": 15375,
+   "value_margin_95": 69721.97688205501
+  },
+  {
+   "month": "2025-11",
+   "cases": 15591,
+   "value_margin_95": 84727.55044624853
+  },
+  {
+   "month": "2025-12",
+   "cases": 15150,
+   "value_margin_95": 97666.01053195463
+  },
+  {
+   "month": "2026-01",
+   "cases": 14611,
+   "value_margin_95": 94923.92052692152
+  },
+  {
+   "month": "2026-02",
+   "cases": 15318,
+   "value_margin_95": 99899.67566622865
+  },
+  {
+   "month": "2026-03",
+   "cases": 14944,
+   "value_margin_95": 87649.50041100009
+  },
+  {
+   "month": "2026-04",
+   "cases": 15393,
+   "value_margin_95": 77838.28542467831
+  },
+  {
+   "month": "2026-05",
+   "cases": 15429,
+   "value_margin_95": 81759.15066961331
+  },
+  {
+   "month": "2026-06",
+   "cases": 15134,
+   "value_margin_95": 101389.4778214888
+  },
+  {
+   "month": "2026-07",
+   "cases": 15056,
+   "value_margin_95": 131099.1772006062
+  },
+  {
+   "month": "2026-08",
+   "cases": 14566,
+   "value_margin_95": 84330.79332037672
+  },
+  {
+   "month": "2026-09",
+   "cases": 15075,
+   "value_margin_95": 90893.20791678433
+  }
+ ],
+ "tail_reuse": "WAGE_TAIL_REUSE=/tmp/zconvex_p2/wage/wage_j_monthly.prefix.json",
+ "sentinel_fix_2017q4": "2017-09..12 aggregates repaired: DANE DBL_MAX (1.79769313486232e+308) missing-P6500/INGLABO sentinel was counted as positive wage -> inf; now treated as missing (parse_geih.py _num + pandas guard). Coverage 2017-09..12 now .884-.907, wmean 1.12-1.22M COP.",
+ "coverage": {
+  "n_months": 120,
+  "real_head": 78,
+  "real_tail": 42,
+  "assumed": 0,
+  "derived": 0,
+  "min_emp_coverage_head": 0.8832541749655278
+ },
+ "window": [
+  "2016-10",
+  "2026-09"
+ ],
+ "ley79": "aggregates only; no microdata rows persisted"
+}

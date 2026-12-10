@@ -1,5 +1,5 @@
 {
- "title": "GEIH DANE-direct monthly aggregates 2016-10..2023-03 (78 months) \u2014 z_convex_in_s #201",
+ "title": "GEIH DANE-direct monthly aggregates 2016-10..2023-03 (78 months) — z_convex_in_s #201",
  "provenance": "LIVE-FETCHED from DANE NADA microdatos.dane.gov.co (catalog/download API), user rule 2026-12-09: all data live-fetched, local files golden-checks only. Ley 79/1993: ONLY weighted aggregates persisted, no microdata rows.",
  "fetcher": "z_convex_in_s/runner/download_all.py (bulk curl + parse) + z_convex_in_s/runner/parse_geih.py (parser)",
  "parser_fixes_this_milestone": [
@@ -22,7 +22,7 @@
   ],
   "fact": "INGLABO empty at source for ~90-91% of employed rows (verified raw empty strings in 2020-04 Ocupados.CSV: 19731 empty vs 1874 values). DANE pandemic telephone survey dropped the constructed-income module.",
   "coordinator_verified": "P6500 (raw employee wage question) HAS values in ~45% of ALL rows in 2020-03..07; restricted to employees (P6430 in {1,2,3}) coverage 95.6/91.1/95.0% (Mar/Apr/Jul) vs 97.8% in 2020-02. Employee wages essentially fully observed through pandemic; self-employment income module (P6510 etc, ~3% values) and INGLABO (~9%) dropped.",
-  "ruling": "wmean_inglabo_pos for these 5 months is a biased 9% subset \u2014 NOT REAL, do not use. Employee-wage P6500 fields added in follow-up milestone. Estimand choice (Q14: employee-wage P6500 full-window vs INGLABO+interpolate vs splice) is a PENDING USER DECISION; no final wage j-series built yet."
+  "ruling": "wmean_inglabo_pos for these 5 months is a biased 9% subset — NOT REAL, do not use. Employee-wage P6500 fields added in follow-up milestone. Estimand choice (Q14: employee-wage P6500 full-window vs INGLABO+interpolate vs splice) is a PENDING USER DECISION; no final wage j-series built yet."
  },
  "granularity": {
   "2016-2021": "OFICIO = DANE-adapted CIUO-88 2-digit (~80-83 codes incl nonstd 45/97/98)",
@@ -264,11 +264,12 @@
    "employed_total": 22397157.695036113,
    "n_occ_codes": 81,
    "occ_share_sum": 0.9999999999999999,
-   "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0,
-   "p6500_wmean_emp": Infinity,
-   "emp_coverage_frac": 1.0,
-   "n_emp": 10117125.640634304
+   "wmean_inglabo_pos": 1019632.5239940216,
+   "inglabo_missing_frac": 0.14616761814680945,
+   "p6500_wmean_emp": 1216640.6949025183,
+   "emp_coverage_frac": 0.9071091467525657,
+   "n_emp": 10117125.640634304,
+   "sentinel_fix_2017q4": true
   },
   "2017-10": {
    "sid": 458,
@@ -284,11 +285,12 @@
    "employed_total": 23081597.985941797,
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
-   "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0,
-   "p6500_wmean_emp": Infinity,
-   "emp_coverage_frac": 1.0,
-   "n_emp": 10398169.986126538
+   "wmean_inglabo_pos": 963770.0102707419,
+   "inglabo_missing_frac": 0.1598999802592617,
+   "p6500_wmean_emp": 1131092.5288024643,
+   "emp_coverage_frac": 0.8972851335656213,
+   "n_emp": 10398169.986126538,
+   "sentinel_fix_2017q4": true
   },
   "2017-11": {
    "sid": 458,
@@ -304,11 +306,12 @@
    "employed_total": 22873379.947734583,
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
-   "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0,
-   "p6500_wmean_emp": Infinity,
-   "emp_coverage_frac": 1.0,
-   "n_emp": 10316782.273423258
+   "wmean_inglabo_pos": 1009999.9895829199,
+   "inglabo_missing_frac": 0.153596757852077,
+   "p6500_wmean_emp": 1180290.9430557042,
+   "emp_coverage_frac": 0.8964081207704321,
+   "n_emp": 10316782.273423258,
+   "sentinel_fix_2017q4": true
   },
   "2017-12": {
    "sid": 458,
@@ -324,11 +327,12 @@
    "employed_total": 22649260.716756124,
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
-   "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0,
-   "p6500_wmean_emp": Infinity,
-   "emp_coverage_frac": 1.0,
-   "n_emp": 10127540.837149391
+   "wmean_inglabo_pos": 957568.7907382685,
+   "inglabo_missing_frac": 0.16834511820584244,
+   "p6500_wmean_emp": 1122526.2866857098,
+   "emp_coverage_frac": 0.8840464450453316,
+   "n_emp": 10127540.837149391,
+   "sentinel_fix_2017q4": true
   },
   "2018-01": {
    "sid": 547,
@@ -1608,9 +1612,9 @@
    "emp_coverage_frac_fex",
    "p6500_by_area (cabecera/resto/national splits)"
   ],
-  "semantics_verified": "P6500 Stata label = \"Antes de descuentos \u00bfcu\u00e1nto gan\u00f3 ... El mes pasado en este empleo?\" (raw employee wage); P6430 {1,2,3} = obrero/empleado empresa particular, gobierno, dom\u00e9stico",
+  "semantics_verified": "P6500 Stata label = \"Antes de descuentos ¿cuánto ganó ... El mes pasado en este empleo?\" (raw employee wage); P6430 {1,2,3} = obrero/empleado empresa particular, gobierno, doméstico",
   "coverage_gate": "78/78 >= 0.85 PASS; min = 2018-02 0.8833",
-  "pandemic_months_2020_03_07": "employee wages fully observed: coverage 0.911-0.960, p6500_wmean 1.30-1.54M COP \u2014 Q14 candidate (a) viable full-window REAL",
+  "pandemic_months_2020_03_07": "employee wages fully observed: coverage 0.911-0.960, p6500_wmean 1.30-1.54M COP — Q14 candidate (a) viable full-window REAL",
   "thousands_comma_fix": {
    "month_affected": "2021-11 (only month; verified by full 78-month re-parse diff)",
    "symptom": "P6500 exported with US-style thousands commas in semicolon file: \"908,526\"=908526, \"1,286,000\"=1286000; old _num turned single-comma values into tiny decimals (908.526) and multi-comma into None -> coverage 0.5099, wmean 753 COP",
@@ -1618,6 +1622,19 @@
    "verification": "cross-checked vs plain INGLABO in same rows (908,526 <-> 908526); after fix 2021-11 coverage 0.9495, p6500_wmean 1,383,519.83",
    "regression_gates": "employed_total / occ_shares / wmean_inglabo_pos unchanged 78/78 (hard-gated in rerun_emp.py)"
   },
-  "q14_status": "PENDING USER DECISION \u2014 both candidate wage series (INGLABO wmean + P6500 employee wmean) persisted; NO final wage j-series built, estimand NOT picked"
+  "q14_status": "PENDING USER DECISION — both candidate wage series (INGLABO wmean + P6500 employee wmean) persisted; NO final wage j-series built, estimand NOT picked"
+ },
+ "post_m2_sentinel_fix_2017q4": {
+  "date": "2026-12-10",
+  "months": [
+   "2017-09",
+   "2017-10",
+   "2017-11",
+   "2017-12"
+  ],
+  "cause": "DBL_MAX missing sentinel in P6500/INGLABO (2017 Q4 CSV exports only)",
+  "fix": "parse_geih.py: _num returns None for non-finite or |v|>=1e30; pandas path masks fac/ing/p with .abs()<1e30",
+  "effect": "4 aggregates repaired (NEW commit, pushed m2 history untouched); wage j 2017-09..12 now finite REAL; INGLABO wmeans also repaired (sensitivity series)",
+  "evidence": "geih_sentinel_fix_diffs.json"
  }
 }

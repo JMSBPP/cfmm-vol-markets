@@ -4,13 +4,13 @@
  "n_rows": 30394,
  "n_employed": 30394,
  "sum_fex_all": 23081597.985941797,
- "sum_fex_inglabo_pos": 22668792.89224857,
- "sum_fex_x_inglabo_pos": Infinity,
- "sum_fex_inglabo_nonneg": 23081597.985941797,
- "sum_fex_x_inglabo_nonneg": Infinity,
- "n_inglabo_pos": 29947,
+ "sum_fex_inglabo_pos": 19516565.53259196,
+ "sum_fex_x_inglabo_pos": 18809480563795.76,
+ "sum_fex_inglabo_nonneg": 19929370.626285244,
+ "sum_fex_x_inglabo_nonneg": 18809480563795.76,
+ "n_inglabo_pos": 25087,
  "n_inglabo_zero": 447,
- "n_inglabo_missing": 0,
+ "n_inglabo_missing": 4860,
  "occ_code_var": "OFICIO",
  "factor_var": "fex_c_2011",
  "delim": ",",
@@ -103,8 +103,8 @@
   "78": 4688.537341514837,
   "00": 4182.25026441364
  },
- "wmean_inglabo_pos": Infinity,
- "wmean_inglabo_nonneg": Infinity,
+ "wmean_inglabo_pos": 963770.0102707419,
+ "wmean_inglabo_nonneg": 943807.0532436967,
  "employed_total": 23081597.985941797,
  "occ_shares": {
   "98": 0.04903926220716172,
@@ -193,34 +193,31 @@
  },
  "n_emp": 10398169.986126538,
  "n_emp_rows": 13776,
- "emp_coverage_frac": 1.0,
- "emp_coverage_frac_fex": 0.9958129155017392,
- "p6500_wmean_emp": Infinity,
+ "emp_coverage_frac": 0.8972851335656213,
+ "emp_coverage_frac_fex": 0.9280321380767794,
+ "p6500_wmean_emp": 1131092.5288024643,
  "p6500_by_area": {
   "cabecera": {
    "n_emp_rows": 13139,
-   "n_emp_nonmissing": 13139,
-   "n_emp_pos": 13072,
+   "n_emp_nonmissing": 11737,
+   "n_emp_pos": 11670,
    "emp_fex_total": 9302556.500436084,
-   "emp_fex_pos": 9267154.102755252,
-   "emp_fex_x_pos": Infinity,
-   "coverage_frac": 1.0,
-   "wmean_pos": Infinity
+   "emp_fex_pos": 8580828.283841912,
+   "emp_fex_x_pos": 10108749032239.61,
+   "coverage_frac": 0.8932947712915748,
+   "wmean_pos": 1178062.151794232
   },
   "resto": {
    "n_emp_rows": 637,
-   "n_emp_nonmissing": 637,
-   "n_emp_pos": 630,
+   "n_emp_nonmissing": 624,
+   "n_emp_pos": 617,
    "emp_fex_total": 1095613.485690455,
-   "emp_fex_pos": 1087477.867012094,
-   "emp_fex_x_pos": Infinity,
-   "coverage_frac": 1.0,
-   "wmean_pos": Infinity
+   "emp_fex_pos": 1069007.6404688947,
+   "emp_fex_x_pos": 806108285917.9669,
+   "coverage_frac": 0.9795918367346939,
+   "wmean_pos": 754071.5850865076
   }
  },
- "year_month": "2017-10",
- "file": "Octubre.csv.zip",
- "sid": 458,
  "fid": "9038",
- "zip_bytes": 9137321
+ "sentinel_fix": "DBL_MAX(1.79769313486232e+308) P6500/INGLABO missing sentinel -> None (2026-12 fix; was inf in m1/m2)"
 }

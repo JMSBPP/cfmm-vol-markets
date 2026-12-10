@@ -2,7 +2,7 @@
 Aggregates ONLY (Ley 79/1993): weighted mean INGLABO, employed total, occupation shares.
 Handles: semicolon (2016-2021 area-split) vs comma (2022+ single national);
 factor names fex_c_2011 / FEX_C18 / FEX_C; OFICIO (CIUO-88) vs OFICIO_C8 (CIUO-08)."""
-import zipfile, io, csv, json, sys, re
+import zipfile, io, csv, json, sys, re, math
 from collections import defaultdict
 
 
@@ -63,6 +63,7 @@ def parse_zip_dta(zip_path):
                 mask = pd.to_numeric(oci, errors='coerce').eq(1)
             df = df[mask]
         fac = pd.to_numeric(df[c_fac], errors='coerce')
+        fac = fac.where(fac.abs() < 1e30)  # DBL_MAX missing sentinel guard
         keep = fac.notna() & (fac > 0)
         df = df[keep]; fac = fac[keep]
         agg['n_rows'] += len(df)
@@ -75,6 +76,7 @@ def parse_zip_dta(zip_path):
             for code, w in grp.items():
                 agg['occ_fex'][str(code)] += float(w)
         ing = pd.to_numeric(df[c_ing], errors='coerce')
+        ing = ing.where(ing.abs() < 1e30)  # DBL_MAX missing sentinel guard
         agg['n_inglabo_missing'] += int(ing.isna().sum())
         pos = ing > 0
         agg['n_inglabo_pos'] += int(pos.sum())
@@ -97,6 +99,7 @@ def parse_zip_dta(zip_path):
             b['n_emp_rows'] += len(edf)
             b['emp_fex_total'] += float(efac.sum())
             p = pd.to_numeric(edf[c_6500], errors='coerce')
+            p = p.where(p.abs() < 1e30)  # DBL_MAX missing sentinel guard
             b['n_emp_nonmissing'] += int(p.notna().sum())
             epos = p > 0
             b['n_emp_pos'] += int(epos.sum())
@@ -181,9 +184,15 @@ def _num(x, delim=','):
     elif delim == ';' and ',' in x:
         x = x.replace(',', '.')  # Colombian decimal comma in semicolon files
     try:
-        return float(x)
+        v = float(x)
     except ValueError:
         return None
+    # DANE missing-value sentinel: 2017-09..12 CSV exports encode missing
+    # P6500/INGLABO as DBL_MAX (1.79769313486232e+308). Non-finite or
+    # |v| >= 1e30 is never a legitimate wage/factor value -> treat as missing.
+    if not math.isfinite(v) or abs(v) >= 1e30:
+        return None
+    return v
 
 
 def parse_zip(zip_path):

@@ -1,12 +1,25 @@
-"""Re-parse all 78 GEIH months with employee-wage extension; regression-check old fields."""
-import json, os, sys, time, traceback
-sys.path.insert(0, '/tmp/zconvex_p2')
+"""Re-parse all 78 GEIH months with employee-wage extension; regression-check old fields.
+
+Requires a fetch workspace (downloads/, aggregates/, probes/download_plan.json)
+via GEIH_ROOT env (no /tmp dependency). Hard gates: employed_total/n_employed/
+sum_fex_all unchanged (1e-6 rel), occ_shares unchanged (1e-9); wage-field
+changes logged; ALL float values must be finite (DBL_MAX sentinel gate).
+"""
+import json, math, os, sys, time, traceback
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get('GEIH_ROOT', HERE)
+sys.path.insert(0, HERE)
 from parse_geih import parse_zip
 
-ROOT = '/tmp/zconvex_p2'
-plan = json.load(open(f'{ROOT}/probes/download_plan.json'))
-log = open(f'{ROOT}/rerun_emp.log', 'a', buffering=1)
+plan = json.load(open(os.path.join(ROOT, 'probes', 'download_plan.json')))
+log = open(os.path.join(ROOT, 'rerun_emp.log'), 'a', buffering=1)
 def L(m): log.write(f'[{time.strftime("%H:%M:%S")}] {m}\n')
+
+def _finite(x):
+    if isinstance(x, dict): return all(_finite(v) for v in x.values())
+    if isinstance(x, (list, tuple)): return all(_finite(v) for v in x)
+    if isinstance(x, float): return math.isfinite(x)
+    return True
 
 ok, bad = [], []
 for ym in sorted(plan):
@@ -14,6 +27,8 @@ for ym in sorted(plan):
     try:
         old = json.load(open(f'{ROOT}/aggregates/{ym}.json'))
         r = parse_zip(f'{ROOT}/downloads/{ym}.zip')
+        if not _finite(r):
+            raise ValueError('non-finite value in aggregate (DBL_MAX missing sentinel?)')
         # regression: old fields must be unchanged
         for k in ['employed_total', 'n_employed', 'sum_fex_all']:
             ov, nv = old.get(k), r.get(k)

@@ -15,7 +15,7 @@ never committed). Full series→file→role contract with exact request bodies:
 | Role | Series | Endpoint / id | Cadence | Coverage | Deflator |
 |---|---|---|---|---|---|
 | worker j0 unemployment | DANE GEIH **TD** national | `/co/dane/labour-market/v1` `unemployment_rate` | monthly | **FULL** 2016-10..2026-09 | none (rate) |
-| firm j0 / worker j1 wage | GEIH microdata **mean INGLABO** | `/co/dane-microdata/query/v1` | quarterly→monthly | **2023-01..2026-09 ONLY** (43 mo calibrated) | firm: GDP; worker: IPC |
+| firm j0 / worker j1 wage (**Q14a APPROVED 2026-12-10**) | **GEIH employee P6500 real consumption wage** — fex-weighted mean monthly P6500 of employees (P6430∈{1,2,3}: particular/gobierno/doméstico; excludes jornalero/peón, self-employed, employers ≈55% of employment), positive-only, Cabecera+Resto. Head 78 mo 2016-10..2023-03 = DANE-direct micro aggregates (`geih_agg_*.json`, Ley 79 aggregates only); tail 42 mo 2023-04..2026-09 = live Croma `/co/dane-microdata/query/v1` mean P6500 filters.P6430=[1,2,3] (monthly REAL, not interpolated). Deflated by IPC 15000 (dic/2018=100). Seam DANE-direct vs Croma at 2023-01..03 max **0.1296%** (<1% gate). **2017-09..12 DBL_MAX missing-sentinel bug fixed** (inf → finite REAL; coverage .884–.907). INGLABO mean-wage route **DEMOTED to flagged sensitivity** (pandemic 2020-03..07 ~90% missing → NOT REAL, never baseline). Estimand caveat: employee wage, not all-worker income | DANE NADA direct + Croma microdata (live) | monthly | **FULL 120 mo REAL** 2016-10..2026-09 (0 ASSUMED) | worker: IPC 15000; evidence `raw/zconvex/wage_j_evidence.json` + `wage_j_monthly.json`, builder `runner/wage_j.py` |
 | worker wage deflator | Banrep **IPC 15000** | `/co/banrep/series/v1` | monthly | FULL (base dic/2018=100) | — |
 | firm wage deflator | Banrep **PIB 15151/15152** | `/co/banrep/series/v1` | quarterly | FULL (43 q) | GDP defl = nom/real×100 |
 | a: K_ai/L **and I_ai/I** (Q2) | **BOTZ** (yfinance) × CO-exposure factor | US-listed USD × Banrep real PIB | monthly | FULL 120 mo (no coverage loss) | none; **GEO+CURRENCY caveat** |
@@ -30,7 +30,11 @@ never committed). Full series→file→role contract with exact request bodies:
 
 **GEIH coverage gap (verified 2026-12-10):** microdata API returns HTTP 400
 for pre-2023 periods — *"Available: 2023-01 to 2026-09"* (evidence snapshot
-`raw/zconvex/croma_geih_inglabo_mean_2016-10.json`). Wage calibrated on the
+`raw/zconvex/croma_geih_inglabo_mean_2016-10.json`). **SUPERSEDED for the
+wage-LEVEL estimand by Q14a (2026-12-10):** employee P6500 wage j is now
+FULL 120 mo REAL (DANE-direct micro head 78 mo + live Croma tail 42 mo;
+see wage row above). The 43-month INGLABO route below is retained ONLY as
+a flagged sensitivity / legacy provenance. Wage calibrated on the
 covered span only (15 quarterly anchors → 43 monthly obs 2023-02..2026-08,
 `limit_area="inside"`, **no backfill/tail-fill**); κ=2.0, ξ=2.5√θ ASSUMED.
 **USER Q3 (2026-12-10): KEEP the short history as-is.** Rationale: AI is
@@ -95,8 +99,10 @@ ruled out).
   income as labour; B3/PIB ≈ .19–.20 informality). j1 range .2922–.4377;
   upper .5043–.6056. Q4 CONSTRUCT retained only as cross-check (level gap
   0.293 vs 0.32–0.38 expected: net vs gross, coverage). Wage-LEVEL slot
-  (firm j0 / worker j1 wage row above) **HELD pending Q14** — both GEIH
-  INGLABO and employee P6500 series kept in aggregates, neither picked.
+  (firm j0 / worker j1 wage row above) **RESOLVED — USER Q14=(a) APPROVED
+  2026-12-10**: employee P6500 real consumption wage (IPC-deflated), FULL
+  120 mo REAL; INGLABO demoted to flagged sensitivity. Builder
+  `runner/wage_j.py`, evidence `raw/zconvex/wage_j_evidence.json`.
 
 ## ILO ILOSTAT (SUPERSEDED for this estimand — legacy global)
 
