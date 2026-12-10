@@ -1,0 +1,237 @@
+{
+ "title": "Labour share j1 = D1/PIB monthly W (Q2a/Q3), issue #201",
+ "generated": "2026-12-10T12:50:17",
+ "status": "REAL quarterly anchors + DERIVED monthly interpolation; PROVISIONAL",
+ "source_url": "https://www.dane.gov.co/files/operaciones/PIB/anex-PIB-EnfoqueCorriente-IItrim2026.xlsx",
+ "sha256_xlsx": "f9d2d2a3d502702be83fab8902673563226c08bdf7e16e72a9e8fb63a1b69030",
+ "sha_gate": "MATCH",
+ "iii_trim_2026_probe": {
+  "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-PIB-EnfoqueCorriente-IIItrim2026.xlsx",
+  "http": 404,
+  "consequence": "2026Q3 income approach unpublished; 3-month tail held at 2026Q2 (ASSUMED nowcast_tail)"
+ },
+ "snapshot_golden_check": "all 50 quarters x D1/B3/PIB exact match vs dane_pib_ingreso_quarterly.json",
+ "interpolation": "quarter-end anchors (Mar/Jun/Sep/Dec), within-quarter linear on D1 and PIB separately, ratio per month; tail hold 2026Q2",
+ "estimand_ruling": "headline D1/PIB (employee compensation share, user Q4 \"use the estimand\"); (D1+B3)/PIB = upper-bound sensitivity (mixed income all labour); imputed-labour variant not built (documented in DATA_SOURCES_LABOUR.md GAP2)",
+ "quarterly_ratios": {
+  "2014Q1": {
+   "D1_over_PIB": 0.3192786110117014,
+   "D1plusB3_over_PIB": 0.49322748912819514
+  },
+  "2014Q2": {
+   "D1_over_PIB": 0.3286149494070286,
+   "D1plusB3_over_PIB": 0.5123599173104123
+  },
+  "2014Q3": {
+   "D1_over_PIB": 0.3226407731095889,
+   "D1plusB3_over_PIB": 0.5143006788329414
+  },
+  "2014Q4": {
+   "D1_over_PIB": 0.3449115874246555,
+   "D1plusB3_over_PIB": 0.5367981392091639
+  },
+  "2015Q1": {
+   "D1_over_PIB": 0.3335484979255704,
+   "D1plusB3_over_PIB": 0.5085189561740959
+  },
+  "2015Q2": {
+   "D1_over_PIB": 0.3423892059980591,
+   "D1plusB3_over_PIB": 0.5298076822740032
+  },
+  "2015Q3": {
+   "D1_over_PIB": 0.3364397538562048,
+   "D1plusB3_over_PIB": 0.5303764693449136
+  },
+  "2015Q4": {
+   "D1_over_PIB": 0.3505015087564275,
+   "D1plusB3_over_PIB": 0.5531307870914373
+  },
+  "2016Q1": {
+   "D1_over_PIB": 0.32801725388550923,
+   "D1plusB3_over_PIB": 0.5229068541640474
+  },
+  "2016Q2": {
+   "D1_over_PIB": 0.3387984716220248,
+   "D1plusB3_over_PIB": 0.5415684160883918
+  },
+  "2016Q3": {
+   "D1_over_PIB": 0.32992947532542877,
+   "D1plusB3_over_PIB": 0.5418162369919142
+  },
+  "2016Q4": {
+   "D1_over_PIB": 0.3523587423541045,
+   "D1plusB3_over_PIB": 0.5561880343376182
+  },
+  "2017Q1": {
+   "D1_over_PIB": 0.33083230442903727,
+   "D1plusB3_over_PIB": 0.523113034747568
+  },
+  "2017Q2": {
+   "D1_over_PIB": 0.34093431357893833,
+   "D1plusB3_over_PIB": 0.5406253822006605
+  },
+  "2017Q3": {
+   "D1_over_PIB": 0.33275237683298137,
+   "D1plusB3_over_PIB": 0.5350566962657642
+  },
+  "2017Q4": {
+   "D1_over_PIB": 0.35230638059501695,
+   "D1plusB3_over_PIB": 0.5521267963572408
+  },
+  "2018Q1": {
+   "D1_over_PIB": 0.3309925411086625,
+   "D1plusB3_over_PIB": 0.5191685031361247
+  },
+  "2018Q2": {
+   "D1_over_PIB": 0.3439788128992055,
+   "D1plusB3_over_PIB": 0.5406626442613357
+  },
+  "2018Q3": {
+   "D1_over_PIB": 0.3335720694485983,
+   "D1plusB3_over_PIB": 0.5350391159942703
+  },
+  "2018Q4": {
+   "D1_over_PIB": 0.35184388114306797,
+   "D1plusB3_over_PIB": 0.5421963629655819
+  },
+  "2019Q1": {
+   "D1_over_PIB": 0.33509634298021485,
+   "D1plusB3_over_PIB": 0.5171883506256632
+  },
+  "2019Q2": {
+   "D1_over_PIB": 0.3478095849245602,
+   "D1plusB3_over_PIB": 0.5383929130407563
+  },
+  "2019Q3": {
+   "D1_over_PIB": 0.34000866544762914,
+   "D1plusB3_over_PIB": 0.5360534026569144
+  },
+  "2019Q4": {
+   "D1_over_PIB": 0.35379196509103356,
+   "D1plusB3_over_PIB": 0.5512030260141675
+  },
+  "2020Q1": {
+   "D1_over_PIB": 0.33360595591157854,
+   "D1plusB3_over_PIB": 0.5274788271623811
+  },
+  "2020Q2": {
+   "D1_over_PIB": 0.43766837648629714,
+   "D1plusB3_over_PIB": 0.6056381733296348
+  },
+  "2020Q3": {
+   "D1_over_PIB": 0.35641029762813764,
+   "D1plusB3_over_PIB": 0.5577935491130633
+  },
+  "2020Q4": {
+   "D1_over_PIB": 0.37568655371828774,
+   "D1plusB3_over_PIB": 0.5839629769550434
+  },
+  "2021Q1": {
+   "D1_over_PIB": 0.32897640096441877,
+   "D1plusB3_over_PIB": 0.5326696865638928
+  },
+  "2021Q2": {
+   "D1_over_PIB": 0.3752228098615828,
+   "D1plusB3_over_PIB": 0.5524987713365658
+  },
+  "2021Q3": {
+   "D1_over_PIB": 0.3250505737081452,
+   "D1plusB3_over_PIB": 0.5353174410512858
+  },
+  "2021Q4": {
+   "D1_over_PIB": 0.3353306550839794,
+   "D1plusB3_over_PIB": 0.5373437893769364
+  },
+  "2022Q1": {
+   "D1_over_PIB": 0.29785505217801317,
+   "D1plusB3_over_PIB": 0.5104281888787733
+  },
+  "2022Q2": {
+   "D1_over_PIB": 0.336153420261689,
+   "D1plusB3_over_PIB": 0.5302959255158075
+  },
+  "2022Q3": {
+   "D1_over_PIB": 0.295507108315834,
+   "D1plusB3_over_PIB": 0.5314507609285327
+  },
+  "2022Q4": {
+   "D1_over_PIB": 0.3203364359983477,
+   "D1plusB3_over_PIB": 0.5315769867234996
+  },
+  "2023Q1": {
+   "D1_over_PIB": 0.2921641694485418,
+   "D1plusB3_over_PIB": 0.5043267862226017
+  },
+  "2023Q2": {
+   "D1_over_PIB": 0.35435451917598415,
+   "D1plusB3_over_PIB": 0.5472800263450893
+  },
+  "2023Q3": {
+   "D1_over_PIB": 0.3210950753448851,
+   "D1plusB3_over_PIB": 0.5476794571387351
+  },
+  "2023Q4": {
+   "D1_over_PIB": 0.35147475116427723,
+   "D1plusB3_over_PIB": 0.5612008516405615
+  },
+  "2024Q1": {
+   "D1_over_PIB": 0.3161902489698741,
+   "D1plusB3_over_PIB": 0.5214549503203455
+  },
+  "2024Q2": {
+   "D1_over_PIB": 0.3583743722268272,
+   "D1plusB3_over_PIB": 0.5675849626993027
+  },
+  "2024Q3": {
+   "D1_over_PIB": 0.3222072326907176,
+   "D1plusB3_over_PIB": 0.5615928502225144
+  },
+  "2024Q4": {
+   "D1_over_PIB": 0.34984067890821424,
+   "D1plusB3_over_PIB": 0.5778712806227203
+  },
+  "2025Q1": {
+   "D1_over_PIB": 0.3105375688601819,
+   "D1plusB3_over_PIB": 0.5300407446088473
+  },
+  "2025Q2": {
+   "D1_over_PIB": 0.36710034856322554,
+   "D1plusB3_over_PIB": 0.5803793148022578
+  },
+  "2025Q3": {
+   "D1_over_PIB": 0.3302765151435917,
+   "D1plusB3_over_PIB": 0.5724003622998931
+  },
+  "2025Q4": {
+   "D1_over_PIB": 0.3653547119183697,
+   "D1plusB3_over_PIB": 0.5918258914467881
+  },
+  "2026Q1": {
+   "D1_over_PIB": 0.3288339273166401,
+   "D1plusB3_over_PIB": 0.5432527844282402
+  },
+  "2026Q2": {
+   "D1_over_PIB": 0.38046509716070825,
+   "D1plusB3_over_PIB": 0.5826539105772096
+  }
+ },
+ "nowcast_tail_months": [
+  "2026-07",
+  "2026-08",
+  "2026-09"
+ ],
+ "window": {
+  "first": "2016-10",
+  "last": "2026-09",
+  "n": 120
+ },
+ "j1_range": [
+  0.2921641694485418,
+  0.43766837648629714
+ ],
+ "j1_upper_range": [
+  0.5043267862226017,
+  0.6056381733296348
+ ],
+ "q14_note": "wage-LEVEL slot (GEIH INGLABO vs P6500 employees) remains HELD pending Q14; both series kept"
+}

@@ -25,7 +25,7 @@ never committed). Full series→file→role contract with exact request bodies:
 | a3 robustness (SHELVED, Q2) | WB R&D %GDP COL | `GB.XPD.RSDV.GD.ZS` | annual | 2010–**2020** (stale tail) | — |
 | a3 robustness (SHELVED, Q2) | WB resident patents COL | `IP.PAT.RESD` | annual | 2010–2024 | — |
 | a3 robustness (SHELVED, Q2) | SECOP AI procurement | `/co/secop/contracts-search/v1` | monthly | 1000-capped, zero-month guard | — |
-| firm j1 labour share | **CONSTRUCTED (Q4)** = mean(INGLABO)×employed / PIB nominal | GEIH + DANE + Banrep | monthly | 43 mo (GEIH span) | ratio, no deflator |
+| firm j1 labour share | **D1/PIB (Q2a estimand ruling)** — DANE PIB Enfoque Ingreso `anex-PIB-EnfoqueCorriente-IItrim2026.xlsx` sheet `PIB_Ingreso`, rows D1/B.1b; quarterly REAL anchors 2014Q1..2026Q2 + DERIVED monthly (quarter-end-anchored linear interp, ratio per month); **nowcast_tail 2026-07/08/09 held at 2026Q2 = ASSUMED** (IIItrim2026 income annex re-probed **2026-12-10 → HTTP 404**); sensitivity upper bound **(D1+B3)/PIB** (mixed income all labour); supersedes CONSTRUCTED mean(INGLABO)×employed/PIB (kept as cross-check, 43 mo, biased net-income) | DANE direct (live-fetched, sha256 `f9d2d2a3…` gate vs `dane_pib_ingreso_quarterly.json`) | quarterly→monthly | **FULL 120 mo** 2016-10..2026-09 (117 REAL-anchored + 3 ASSUMED tail) | ratio, no deflator; evidence `raw/zconvex/labour_share_evidence.json` + `labour_share_monthly.json`, builder `runner/labour_share.py` |
 | K_ai/K, AEI(t) | **NONE** | — | — | ASSUMED TBD (sim-only) | — |
 
 **GEIH coverage gap (verified 2026-12-10):** microdata API returns HTTP 400
@@ -84,6 +84,19 @@ ruled out).
   income / national-accounts GDP mixed estimand (user-approved); 43-month
   span; κ/ξ ASSUMED per interpolated-series policy. Legacy `--labour-share
   proxy|tbd` retained.
+- **Q2a (labour share estimand, SUPERSEDES Q4 construct as headline):**
+  j1 = **D1/PIB** (compensation of employees / nominal PIB, national-accounts
+  basis — gross incl. employer social contributions, full window). Quarterly
+  REAL anchors 2014Q1..2026Q2 (50 q, snapshot goldens exact); monthly =
+  quarter-end-anchored linear interpolation of D1 and PIB separately, ratio
+  per month (DERIVED). Tail 2026-07/08/09 held at 2026Q2 = **ASSUMED
+  nowcast_tail** (2026Q3 income annex unpublished; IIItrim2026 re-probe
+  2026-12-10 HTTP 404). Sensitivity: **(D1+B3)/PIB** upper bound (all mixed
+  income as labour; B3/PIB ≈ .19–.20 informality). j1 range .2922–.4377;
+  upper .5043–.6056. Q4 CONSTRUCT retained only as cross-check (level gap
+  0.293 vs 0.32–0.38 expected: net vs gross, coverage). Wage-LEVEL slot
+  (firm j0 / worker j1 wage row above) **HELD pending Q14** — both GEIH
+  INGLABO and employee P6500 series kept in aggregates, neither picked.
 
 ## ILO ILOSTAT (SUPERSEDED for this estimand — legacy global)
 
