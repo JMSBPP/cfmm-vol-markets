@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 21881,
  "n_employed": 21881,
  "sum_fex_all": 19695645.016185164,
@@ -187,6 +189,23 @@
   "63": 0.0012695705028349207,
   "78": 0.00011157840070452689,
   "52": 3.850051981830865e-05
+ },
+ "n_emp": 9171751.775823215,
+ "n_emp_rows": 10031,
+ "emp_coverage_frac": 0.9559365965506929,
+ "emp_coverage_frac_fex": 0.9591432072065037,
+ "p6500_wmean_emp": 1315954.768582392,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 10031,
+   "n_emp_nonmissing": 9589,
+   "n_emp_pos": 9547,
+   "emp_fex_total": 9171751.775823215,
+   "emp_fex_pos": 8797023.413965024,
+   "emp_fex_x_pos": 11576484910938.227,
+   "coverage_frac": 0.9559365965506929,
+   "wmean_pos": 1315954.768582392
+  }
  },
  "year_month": "2020-03",
  "file": "3.Marzo.zip",

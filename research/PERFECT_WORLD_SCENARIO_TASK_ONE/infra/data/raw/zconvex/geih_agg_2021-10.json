@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 24810,
  "n_employed": 24810,
  "sum_fex_all": 22128309.84493723,
@@ -186,6 +188,33 @@
   "35": 0.0002981645702809746,
   "78": 0.00013010826739298819,
   "82": 0.00047322131270797265
+ },
+ "n_emp": 9954601.609790392,
+ "n_emp_rows": 11190,
+ "emp_coverage_frac": 0.9575513851653262,
+ "emp_coverage_frac_fex": 0.947939499381106,
+ "p6500_wmean_emp": 1327752.4358657806,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 10633,
+   "n_emp_nonmissing": 10163,
+   "n_emp_pos": 10147,
+   "emp_fex_total": 8766351.723356722,
+   "emp_fex_pos": 8256991.311253697,
+   "emp_fex_x_pos": 11483301600707.459,
+   "coverage_frac": 0.955797987397724,
+   "wmean_pos": 1390736.791142862
+  },
+  "resto": {
+   "n_emp_rows": 557,
+   "n_emp_nonmissing": 552,
+   "n_emp_pos": 552,
+   "emp_fex_total": 1188249.8864336698,
+   "emp_fex_pos": 1179368.75526936,
+   "emp_fex_x_pos": 1045848463325.1102,
+   "coverage_frac": 0.9910233393177738,
+   "wmean_pos": 886786.6463752852
+  }
  },
  "year_month": "2021-10",
  "file": "Octubre.csv.zip",

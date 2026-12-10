@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 28029,
  "n_employed": 28029,
  "sum_fex_all": 21896028.4075209,
@@ -186,6 +188,33 @@
   "78": 0.00010311469223286332,
   "76": 6.069299418718056e-05,
   "31": 8.126477262862253e-05
+ },
+ "n_emp": 10483908.291088605,
+ "n_emp_rows": 13323,
+ "emp_coverage_frac": 0.9732042332807926,
+ "emp_coverage_frac_fex": 0.9692961025480168,
+ "p6500_wmean_emp": 1320297.6840911799,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 12656,
+   "n_emp_nonmissing": 12307,
+   "n_emp_pos": 12241,
+   "emp_fex_total": 9206513.387528861,
+   "emp_fex_pos": 8907109.545187993,
+   "emp_fex_x_pos": 12387825362191.713,
+   "coverage_frac": 0.9724241466498104,
+   "wmean_pos": 1390779.500279544
+  },
+  "resto": {
+   "n_emp_rows": 667,
+   "n_emp_nonmissing": 659,
+   "n_emp_pos": 651,
+   "emp_fex_total": 1277394.903559744,
+   "emp_fex_pos": 1254901.9008350314,
+   "emp_fex_x_pos": 1029054815700.548,
+   "coverage_frac": 0.9880059970014993,
+   "wmean_pos": 820028.0954358255
+  }
  },
  "year_month": "2019-04",
  "file": "Abril.csv.zip",

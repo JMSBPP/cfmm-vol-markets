@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 32875,
  "n_employed": 32875,
  "sum_fex_all": 21679829.200590048,
@@ -837,6 +839,23 @@
   "3116": 1.5842804049427142e-05,
   "7224": 1.988896836411703e-05,
   "3256": 7.958318091606671e-06
+ },
+ "n_emp": 10800436.123103356,
+ "n_emp_rows": 16149,
+ "emp_coverage_frac": 0.9797510681775962,
+ "emp_coverage_frac_fex": 0.9768451682145922,
+ "p6500_wmean_emp": 1668697.7859068029,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 16149,
+   "n_emp_nonmissing": 15822,
+   "n_emp_pos": 15796,
+   "emp_fex_total": 10800436.123103356,
+   "emp_fex_pos": 10550353.841463856,
+   "emp_fex_x_pos": 17605352095784.07,
+   "coverage_frac": 0.9797510681775962,
+   "wmean_pos": 1668697.7859068029
+  }
  },
  "year_month": "2022-03",
  "file": "GEIH_Marzo_2022_Marco_2018.zip",

@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 21605,
  "n_employed": 21605,
  "sum_fex_all": 15987842.982842598,
@@ -185,6 +187,23 @@
   "74": 0.00014776024297356185,
   "72": 0.00011479387202636075,
   "96": 7.696396415773473e-05
+ },
+ "n_emp": 7242240.370408293,
+ "n_emp_rows": 10097,
+ "emp_coverage_frac": 0.9109636525700703,
+ "emp_coverage_frac_fex": 0.9099208494152276,
+ "p6500_wmean_emp": 1483443.6691399256,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 10097,
+   "n_emp_nonmissing": 9198,
+   "n_emp_pos": 8969,
+   "emp_fex_total": 7242240.370408293,
+   "emp_fex_pos": 6589865.509511166,
+   "emp_fex_x_pos": 9775694270567.89,
+   "coverage_frac": 0.9109636525700703,
+   "wmean_pos": 1483443.6691399256
+  }
  },
  "year_month": "2020-04",
  "file": "4.Abril.zip",

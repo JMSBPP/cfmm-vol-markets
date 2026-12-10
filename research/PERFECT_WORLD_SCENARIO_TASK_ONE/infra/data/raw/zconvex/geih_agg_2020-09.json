@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 25883,
  "n_employed": 25883,
  "sum_fex_all": 19371523.84481167,
@@ -185,6 +187,23 @@
   "96": 8.875054282146603e-05,
   "82": 5.910687450676068e-06,
   "63": 0.001261537407617852
+ },
+ "n_emp": 8560710.384205503,
+ "n_emp_rows": 11664,
+ "emp_coverage_frac": 0.969221536351166,
+ "emp_coverage_frac_fex": 0.949585710146441,
+ "p6500_wmean_emp": 1336922.714974298,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 11664,
+   "n_emp_nonmissing": 11305,
+   "n_emp_pos": 11219,
+   "emp_fex_total": 8560710.384205503,
+   "emp_fex_pos": 8129128.249543794,
+   "emp_fex_x_pos": 10868016209754.352,
+   "coverage_frac": 0.969221536351166,
+   "wmean_pos": 1336922.714974298
+  }
  },
  "year_month": "2020-09",
  "file": "9.Septiembre.zip",

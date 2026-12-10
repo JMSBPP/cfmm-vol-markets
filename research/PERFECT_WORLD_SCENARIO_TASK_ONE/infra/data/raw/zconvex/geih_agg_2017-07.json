@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 29640,
  "n_employed": 29640,
  "sum_fex_all": 22073251.711987387,
@@ -188,6 +190,33 @@
   "00": 0.00015830093343113257,
   "82": 5.201465052728683e-06,
   "72": 5.9666402985975496e-05
+ },
+ "n_emp": 9999576.758598967,
+ "n_emp_rows": 13364,
+ "emp_coverage_frac": 0.9075127207422927,
+ "emp_coverage_frac_fex": 0.939639408516154,
+ "p6500_wmean_emp": 1165760.3284149067,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 12799,
+   "n_emp_nonmissing": 11583,
+   "n_emp_pos": 11536,
+   "emp_fex_total": 8818849.311390113,
+   "emp_fex_pos": 8260775.119343897,
+   "emp_fex_x_pos": 10095151431597.637,
+   "coverage_frac": 0.9049925775451207,
+   "wmean_pos": 1222058.6186831621
+  },
+  "resto": {
+   "n_emp_rows": 565,
+   "n_emp_nonmissing": 545,
+   "n_emp_pos": 538,
+   "emp_fex_total": 1180727.4472088534,
+   "emp_fex_pos": 1135221.2715179152,
+   "emp_fex_x_pos": 858328406798.7083,
+   "coverage_frac": 0.9646017699115044,
+   "wmean_pos": 756089.0800178798
+  }
  },
  "year_month": "2017-07",
  "file": "Julio.csv.zip",

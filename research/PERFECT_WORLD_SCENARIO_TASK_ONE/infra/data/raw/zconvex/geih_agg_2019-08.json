@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 28485,
  "n_employed": 28485,
  "sum_fex_all": 22115972.551799506,
@@ -188,6 +190,33 @@
   "82": 7.427144514251361e-05,
   "76": 0.00013483093539933496,
   "00": 5.226555890890577e-05
+ },
+ "n_emp": 10337103.192877539,
+ "n_emp_rows": 13359,
+ "emp_coverage_frac": 0.9800134740624298,
+ "emp_coverage_frac_fex": 0.9695300495707733,
+ "p6500_wmean_emp": 1307171.4592227563,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 12779,
+   "n_emp_nonmissing": 12520,
+   "n_emp_pos": 12451,
+   "emp_fex_total": 9234978.885375924,
+   "emp_fex_pos": 8953751.291842062,
+   "emp_fex_x_pos": 12231902690781.863,
+   "coverage_frac": 0.9797323734251506,
+   "wmean_pos": 1366120.4440564022
+  },
+  "resto": {
+   "n_emp_rows": 580,
+   "n_emp_nonmissing": 572,
+   "n_emp_pos": 564,
+   "emp_fex_total": 1102124.3075016134,
+   "emp_fex_pos": 1068380.8791666953,
+   "emp_fex_x_pos": 868742443718.9865,
+   "coverage_frac": 0.9862068965517241,
+   "wmean_pos": 813139.2658361495
+  }
  },
  "year_month": "2019-08",
  "file": "Agosto.csv.zip",

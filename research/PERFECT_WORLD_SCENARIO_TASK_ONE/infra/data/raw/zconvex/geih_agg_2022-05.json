@@ -866,6 +866,23 @@
   "7312": 7.461917659346401e-06,
   "9123": 7.4416544508955e-06
  },
+ "n_emp": 11062734.210417548,
+ "n_emp_rows": 16293,
+ "emp_coverage_frac": 0.9852697477444301,
+ "emp_coverage_frac_fex": 0.9856349068713788,
+ "p6500_wmean_emp": 1722994.211344581,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 16293,
+   "n_emp_nonmissing": 16053,
+   "n_emp_pos": 16024,
+   "emp_fex_total": 11062734.210417548,
+   "emp_fex_pos": 10903817.003227716,
+   "emp_fex_x_pos": 18787213578121.973,
+   "coverage_frac": 0.9852697477444301,
+   "wmean_pos": 1722994.211344581
+  }
+ },
  "year_month": "2022-05",
  "file": "GEIH_Mayo_2022_Marco_2018.zip",
  "sid": 771,

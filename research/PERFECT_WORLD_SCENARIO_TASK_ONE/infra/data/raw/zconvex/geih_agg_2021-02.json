@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 24731,
  "n_employed": 24731,
  "sum_fex_all": 20817516.96336565,
@@ -184,6 +186,33 @@
   "63": 0.001380221427700699,
   "96": 0.00014156269288004248,
   "36": 0.00029802376862369894
+ },
+ "n_emp": 9338813.666723942,
+ "n_emp_rows": 11153,
+ "emp_coverage_frac": 0.9639558863086165,
+ "emp_coverage_frac_fex": 0.9522198553853993,
+ "p6500_wmean_emp": 1381427.8072593643,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 10654,
+   "n_emp_nonmissing": 10259,
+   "n_emp_pos": 10236,
+   "emp_fex_total": 8369342.606629032,
+   "emp_fex_pos": 7942833.062377043,
+   "emp_fex_x_pos": 11458945845189.496,
+   "coverage_frac": 0.9629247231086916,
+   "wmean_pos": 1442677.4118503493
+  },
+  "resto": {
+   "n_emp_rows": 499,
+   "n_emp_nonmissing": 492,
+   "n_emp_pos": 490,
+   "emp_fex_total": 969471.06009491,
+   "emp_fex_pos": 949770.7368220201,
+   "emp_fex_x_pos": 825544321964.358,
+   "coverage_frac": 0.9859719438877755,
+   "wmean_pos": 869203.7877758481
+  }
  },
  "year_month": "2021-02",
  "file": "Febrero.csv.zip",

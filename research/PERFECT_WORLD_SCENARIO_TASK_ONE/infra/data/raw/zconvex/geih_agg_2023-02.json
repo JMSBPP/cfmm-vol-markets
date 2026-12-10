@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 30726,
  "n_employed": 30726,
  "sum_fex_all": 22232690.284416392,
@@ -841,6 +843,23 @@
   "3259": 2.3298992346107935e-05,
   "4131": 8.755502273894602e-06,
   "3354": 5.48113290839198e-05
+ },
+ "n_emp": 10985434.150869012,
+ "n_emp_rows": 15212,
+ "emp_coverage_frac": 0.9843544570076256,
+ "emp_coverage_frac_fex": 0.985594097940515,
+ "p6500_wmean_emp": 1889632.8278172903,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 15212,
+   "n_emp_nonmissing": 14974,
+   "n_emp_pos": 14959,
+   "emp_fex_total": 10985434.150869012,
+   "emp_fex_pos": 10827179.062410671,
+   "emp_fex_x_pos": 20459392988987.234,
+   "coverage_frac": 0.9843544570076256,
+   "wmean_pos": 1889632.8278172903
+  }
  },
  "year_month": "2023-02",
  "file": "Febrero.zip",

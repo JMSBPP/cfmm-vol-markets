@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 30394,
  "n_employed": 30394,
  "sum_fex_all": 23081597.985941797,
@@ -188,6 +190,33 @@
   "60": 0.005669502472886958,
   "78": 0.00020312880175672884,
   "00": 0.00018119413859304478
+ },
+ "n_emp": 10398169.986126538,
+ "n_emp_rows": 13776,
+ "emp_coverage_frac": 1.0,
+ "emp_coverage_frac_fex": 0.9958129155017392,
+ "p6500_wmean_emp": Infinity,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 13139,
+   "n_emp_nonmissing": 13139,
+   "n_emp_pos": 13072,
+   "emp_fex_total": 9302556.500436084,
+   "emp_fex_pos": 9267154.102755252,
+   "emp_fex_x_pos": Infinity,
+   "coverage_frac": 1.0,
+   "wmean_pos": Infinity
+  },
+  "resto": {
+   "n_emp_rows": 637,
+   "n_emp_nonmissing": 637,
+   "n_emp_pos": 630,
+   "emp_fex_total": 1095613.485690455,
+   "emp_fex_pos": 1087477.867012094,
+   "emp_fex_x_pos": Infinity,
+   "coverage_frac": 1.0,
+   "wmean_pos": Infinity
+  }
  },
  "year_month": "2017-10",
  "file": "Octubre.csv.zip",

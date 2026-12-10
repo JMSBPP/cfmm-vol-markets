@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 28784,
  "n_employed": 28784,
  "sum_fex_all": 22461634.76070768,
@@ -186,6 +188,33 @@
   "60": 0.004094195764723984,
   "78": 7.034184682137222e-05,
   "73": 0.0006677443938840971
+ },
+ "n_emp": 10000807.122044083,
+ "n_emp_rows": 12873,
+ "emp_coverage_frac": 0.9359123747378234,
+ "emp_coverage_frac_fex": 0.9514163197887348,
+ "p6500_wmean_emp": 1255989.2671538617,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 12423,
+   "n_emp_nonmissing": 11604,
+   "n_emp_pos": 11567,
+   "emp_fex_total": 9197919.90097936,
+   "emp_fex_pos": 8721373.072504781,
+   "emp_fex_x_pos": 11365164495587.373,
+   "coverage_frac": 0.9340738951943975,
+   "wmean_pos": 1303139.3567393045
+  },
+  "resto": {
+   "n_emp_rows": 450,
+   "n_emp_nonmissing": 444,
+   "n_emp_pos": 443,
+   "emp_fex_total": 802887.2210647215,
+   "emp_fex_pos": 793558.034467367,
+   "emp_fex_x_pos": 585486852478.0583,
+   "coverage_frac": 0.9866666666666667,
+   "wmean_pos": 737799.6656174426
+  }
  },
  "year_month": "2018-11",
  "file": "Noviembre.csv.zip",

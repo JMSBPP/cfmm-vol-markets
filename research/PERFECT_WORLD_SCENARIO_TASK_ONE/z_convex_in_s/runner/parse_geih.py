@@ -2,7 +2,7 @@
 Aggregates ONLY (Ley 79/1993): weighted mean INGLABO, employed total, occupation shares.
 Handles: semicolon (2016-2021 area-split) vs comma (2022+ single national);
 factor names fex_c_2011 / FEX_C18 / FEX_C; OFICIO (CIUO-88) vs OFICIO_C8 (CIUO-08)."""
-import zipfile, io, csv, json, sys
+import zipfile, io, csv, json, sys, re
 from collections import defaultdict
 
 
@@ -41,7 +41,7 @@ def parse_zip_dta(zip_path):
         'n_inglabo_pos': 0, 'n_inglabo_zero': 0, 'n_inglabo_missing': 0,
         'occ_fex': defaultdict(float), 'occ_code_var': 'OFICIO', 'factor_var': None,
         'delim': 'dta', 'entries': entries, 'source_format': 'stata_dta',
-        'nested_zip': False,
+        'nested_zip': False, 'emp': defaultdict(_emp_bucket),
     }
     for n in entries:
         with z.open(n) as f:
@@ -84,11 +84,45 @@ def parse_zip_dta(zip_path):
         agg['n_inglabo_zero'] += int((ing == 0).sum())
         agg['sum_fex_inglabo_nonneg'] += float(fac[nonneg].sum())
         agg['sum_fex_x_inglabo_nonneg'] += float((fac[nonneg] * ing[nonneg]).sum())
+        # employee wage P6500 over P6430 in {1,2,3}
+        c_6430, c_6500 = cols.get('P6430'), cols.get('P6500')
+        if c_6430 is not None and c_6500 is not None:
+            v6430 = df[c_6430]
+            if v6430.dtype == object or str(v6430.dtype) == 'category':
+                emask = v6430.astype(str).str.strip().str.lower().isin(_EMP_LABELS)
+            else:
+                emask = pd.to_numeric(v6430, errors='coerce').isin([1, 2, 3])
+            edf = df[emask]; efac = fac[emask]
+            b = agg['emp'][_area_of(n)]
+            b['n_emp_rows'] += len(edf)
+            b['emp_fex_total'] += float(efac.sum())
+            p = pd.to_numeric(edf[c_6500], errors='coerce')
+            b['n_emp_nonmissing'] += int(p.notna().sum())
+            epos = p > 0
+            b['n_emp_pos'] += int(epos.sum())
+            b['emp_fex_pos'] += float(efac[epos].sum())
+            b['emp_fex_x_pos'] += float((efac[epos] * p[epos]).sum())
     return _finalize(agg)
 
 
+def _emp_bucket():
+    return {'n_emp_rows': 0, 'n_emp_nonmissing': 0, 'n_emp_pos': 0,
+            'emp_fex_total': 0.0, 'emp_fex_pos': 0.0, 'emp_fex_x_pos': 0.0}
+
+
+def _area_of(name):
+    b = name.split('/')[-1].lower()
+    if 'cabecera' in b: return 'cabecera'
+    if 'resto' in b: return 'resto'
+    return 'national'
+
+
+_EMP_LABELS = {'obrero o empleado de empresa particular', 'obrero o empleado del gobierno',
+               'empleado doméstico', 'empleado domestico'}
+
+
 def _finalize(agg):
-    out = {k: v for k, v in agg.items() if k != 'occ_fex'}
+    out = {k: v for k, v in agg.items() if k not in ('occ_fex', 'emp')}
     out['occ_fex'] = dict(agg['occ_fex'])
     out['wmean_inglabo_pos'] = (agg['sum_fex_x_inglabo_pos'] / agg['sum_fex_inglabo_pos']
                                 if agg['sum_fex_inglabo_pos'] else None)
@@ -97,6 +131,21 @@ def _finalize(agg):
     out['employed_total'] = agg['sum_fex_all']
     tot_occ = sum(agg['occ_fex'].values())
     out['occ_shares'] = {k: v / tot_occ for k, v in agg['occ_fex'].items()} if tot_occ else {}
+    # employee-wage (P6500 over P6430 in {1,2,3}) — Q14 candidate series (a)
+    emp = agg.get('emp', {})
+    tot = _emp_bucket()
+    by_area = {}
+    for area, b in emp.items():
+        for k in tot: tot[k] += b[k]
+        by_area[area] = dict(b)
+        by_area[area]['coverage_frac'] = b['n_emp_nonmissing'] / b['n_emp_rows'] if b['n_emp_rows'] else None
+        by_area[area]['wmean_pos'] = b['emp_fex_x_pos'] / b['emp_fex_pos'] if b['emp_fex_pos'] else None
+    out['n_emp'] = tot['emp_fex_total']            # fex-weighted employee total
+    out['n_emp_rows'] = tot['n_emp_rows']
+    out['emp_coverage_frac'] = tot['n_emp_nonmissing'] / tot['n_emp_rows'] if tot['n_emp_rows'] else None
+    out['emp_coverage_frac_fex'] = tot['emp_fex_pos'] / tot['emp_fex_total'] if tot['emp_fex_total'] else None
+    out['p6500_wmean_emp'] = tot['emp_fex_x_pos'] / tot['emp_fex_pos'] if tot['emp_fex_pos'] else None
+    out['p6500_by_area'] = by_area
     return out
 
 
@@ -118,11 +167,18 @@ def _find_col(cols, *candidates):
     return None
 
 
+_THOUS = re.compile(r'^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$')
+
+
 def _num(x, delim=','):
     x = (x or '').strip()
     if x in ('', '.', ' ', 'NA', 'NaN'):
         return None
-    if delim == ';' and ',' in x:
+    if _THOUS.fullmatch(x):
+        # US-style thousands commas (GEIH 2021-11 P6500 exports '908,526'=908526,
+        # '1,286,000'=1286000; verified vs plain INGLABO in same rows).
+        x = x.replace(',', '')
+    elif delim == ';' and ',' in x:
         x = x.replace(',', '.')  # Colombian decimal comma in semicolon files
     try:
         return float(x)
@@ -149,7 +205,7 @@ def parse_zip(zip_path):
         'sum_fex_inglabo_nonneg': 0.0, 'sum_fex_x_inglabo_nonneg': 0.0,
         'n_inglabo_pos': 0, 'n_inglabo_zero': 0, 'n_inglabo_missing': 0,
         'occ_fex': defaultdict(float), 'occ_code_var': None, 'factor_var': None,
-        'delim': None, 'entries': entries,
+        'delim': None, 'entries': entries, 'emp': defaultdict(_emp_bucket),
     }
     for n in entries:
         raw = z.read(n).decode('utf-8-sig', errors='replace')
@@ -163,6 +219,11 @@ def parse_zip(zip_path):
         c_oci = _find_col(cols, 'OCI')
         c_fac = _find_col(cols, 'FEX_C18', 'FEX_C', 'fex_c_2011', 'FEX_C_2011', 'fex')
         c_occ = _find_col(cols, 'OFICIO_C8', 'OFICIO')
+        c_6430 = _find_col(cols, 'P6430')
+        c_6500 = _find_col(cols, 'P6500')
+        i_6430 = cols.index(c_6430) if c_6430 else None
+        i_6500 = cols.index(c_6500) if c_6500 else None
+        area = _area_of(n)
         if c_ing is None or c_fac is None:
             raise ValueError(f'missing INGLABO/factor in {n}: cols tail {cols[-12:]}')
         agg['factor_var'] = c_fac
@@ -198,6 +259,20 @@ def parse_zip(zip_path):
             elif ing == 0:
                 agg['n_inglabo_zero'] += 1
                 agg['sum_fex_inglabo_nonneg'] += fac
+            # employee wage P6500 over P6430 in {1,2,3}
+            if i_6430 is not None and i_6500 is not None and len(row) > max(i_6430, i_6500):
+                v6430 = _num(row[i_6430], delim)
+                if v6430 in (1.0, 2.0, 3.0):
+                    b = agg['emp'][area]
+                    b['n_emp_rows'] += 1
+                    b['emp_fex_total'] += fac
+                    p6500 = _num(row[i_6500], delim)
+                    if p6500 is not None:
+                        b['n_emp_nonmissing'] += 1
+                        if p6500 > 0:
+                            b['n_emp_pos'] += 1
+                            b['emp_fex_pos'] += fac
+                            b['emp_fex_x_pos'] += fac * p6500
     return _finalize(agg)
 
 

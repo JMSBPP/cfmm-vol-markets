@@ -846,6 +846,23 @@
   "3354": 1.571370195555199e-06,
   "2514": 0.00021993747993320537
  },
+ "n_emp": 11330136.81592569,
+ "n_emp_rows": 15516,
+ "emp_coverage_frac": 0.9842742974993555,
+ "emp_coverage_frac_fex": 0.9836777673851447,
+ "p6500_wmean_emp": 1706668.342547396,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 15516,
+   "n_emp_nonmissing": 15272,
+   "n_emp_pos": 15256,
+   "emp_fex_total": 11330136.81592569,
+   "emp_fex_pos": 11145203.687258014,
+   "emp_fex_x_pos": 19021166304285.76,
+   "coverage_frac": 0.9842742974993555,
+   "wmean_pos": 1706668.342547396
+  }
+ },
  "year_month": "2022-10",
  "file": "GEIH_Octubre_Marco_2018.zip",
  "sid": 771,

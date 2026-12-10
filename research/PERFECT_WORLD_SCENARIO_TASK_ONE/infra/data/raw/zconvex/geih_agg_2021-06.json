@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 23863,
  "n_employed": 23863,
  "sum_fex_all": 20628147.728841048,
@@ -184,6 +186,33 @@
   "04": 2.679098557651622e-05,
   "63": 0.0007817650802641678,
   "72": 4.6670447941838135e-05
+ },
+ "n_emp": 9264201.241223283,
+ "n_emp_rows": 10712,
+ "emp_coverage_frac": 0.9497759522031367,
+ "emp_coverage_frac_fex": 0.9402375264017888,
+ "p6500_wmean_emp": 1337349.5440677044,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 10285,
+   "n_emp_nonmissing": 9754,
+   "n_emp_pos": 9735,
+   "emp_fex_total": 8310013.868151716,
+   "emp_fex_pos": 7788098.919205768,
+   "emp_fex_x_pos": 10806827635484.367,
+   "coverage_frac": 0.9483714146815752,
+   "wmean_pos": 1387607.906318998
+  },
+  "resto": {
+   "n_emp_rows": 427,
+   "n_emp_nonmissing": 420,
+   "n_emp_pos": 418,
+   "emp_fex_total": 954187.3730715673,
+   "emp_fex_pos": 922450.739930393,
+   "emp_fex_x_pos": 842221979740.4772,
+   "coverage_frac": 0.9836065573770492,
+   "wmean_pos": 913026.5100161665
+  }
  },
  "year_month": "2021-06",
  "file": "Junio.csv.zip",

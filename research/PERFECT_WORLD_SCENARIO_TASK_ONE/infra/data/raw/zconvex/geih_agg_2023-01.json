@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 29695,
  "n_employed": 29695,
  "sum_fex_all": 21491566.37705405,
@@ -867,6 +869,23 @@
   "7392": 4.706564009591983e-05,
   "2653": 1.3931222672520714e-05,
   "3352": 4.6382589185509074e-05
+ },
+ "n_emp": 11177482.65595773,
+ "n_emp_rows": 14990,
+ "emp_coverage_frac": 0.9832555036691127,
+ "emp_coverage_frac_fex": 0.9788681668555106,
+ "p6500_wmean_emp": 1781110.4636007976,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 14990,
+   "n_emp_nonmissing": 14739,
+   "n_emp_pos": 14722,
+   "emp_fex_total": 11177482.65595773,
+   "emp_fex_pos": 10941281.957496608,
+   "emp_fex_x_pos": 19487631779703.824,
+   "coverage_frac": 0.9832555036691127,
+   "wmean_pos": 1781110.4636007976
+  }
  },
  "year_month": "2023-01",
  "file": "Enero.zip",

@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 22698,
  "n_employed": 22698,
  "sum_fex_all": 16673352.931682454,
@@ -181,6 +183,23 @@
   "01": 0.00020757013029836638,
   "86": 0.00013774636104690383,
   "63": 0.0014152311878589724
+ },
+ "n_emp": 7612881.009090488,
+ "n_emp_rows": 10571,
+ "emp_coverage_frac": 0.9595118721029231,
+ "emp_coverage_frac_fex": 0.892391300255907,
+ "p6500_wmean_emp": 1538185.8190956973,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 10571,
+   "n_emp_nonmissing": 10143,
+   "n_emp_pos": 9404,
+   "emp_fex_total": 7612881.009090488,
+   "emp_fex_pos": 6793668.782395761,
+   "emp_fex_x_pos": 10449924980714.293,
+   "coverage_frac": 0.9595118721029231,
+   "wmean_pos": 1538185.8190956973
+  }
  },
  "year_month": "2020-05",
  "file": "5.Mayo.zip",

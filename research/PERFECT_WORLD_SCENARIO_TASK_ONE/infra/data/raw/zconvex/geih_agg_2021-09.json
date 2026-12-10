@@ -187,6 +187,33 @@
   "98": 0.05158484507083268,
   "99": 0.012922345526158762
  },
+ "n_emp": 9791505.693444882,
+ "n_emp_rows": 11123,
+ "emp_coverage_frac": 0.9623303065719679,
+ "emp_coverage_frac_fex": 0.949429864703725,
+ "p6500_wmean_emp": 1470927.0555511196,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 10672,
+   "n_emp_nonmissing": 10261,
+   "n_emp_pos": 10240,
+   "emp_fex_total": 8807437.180080965,
+   "emp_fex_pos": 8336088.555189716,
+   "emp_fex_x_pos": 12842839846664.992,
+   "coverage_frac": 0.9614880059970015,
+   "wmean_pos": 1540631.4078404978
+  },
+  "resto": {
+   "n_emp_rows": 451,
+   "n_emp_nonmissing": 443,
+   "n_emp_pos": 440,
+   "emp_fex_total": 984068.5133639157,
+   "emp_fex_pos": 960259.3705834105,
+   "emp_fex_x_pos": 831409835171.2319,
+   "coverage_frac": 0.9822616407982262,
+   "wmean_pos": 865817.9869321188
+  }
+ },
  "year_month": "2021-09",
  "file": "Septiembre.zip",
  "sid": 701,

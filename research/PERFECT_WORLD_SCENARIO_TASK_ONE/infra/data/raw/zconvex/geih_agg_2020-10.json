@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 27200,
  "n_employed": 27200,
  "sum_fex_all": 20384008.870448973,
@@ -183,6 +185,23 @@
   "72": 0.00018324417085811932,
   "86": 0.00011028106096926305,
   "52": 4.1026427684319075e-05
+ },
+ "n_emp": 9025634.42764989,
+ "n_emp_rows": 12248,
+ "emp_coverage_frac": 0.972240365774004,
+ "emp_coverage_frac_fex": 0.9617845033345613,
+ "p6500_wmean_emp": 1352963.9394062548,
+ "p6500_by_area": {
+  "national": {
+   "n_emp_rows": 12248,
+   "n_emp_nonmissing": 11908,
+   "n_emp_pos": 11815,
+   "emp_fex_total": 9025634.42764989,
+   "emp_fex_pos": 8680715.325276567,
+   "emp_fex_x_pos": 11744694803350.432,
+   "coverage_frac": 0.972240365774004,
+   "wmean_pos": 1352963.9394062548
+  }
  },
  "year_month": "2020-10",
  "file": "10.Octubre.zip",

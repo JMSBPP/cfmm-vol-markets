@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 27805,
  "n_employed": 27805,
  "sum_fex_all": 22229541.833903186,
@@ -184,6 +186,33 @@
   "91": 0.0002814545545147583,
   "76": 4.402579080635049e-05,
   "63": 0.0006178855186727125
+ },
+ "n_emp": 10464917.0820213,
+ "n_emp_rows": 13132,
+ "emp_coverage_frac": 0.982104782211392,
+ "emp_coverage_frac_fex": 0.9744090463727157,
+ "p6500_wmean_emp": 1306203.1627478607,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 12679,
+   "n_emp_nonmissing": 12449,
+   "n_emp_pos": 12408,
+   "emp_fex_total": 9534573.29752521,
+   "emp_fex_pos": 9278210.756627629,
+   "emp_fex_x_pos": 12617909926299.729,
+   "coverage_frac": 0.9818597681205142,
+   "wmean_pos": 1359950.7768549535
+  },
+  "resto": {
+   "n_emp_rows": 453,
+   "n_emp_nonmissing": 448,
+   "n_emp_pos": 446,
+   "emp_fex_total": 930343.784496089,
+   "emp_fex_pos": 918899.1176342887,
+   "emp_fex_x_pos": 701587242348.6267,
+   "coverage_frac": 0.9889624724061811,
+   "wmean_pos": 763508.451455332
+  }
  },
  "year_month": "2019-09",
  "file": "Septiembre.csv.zip",

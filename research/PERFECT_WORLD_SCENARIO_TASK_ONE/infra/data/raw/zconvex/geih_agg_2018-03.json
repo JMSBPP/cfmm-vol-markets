@@ -1,4 +1,6 @@
 {
+ "nested_zip": false,
+ "source_format": "csv",
  "n_rows": 29148,
  "n_employed": 29148,
  "sum_fex_all": 22062265.944887947,
@@ -186,6 +188,33 @@
   "04": 0.00018465354777690707,
   "76": 0.00010705114623822668,
   "72": 8.231942998783936e-05
+ },
+ "n_emp": 9998558.747913703,
+ "n_emp_rows": 13091,
+ "emp_coverage_frac": 0.894660453746849,
+ "emp_coverage_frac_fex": 0.9247145278266428,
+ "p6500_wmean_emp": 1183238.9536957126,
+ "p6500_by_area": {
+  "cabecera": {
+   "n_emp_rows": 12608,
+   "n_emp_nonmissing": 11239,
+   "n_emp_pos": 11166,
+   "emp_fex_total": 8978054.490788758,
+   "emp_fex_pos": 8248567.523899071,
+   "emp_fex_x_pos": 10163805288310.414,
+   "coverage_frac": 0.8914181472081218,
+   "wmean_pos": 1232190.348064947
+  },
+  "resto": {
+   "n_emp_rows": 483,
+   "n_emp_nonmissing": 473,
+   "n_emp_pos": 472,
+   "emp_fex_total": 1020504.2571249459,
+   "emp_fex_pos": 997245.0076248989,
+   "emp_fex_x_pos": 776200257556.7146,
+   "coverage_frac": 0.979296066252588,
+   "wmean_pos": 778344.5909700382
+  }
  },
  "year_month": "2018-03",
  "file": "Marzo.csv.zip",

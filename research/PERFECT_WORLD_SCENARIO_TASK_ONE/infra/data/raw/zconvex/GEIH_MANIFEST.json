@@ -45,7 +45,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 915148.8668128301,
-   "inglabo_missing_frac": 0.1392775789131142
+   "inglabo_missing_frac": 0.1392775789131142,
+   "p6500_wmean_emp": 1075895.9790579071,
+   "emp_coverage_frac": 0.9248070562293275,
+   "n_emp": 10234539.027089033
   },
   "2016-11": {
    "sid": 427,
@@ -62,7 +65,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 938630.1146184836,
-   "inglabo_missing_frac": 0.14436828577077704
+   "inglabo_missing_frac": 0.14436828577077704,
+   "p6500_wmean_emp": 1081777.540853899,
+   "emp_coverage_frac": 0.9207223078617045,
+   "n_emp": 10261512.947082652
   },
   "2016-12": {
    "sid": 427,
@@ -79,7 +85,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 949977.5846677391,
-   "inglabo_missing_frac": 0.14244867024941435
+   "inglabo_missing_frac": 0.14244867024941435,
+   "p6500_wmean_emp": 1085223.6728697345,
+   "emp_coverage_frac": 0.9149465119783035,
+   "n_emp": 10275028.384730944
   },
   "2017-01": {
    "sid": 458,
@@ -96,7 +105,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 999549.2553156754,
-   "inglabo_missing_frac": 0.14548757033976778
+   "inglabo_missing_frac": 0.14548757033976778,
+   "p6500_wmean_emp": 1125718.4649668934,
+   "emp_coverage_frac": 0.9152568800187105,
+   "n_emp": 9880554.495031465
   },
   "2017-02": {
    "sid": 458,
@@ -113,7 +125,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 984232.6173352707,
-   "inglabo_missing_frac": 0.14495343482593903
+   "inglabo_missing_frac": 0.14495343482593903,
+   "p6500_wmean_emp": 1169608.028336718,
+   "emp_coverage_frac": 0.9094804901887076,
+   "n_emp": 10000504.229418665
   },
   "2017-03": {
    "sid": 458,
@@ -130,7 +145,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 955581.8723808207,
-   "inglabo_missing_frac": 0.1447386808272778
+   "inglabo_missing_frac": 0.1447386808272778,
+   "p6500_wmean_emp": 1122061.5109857034,
+   "emp_coverage_frac": 0.9155169741125407,
+   "n_emp": 10059989.53206367
   },
   "2017-04": {
    "sid": 458,
@@ -147,7 +165,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 953933.6614303975,
-   "inglabo_missing_frac": 0.13483375263479974
+   "inglabo_missing_frac": 0.13483375263479974,
+   "p6500_wmean_emp": 1103559.61742775,
+   "emp_coverage_frac": 0.9214647971360382,
+   "n_emp": 10550877.72483265
   },
   "2017-05": {
    "sid": 458,
@@ -164,7 +185,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 989400.6708104796,
-   "inglabo_missing_frac": 0.1378220062570725
+   "inglabo_missing_frac": 0.1378220062570725,
+   "p6500_wmean_emp": 1185148.9905100584,
+   "emp_coverage_frac": 0.910381479324403,
+   "n_emp": 10274831.065135812
   },
   "2017-06": {
    "sid": 458,
@@ -181,7 +205,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 961570.0640048101,
-   "inglabo_missing_frac": 0.13779342723004695
+   "inglabo_missing_frac": 0.13779342723004695,
+   "p6500_wmean_emp": 1115994.490114536,
+   "emp_coverage_frac": 0.9134774125769173,
+   "n_emp": 10111022.437834006
   },
   "2017-07": {
    "sid": 458,
@@ -198,7 +225,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 975780.5230934359,
-   "inglabo_missing_frac": 0.14723346828609987
+   "inglabo_missing_frac": 0.14723346828609987,
+   "p6500_wmean_emp": 1165760.3284149067,
+   "emp_coverage_frac": 0.9075127207422927,
+   "n_emp": 9999576.758598967
   },
   "2017-08": {
    "sid": 458,
@@ -215,7 +245,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1027053.457010792,
-   "inglabo_missing_frac": 0.14031367797522887
+   "inglabo_missing_frac": 0.14031367797522887,
+   "p6500_wmean_emp": 1241245.7525094142,
+   "emp_coverage_frac": 0.9096793174463077,
+   "n_emp": 10142139.13975793
   },
   "2017-09": {
    "sid": 458,
@@ -232,7 +265,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0
+   "inglabo_missing_frac": 0.0,
+   "p6500_wmean_emp": Infinity,
+   "emp_coverage_frac": 1.0,
+   "n_emp": 10117125.640634304
   },
   "2017-10": {
    "sid": 458,
@@ -249,7 +285,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0
+   "inglabo_missing_frac": 0.0,
+   "p6500_wmean_emp": Infinity,
+   "emp_coverage_frac": 1.0,
+   "n_emp": 10398169.986126538
   },
   "2017-11": {
    "sid": 458,
@@ -266,7 +305,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0
+   "inglabo_missing_frac": 0.0,
+   "p6500_wmean_emp": Infinity,
+   "emp_coverage_frac": 1.0,
+   "n_emp": 10316782.273423258
   },
   "2017-12": {
    "sid": 458,
@@ -283,7 +325,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": Infinity,
-   "inglabo_missing_frac": 0.0
+   "inglabo_missing_frac": 0.0,
+   "p6500_wmean_emp": Infinity,
+   "emp_coverage_frac": 1.0,
+   "n_emp": 10127540.837149391
   },
   "2018-01": {
    "sid": 547,
@@ -300,7 +345,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1000373.3987924109,
-   "inglabo_missing_frac": 0.16036543530856173
+   "inglabo_missing_frac": 0.16036543530856173,
+   "p6500_wmean_emp": 1151875.9420238775,
+   "emp_coverage_frac": 0.8892367906066536,
+   "n_emp": 9867190.741954098
   },
   "2018-02": {
    "sid": 547,
@@ -317,7 +365,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1017641.0568402837,
-   "inglabo_missing_frac": 0.1683684173718442
+   "inglabo_missing_frac": 0.1683684173718442,
+   "p6500_wmean_emp": 1193378.1756007622,
+   "emp_coverage_frac": 0.8832541749655278,
+   "n_emp": 10016702.32669495
   },
   "2018-03": {
    "sid": 547,
@@ -334,7 +385,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 994616.8836098603,
-   "inglabo_missing_frac": 0.1603540551667353
+   "inglabo_missing_frac": 0.1603540551667353,
+   "p6500_wmean_emp": 1183238.9536957126,
+   "emp_coverage_frac": 0.894660453746849,
+   "n_emp": 9998558.747913703
   },
   "2018-04": {
    "sid": 547,
@@ -351,7 +405,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 993450.5736956183,
-   "inglabo_missing_frac": 0.1570595099183197
+   "inglabo_missing_frac": 0.1570595099183197,
+   "p6500_wmean_emp": 1175864.7613379466,
+   "emp_coverage_frac": 0.8945570654191728,
+   "n_emp": 10246877.105555678
   },
   "2018-05": {
    "sid": 547,
@@ -368,7 +425,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1100923.9177174885,
-   "inglabo_missing_frac": 0.14218558612242196
+   "inglabo_missing_frac": 0.14218558612242196,
+   "p6500_wmean_emp": 1317743.736193879,
+   "emp_coverage_frac": 0.905988503238012,
+   "n_emp": 10394493.450052788
   },
   "2018-06": {
    "sid": 547,
@@ -385,7 +445,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1023124.1594225757,
-   "inglabo_missing_frac": 0.1558893444034864
+   "inglabo_missing_frac": 0.1558893444034864,
+   "p6500_wmean_emp": 1232194.021735727,
+   "emp_coverage_frac": 0.8915145005370569,
+   "n_emp": 10197156.684702747
   },
   "2018-07": {
    "sid": 547,
@@ -402,7 +465,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1053847.1438776723,
-   "inglabo_missing_frac": 0.1391971502945609
+   "inglabo_missing_frac": 0.1391971502945609,
+   "p6500_wmean_emp": 1235111.8720629085,
+   "emp_coverage_frac": 0.9092702169625246,
+   "n_emp": 10200348.183074092
   },
   "2018-08": {
    "sid": 547,
@@ -419,7 +485,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1051023.3255356862,
-   "inglabo_missing_frac": 0.1335330550693416
+   "inglabo_missing_frac": 0.1335330550693416,
+   "p6500_wmean_emp": 1258225.611586706,
+   "emp_coverage_frac": 0.9145241821298159,
+   "n_emp": 10208206.249408588
   },
   "2018-09": {
    "sid": 547,
@@ -436,7 +505,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1007495.5987648658,
-   "inglabo_missing_frac": 0.1362826914347568
+   "inglabo_missing_frac": 0.1362826914347568,
+   "p6500_wmean_emp": 1217182.4883760451,
+   "emp_coverage_frac": 0.9084310441094361,
+   "n_emp": 9980826.88216919
   },
   "2018-10": {
    "sid": 547,
@@ -453,7 +525,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1038752.7993761655,
-   "inglabo_missing_frac": 0.14243658645123747
+   "inglabo_missing_frac": 0.14243658645123747,
+   "p6500_wmean_emp": 1221025.0580237955,
+   "emp_coverage_frac": 0.9037048495629979,
+   "n_emp": 10197038.453180708
   },
   "2018-11": {
    "sid": 547,
@@ -470,7 +545,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1050253.6732142454,
-   "inglabo_missing_frac": 0.10915786548082268
+   "inglabo_missing_frac": 0.10915786548082268,
+   "p6500_wmean_emp": 1255989.2671538617,
+   "emp_coverage_frac": 0.9359123747378234,
+   "n_emp": 10000807.122044083
   },
   "2018-12": {
    "sid": 547,
@@ -487,7 +565,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1033066.3370154968,
-   "inglabo_missing_frac": 0.07012622720897616
+   "inglabo_missing_frac": 0.07012622720897616,
+   "p6500_wmean_emp": 1236382.1442110986,
+   "emp_coverage_frac": 0.9695516662670822,
+   "n_emp": 10331243.535762204
   },
   "2019-01": {
    "sid": 599,
@@ -504,7 +585,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1092542.4905418348,
-   "inglabo_missing_frac": 0.06359497359315243
+   "inglabo_missing_frac": 0.06359497359315243,
+   "p6500_wmean_emp": 1320145.094812557,
+   "emp_coverage_frac": 0.970234375,
+   "n_emp": 10011705.398686564
   },
   "2019-02": {
    "sid": 599,
@@ -521,7 +605,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1075248.0295611897,
-   "inglabo_missing_frac": 0.06496404661542277
+   "inglabo_missing_frac": 0.06496404661542277,
+   "p6500_wmean_emp": 1279808.1007449492,
+   "emp_coverage_frac": 0.9700220649775546,
+   "n_emp": 10154959.879469477
   },
   "2019-03": {
    "sid": 599,
@@ -538,7 +625,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1051667.5272458384,
-   "inglabo_missing_frac": 0.06930763740185582
+   "inglabo_missing_frac": 0.06930763740185582,
+   "p6500_wmean_emp": 1276098.494458697,
+   "emp_coverage_frac": 0.9666136724960255,
+   "n_emp": 10611697.474730045
   },
   "2019-04": {
    "sid": 599,
@@ -555,7 +645,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1115266.3065205864,
-   "inglabo_missing_frac": 0.06910699632523458
+   "inglabo_missing_frac": 0.06910699632523458,
+   "p6500_wmean_emp": 1320297.6840911799,
+   "emp_coverage_frac": 0.9732042332807926,
+   "n_emp": 10483908.291088605
   },
   "2019-05": {
    "sid": 599,
@@ -572,7 +665,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1109364.7231504647,
-   "inglabo_missing_frac": 0.06295340401785714
+   "inglabo_missing_frac": 0.06295340401785714,
+   "p6500_wmean_emp": 1329565.2868436542,
+   "emp_coverage_frac": 0.9753946490772993,
+   "n_emp": 10482600.930897232
   },
   "2019-06": {
    "sid": 599,
@@ -589,7 +685,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1058194.0618825566,
-   "inglabo_missing_frac": 0.058108011700078475
+   "inglabo_missing_frac": 0.058108011700078475,
+   "p6500_wmean_emp": 1271865.3658451634,
+   "emp_coverage_frac": 0.9793588386511417,
+   "n_emp": 10388049.46035904
   },
   "2019-07": {
    "sid": 599,
@@ -606,7 +705,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1123436.124756151,
-   "inglabo_missing_frac": 0.05219022008350435
+   "inglabo_missing_frac": 0.05219022008350435,
+   "p6500_wmean_emp": 1329095.1333928965,
+   "emp_coverage_frac": 0.9815090963316433,
+   "n_emp": 10566241.53437391
   },
   "2019-08": {
    "sid": 599,
@@ -623,7 +725,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1095230.4013723165,
-   "inglabo_missing_frac": 0.05532736527997192
+   "inglabo_missing_frac": 0.05532736527997192,
+   "p6500_wmean_emp": 1307171.4592227563,
+   "emp_coverage_frac": 0.9800134740624298,
+   "n_emp": 10337103.192877539
   },
   "2019-09": {
    "sid": 599,
@@ -640,7 +745,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1108478.2189491487,
-   "inglabo_missing_frac": 0.05157345801114908
+   "inglabo_missing_frac": 0.05157345801114908,
+   "p6500_wmean_emp": 1306203.1627478607,
+   "emp_coverage_frac": 0.982104782211392,
+   "n_emp": 10464917.0820213
   },
   "2019-10": {
    "sid": 599,
@@ -657,7 +765,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1093164.800295542,
-   "inglabo_missing_frac": 0.05974875595921634
+   "inglabo_missing_frac": 0.05974875595921634,
+   "p6500_wmean_emp": 1280649.7263428208,
+   "emp_coverage_frac": 0.9813387730432155,
+   "n_emp": 10401060.651060691
   },
   "2019-11": {
    "sid": 599,
@@ -674,7 +785,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1044406.8696928025,
-   "inglabo_missing_frac": 0.059778333929209865
+   "inglabo_missing_frac": 0.059778333929209865,
+   "p6500_wmean_emp": 1244973.5846571748,
+   "emp_coverage_frac": 0.9772053795304309,
+   "n_emp": 10488269.06098983
   },
   "2019-12": {
    "sid": 599,
@@ -691,7 +805,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1042927.9439500963,
-   "inglabo_missing_frac": 0.05910642828297662
+   "inglabo_missing_frac": 0.05910642828297662,
+   "p6500_wmean_emp": 1239557.7149292228,
+   "emp_coverage_frac": 0.9804939436841277,
+   "n_emp": 10368235.010822881
   },
   "2020-01": {
    "sid": 780,
@@ -708,7 +825,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1132897.5609018668,
-   "inglabo_missing_frac": 0.0777825220609166
+   "inglabo_missing_frac": 0.0777825220609166,
+   "p6500_wmean_emp": 1349031.5271439145,
+   "emp_coverage_frac": 0.9808544184998874,
+   "n_emp": 9732298.451883039
   },
   "2020-02": {
    "sid": 780,
@@ -725,7 +845,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1157259.6969977496,
-   "inglabo_missing_frac": 0.08905710398716293
+   "inglabo_missing_frac": 0.08905710398716293,
+   "p6500_wmean_emp": 1436705.0290763963,
+   "emp_coverage_frac": 0.977545994495147,
+   "n_emp": 9918721.331820782
   },
   "2020-03": {
    "sid": 780,
@@ -742,7 +865,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 602973.1217958767,
-   "inglabo_missing_frac": 0.9048489557150039
+   "inglabo_missing_frac": 0.9048489557150039,
+   "p6500_wmean_emp": 1315954.768582392,
+   "emp_coverage_frac": 0.9559365965506929,
+   "n_emp": 9171751.775823215
   },
   "2020-04": {
    "sid": 780,
@@ -759,7 +885,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 607268.5331928842,
-   "inglabo_missing_frac": 0.9132608192548022
+   "inglabo_missing_frac": 0.9132608192548022,
+   "p6500_wmean_emp": 1483443.6691399256,
+   "emp_coverage_frac": 0.9109636525700703,
+   "n_emp": 7242240.370408293
   },
   "2020-05": {
    "sid": 780,
@@ -776,7 +905,10 @@
    "n_occ_codes": 80,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 642974.4493639768,
-   "inglabo_missing_frac": 0.9069521543748348
+   "inglabo_missing_frac": 0.9069521543748348,
+   "p6500_wmean_emp": 1538185.8190956973,
+   "emp_coverage_frac": 0.9595118721029231,
+   "n_emp": 7612881.009090488
   },
   "2020-06": {
    "sid": 780,
@@ -793,7 +925,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 615294.9366641614,
-   "inglabo_missing_frac": 0.9099426946082737
+   "inglabo_missing_frac": 0.9099426946082737,
+   "p6500_wmean_emp": 1303949.332606293,
+   "emp_coverage_frac": 0.9517476862251775,
+   "n_emp": 7860844.161846533
   },
   "2020-07": {
    "sid": 780,
@@ -810,7 +945,10 @@
    "n_occ_codes": 80,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 552393.5689432927,
-   "inglabo_missing_frac": 0.9138888888888889
+   "inglabo_missing_frac": 0.9138888888888889,
+   "p6500_wmean_emp": 1319630.826960891,
+   "emp_coverage_frac": 0.9495975118916941,
+   "n_emp": 7484669.785262573
   },
   "2020-08": {
    "sid": 780,
@@ -827,7 +965,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1060762.582726441,
-   "inglabo_missing_frac": 0.09162468513853904
+   "inglabo_missing_frac": 0.09162468513853904,
+   "p6500_wmean_emp": 1414737.6047619944,
+   "emp_coverage_frac": 0.9656577920388518,
+   "n_emp": 8428414.984842686
   },
   "2020-09": {
    "sid": 780,
@@ -844,7 +985,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1052332.0815953836,
-   "inglabo_missing_frac": 0.08743190511146312
+   "inglabo_missing_frac": 0.08743190511146312,
+   "p6500_wmean_emp": 1336922.714974298,
+   "emp_coverage_frac": 0.969221536351166,
+   "n_emp": 8560710.384205503
   },
   "2020-10": {
    "sid": 780,
@@ -861,7 +1005,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1073800.965353515,
-   "inglabo_missing_frac": 0.086875
+   "inglabo_missing_frac": 0.086875,
+   "p6500_wmean_emp": 1352963.9394062548,
+   "emp_coverage_frac": 0.972240365774004,
+   "n_emp": 9025634.42764989
   },
   "2020-11": {
    "sid": 780,
@@ -878,7 +1025,10 @@
    "n_occ_codes": 83,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1105224.6322250848,
-   "inglabo_missing_frac": 0.08564980252021817
+   "inglabo_missing_frac": 0.08564980252021817,
+   "p6500_wmean_emp": 1447237.891288559,
+   "emp_coverage_frac": 0.9698239731768651,
+   "n_emp": 8902205.846991198
   },
   "2020-12": {
    "sid": 780,
@@ -895,7 +1045,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1054257.5114923033,
-   "inglabo_missing_frac": 0.09142195322423971
+   "inglabo_missing_frac": 0.09142195322423971,
+   "p6500_wmean_emp": 1357970.0106893927,
+   "emp_coverage_frac": 0.9722429984210089,
+   "n_emp": 8994324.816714117
   },
   "2021-01": {
    "sid": 701,
@@ -912,7 +1065,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1075481.0123339714,
-   "inglabo_missing_frac": 0.06992300896125205
+   "inglabo_missing_frac": 0.06992300896125205,
+   "p6500_wmean_emp": 1401954.4283685717,
+   "emp_coverage_frac": 0.9670758928571429,
+   "n_emp": 8790424.536709024
   },
   "2021-02": {
    "sid": 701,
@@ -929,7 +1085,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1085994.634985246,
-   "inglabo_missing_frac": 0.06934616473252193
+   "inglabo_missing_frac": 0.06934616473252193,
+   "p6500_wmean_emp": 1381427.8072593643,
+   "emp_coverage_frac": 0.9639558863086165,
+   "n_emp": 9338813.666723942
   },
   "2021-03": {
    "sid": 701,
@@ -946,7 +1105,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1074229.7918243343,
-   "inglabo_missing_frac": 0.07628383557222962
+   "inglabo_missing_frac": 0.07628383557222962,
+   "p6500_wmean_emp": 1329893.8001205144,
+   "emp_coverage_frac": 0.9568851737791465,
+   "n_emp": 9696430.952962313
   },
   "2021-04": {
    "sid": 701,
@@ -963,7 +1125,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1096486.6371787929,
-   "inglabo_missing_frac": 0.07993369182873085
+   "inglabo_missing_frac": 0.07993369182873085,
+   "p6500_wmean_emp": 1367172.2283895507,
+   "emp_coverage_frac": 0.9528666901160746,
+   "n_emp": 9418715.4823084
   },
   "2021-05": {
    "sid": 701,
@@ -980,7 +1145,10 @@
    "n_occ_codes": 80,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1120071.433593629,
-   "inglabo_missing_frac": 0.07724400016522781
+   "inglabo_missing_frac": 0.07724400016522781,
+   "p6500_wmean_emp": 1421946.828387261,
+   "emp_coverage_frac": 0.9515720997470184,
+   "n_emp": 9443089.162865516
   },
   "2021-06": {
    "sid": 701,
@@ -997,7 +1165,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1085672.262277562,
-   "inglabo_missing_frac": 0.08569752336252777
+   "inglabo_missing_frac": 0.08569752336252777,
+   "p6500_wmean_emp": 1337349.5440677044,
+   "emp_coverage_frac": 0.9497759522031367,
+   "n_emp": 9264201.241223283
   },
   "2021-07": {
    "sid": 701,
@@ -1014,7 +1185,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1092808.3332220402,
-   "inglabo_missing_frac": 0.07792970388390236
+   "inglabo_missing_frac": 0.07792970388390236,
+   "p6500_wmean_emp": 1330012.265145514,
+   "emp_coverage_frac": 0.9505816658911121,
+   "n_emp": 9703901.264674429
   },
   "2021-08": {
    "sid": 701,
@@ -1031,7 +1205,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1130704.6519285932,
-   "inglabo_missing_frac": 0.07526020816653323
+   "inglabo_missing_frac": 0.07526020816653323,
+   "p6500_wmean_emp": 1447580.839312925,
+   "emp_coverage_frac": 0.9597303370786517,
+   "n_emp": 9571090.88612036
   },
   "2021-09": {
    "sid": 701,
@@ -1056,7 +1233,10 @@
      "file": "Septiembre.csv (2) (1).zip"
     },
     "reason": "fid 20676 \"Septiembre.csv (2) (1).zip\" is a malformed duplicate upload: space-mangled fixed-width-looking rows, quoted free-text inside Ocupados, data rows unaligned with 165-col header. Clean Stata upload fid 20772 used instead (live-fetched, same catalog 701)."
-   }
+   },
+   "p6500_wmean_emp": 1470927.0555511196,
+   "emp_coverage_frac": 0.9623303065719679,
+   "n_emp": 9791505.693444882
   },
   "2021-10": {
    "sid": 701,
@@ -1073,7 +1253,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1085649.6423003457,
-   "inglabo_missing_frac": 0.08004836759371221
+   "inglabo_missing_frac": 0.08004836759371221,
+   "p6500_wmean_emp": 1327752.4358657806,
+   "emp_coverage_frac": 0.9575513851653262,
+   "n_emp": 9954601.609790392
   },
   "2021-11": {
    "sid": 701,
@@ -1090,7 +1273,10 @@
    "n_occ_codes": 82,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1123340.2714704166,
-   "inglabo_missing_frac": 0.08423042156298792
+   "inglabo_missing_frac": 0.08423042156298792,
+   "p6500_wmean_emp": 1383519.8330064055,
+   "emp_coverage_frac": 0.9494719592134013,
+   "n_emp": 9758049.363860777
   },
   "2021-12": {
    "sid": 701,
@@ -1107,7 +1293,10 @@
    "n_occ_codes": 81,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1098973.442889941,
-   "inglabo_missing_frac": 0.08629185091598231
+   "inglabo_missing_frac": 0.08629185091598231,
+   "p6500_wmean_emp": 1300819.732302122,
+   "emp_coverage_frac": 0.947268768342327,
+   "n_emp": 9537643.094203228
   },
   "2022-01": {
    "sid": 771,
@@ -1124,7 +1313,10 @@
    "n_occ_codes": 420,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1313704.2666621855,
-   "inglabo_missing_frac": 0.12706244696564944
+   "inglabo_missing_frac": 0.12706244696564944,
+   "p6500_wmean_emp": 1481568.1610356898,
+   "emp_coverage_frac": 1.0,
+   "n_emp": 10240029.670451665
   },
   "2022-02": {
    "sid": 771,
@@ -1141,7 +1333,10 @@
    "n_occ_codes": 424,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1285320.9349198511,
-   "inglabo_missing_frac": 0.10828102732041603
+   "inglabo_missing_frac": 0.10828102732041603,
+   "p6500_wmean_emp": 1611806.4536107732,
+   "emp_coverage_frac": 0.9159504550050556,
+   "n_emp": 10584944.253878612
   },
   "2022-03": {
    "sid": 771,
@@ -1158,7 +1353,10 @@
    "n_occ_codes": 408,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1352366.3872807922,
-   "inglabo_missing_frac": 0.037688212927756655
+   "inglabo_missing_frac": 0.037688212927756655,
+   "p6500_wmean_emp": 1668697.7859068029,
+   "emp_coverage_frac": 0.9797510681775962,
+   "n_emp": 10800436.123103356
   },
   "2022-04": {
    "sid": 771,
@@ -1175,7 +1373,10 @@
    "n_occ_codes": 413,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1398286.717816128,
-   "inglabo_missing_frac": 0.03418562386413486
+   "inglabo_missing_frac": 0.03418562386413486,
+   "p6500_wmean_emp": 1713755.0091122354,
+   "emp_coverage_frac": 0.9856019281999239,
+   "n_emp": 11033953.725401886
   },
   "2022-05": {
    "sid": 771,
@@ -1192,7 +1393,10 @@
    "n_occ_codes": 421,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1472227.9132444207,
-   "inglabo_missing_frac": 0.031132829307271497
+   "inglabo_missing_frac": 0.031132829307271497,
+   "p6500_wmean_emp": 1722994.211344581,
+   "emp_coverage_frac": 0.9852697477444301,
+   "n_emp": 11062734.210417548
   },
   "2022-06": {
    "sid": 771,
@@ -1209,7 +1413,10 @@
    "n_occ_codes": 422,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1445123.9575257224,
-   "inglabo_missing_frac": 0.03348502552118566
+   "inglabo_missing_frac": 0.03348502552118566,
+   "p6500_wmean_emp": 1723972.8616557396,
+   "emp_coverage_frac": 0.9849647320876129,
+   "n_emp": 10941756.777363522
   },
   "2022-07": {
    "sid": 771,
@@ -1226,7 +1433,10 @@
    "n_occ_codes": 415,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1480181.5609322092,
-   "inglabo_missing_frac": 0.032666264945609085
+   "inglabo_missing_frac": 0.032666264945609085,
+   "p6500_wmean_emp": 1756978.8673132886,
+   "emp_coverage_frac": 0.9859226702337729,
+   "n_emp": 10940931.04720811
   },
   "2022-08": {
    "sid": 771,
@@ -1243,7 +1453,10 @@
    "n_occ_codes": 417,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1501209.2654733101,
-   "inglabo_missing_frac": 0.030515399120050284
+   "inglabo_missing_frac": 0.030515399120050284,
+   "p6500_wmean_emp": 1795761.5292228216,
+   "emp_coverage_frac": 0.9862944483041748,
+   "n_emp": 11042285.324308159
   },
   "2022-09": {
    "sid": 771,
@@ -1260,7 +1473,10 @@
    "n_occ_codes": 418,
    "occ_share_sum": 0.9999999999999999,
    "wmean_inglabo_pos": 1457409.021837134,
-   "inglabo_missing_frac": 0.032949446135500673
+   "inglabo_missing_frac": 0.032949446135500673,
+   "p6500_wmean_emp": 1739032.7884226453,
+   "emp_coverage_frac": 0.9857106886566789,
+   "n_emp": 10958631.282266729
   },
   "2022-10": {
    "sid": 771,
@@ -1277,7 +1493,10 @@
    "n_occ_codes": 411,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1510866.9160960652,
-   "inglabo_missing_frac": 0.03433684346534014
+   "inglabo_missing_frac": 0.03433684346534014,
+   "p6500_wmean_emp": 1706668.342547396,
+   "emp_coverage_frac": 0.9842742974993555,
+   "n_emp": 11330136.81592569
   },
   "2022-11": {
    "sid": 771,
@@ -1294,7 +1513,10 @@
    "n_occ_codes": 415,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1506533.544790438,
-   "inglabo_missing_frac": 0.03661709440143899
+   "inglabo_missing_frac": 0.03661709440143899,
+   "p6500_wmean_emp": 1827966.735661145,
+   "emp_coverage_frac": 0.984880929206411,
+   "n_emp": 11319839.811752506
   },
   "2022-12": {
    "sid": 771,
@@ -1311,7 +1533,10 @@
    "n_occ_codes": 421,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1482758.6685618137,
-   "inglabo_missing_frac": 0.03737092279954106
+   "inglabo_missing_frac": 0.03737092279954106,
+   "p6500_wmean_emp": 1772271.7983259773,
+   "emp_coverage_frac": 0.9837441705529647,
+   "n_emp": 11281887.138553314
   },
   "2023-01": {
    "sid": 782,
@@ -1328,7 +1553,10 @@
    "n_occ_codes": 423,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1506565.783408559,
-   "inglabo_missing_frac": 0.037413706011112983
+   "inglabo_missing_frac": 0.037413706011112983,
+   "p6500_wmean_emp": 1781110.4636007976,
+   "emp_coverage_frac": 0.9832555036691127,
+   "n_emp": 11177482.65595773
   },
   "2023-02": {
    "sid": 782,
@@ -1345,7 +1573,10 @@
    "n_occ_codes": 410,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1508105.344843767,
-   "inglabo_missing_frac": 0.037785588752196834
+   "inglabo_missing_frac": 0.037785588752196834,
+   "p6500_wmean_emp": 1889632.8278172903,
+   "emp_coverage_frac": 0.9843544570076256,
+   "n_emp": 10985434.150869012
   },
   "2023-03": {
    "sid": 782,
@@ -1362,7 +1593,31 @@
    "n_occ_codes": 420,
    "occ_share_sum": 1.0,
    "wmean_inglabo_pos": 1518025.716556296,
-   "inglabo_missing_frac": 0.0386984423876939
+   "inglabo_missing_frac": 0.0386984423876939,
+   "p6500_wmean_emp": 1871515.9266841626,
+   "emp_coverage_frac": 0.9837161580724167,
+   "n_emp": 11307466.710810857
   }
+ },
+ "employee_wage_extension_milestone2": {
+  "fields_added": [
+   "p6500_wmean_emp (fex-weighted mean P6500>0 over P6430 in {1,2,3})",
+   "n_emp (fex-weighted employee total)",
+   "n_emp_rows",
+   "emp_coverage_frac (row-based non-missing among employees)",
+   "emp_coverage_frac_fex",
+   "p6500_by_area (cabecera/resto/national splits)"
+  ],
+  "semantics_verified": "P6500 Stata label = \"Antes de descuentos \u00bfcu\u00e1nto gan\u00f3 ... El mes pasado en este empleo?\" (raw employee wage); P6430 {1,2,3} = obrero/empleado empresa particular, gobierno, dom\u00e9stico",
+  "coverage_gate": "78/78 >= 0.85 PASS; min = 2018-02 0.8833",
+  "pandemic_months_2020_03_07": "employee wages fully observed: coverage 0.911-0.960, p6500_wmean 1.30-1.54M COP \u2014 Q14 candidate (a) viable full-window REAL",
+  "thousands_comma_fix": {
+   "month_affected": "2021-11 (only month; verified by full 78-month re-parse diff)",
+   "symptom": "P6500 exported with US-style thousands commas in semicolon file: \"908,526\"=908526, \"1,286,000\"=1286000; old _num turned single-comma values into tiny decimals (908.526) and multi-comma into None -> coverage 0.5099, wmean 753 COP",
+   "fix": "_THOUS = r'^[1-9]\\d{0,2}(,\\d{3})+(\\.\\d+)?$' -> strip commas; genuine decimal commas (1234,56 -> 1234.56) and leading-zero decimals (0,123 -> 0.123) preserved",
+   "verification": "cross-checked vs plain INGLABO in same rows (908,526 <-> 908526); after fix 2021-11 coverage 0.9495, p6500_wmean 1,383,519.83",
+   "regression_gates": "employed_total / occ_shares / wmean_inglabo_pos unchanged 78/78 (hard-gated in rerun_emp.py)"
+  },
+  "q14_status": "PENDING USER DECISION \u2014 both candidate wage series (INGLABO wmean + P6500 employee wmean) persisted; NO final wage j-series built, estimand NOT picked"
  }
 }
