@@ -37,16 +37,23 @@
   - starting-point: "~/Downloads/cfmmt7.pdf"
 } -> [\(\sigma_{\texttt{IV}}\)]
 
-[\(\sigma_{\texttt{IV}}\)] ImpliedVariance -> InputVariance { 
-	
+[\(\sigma_{\texttt{IV}}\)][ImpliedVarianceTOInputVariance] ImpliedVariance -> InputVariance { 
+	- Given \(\sigma_{\texttt{IV}}\)We now it is passed to be part of a fixed leg
+	- Then, we need the user to have a way to select \(\psi \, ()\)
+	- The first \(\psi\, ()\) is going to be induced by \(\pi^{\texttt{ATM-straddle}}\)
+    - Create \(\mathcal{E}^{\texttt{ATM-straddle}}\) 
+	- Measure \(\pi^{\texttt{ATM-straddle}}\)
+	- Estimate relation of \(\sigma_{\texttt{RV}}\) with \(\pi^{\texttt{ATM-straddle}}\)
 } -> [\(\sigma_{\texttt{IV}} \, \mapsto \sigma_{K}\)]
 
 {
 } -> [\(\texttt{Tx} \, \mapsto \, W\)]
 
 
+
+// TODO: This is to be evaluated
 InputVariance -> TargetActuatorBandwidth {
-	- [\(m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big) = \Big ( \frac{1\, + \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}{1\, - \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}\Big )^{2} \to \iota (\Delta i, m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big))\)](@src/Instrument/Bandwidth.plk::L24)
+- [\(m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big) = \Big ( \frac{1\, + \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}{1\, - \, \sigma_K \, \sqrt{\frac{W_{\texttt{idx}}}{2\pi}}}\Big )^{2} \to \iota (\Delta i, m^{\texttt{L} \to c|p} \, \Big (\sigma_K , W_{\texttt{idx}}\Big))\)](@src/Instrument/Bandwidth.plk::L24)
 	- [\(\Big ((\sigma_K , W_{\texttt{idx}}),\, j\, , \, \iota (\Delta i, m^{\texttt{L} \to c|p} \, (\sigma_K , W_{\texttt{idx}}), \cdots \Big) \, \mapsto \, \omega^{\star}_{\iota} \, (j)\)](@src/Instrument/Bandwidth.plk::L40)
 	
 	- [\( \omega^{\star}_{\iota} \, (j) \, , \, \iota (\Delta i, m^{\texttt{L} \to c|p} \, (\sigma_K , W_{\texttt{idx}}) \mapsto \iota_j^{\star}\)](@src/Instrument/Bandwidth.plk::L43)

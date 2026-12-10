@@ -56,6 +56,28 @@ function emptyMarketKeyPeriphery () pure returns (PoolKeyPeriphery memory market
     marketKeyPeriphery = PoolKeyPeriphery(CurrencyPeriphery.wrap(address(0x00)),CurrencyPeriphery.wrap(address(0x00)),uint24(0),int24(0),IHooksPeriphery(address(0x00)));
 }
 
+    uint256 constant ONE_DAY_WINDOW = 86400;
+
+   
+    uint256 constant Q96 = 1 << 96;
+    uint256 constant UD60X18_BASE = 1e18;
+
+    // Plank `LN_10001_UD60x18()` (src/utils/numerics/UD60x18.plk).
+    // Single power, NOT squared: Premia `getVolatility` returns an annualized
+    // VOLATILITY (`(w / timeToMaturity).sqrt()`), which is linear in the
+    // log-return gamma = delta_i * ln(1.0001). The squared factor belongs to a
+    // VARIANCE (the realized u88 leg).
+    uint256 constant LN_10001 = 99_995_000_333_302;
+    // Smallest tick whose price is still representable as a NON-ZERO UD60x18 word.
+    //   floor(1.0001^t * 1e18) >= 1  <=>  t >= -ln(1e18)/ln(1.0001) = -414486.04
+    // Verified empirically against the Premia reference: -414487 -> word 0,
+    // -414486 -> word 1. Below this, Premia reverts VolatilityOracle__StrikeIsZero
+    // and the observer surfaces FailedToQueryImpliedVarianceOnPremia. Both Plank
+    // and the Solidity helper agree on the underflow; it is a genuine UD60x18
+    // representability limit, not a conversion bug.
+ 
+   int24 constant MIN_PRICE_REPRESENTABLE_TICK = -414486;
+ 
 interface IMarketBuilder {
     function setPair(address,address,bool) external;
 }
@@ -277,7 +299,14 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 
     function genTickStrike (Context memory ctx) internal returns(Context memory){ 
 	Context memory resCtx = ctx;
-	resCtx.args.tickStrike = int24(bound(vm.randomInt(), int256(usableMin(int24(resCtx.args.tickSpacing))), int256(usableMax(int24(resCtx.args.tickSpacing)))));
+		   // Restrict to strikes the UD60x18 -> Premia pipeline can represent. Kept
+       // local to this test: `genTickStrike` spans the full usable tick range,
+       // which is wider than a non-zero UD60x18 price.
+       int24 lo = usableMin(int24(ctx.args.tickSpacing));
+       if (lo < MIN_PRICE_REPRESENTABLE_TICK) {
+	   lo = MIN_PRICE_REPRESENTABLE_TICK;
+       }
+	resCtx.args.tickStrike = int24(bound(vm.randomInt(), int256(lo), int256(usableMax(int24(resCtx.args.tickSpacing)))));
 	return resCtx;
     }
 

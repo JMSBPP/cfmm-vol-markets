@@ -540,12 +540,10 @@ Then:
 
 \[
 	\begin{aligned}
-		\sigma_{\texttt{rv}} \, (s (i), T) \, &= \, \ln(1.0001)^{2}\,\sigma_{\texttt{rv}}\,(i, T) \\
-		\sigma_{\texttt{rv}}^{\Sigma} \, (\text{GBM} \,;s (i), T) \, &= \, 6\,\ln(1.0001)^{2}\,\sigma_{\texttt{rv}}\,(i,T)
+		\sigma_{\texttt{rv}} \, (s (i), T) \, &= \, \ln(1.0001) \,\sigma_{\texttt{rv}}\,(i, T) \\
+		\sigma_{\texttt{rv}}^{\Sigma} \, (\text{GBM} \,;s (i), T) \, &= \, 6\,\ln(1.0001) \,\sigma_{\texttt{rv}}\,(i,T)
 	\end{aligned}
 \]
 
-
-Now let's consider the values present on the test suite and check waht state can fabricate them. The parametrs seem to be a structural at init time, like constructors of an instance of ImpliedVariance()
 
 

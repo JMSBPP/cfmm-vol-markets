@@ -98,7 +98,7 @@ Then we have the first constructor for the type implied volatility as:
 	\begin{aligned}
 		\sigma_{\phi} (\{j\}_{j=1}^{N}) = \sigma \, (\bar L; \{j\}_{j=1}^{N})
 	\end{aligned}
-\]
+x\]
 
 Consider the realized volatility type \(\sigma_{RV} \, (\{j\}_{j=1}^{N})\); then define the payoff type constructor:
 

@@ -30,7 +30,9 @@ const VarianceClaim = fn ( U : type ) type {
 // \(\psi_{\sigma} : \sigma_{\texttt{RV}} (W)\,  \times \, \sigma_{K} \, (W) \, \to \, \sigma_{\texttt{bps}} \)
 // \(\sigma_{\texttt{bps}}: \mathbb{F}\)
 
-const VarianceResponse = fn ( V_V :type ) type {
+// \(\hat{\psi}_{\sigma} \Big (\sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\Big)= \Big (\sigma_{\texttt{RV}} (W) \,  - \, \sigma_{K} \, (W)\Big)\)
+
+const LinearVarianceSpread = fn ( V_V :type ) type {
       if V_V == VarianceLegPair {
       	 struct {
 	 	diff: VariancePoints(Signal)
@@ -41,6 +43,5 @@ const VarianceResponse = fn ( V_V :type ) type {
       } 
 };
 
-// \(\hat{\psi}_{\sigma} \Big (\sigma_{\texttt{RV}} (W)\,  , \, \sigma_{K} \, (W)\Big)= \Big (\sigma_{\texttt{RV}} (W) \,  - \, \sigma_{K} \, (W)\Big)\)
 
-const VarianceLinearSpread = fn (V_V: VarianceLegPair) VarianceResponse(VarianceLegPair) {};
+

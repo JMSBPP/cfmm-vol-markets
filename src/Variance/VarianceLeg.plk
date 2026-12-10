@@ -3,8 +3,15 @@ use std::constructor::return_runtime;
 init {return_runtime();}
 
 use custom_utils::cfmm_types::Tick::Tick;
+use custom_utils::numerics::bps::bps;
+
+use custom_utils::time::Window::{WindowLen, WindowLenOnWindow};
 use Variance::RealizedVariance::RealizedVariance;
-use Variance::InputVariance::InputVariance;
+use Variance::InputVariance::{InputVariance, TickInputVarianceValue, InputExpirationWindow};
+use Variance::VariancePoints::{VariancePoints,TickVariancePointsValue, VariancePointsFromTickVarianceValue};
+use Variance::TickVariance::TickVarianceValue;
+
+use custom_utils::unmerged_std::event::emit;
 
 const fixedLegIdx = fn () u256 {0};
 const variableLegIdx = fn () u256 {1};
@@ -34,6 +41,34 @@ const VarianceLeg = fn (comptime Vl: type) type {
       else {
       	   @compile_error("VarianceLeg constructor type not supported");
       }
+};
+
+const UnderlyingFixedVarianceLegInputVariance = fn (VLP: VarianceLeg(InputVariance(Tick))) InputVariance(Tick) {
+      @get_field(VLP, "underlying")
+}; 
+
+const FixedLegVariance = struct {
+      varianceStrike : bps,
+      expiration     : WindowLen
+};
+
+const FixedLegVarianceLogData = fn (VLP: VarianceLeg(InputVariance(Tick))) FixedLegVariance {
+      let mut resFixedLegVariance: FixedLegVariance = @uninit(FixedLegVariance);
+      let undInputVariance: InputVariance(Tick) = UnderlyingFixedVarianceLegInputVariance(VLP);
+      resFixedLegVariance = @set_field(resFixedLegVariance,"varianceStrike",TickVariancePointsValue(VariancePointsFromTickVarianceValue(TickInputVarianceValue(undInputVariance))));
+      resFixedLegVariance = @set_field(resFixedLegVariance,"expiration", WindowLenOnWindow(InputExpirationWindow(undInputVariance)));
+      resFixedLegVariance
+};
+
+// 0xbbd3791abf1cd8653dc8f204e4846b644c774b9f6cc7582fc09812e2ce5019b7
+
+const LogFixedVarianceLeg = fn ( VLP: VarianceLeg(InputVariance(Tick))) void {
+      emit(FixedLegVarianceLogData(VLP));
+};
+
+const FixedLegFromInputVariance = fn ( I_V : InputVariance(Tick)) VarianceLeg(InputVariance(Tick)) {
+      let mut resFixedLegFromInputVariance : VarianceLeg(InputVariance(Tick)) = @uninit(VarianceLeg(InputVariance(Tick)));
+      resFixedLegFromInputVariance = @set_field(resFixedLegFromInputVariance, "underlying", I_V);           resFixedLegFromInputVariance
 };
 
 
