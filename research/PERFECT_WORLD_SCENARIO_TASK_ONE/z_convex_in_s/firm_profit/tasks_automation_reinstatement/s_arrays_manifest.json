@@ -1,0 +1,47 @@
+{
+  "status": "COLOMBIA estimand \u2014 PROVISIONAL own-branch constants, pre-union (final = UNION over all 30 runs' FINAL Colombian sims)",
+  "normalization": "keys=run_id are NORMALIZED s_t/s_0 (Q1 approved 2026-12-10); '<run_id>__raw' keys keep pre-normalization s",
+  "n_paths": 1000,
+  "w_levels": 121,
+  "w_increments": 120,
+  "dtype": "float64",
+  "content": "post-clip simulated s per run (keys=run_id), 121 levels t=0..120; UNION POOL uses t=1..120 (deterministic t=0 excluded, coordinator 2026-12-10)",
+  "runs": {
+    "z2xu3xj1xa1": {
+      "seed": 20261210,
+      "s0": 0.5671961394376513,
+      "clip_j": 0.4742561983471074,
+      "clip_a": 0.001256198347107438
+    },
+    "z2xu3xj1xa2": {
+      "seed": 20261211,
+      "s0": 0.6167319560153,
+      "clip_j": 0.4814876033057851,
+      "clip_a": 0.056231404958677685
+    },
+    "z2xu3xj1xa3": {
+      "seed": 20261212,
+      "s0": 0.5582762677687733,
+      "clip_j": 0.47898347107438016,
+      "clip_a": 0.0
+    },
+    "z2xu3xj2xa1": {
+      "seed": 20261213,
+      "s0": 0.5671961394376513,
+      "clip_j": 0.00043801652892561983,
+      "clip_a": 0.00028925619834710745
+    },
+    "z2xu3xj2xa2": {
+      "seed": 20261214,
+      "s0": 0.6167319560153,
+      "clip_j": 6.611570247933885e-05,
+      "clip_a": 0.050355371900826444
+    },
+    "z2xu3xj2xa3": {
+      "seed": 20261215,
+      "s0": 0.5582762677687733,
+      "clip_j": 0.0,
+      "clip_a": 0.0
+    }
+  }
+}

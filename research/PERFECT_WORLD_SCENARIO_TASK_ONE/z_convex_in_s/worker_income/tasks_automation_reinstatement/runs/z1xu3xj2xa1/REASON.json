@@ -1,0 +1,7 @@
+{
+  "run_id": "z1xu3xj2xa1",
+  "reasons": [
+    "convexity certificate failed (grid 2nd diff < -tol)"
+  ],
+  "date": "2026-12-10T13:13:09.162639+00:00"
+}
