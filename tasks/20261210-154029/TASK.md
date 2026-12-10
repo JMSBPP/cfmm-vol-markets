@@ -73,3 +73,7 @@ Q19a exclude 8 SECOP INVALID cells (ids 2,5,8,11,19,22,25,28), quarterly-SECOP s
 - Scratch (volatile): `/tmp/zconvex_p2/` — aggregates/, pim/, labour/, secop/, wage/,
   parse_geih.py, rerun_emp.py, tail_download.py, HANDOFF.md, HANDOFF_B2.md, B2_PAUSE_STATE.md.
   Rebuild from committed evidence JSONs if wiped.
+
+## Scratch persisted 2026-12-10 (pause completeness)
+- `/tmp/zconvex_p2` handoffs → this dir (`HANDOFF.md`, `HANDOFF_B2.md`); helper scripts (`tail_download.py`, `extend_manifest.py`, `fix_2017q4.py`, `probe_p6500.py`) → `z_convex_in_s/runner/`; run logs + status/prefix JSON → `infra/data/raw/zconvex/logs/`; probe snapshots incl. CNO-hunt CUOC2026/CNO2020 PDFs + BLS/AIOE crosswalk originals → `infra/data/raw/zconvex/probes/`; 5 DANE annex xlsx goldens (sha-gated, live-fetch still authoritative) → `infra/data/raw/zconvex/annexes/`.
+- NOT committed: `downloads/` 4.2G GEIH microdata ZIPs (Ley 79 redistribution + size; committed `geih_agg_*.json` aggregates are the sanctioned form, re-fetchable via `download_all.py` + NADA ids in GEIH_MANIFEST); `scratch_committed/` (superseded pilot snapshot, m9 runs are authoritative); `__pycache__`.

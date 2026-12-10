@@ -1,0 +1,130 @@
+[
+  {
+    "name": "AIOE, AIIE, and AIGE Construction.do",
+    "path": "Input/AIOE, AIIE, and AIGE Construction.do",
+    "sha": "281332cad5cf2c933793ae520e81274cf81d4754",
+    "size": 12223,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/AIOE,%20AIIE,%20and%20AIGE%20Construction.do?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/AIOE,%20AIIE,%20and%20AIGE%20Construction.do",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/281332cad5cf2c933793ae520e81274cf81d4754",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/AIOE%2C%20AIIE%2C%20and%20AIGE%20Construction.do",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/AIOE,%20AIIE,%20and%20AIGE%20Construction.do?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/281332cad5cf2c933793ae520e81274cf81d4754",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/AIOE,%20AIIE,%20and%20AIGE%20Construction.do"
+    }
+  },
+  {
+    "name": "Instructions",
+    "path": "Input/Instructions",
+    "sha": "ca3e06528d73c6de4cfb3c85821252baa8ef38ea",
+    "size": 250,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/Instructions?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/Instructions",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/ca3e06528d73c6de4cfb3c85821252baa8ef38ea",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/Instructions",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/Instructions?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/ca3e06528d73c6de4cfb3c85821252baa8ef38ea",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/Instructions"
+    }
+  },
+  {
+    "name": "abilities_2020.dta",
+    "path": "Input/abilities_2020.dta",
+    "sha": "51f26a63be41628e4dc24dc6fb1da7ad2363cc2a",
+    "size": 9472043,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/abilities_2020.dta?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/abilities_2020.dta",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/51f26a63be41628e4dc24dc6fb1da7ad2363cc2a",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/abilities_2020.dta",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/abilities_2020.dta?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/51f26a63be41628e4dc24dc6fb1da7ad2363cc2a",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/abilities_2020.dta"
+    }
+  },
+  {
+    "name": "application_list.dta",
+    "path": "Input/application_list.dta",
+    "sha": "87c62561ad2eceede6718660542bc799b868f936",
+    "size": 2145,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/application_list.dta?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/application_list.dta",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/87c62561ad2eceede6718660542bc799b868f936",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/application_list.dta",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/application_list.dta?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/87c62561ad2eceede6718660542bc799b868f936",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/application_list.dta"
+    }
+  },
+  {
+    "name": "county_naics_2019.7z",
+    "path": "Input/county_naics_2019.7z",
+    "sha": "036e78f8a0a90138cfafc4e00c1c0f5c60e0e0fb",
+    "size": 23255934,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/county_naics_2019.7z?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/county_naics_2019.7z",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/036e78f8a0a90138cfafc4e00c1c0f5c60e0e0fb",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/county_naics_2019.7z",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/county_naics_2019.7z?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/036e78f8a0a90138cfafc4e00c1c0f5c60e0e0fb",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/county_naics_2019.7z"
+    }
+  },
+  {
+    "name": "mturk_mapping_matrix.dta",
+    "path": "Input/mturk_mapping_matrix.dta",
+    "sha": "255f247ba22b15d55f03c911378b091775cee8ed",
+    "size": 39585,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/mturk_mapping_matrix.dta?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/mturk_mapping_matrix.dta",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/255f247ba22b15d55f03c911378b091775cee8ed",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/mturk_mapping_matrix.dta",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/mturk_mapping_matrix.dta?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/255f247ba22b15d55f03c911378b091775cee8ed",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/mturk_mapping_matrix.dta"
+    }
+  },
+  {
+    "name": "occ_title_2020.dta",
+    "path": "Input/occ_title_2020.dta",
+    "sha": "962cf6a38985ec7b7dc87a87529bf597b1a805c6",
+    "size": 96027,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/occ_title_2020.dta?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/occ_title_2020.dta",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/962cf6a38985ec7b7dc87a87529bf597b1a805c6",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/occ_title_2020.dta",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/occ_title_2020.dta?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/962cf6a38985ec7b7dc87a87529bf597b1a805c6",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/occ_title_2020.dta"
+    }
+  },
+  {
+    "name": "oes_4dig_naics.zip",
+    "path": "Input/oes_4dig_naics.zip",
+    "sha": "a74186dd3c2c05197c8eb80ef41aca437a91924f",
+    "size": 4958984,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/oes_4dig_naics.zip?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Input/oes_4dig_naics.zip",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/a74186dd3c2c05197c8eb80ef41aca437a91924f",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/oes_4dig_naics.zip",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input/oes_4dig_naics.zip?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/a74186dd3c2c05197c8eb80ef41aca437a91924f",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Input/oes_4dig_naics.zip"
+    }
+  }
+]

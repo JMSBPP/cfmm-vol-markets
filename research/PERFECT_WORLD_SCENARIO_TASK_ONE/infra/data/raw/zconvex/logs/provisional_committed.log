@@ -1,0 +1,165 @@
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: divide by zero encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: overflow encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+PROVISIONAL pilot constants: {
+ "firm_profit": {
+  "c": 4.96882283522335,
+  "s_star": 0.7051469587797142,
+  "b": 0.8,
+  "winsorize_cap_p99_5": 42.445683059734726,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 1440000
+ },
+ "worker_income": {
+  "c": 6.969420547954063,
+  "s_star": 0.09253862927678758,
+  "b": 0.8,
+  "winsorize_cap_p99_5": 173.40996561936387,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 960000
+ }
+}
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: divide by zero encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: overflow encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:482: RuntimeWarning: divide by zero encountered in log
+  dlog_s = np.diff(np.log(s), axis=1)
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:1529: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:401: RuntimeWarning: divide by zero encountered in log
+  dlog_s_sim = np.diff(np.log(s_sim), axis=1)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:482: RuntimeWarning: divide by zero encountered in log
+  dlog_s = np.diff(np.log(s), axis=1)
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:1529: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:401: RuntimeWarning: divide by zero encountered in log
+  dlog_s_sim = np.diff(np.log(s_sim), axis=1)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: divide by zero encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: overflow encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:548: RuntimeWarning: invalid value encountered in divide
+  rel = float(np.max(np.abs(s_lim - s) / s))
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: divide by zero encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: overflow encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:482: RuntimeWarning: divide by zero encountered in log
+  dlog_s = np.diff(np.log(s), axis=1)
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:1529: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:401: RuntimeWarning: divide by zero encountered in log
+  dlog_s_sim = np.diff(np.log(s_sim), axis=1)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:482: RuntimeWarning: divide by zero encountered in log
+  dlog_s = np.diff(np.log(s), axis=1)
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:1529: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:401: RuntimeWarning: divide by zero encountered in log
+  dlog_s_sim = np.diff(np.log(s_sim), axis=1)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: divide by zero encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/mrs.py:23: RuntimeWarning: overflow encountered in divide
+  return (alpha / (1.0 - alpha)) * np.power(j / a, rho - 1.0)
+/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/runner/pipeline.py:548: RuntimeWarning: invalid value encountered in divide
+  rel = float(np.max(np.abs(s_lim - s) / s))
+
+## Coverage table — REAL / DERIVED / ASSUMED per j/a per cell
+
+Status legend: REAL = committed monthly observations; DERIVED =
+constructed/interpolated from REAL anchors; DERIVED-PARTIAL =
+DERIVED with an ASSUMED anchor (m_AI=.02, never FITS). ASSUMED
+months are EXCLUDED from the calibration span (no backfill) and
+listed below. κ/ξ: real-calibrated for monthly-REAL series;
+ASSUMED scale-aware for interpolated series (B's fix: j wage
+2.5√θ, j share 2.6667√θ, a-side 6√θ; κ=2).
+
+| run_id | Z | U | j cell | j status | j months (excl) | j κ/ξ | a cell | a status | a months (excl) | a κ/ξ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | firm_profit | ces | real_product_wage | REAL | 120 | ASSUMED-scale-aware | K_ai/L | REAL | 120 | real-calibrated |
+| 6 | firm_profit | cobb_douglas | real_product_wage | REAL | 120 | ASSUMED-scale-aware | K_ai/L | REAL | 120 | real-calibrated |
+| 1 | firm_profit | ces | real_product_wage | REAL | 120 | ASSUMED-scale-aware | K_ai/K | DERIVED-PARTIAL | 120 | ASSUMED-scale-aware |
+| 7 | firm_profit | cobb_douglas | real_product_wage | REAL | 120 | ASSUMED-scale-aware | K_ai/K | DERIVED-PARTIAL | 120 | ASSUMED-scale-aware |
+| 2 | firm_profit | ces | real_product_wage | REAL | 120 | ASSUMED-scale-aware | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+| 8 | firm_profit | cobb_douglas | real_product_wage | REAL | 120 | ASSUMED-scale-aware | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+| 3 | firm_profit | ces | labour_share | DERIVED | 117 (−3) | ASSUMED-scale-aware | K_ai/L | REAL | 120 | real-calibrated |
+| 9 | firm_profit | cobb_douglas | labour_share | DERIVED | 117 (−3) | ASSUMED-scale-aware | K_ai/L | REAL | 120 | real-calibrated |
+| 4 | firm_profit | ces | labour_share | DERIVED | 117 (−3) | ASSUMED-scale-aware | K_ai/K | DERIVED-PARTIAL | 120 | ASSUMED-scale-aware |
+| 10 | firm_profit | cobb_douglas | labour_share | DERIVED | 117 (−3) | ASSUMED-scale-aware | K_ai/K | DERIVED-PARTIAL | 120 | ASSUMED-scale-aware |
+| 5 | firm_profit | ces | labour_share | DERIVED | 117 (−3) | ASSUMED-scale-aware | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+| 11 | firm_profit | cobb_douglas | labour_share | DERIVED | 117 (−3) | ASSUMED-scale-aware | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+| 18 | worker_income | ces | unemployment_rate | REAL | 120 | real-calibrated | AEI(t) | DERIVED | 57 (−63) | real-calibrated |
+| 24 | worker_income | cobb_douglas | unemployment_rate | REAL | 120 | real-calibrated | AEI(t) | DERIVED | 57 (−63) | real-calibrated |
+| 19 | worker_income | ces | unemployment_rate | REAL | 120 | real-calibrated | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+| 25 | worker_income | cobb_douglas | unemployment_rate | REAL | 120 | real-calibrated | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+| 21 | worker_income | ces | real_consumption_wage | REAL | 120 | real-calibrated | AEI(t) | DERIVED | 57 (−63) | real-calibrated |
+| 27 | worker_income | cobb_douglas | real_consumption_wage | REAL | 120 | real-calibrated | AEI(t) | DERIVED | 57 (−63) | real-calibrated |
+| 22 | worker_income | ces | real_consumption_wage | REAL | 120 | real-calibrated | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+| 28 | worker_income | cobb_douglas | real_consumption_wage | REAL | 120 | real-calibrated | I_ai/I | REAL | 77 (−43) | ASSUMED-scale-aware |
+
+### INVALID runs (excluded from headline)
+
+- run 2 (firm_profit/ces/j0a2_wage_iaii): failed certificates: rv_dispersion
+- run 5 (firm_profit/ces/j1a2_share_iaii_rd): failed certificates: rv_dispersion
+- run 8 (firm_profit/cobb_douglas/j0a2_wage_iaii): failed certificates: rv_dispersion, cd_limit_check
+- run 11 (firm_profit/cobb_douglas/j1a2_share_iaii_rd): failed certificates: rv_dispersion, cd_limit_check
+- run 19 (worker_income/ces/j0a1_unemp_iaii_botz): failed certificates: rv_dispersion
+- run 22 (worker_income/ces/j1a1_wage_iaii_rd): failed certificates: rv_dispersion
+- run 25 (worker_income/cobb_douglas/j0a1_unemp_iaii_botz): failed certificates: rv_dispersion, cd_limit_check
+- run 28 (worker_income/cobb_douglas/j1a1_wage_iaii_rd): failed certificates: rv_dispersion, cd_limit_check
+
+Diagnosed cause (all INVALID cells in this PROVISIONAL set are SECOP II I_ai/I): the committed Q5 PRIMARY series is a lumpy procurement-flow share — 77 non-contiguous nonzero months with order-of-magnitude jumps — so real-calibrated theta ~ 80 (annualized vol ~ 894%). Closed-form log-Euler paths then underflow to s = 0 exactly (log 0 undefined -> RV/corr nan) or explode (s ~ 2e4); rv_dispersion (and CD cd_limit_check) certificates fail LOUDLY. No silent flooring, clipping or backfill applied. FINAL treatment of I_ai/I is a USER decision (keep excluded; or rule an alternative — e.g. the Q2 BOTZ proxy used in colombia_croma, or an aggregation/smoothing that would change the estimand).
+
+
+### Excluded months & flags (per pair, both U variants share calibration)
+
+- **firm_profit j0a0** (real_product_wage × K_ai/L):
+  - j flags: gdp_deflator_quarterly_interp, q14a_employee_p6500, q17_dane_direct_tail_swap_APPROVED, excludes_self_employed_informal
+  - a flags: botz_legacy_automation_not_genAI, geo_currency_mismatch
+- **firm_profit j0a1** (real_product_wage × K_ai/K):
+  - j flags: gdp_deflator_quarterly_interp, q14a_employee_p6500, q17_dane_direct_tail_swap_APPROVED, excludes_self_employed_informal
+  - a flags: m_AI_0.02_ASSUMED_anchored, DERIVED_PARTIAL_never_FITS, pim_v2_quarterly_annual_interp
+- **firm_profit j0a2** (real_product_wage × I_ai/I):
+  - j flags: gdp_deflator_quarterly_interp, q14a_employee_p6500, q17_dane_direct_tail_swap_APPROVED, excludes_self_employed_informal
+  - a: 43 zero months excluded from log-calibration (TRUE zeros, not missing): 2016-10..2026-04
+  - a flags: secop_prehistory_zero, fbkf_quarterly_denom_interp
+- **firm_profit j1a0** (labour_share × K_ai/L):
+  - j: 3 ASSUMED months excluded: 2026-07..2026-09
+  - j flags: q2a_D1_over_PIB, quarterly_monthly_interp, nowcast_tail_hold_2026Q2_ASSUMED
+  - a flags: botz_legacy_automation_not_genAI, geo_currency_mismatch
+- **firm_profit j1a1** (labour_share × K_ai/K):
+  - j: 3 ASSUMED months excluded: 2026-07..2026-09
+  - j flags: q2a_D1_over_PIB, quarterly_monthly_interp, nowcast_tail_hold_2026Q2_ASSUMED
+  - a flags: m_AI_0.02_ASSUMED_anchored, DERIVED_PARTIAL_never_FITS, pim_v2_quarterly_annual_interp
+- **firm_profit j1a2** (labour_share × I_ai/I):
+  - j: 3 ASSUMED months excluded: 2026-07..2026-09
+  - j flags: q2a_D1_over_PIB, quarterly_monthly_interp, nowcast_tail_hold_2026Q2_ASSUMED
+  - a: 43 zero months excluded from log-calibration (TRUE zeros, not missing): 2016-10..2026-04
+  - a flags: secop_prehistory_zero, fbkf_quarterly_denom_interp
+- **worker_income j0a0** (unemployment_rate × AEI(t)):
+  - a: 63 ASSUMED months excluded: 2016-10..2021-12
+  - a flags: aei_exp_transform_ASSUMED, q18_user_approved, aei_crosswalk_averaged, aei_cno_sena1970_unmappable_ASSUMED
+- **worker_income j0a1** (unemployment_rate × I_ai/I):
+  - a: 43 zero months excluded from log-calibration (TRUE zeros, not missing): 2016-10..2026-04
+  - a flags: secop_prehistory_zero, fbkf_quarterly_denom_interp
+- **worker_income j1a0** (real_consumption_wage × AEI(t)):
+  - j flags: q14a_employee_p6500, q17_dane_direct_tail_swap_APPROVED, excludes_self_employed_informal
+  - a: 63 ASSUMED months excluded: 2016-10..2021-12
+  - a flags: aei_exp_transform_ASSUMED, q18_user_approved, aei_crosswalk_averaged, aei_cno_sena1970_unmappable_ASSUMED
+- **worker_income j1a1** (real_consumption_wage × I_ai/I):
+  - j flags: q14a_employee_p6500, q17_dane_direct_tail_swap_APPROVED, excludes_self_employed_informal
+  - a: 43 zero months excluded from log-calibration (TRUE zeros, not missing): 2016-10..2026-04
+  - a flags: secop_prehistory_zero, fbkf_quarterly_denom_interp
+
+Q18 APPROVED (user): exp transform user-sanctioned, tag kept. Q17 APPROVED: wage j FULL 120mo single-source DANE-direct. Q11 m_AI sweep + Q12a NVDA/HS6-847950 sensitivity are POST-FINAL (TASKS.md).
+
+Directory names are legacy (run-id keyed, LAWS.one_output_per_run); the actual a-source per run is in config.json — e.g. j0a1_unemp_iaii_botz now hosts SECOP II committed (Q5 PRIMARY), j1a1_wage_iaii_rd / j1a2_share_iaii_rd likewise.
+
+Headline corr(Var Z, RV(s)) remains SIMULATION-ONLY in every artifact; real data enters calibration.json / validation envelope only.
+
+s manifest: /home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/s_manifest.json

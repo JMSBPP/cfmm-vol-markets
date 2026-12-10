@@ -1,0 +1,98 @@
+[
+  {
+    "name": "AIOE_DataAppendix.xlsx",
+    "path": "AIOE_DataAppendix.xlsx",
+    "sha": "904aa2ad79a7e8a01b48b889e63aa0d308cdacbd",
+    "size": 170359,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/AIOE_DataAppendix.xlsx?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/AIOE_DataAppendix.xlsx",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/904aa2ad79a7e8a01b48b889e63aa0d308cdacbd",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/AIOE_DataAppendix.xlsx",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/AIOE_DataAppendix.xlsx?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/904aa2ad79a7e8a01b48b889e63aa0d308cdacbd",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/AIOE_DataAppendix.xlsx"
+    }
+  },
+  {
+    "name": "Generative AI",
+    "path": "Generative AI",
+    "sha": "dd5cd87a9cefb9658f7928ab1b7da863e0f441cd",
+    "size": 0,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Generative%20AI?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/tree/main/Generative%20AI",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/trees/dd5cd87a9cefb9658f7928ab1b7da863e0f441cd",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Generative%20AI?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/trees/dd5cd87a9cefb9658f7928ab1b7da863e0f441cd",
+      "html": "https://github.com/AIOE-Data/AIOE/tree/main/Generative%20AI"
+    }
+  },
+  {
+    "name": "Image Generation AIOE and AIIE.xlsx",
+    "path": "Image Generation AIOE and AIIE.xlsx",
+    "sha": "23ff2f5976b670b3c2230c1e32dbaa18108e981b",
+    "size": 55523,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Image%20Generation%20AIOE%20and%20AIIE.xlsx?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Image%20Generation%20AIOE%20and%20AIIE.xlsx",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/23ff2f5976b670b3c2230c1e32dbaa18108e981b",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Image%20Generation%20AIOE%20and%20AIIE.xlsx",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Image%20Generation%20AIOE%20and%20AIIE.xlsx?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/23ff2f5976b670b3c2230c1e32dbaa18108e981b",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Image%20Generation%20AIOE%20and%20AIIE.xlsx"
+    }
+  },
+  {
+    "name": "Input",
+    "path": "Input",
+    "sha": "f1fd5426ac9c412c6a924c0e0155416b452c8ed0",
+    "size": 0,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/tree/main/Input",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/trees/f1fd5426ac9c412c6a924c0e0155416b452c8ed0",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Input?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/trees/f1fd5426ac9c412c6a924c0e0155416b452c8ed0",
+      "html": "https://github.com/AIOE-Data/AIOE/tree/main/Input"
+    }
+  },
+  {
+    "name": "Language Modeling AIOE and AIIE.xlsx",
+    "path": "Language Modeling AIOE and AIIE.xlsx",
+    "sha": "b3423e3542cf26b2570d63d717d4bb56061afb7e",
+    "size": 55714,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Language%20Modeling%20AIOE%20and%20AIIE.xlsx?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/Language%20Modeling%20AIOE%20and%20AIIE.xlsx",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/b3423e3542cf26b2570d63d717d4bb56061afb7e",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Language%20Modeling%20AIOE%20and%20AIIE.xlsx",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/Language%20Modeling%20AIOE%20and%20AIIE.xlsx?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/b3423e3542cf26b2570d63d717d4bb56061afb7e",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/Language%20Modeling%20AIOE%20and%20AIIE.xlsx"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "2e2cd48db6a58dc119275051b9ea321cffe81c8e",
+    "size": 1936,
+    "url": "https://api.github.com/repos/AIOE-Data/AIOE/contents/README.md?ref=main",
+    "html_url": "https://github.com/AIOE-Data/AIOE/blob/main/README.md",
+    "git_url": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/2e2cd48db6a58dc119275051b9ea321cffe81c8e",
+    "download_url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/AIOE-Data/AIOE/contents/README.md?ref=main",
+      "git": "https://api.github.com/repos/AIOE-Data/AIOE/git/blobs/2e2cd48db6a58dc119275051b9ea321cffe81c8e",
+      "html": "https://github.com/AIOE-Data/AIOE/blob/main/README.md"
+    }
+  }
+]
