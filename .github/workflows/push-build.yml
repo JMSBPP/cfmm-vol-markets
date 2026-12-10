@@ -161,6 +161,14 @@ jobs:
           # Sync FIRST. This runner is persistent and caches submodule URLs in .git/config,
           # NOT .gitmodules, so a repointed URL 404s on the stale cached one without this.
           git submodule sync --recursive
+          # panoptic-helper is unused here (no remap or import reaches it), but its nested
+          # panoptic-v2-core -> v4-core pin is where a cached, half-finished clone on this
+          # persistent runner aborts the whole job: git sees an initialized submodule with an
+          # unborn HEAD, never re-fetches, and dies with "Unable to find current revision".
+          # Skip that one subtree; every remap we do use (v3-core/v3-periphery, top-level
+          # v4-core) still initializes.
+          git submodule update --init -- lib/panoptic-v2-core
+          git -C lib/panoptic-v2-core config submodule.lib/panoptic-helper.update none
           git submodule update --init --recursive -- lib/
 
       - name: Plank toolchain
