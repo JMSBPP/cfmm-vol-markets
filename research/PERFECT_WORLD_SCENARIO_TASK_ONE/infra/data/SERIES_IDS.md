@@ -188,6 +188,43 @@ coverage table. Legacy AR `w24196` cross-section / ILO-OECD rows above are
 SUPERSEDED (retained for provenance). See `raw/zconvex/aei_2digit_evidence.json`,
 `cno_hunt_evidence.json`, `kstock_pim_v2_evidence.json`.
 
+## Committed-data loaders (milestone 8, 2026-12-10) — ZERO-NETWORK run source
+
+`z_convex_in_s/runner/committed_data.py` loads the committed RAW snapshots +
+monthly JSONs in `raw/zconvex/` (env override `ZCONVEX_RAW`) and returns
+record dicts compatible with `pipeline._a_side` / the j-side calibration.
+**Runs read committed snapshots only — no live requests, no Croma budget, no
+/tmp dependency.** Loader test evidence (12 loaders, shapes/spans/finite/
+positive): `raw/zconvex/committed_loaders_evidence.json` (all finite; window
+2016-10..2026-09 unless noted).
+
+| loader | n | span | status |
+|---|---|---|---|
+| unemployment / employed | 120 | 2016-10..2026-09 | REAL monthly GEIH (DANE TD) |
+| pib_real / gdp_deflator / ipc | 120 | 2016-10..2026-09 | REAL quarterly anchors → monthly inside-interp (IPC monthly REAL) |
+| botz | 120 | 2016-10..2026-09 | REAL yfinance monthly close |
+| wage_consumption / wage_product | 120 | 2016-10..2026-09 | REAL Q14a employee P6500 (78 DANE-direct + 42 Croma tail, seam .1296%; Q17 swap HELD) |
+| labour_share | 120 | 2016-10..2026-09 | 117 REAL-anchored + **3 ASSUMED nowcast_tail 2026-07/08/09** (excluded from calibration span) |
+| aei | **57** | 2022-01..2026-09 | DERIVED; **values NEGATIVE** [−.3314, −.2535]; 63 ASSUMED CNO-70 months excluded |
+| kaik | 120 | 2016-10..2026-09 | DERIVED-PARTIAL PIM v2 × m_AI=.02 (ASSUMED-anchored, never FITS) |
+| iaii | **77** | 2018-12..2026-09 | REAL SECOP II flows; **43 zeros excluded from log-calibration** |
+
+**iaii zeros (43):** 26 pre-history months 2016-10..2018-11
+(`secop_prehistory_zero` — SECOP II AI procurement not yet observable) + 17
+in-window zero-procurement months. Zeros are TRUE zeros, not missing data;
+they are excluded from the log-calibration span (log 0 undefined), never
+backfilled, and listed in the run coverage table.
+
+**AEI NEGATIVE + Q18 PROVISIONAL transform:** AEI(t) = AIOE × GEIH fex
+occupation shares is a standardized exposure index and takes NEGATIVE values
+(−.3314..−.2535 over the 57 DERIVED months), which breaks `heston_moments`
+(np.log). **Q18 (user ruling PENDING):** provisional mapping
+`a_t = exp(AEI_t − AEI_0)` on the 57 DERIVED months only — log-increments =
+ΔAEI exactly, monotone, no arbitrary shift, no affine alternative. Tagged
+`aei_exp_transform_ASSUMED` in calibration.json/provenance. The 63 ASSUMED
+CNO-70 months (2016-10..2021-12) stay excluded from calibration. FINAL AEI
+runs await the user's Q18 decision.
+
 ## Deflators (grill 2026-12-03 R3 Q4) — US policy RETIRED for Colombia estimand
 
 > **SUPERSEDED (2026-12-10):** for the selected COLOMBIA estimand these US

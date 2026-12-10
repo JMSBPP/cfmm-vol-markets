@@ -1,0 +1,172 @@
+{
+ "test": "committed_data.py loaders \u2014 ZERO-NETWORK re-run (milestone 8, A3)",
+ "generated_at": "2026-12-10T20:10:34Z",
+ "head_at_test": "806a495b",
+ "window": [
+  "2016-10",
+  "2026-09"
+ ],
+ "raw_dir": "/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/infra/data/raw/zconvex",
+ "policy": "committed RAW snapshots only; no live requests, no Croma budget, no /tmp reads",
+ "loaders": {
+  "unemployment": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 7.024857664548427,
+   "max": 21.972,
+   "provider": "DANE GEIH national monthly TD (committed snapshot croma_dane_unemp_p1/p2)"
+  },
+  "employed": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 15987.843,
+   "max": 24598.644739838583,
+   "provider": "DANE GEIH national monthly employed count, thousands (committed)"
+  },
+  "pib_real_monthly": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 183169.35,
+   "max": 261591.23,
+   "provider": "Banrep PIB real 15152 (quarterly->monthly inside-interp, committed)"
+  },
+  "gdp_deflator_monthly": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 106.212249431789,
+   "max": 193.4437840567967,
+   "provider": "Banrep PIB 15151/15152 GDP deflator (quarterly->monthly, committed)"
+  },
+  "ipc_monthly": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 92.62,
+   "max": 161.0,
+   "provider": "Banrep IPC 15000 monthly dic/2018=100 (committed)"
+  },
+  "botz": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 14.40298843383789,
+   "max": 40.12993240356445,
+   "provider": "yfinance BOTZ monthly close (committed botz.json)"
+  },
+  "wage_consumption": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 1150619.9743798876,
+   "max": 1737191.9354482149,
+   "provider": "Q14a employee P6500 real consumption wage (IPC15000, dic/2018=100), FULL 120mo REAL"
+  },
+  "wage_product": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 1011234.2325653608,
+   "max": 1545289.1623984682,
+   "provider": "Q14a employee P6500 real PRODUCT wage (GDP deflator 15151/15152)",
+   "interpolated_deflator": true
+  },
+  "labour_share": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 0.2921641694485418,
+   "max": 0.43766837648629714,
+   "provider": "Q2a labour share j1 = D1/PIB (DANE PIB Enfoque Ingreso, committed)",
+   "flags": 3
+  },
+  "aei": {
+   "n": 57,
+   "span": [
+    "2022-01",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": false,
+   "min": -0.3313586006549679,
+   "max": -0.2534737861147815,
+   "provider": "Q13a AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed)",
+   "assumed_months": 63
+  },
+  "kaik": {
+   "n": 120,
+   "span": [
+    "2016-10",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 0.000545667186873,
+   "max": 0.0006165608669169634,
+   "provider": "Q6/Q10a K_ai/K = (K_ICT/K)_PIM x m_AI=0.02 (PIM v2 DERIVED-PARTIAL, committed)",
+   "m_AI": 0.02,
+   "interpolated": true
+  },
+  "iaii": {
+   "n": 77,
+   "span": [
+    "2018-12",
+    "2026-09"
+   ],
+   "finite": true,
+   "all_positive": true,
+   "min": 2.989232783513783e-07,
+   "max": 0.0069415864395567265,
+   "provider": "Q5 PRIMARY a2 I_ai/I = SECOP II AI procurement / FBKF (committed)",
+   "zero_months": 43,
+   "interpolated": true
+  }
+ },
+ "all_finite": true,
+ "notes": [
+  "aei: 57 DERIVED months 2022-01..2026-09, values NEGATIVE [-0.3314,-0.2535] (standardized AIOE x GEIH fex shares); 63 ASSUMED CNO-70 months 2016-10..2021-12 EXCLUDED from calibration span. Q18 PROVISIONAL mapping a_t=exp(AEI_t-AEI_0) (tag aei_exp_transform_ASSUMED) awaits user ruling; log-increments = delta AEI exactly.",
+  "iaii: 77 nonzero REAL-flow months 2018-12..2026-09; 43 zeros (26 pre-history secop_prehistory_zero + 17 in-window zero-procurement) EXCLUDED from log-calibration span.",
+  "labour_share: 117 REAL-anchored months + 3 ASSUMED nowcast_tail 2026-07/08/09 (hold 2026Q2) excluded from calibration span.",
+  "wage_consumption/wage_product: FULL 120mo REAL (Q14a employee P6500); head 78 DANE-direct + tail 42 Croma (seam 0.1296%); Q17 single-source swap HELD for user.",
+  "kaik: K_ai/K = (K_ICT/K)_PIM x m_AI=0.02 DERIVED-PARTIAL (m_AI ASSUMED-anchored, never FITS); level cancels in a_t/a0."
+ ]
+}

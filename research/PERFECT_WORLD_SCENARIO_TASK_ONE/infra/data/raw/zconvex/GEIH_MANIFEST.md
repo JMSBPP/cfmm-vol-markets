@@ -59,6 +59,19 @@ non-finite ⇒ **MISSING**, never a value. Check every aggregate for
   there (never interpolate into baseline); employee P6500 coverage stays
   .91–.96 (REAL).
 
+## Committed-data consumption (milestone 8)
+
+`z_convex_in_s/runner/committed_data.py` is the ZERO-NETWORK consumer of the
+committed artifacts in this directory (GEIH aggregates, wage_j_monthly.json,
+labour_share_monthly.json, aei_2digit_monthly.json, kstock_pim_v2_monthly.json,
+secop_ai_monthly.json, botz.json, croma_* snapshots). Loader test evidence:
+`committed_loaders_evidence.json` (12 loaders, all finite). Wage j stays the
+committed b9312ef0 series (78 DANE-direct + 42 Croma tail, seam .1296%);
+**Q17 single-source swap HELD for user**. AEI loader returns the 57 DERIVED
+months only (NEGATIVE values; Q18 provisional exp transform tagged
+`aei_exp_transform_ASSUMED`); SECOP loader returns 77 nonzero months (43 zeros
+excluded from log-calibration).
+
 ## Window
 
 - Head 78 mo **2016-10..2023-03** (milestones 1–2, DANE-direct).
