@@ -1,7 +1,10 @@
 use custom_utils::cfmm_types::Tick::Tick;
 use custom_utils::numerics::bps::bps;
-use custom_utils::numerics::UD60x18::UD60x18;
+use custom_utils::numerics::UD60x18::{BASE, LN_10001_UD60x18};
+use custom_utils::math::mulDivRoundingUp;
 use custom_utils::economics::price::Price;
+
+use Variance::TickVariance::{TickVarianceValue, TickVarianceValueWord};
 
 const VariancePoints = fn (comptime over: type) type {
       if over == Tick {
@@ -26,6 +29,23 @@ const VariancePointsPriceFromRaw = fn ( pts : bps) VariancePoints(Price) {
       let mut resVariancePointsPriceFromRaw : VariancePoints(Price) = @uninit(VariancePoints(Price));
       resVariancePointsPriceFromRaw = @set_field(resVariancePointsPriceFromRaw, "pts", pts);
       resVariancePointsPriceFromRaw
+};
+
+// Tick-domain -> price-domain for the FIXED leg (inverse of
+// `VarianceValueFromPriceVariancePoints`, TickVariance.plk):
+// \(\sigma_{\texttt{iv}}(s(i),T) = \ln(1.0001)\,\sigma_{\texttt{iv}}(i,T)\).
+//
+// `TickVarianceValueWord` is ALREADY a UD60x18 word (it came out of
+// `divUD60x18`); re-scaling it through `fromUintToUD60x18` applied 1e18 a
+// second time (the fixed-leg event emitted strike * 1e18).
+//
+// Round UP: the forward map floors (`divUD60x18`), so ceil is its exact
+// right inverse — for v = floor(x*1e18/L), v*L/1e18 ∈ (x-1, x], hence
+// ceil(v*L/1e18) == x and price -> tick -> price is lossless.
+const VariancePointsFromTickVarianceValue = fn (V_T: TickVarianceValue ) VariancePoints(Tick) {
+     let mut resVariancePoints : VariancePoints(Tick) = @uninit(VariancePoints(Tick));
+     resVariancePoints = @set_field(resVariancePoints,"pts", mulDivRoundingUp(TickVarianceValueWord(V_T), LN_10001_UD60x18(), BASE));
+     resVariancePoints
 };
 
 const PriceVariancePointsValue = fn (self: VariancePoints(Price)) bps { @get_field(self, "pts")};
