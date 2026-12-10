@@ -29,9 +29,12 @@ Tracking: issue #201, PR #202.
         firm c=2.3466 s*=0.9184; worker c=14.8565 s*=0.9291 — all 10 B runs
         non-degenerate. FINAL union re-pool awaits A's FINAL 20 s-arrays
         (coordinator relays SHA).
-- [ ] Resolve TBD series before real-data runs of those pairs: STAN ICT
-      capital share (K_ai/K), AEI time-series construction (w24196 weights ×
-      employment-by-occupation). Until then those pairs are simulation-only.
+- [x] **Resolve TBD series (A2, 2026-12-10):** `K_ai/K` = PIM v2
+      DERIVED-PARTIAL (m_AI=0.02 ASSUMED-anchored, never FITS; `runner/pim_v2.py`,
+      `6ffc3c42`); `AEI(t)` = AIOE×GEIH fex 2-digit ISCO-08 (`runner/aei_2digit.py`),
+      **57 DERIVED** (2022-01..2026-09, DANE-direct head + Q16a tail) + **63 ASSUMED**
+      (2016-10..2021-12 CNO SENA 1970 unmappable, Q15b) + 0 PENDING. Those pairs
+      now run PROVISIONAL with tagged ASSUMED slots (coverage table per run).
 - [ ] Deflator fetch wired into `infra/data/fetch_data.py` (stub added:
       `fetch_fred_deflator` for CPIAUCSL / GDPDEF / PCEPI).
 - [ ] ρ/α sensitivity iteration (follow-up, not baseline).
@@ -119,3 +122,56 @@ only, and every corr headline is simulation-only and labeled.
       → both regenerate certs + corr. Own-branch constants PROVISIONAL only.
       Normalization/winsorization APPROVED + IMPLEMENTED in B (Q1); preview
       diagnostics: dryrun_s_diagnostics.md / dryrun_union_report.json.
+## Subagent A2 status (2026-12-10, replaces worker A `2f86101e`)
+
+Milestones committed + pushed on `research/perfect-world-scenario-impl` (PR #202):
+- [x] **m1 `d7edcb35`** GEIH 78-mo head (2016-10..2023-03) DANE-direct aggregates
+      + parser (nested-zip 2022-05/-09/-10, Stata 2021-09 fid 20772); Ley 79
+      aggregates only; pandemic employed dip REAL, INGLABO ~90% missing NOT REAL.
+- [x] **m2 `f7b65c9b`** employee-wage accumulators (P6430∈{1,2,3}, P6500 fex-mean)
+      + thousands-comma fix (2021-11 cov .5099→.9495); 78/78 rerun ok.
+- [x] **m3 `6ffc3c42`** PIM v2 `K_ai/K` DERIVED-PARTIAL (4 annexes live sha256
+      MATCH; golden max diff 0.00483pp; m_AI=0.02 ASSUMED-anchored, never FITS).
+- [x] **m4 `28ca89c4`** labour share j1 = D1/PIB (Q2a; 117 REAL-anchored + 3
+      ASSUMED tail 2026-07/08/09, IIItrim2026 annex HTTP 404).
+- [x] **m5 `0057f50c`** SECOP a2 I_ai/I (Q5 PRIMARY; 887 contracts/77 mo live ==
+      snapshot; 26 pre-2018-12 true zeros; supersedes SHELVED a3).
+- [x] **m6 `b9312ef0`** Q14a wage j = employee P6500 real consumption wage, FULL
+      120 mo REAL; **DBL_MAX sentinel bug** fixed (2017-09..12, see below);
+      seam head/tail 0.1296% <1%; INGLABO DEMOTED to flagged sensitivity.
+- [x] **m7 (this commit)** AEI(t) Q13a + Q15b hunt + Q16a tail:
+      `runner/aei_2digit.py` → **57 DERIVED** (2022-01..2026-09) + **63 ASSUMED**
+      (2016-10..2021-12) + 0 PENDING; GEIH window extended 78→**120 mo**
+      (Q16a DANE-direct tail, catalogs 782/819/853/900, 42/42 fetched, 0 Croma
+      spend); wage tail DANE-direct vs Croma seam **max 0.135% <1%** ✓.
+
+**★ CNO correction (research-note claim WRONG):** pre-2022 GEIH `OFICIO` =
+**CNO SENA 1970** 2-digit subgrupos ocupacionales, NOT "CIUO-88 2-digit" as a
+shared research note claimed. Live-verified DANE NADA `var_qstn_ivuinstr`
+(catalogs 427 & 701). Shared `research_notes/` left UNTOUCHED; correction
+recorded here + `raw/zconvex/cno_hunt_evidence.json` + AEI evidence.
+
+**★ Q15(b) hunt verdict (ACCEPTED by coordinator):** bounded hunt (~20 req)
+found the official DANE **CUOC-2026 ↔ CIUO-08 ↔ CNO SENA** `Equivalencias`
+(Anexo 6, 1486 pairs, snapshot `cuoc2026_equivalencias_dane.json` sha
+`5bb77bdc…`) — but it maps CNO **2020**, structurally different from CNO-**70**
+(36/82 GEIH code overlap; 45/97/98 absent). No authoritative CNO-70→CIUO/ISCO
+bridge ⇒ AEI 2016-10..2021-12 stays **ASSUMED sim-only** + flag
+`aei_cno_sena1970_unmappable_ASSUMED`. Non-standard CNO 45/97/98 (mean fex
+.1864) escalated, NOT improvised. Evidence: `cno_hunt_evidence.json`.
+
+**★ DBL_MAX missing-value sentinel (2017-09..12):** DANE 2017-Q4 CSVs encode
+missing P6500/INGLABO as `1.79769313486232e+308`; naive parse → Infinity +
+bogus coverage 1.0. Guard `|v|>=1e30 ⇒ MISSING` in parse_geih/rerun_emp/wage_j.
+Repaired `b9312ef0` (cov .884–.907). Caveats: `raw/zconvex/GEIH_MANIFEST.md` +
+SERIES_IDS.md + `geih_sentinel_fix_diffs.json`. Future parsers MUST NOT regress.
+
+- [ ] **FOLLOW-UP (out of bounded scope, NO more search budget):** DANE-2005
+      "Tablas Correlativas CIUO-88 A.C. vs CNO-70 y SENA 2003" (referenced in
+      CUOC-2026 manual line 665) may exist in DANE physical/legacy archives.
+      If ever located, it could lift the 63 ASSUMED AEI months to DERIVED.
+      Coordinator 2026-12-10: note only, do NOT hunt further now.
+- [ ] **NEXT:** 20 PROVISIONAL runs + coverage table (REAL/DERIVED/ASSUMED per
+      j/a series) + TASKS Q11 m_AI sweep post-FINAL, Q12a NVDA/HS6 sensitivities.
+      Runs stay PROVISIONAL until user declares FINAL; B reruns AR10 → one
+      re-pool of 30 → FINAL certs/corr → CI → user decides PR #202 merge.

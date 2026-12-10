@@ -1,0 +1,1676 @@
+[
+ {
+  "month": "2016-10",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17401409118236677,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2016-11",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17241384446805558,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2016-12",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18047891974609406,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-01",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18142684536468212,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-02",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17934172907152324,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-03",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17738083029855037,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-04",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17968182883296524,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-05",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17834643015504448,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-06",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.16984220905850106,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-07",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17504971913518452,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-08",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17007275671827563,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-09",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17349783501910723,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-10",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17599845729532063,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-11",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.16939540377047052,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2017-12",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18612312633279451,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-01",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18168117738266432,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-02",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17032392170919405,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-03",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17561820794050653,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-04",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18589899863281154,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-05",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18221209798604376,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-06",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.16797430866159457,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-07",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1851474570628547,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-08",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19197951286114734,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-09",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19313404033292117,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-10",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18405767841902618,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-11",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1791195533845333,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2018-12",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18278529167822619,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-01",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19431110345121594,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-02",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1878128369742877,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-03",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1866960672431917,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-04",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1952385197190134,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-05",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.20040767766169765,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-06",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1803650886232739,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-07",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19384539393823585,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-08",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1762130281230778,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-09",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18742176349730302,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-10",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17968124763965404,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-11",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1939635661950741,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2019-12",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19351925474044035,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-01",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18424712203159138,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-02",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1880425911125076,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-03",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18635550023382932,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-04",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18351108673896221,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-05",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19242729627315883,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-06",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.17844930165058023,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-07",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18844474488698132,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-08",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18129845390197902,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-09",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18715949661851383,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-10",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1902796614359445,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-11",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19264298459040635,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2020-12",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.197957997416541,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-01",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.20930076047659715,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-02",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.20147380674383208,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-03",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.20988057415525374,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-04",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.2044461368522566,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-05",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.21779096112395327,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-06",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1972130373318799,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-07",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1920599364759567,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-08",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.18583776442517091,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-09",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19864668832314242,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-10",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19942865881615587,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-11",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.19248091550304172,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2021-12",
+  "aei": null,
+  "status": "ASSUMED",
+  "flags": [
+   "aei_cno_sena1970_unmappable_ASSUMED"
+  ],
+  "cno_45_97_98_fex_share": 0.1886361388294409,
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-01",
+  "aei": -0.30327985993236833,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0037490148064353063,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-02",
+  "aei": -0.3022940301017044,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0019347992238394345,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-03",
+  "aei": -0.3273939234219522,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0007321948363160455,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-04",
+  "aei": -0.2903877246089678,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0015954044473352688,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-05",
+  "aei": -0.28852048334389885,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0012512628174944564,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-06",
+  "aei": -0.3035186965740873,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.00027530485972171594,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-07",
+  "aei": -0.2929270817203703,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0008838257014124606,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-08",
+  "aei": -0.2753060033866266,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0012267519836780295,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-09",
+  "aei": -0.28981267284732587,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0009972209408782248,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-10",
+  "aei": -0.3065907326166227,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0007469602880115975,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-11",
+  "aei": -0.2788760697960393,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.002417484087119539,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2022-12",
+  "aei": -0.2944393107448588,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0007600600631184512,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-01",
+  "aei": -0.31006179249641647,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0012435774818749367,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-02",
+  "aei": -0.3060785132983558,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0009930324528368154,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-03",
+  "aei": -0.30473590281769775,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.001473236524836171,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-04",
+  "aei": -0.2936951403739331,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0005491702563350801,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-05",
+  "aei": -0.27505356449754986,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0007623336594080894,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-06",
+  "aei": -0.2889265535458585,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006849736261650549,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-07",
+  "aei": -0.2895217520954683,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0004847834208186384,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-08",
+  "aei": -0.2868617980834452,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0011097970426992296,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-09",
+  "aei": -0.2781999419630578,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0009061137750907055,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-10",
+  "aei": -0.306586782809515,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006515400367245568,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-11",
+  "aei": -0.26990223594089663,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0009310223849108894,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2023-12",
+  "aei": -0.28540852815948736,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.001452790641249054,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-01",
+  "aei": -0.29936928030179416,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.000935439396683109,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-02",
+  "aei": -0.2986721013658069,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.000537739230626545,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-03",
+  "aei": -0.3008368336258922,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0017983783553873222,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-04",
+  "aei": -0.2814434488571584,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0014012439619808398,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-05",
+  "aei": -0.280610142188221,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0010426127916698998,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-06",
+  "aei": -0.29635531608268745,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.001160533001923625,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-07",
+  "aei": -0.2825874010768606,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0005262922829559788,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-08",
+  "aei": -0.29189158709173674,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0008776564240449874,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-09",
+  "aei": -0.2753627429528235,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0011191753066182527,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-10",
+  "aei": -0.3059895672644221,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0011551628508170528,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-11",
+  "aei": -0.27678213448843675,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0008770850102593164,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2024-12",
+  "aei": -0.298243975186627,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.00044527716623977124,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-01",
+  "aei": -0.29637785071664047,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.001200338779239262,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-02",
+  "aei": -0.3212772473170918,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0011690505426673538,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-03",
+  "aei": -0.3313586006549679,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0010249411523204073,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-04",
+  "aei": -0.2789988770877568,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0011839571213575562,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-05",
+  "aei": -0.30021982205626757,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0009838211240381142,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-06",
+  "aei": -0.2891996674351534,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006339022725307287,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-07",
+  "aei": -0.29599134464670646,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006829124794852739,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-08",
+  "aei": -0.2756559800614426,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006851982125459341,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-09",
+  "aei": -0.30008062978829814,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006361856866012662,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-10",
+  "aei": -0.31058649199605504,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0004874368566812038,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-11",
+  "aei": -0.28483254322806906,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.00060284095273471,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2025-12",
+  "aei": -0.2986760669608298,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0007451272069056277,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-01",
+  "aei": -0.28084289270871704,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006652840294838075,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-02",
+  "aei": -0.2534737861147815,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0009744174630824155,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-03",
+  "aei": -0.2750711477678096,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0007067382724910033,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-04",
+  "aei": -0.2766524159928523,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0008916490231714901,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-05",
+  "aei": -0.27920942455926473,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0008232372780929114,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-06",
+  "aei": -0.2744010872356994,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0006528645988837661,
+  "n_groups_mapped": 40,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-07",
+  "aei": -0.27197155575116255,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.00172399049002554,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-08",
+  "aei": -0.2683793448441091,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.00032113466894794954,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ {
+  "month": "2026-09",
+  "aei": -0.27424745465264466,
+  "status": "DERIVED",
+  "provenance": "dane_direct",
+  "shares_source": "REAL_geih_fex",
+  "exposure_source": "DERIVED_crosswalk_avg",
+  "excluded_unmapped_share": 0.0008665716234705716,
+  "n_groups_mapped": 39,
+  "flags": [],
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ }
+]

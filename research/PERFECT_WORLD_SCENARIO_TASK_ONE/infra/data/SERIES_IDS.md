@@ -26,7 +26,8 @@ never committed). Full series→file→role contract with exact request bodies:
 | a3 robustness (SHELVED, Q2) | WB resident patents COL | `IP.PAT.RESD` | annual | 2010–2024 | — |
 | a2 I_ai/I (Q5 PRIMARY, supersedes SHELVED a3) | **SECOP II AI-keyword procurement** Socrata `jbjy-vk9h` (datos.gov.co, live, no cap) — 887 contracts / 77 active months 2018-12..2026-09; I_ai/I = AI_nom_COP/(FBKF_nom_q/3) via Banrep 15159/15160 implicit deflator (real COP / real FBKF, deflator cancels); pre-2018-12 genuine zeros flagged `secop_prehistory_zero` (26 mo); counts/share sensitivities; keyword-recall + platform-adoption + public-only caveats | Socrata + Croma Banrep | monthly | **FULL 120 mo** (94 REAL-flow + 26 true-zero) | FBKF deflator base 2015; evidence `raw/zconvex/secop_ai_evidence.json` + `secop_ai_monthly.json`, builder `runner/secop_ai.py`; old Croma `/co/secop/contracts-search/v1` 1000-capped `total_is_exact:false` → unusable for exact counts |
 | firm j1 labour share | **D1/PIB (Q2a estimand ruling)** — DANE PIB Enfoque Ingreso `anex-PIB-EnfoqueCorriente-IItrim2026.xlsx` sheet `PIB_Ingreso`, rows D1/B.1b; quarterly REAL anchors 2014Q1..2026Q2 + DERIVED monthly (quarter-end-anchored linear interp, ratio per month); **nowcast_tail 2026-07/08/09 held at 2026Q2 = ASSUMED** (IIItrim2026 income annex re-probed **2026-12-10 → HTTP 404**); sensitivity upper bound **(D1+B3)/PIB** (mixed income all labour); supersedes CONSTRUCTED mean(INGLABO)×employed/PIB (kept as cross-check, 43 mo, biased net-income) | DANE direct (live-fetched, sha256 `f9d2d2a3…` gate vs `dane_pib_ingreso_quarterly.json`) | quarterly→monthly | **FULL 120 mo** 2016-10..2026-09 (117 REAL-anchored + 3 ASSUMED tail) | ratio, no deflator; evidence `raw/zconvex/labour_share_evidence.json` + `labour_share_monthly.json`, builder `runner/labour_share.py` |
-| K_ai/K, AEI(t) | **NONE** | — | — | ASSUMED TBD (sim-only) | — |
+| K_ai/K (Q6/Q10a) | **PIM v2 DERIVED-PARTIAL** — `(K_ICT/K)_PIM × m_AI`, m_AI=0.02 ASSUMED-anchored (never FITS); K_ICT/K from DANE PIM annexes W1/W3/W5/W4 (live sha256-gated), CPC 450100 included, K_2013=I_2014/(δ+.03), 2026 flows 3q×4/3, 2025–26 ICT shares held at 2024; K_ai/L = BOTZ×CO real PIB (Banrep 15152) | DANE PIM direct (4 annexes sha256 MATCH) | monthly | **FULL 120 mo DERIVED-PARTIAL** (K_ICT/K REAL-anchored PIM; m_AI ASSUMED) | evidence `raw/zconvex/kstock_pim_v2_evidence.json` + `kstock_pim_v2_monthly.json`, builder `runner/pim_v2.py`; golden max diff 0.00483pp; no official monthly CO ICT/AI capital stock exists (OECD STAN/ANBERD no CO ICT capital; LA-KLEMS offline) |
+| AEI(t) (Q4/Q7a/Q13a) | **AIOE × GEIH fex occupation shares**, 2-digit ISCO-08 major groups (40); AIOE = Felten/Raj/Seamans (2021) Appendix A (SOC-2010) via BLS ISCO-08↔2010-SOC crosswalk (1123 pairs, Pizzinelli IMF WP/23/216 simple-average; ρ=.818/.843 vs ILO WP140); military 00/01/02/03 excluded+renormalized; **57 mo DERIVED** (2022-01..2026-09, `OFICIO_C8` ISCO-08, DANE-direct head + **Q16a tail** catalogs 782/819/853/900), **63 mo ASSUMED** (2016-10..2021-12 `OFICIO`=CNO SENA **1970**, unmappable — Q15b hunt found official CUOC-2026↔CIUO-08↔CNO-**2020** Equivalencias but vintage-mismatched 36/82, 45/97/98 absent), **0 PENDING** | DANE GEIH direct (fex shares) + BLS crosswalk (Wayback) | monthly | **57 DERIVED + 63 ASSUMED** (sim-only early window) | AEI∈[−0.3314,−0.2535]; evidence `raw/zconvex/aei_2digit_evidence.json` + `aei_2digit_monthly.json` + `cno_hunt_evidence.json` + `cuoc2026_equivalencias_dane.json` (sha `5bb77bdc…`), builder `runner/aei_2digit.py`; tags `aei_2digit_aggregated`,`aei_crosswalk_averaged`,`aei_cno_sena1970_unmappable_ASSUMED`; supersedes legacy AR w24196 cross-section |
 
 **GEIH coverage gap (verified 2026-12-10):** microdata API returns HTTP 400
 for pre-2023 periods — *"Available: 2023-01 to 2026-09"* (evidence snapshot
@@ -37,6 +38,16 @@ see wage row above). The 43-month INGLABO route below is retained ONLY as
 a flagged sensitivity / legacy provenance. Wage calibrated on the
 covered span only (15 quarterly anchors → 43 monthly obs 2023-02..2026-08,
 `limit_area="inside"`, **no backfill/tail-fill**); κ=2.0, ξ=2.5√θ ASSUMED.
+
+**★ GEIH DBL_MAX missing-value caveat (2017-09..12):** DANE's 2017-Q4 CSV
+exports encode missing P6500/INGLABO as `1.79769313486232e+308` (DBL_MAX).
+Treated as a positive wage it overflows `fex×x` → `Infinity` + bogus coverage
+1.0. **Guard:** any GEIH numeric with `|v|>=1e30` or non-finite ⇒ MISSING
+(`parse_geih.py` `_num` + pandas `.abs()<1e30` masks; `rerun_emp.py` finite
+assert). Repaired in `b9312ef0` (coverage .884–.907, P6500 1.12–1.22M COP);
+hard gates unchanged. Full quirk list + repair diffs:
+`raw/zconvex/GEIH_MANIFEST.md` + `geih_sentinel_fix_diffs.json`. Future
+parsers MUST NOT reintroduce the sentinel-as-value bug.
 **USER Q3 (2026-12-10): KEEP the short history as-is.** Rationale: AI is
 recent; pre-2023 wage observations carry no information for this estimand.
 μ/θ/v0 data-calibrated on the 43-month span; κ/ξ ASSUMED + `short_history`
@@ -165,7 +176,17 @@ Fallback: download from `https://stats.oecd.org` data explorer.
 | Worker lifetime | ILO unemployment | `UNE_DEAP_SEX_AGE_EDU_RT` | BOTZ ETF | `BOTZ` (yfinance) |
 | Worker lifetime | OECD HUR monthly | `OECD.TOTAL.HUR` | AEI × employment | `w24196` weights |
 
-Pairs whose a-series is TBD (STAN `K_ai/K`, AEI-as-time-series) are **simulation-only** until resolved — no TBD series enters any runner (`z_convex_in_s/DESCRIPTION.md`).
+**RESOLVED (2026-12-10, Q4/Q6/Q13a/Q15b/Q16a):** the former TBD a-series now
+enter the runner as **PROVISIONAL** constructed series — `K_ai/K` = PIM v2
+DERIVED-PARTIAL (m_AI=0.02 ASSUMED-anchored, never FITS); `AEI(t)` = AIOE×GEIH
+fex shares, **57 mo DERIVED** (2022-01..2026-09 ISCO-08, DANE-direct head+Q16a
+tail) + **63 mo ASSUMED sim-only** (2016-10..2021-12 CNO SENA 1970 unmappable,
+flag `aei_cno_sena1970_unmappable_ASSUMED`; Q15b bounded hunt found the official
+CUOC-2026↔CNO-**2020** bridge but it is vintage-mismatched to GEIH CNO-**70**).
+No silent ASSUMED fallback: every ASSUMED month is tagged + listed in the run
+coverage table. Legacy AR `w24196` cross-section / ILO-OECD rows above are
+SUPERSEDED (retained for provenance). See `raw/zconvex/aei_2digit_evidence.json`,
+`cno_hunt_evidence.json`, `kstock_pim_v2_evidence.json`.
 
 ## Deflators (grill 2026-12-03 R3 Q4) — US policy RETIRED for Colombia estimand
 
