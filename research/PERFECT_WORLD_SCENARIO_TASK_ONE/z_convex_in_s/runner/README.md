@@ -44,6 +44,13 @@ runs' s, recomputes c=p95 / s*=median / grids → coordinator relays final
 constants → A regenerates certs + corr. `--pilot` constants are PROVISIONAL
 (testing only). B's own-branch provisional values are NOT final.
 
+Pooling convention (coordinator relay): pool the s each run's Z actually
+consumes — B POST-CLIP (AR box clip applies to s itself), A UNCLIPPED.
+Levels-vs-increments alignment: A stores (1000,121) LEVELS t=0..120;
+B stores (1000,120) post-clip. If B's 120 are levels t=1..120, drop A's
+t=0 column for like-for-like pooling; B documents the chosen alignment in
+the union-pool artifact (also recorded in s_manifest.json).
+
 ## Reproduce
 ```
 python run_all.py --j-mode <global_assumed|us_fred> --constants constants.json

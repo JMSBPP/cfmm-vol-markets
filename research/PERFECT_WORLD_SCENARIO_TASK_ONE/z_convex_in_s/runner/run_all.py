@@ -210,6 +210,21 @@ def main():
         "array_spec": {"key": "s", "dtype": "float64",
                        "shape": [kernel.N_PATHS, kernel.W_STEPS + 1],
                        "note": "121 recorded levels / 120 increments"},
+        "union_pooling_alignment": {
+            "convention": "pool the s each run's Z actually consumes "
+                          "(coordinator relay 2026-12-10)",
+            "A_closed_form": "UNCLIPPED s, (1000,121) LEVELS t=0..120; "
+                             "Z consumes every level incl. t=0 (s0=1)",
+            "B_ar": "POST-CLIP s (AR box clip applies to s itself), "
+                    "(1000,120), keys=run_id, in "
+                    "z_convex_in_s/{firm_profit,worker_income}/"
+                    "tasks_automation_reinstatement/s_arrays.npz",
+            "alignment_note": "A 121 levels vs B 120: if B's 120 are levels "
+                              "t=1..120, drop A's t=0 column for like-for-like "
+                              "level pooling; if increments, do NOT pool "
+                              "against A levels. B decides + documents the "
+                              "chosen alignment in the union-pool artifact.",
+        },
         "entries": [{"run_id": r["run_id"], "z": c["z"], "u": c["u"],
                      "j": c["j_name"], "a": c["a_name"],
                      "dir": str(Path(r["dir"]).relative_to(root)),
