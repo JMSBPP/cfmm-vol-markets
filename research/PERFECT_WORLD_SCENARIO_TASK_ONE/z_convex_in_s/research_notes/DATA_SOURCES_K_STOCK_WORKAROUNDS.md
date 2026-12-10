@@ -22,20 +22,38 @@ official; no silent substitution of proxies.
    Colombia.** DANE's own PTF annexes publish capital stock **by activity only**, and total
    capital services growth **without an ICT split** (verified below). OECD STAN/ANBERD have
    no Colombia ICT capital; LA-KLEMS is offline (AI note, re-cited).
-2. **Practitioner social-platform workarounds: NOT-FOUND / NOT-ACCESSIBLE.** Reddit,
-   Substack, X/Twitter, LinkedIn and every search engine tried were blocked or empty
-   (§1, exact HTTP codes). No practitioner post could be verified; none is cited.
+2. **Practitioner social-platform workarounds: NOT-FOUND for Colombia; access mixed after
+   RESUME#3 retry (§7).** Reddit (403 + headless-Chrome CAPTCHA "Prove your humanity"),
+   X/Twitter (nitter.net **legally shut down** by X Corp cease-and-desist Aug/Sep 2026),
+   LinkedIn (307 authwall + Bing **decoy SERP**) and arctic-shift (422 keyword-backend
+   timeout) remain **NOT-ACCESSIBLE** even with full coherent header sets + JS fallback.
+   **Substack upgraded to ACCESSIBLE** at publication level (`/api/v1/posts`,
+   `/api/v1/archive?after=` return real JSON; free posts retrievable) but **NOT-FOUND** for
+   Colombia KLEMS/capital-stock workarounds. No practitioner post on Colombian `K_ai/K`
+   could be verified; none is cited.
 3. **A fully source-anchored DERIVED PIM route exists and was demo-computed** (§3):
    official **quarterly FBKF by asset** (chain-linked 2015 volumes, 2005–2026Q3) ×
    **annual SUT current-price ICT GFCF shares** (2014–2024p) × **LA-KLEMS/Fraumeni
    depreciation rates published by DANE** (IT .315, CT .115, Soft .315, RD .2) →
    `K_ICT/K ≈ 2.8–3.1%` of net capital stock, 2016–2024. Monthly interpolation indicator:
    **DANE monthly imports, HS chapters 84+85, 2007-01..2026-09** (covers W exactly).
-4. **Q6 recommendation:** `K_ICT/K` can go **DERIVED (PARTIAL fit, flagged)**; `K_ai/K`
+4. **Q6/Q10 recommendation:** `K_ICT/K` can go **DERIVED (PARTIAL fit, flagged)**; `K_ai/K`
    **cannot go fully real** — the AI-within-ICT share has no Colombian data source and must
    stay **ASSUMED** (escalate to user). Recommended hybrid: DERIVED ICT anchor × ASSUMED AI
    multiplier, or keep the slot ASSUMED but calibrate it to the verified ~3% ICT share
    (the sim's mu=.02 is the right order of magnitude). **Do not silently substitute.**
+5. **NEW (RESUME#3, §8): a verifiable global `m_AI` headline anchor was FOUND** (nice-to-have
+   for the approved Q11 sweep). **Epoch AI** chip-sales CSVs: global AI chip sales
+   **$10.8B (2022) → $107.4B (2024) → $192.0B (2025) → $255.3B (2026p)**; **SIA/WSTS**
+   global semiconductor sales **$1.8T (2026 forecast)** → **AI chips ≈ 14% of global semis
+   (2026)**. Verdict **PARTIAL** (global, hardware-flow not stock, excludes AI software,
+   modelled ~2× uncertainty, NOT Colombia). Colombia is an AI-hardware importer with nascent
+   adoption (ENTIC ~8–10% of firms, 2020) → `m_AI` plausibly **low single digits**, bracketed
+   by the Q11 grid {0.01, 0.05, 0.10, 0.25, 0.50, 1.00}. The retry did **NOT** improve the
+   Colombian PIM itself (no better asset splits/deflators/software capitalization); it
+   improved the hybrid's AI-multiplier calibration basis from pure-assumption to
+   evidence-anchored. Constant `m_AI` cancels under `s_t/s0` (Q11 invariance), so the anchor
+   is a headline only if a branch turns `m_AI`-dependent.
 
 ---
 
@@ -273,6 +291,10 @@ ASSUMED mu=.02** — the verified data can *calibrate* the assumed slot even if 
    (official quarterly volumes × SUT shares × DANE/LA-KLEMS δ; monthly interpolation via imports),
    and keep the AI-within-ICT multiplier **ASSUMED** (explicit flag, sensitivity range).
    Verdict: **PARTIAL fit** — real data anchor, flagged derived/assumed components, full W coverage.
+   **RESUME#3 update (§8):** the ASSUMED `m_AI` multiplier is now **evidence-anchored** to Epoch AI
+   global chip-sales ≈14% of global semis (2026), with Colombia plausibly low-single-digit; run the
+   approved **Q11 sweep** {0.01,0.05,0.10,0.25,0.50,1.00} after the FINAL baseline. The Colombian
+   PIM itself was **not** improved by the retry (no new asset splits/deflators/software row).
 2. **ASSUMED, calibrated (fallback if user rejects DERIVED wiring):** keep the sim-only slot but
    calibrate mu to the verified ICT-share level (~.03 net-stock share; IT-only ~.006) and bound
    kappa/theta/xi sensitivity around it. Every number traceable to W1/W3/W5 snapshots.
@@ -309,6 +331,10 @@ Per the no-silent-substitution ruling, Q6 cannot go fully real; choose hybrid (1
 | `kstock_dane_ptf_dep_rates.json` | W5 URL/HTTP/sha256 + Cuadro 1 depreciation matrix + Cuadro 2 total-net-stock row |
 | `kstock_pim_demo.json` | §3 demo v2 results + W2 reconciliation-failure record + v1 (rejected) numbers |
 | `kstock_platform_sweep.json` | §1 every platform attempt: URL, method, HTTP/status, body signature, verdict |
+| `kstock_practitioner_retry.json` | §7 RESUME#3 retry: 35-attempt log + per-platform verdicts + nitter C&D / Bing-decoy / Substack-endpoint evidence |
+| `kstock_m_ai_anchor.json` | §8 m_AI anchor: Epoch by-year sales + SIA/WSTS denominator + derived share + sha256/source URLs + PARTIAL verdict |
+| `kstock_epoch_ai_chip_timeline.csv` | §8 raw Epoch AI quarterly chip-sales CSV (units × cost, 5th/95th pct, H100e), 200/48,644 B |
+| `kstock_epoch_compute_spend.csv` | §8 raw Epoch Anthropic/OpenAI compute-spend CSV (SEC S-1 / Fortune / Reuters sourced), 200/3,202 B |
 
 Companion annexes live-verified but not separately snapshotted (URL+HTTP+bytes+sha256 recorded here
 and in the sweep log): `anex-GastoCorriente-IIItrim2026.xlsx` (200, 235,886 B),
@@ -316,3 +342,117 @@ and in the sweep log): `anex-GastoCorriente-IIItrim2026.xlsx` (200, 235,886 B),
 
 *Read-only research: no runner/, calibration, runs/, LAWS.bend or PROOF.bend edits. Concurrent
 agents' paths (runner/*, LITERATURE_AI_LABOUR.md) untouched.*
+
+---
+
+## 7. Practitioner retry — RESUME#3 (ScraperAPI-guide manual techniques, free/no-login)
+
+User directive: retry the platforms marked NOT-ACCESSIBLE in §1 using the manual anti-bot
+techniques from `scraperapi.com/web-scraping/how-to-bypass-bot-detection/` (full text saved
+`/tmp/kstock/scraperapi_bot.txt`). **Ethics honoured:** public content only; **no** login-wall /
+paywall circumvention, **no** CAPTCHA-solving service, **no** paid signup / ScraperAPI key,
+**no** heavy installs (used the pre-existing `google-chrome-stable` headless CLI); <1 req/3s
+per host with 3.2–6.0 s jitter, sequential; **35 requests total**. Every attempt logged to
+`kstock_practitioner_retry.json` (`attempt_log`, ts/url/header-set/HTTP/bytes/body-signature).
+
+**Techniques applied:** (1) four full coherent UA+header sets (Win-Chrome / Mac-Safari /
+iPhone / Reddit-XHR) incl. `Accept`, `Accept-Language`, `Accept-Encoding`, `Referer:
+https://www.google.com/`, `Sec-Fetch-*`, `sec-ch-ua`, `DNT`, `Upgrade-Insecure-Requests`;
+(2) human pacing + jitter; (3) headless-Chrome JS fallback
+(`--headless=new --dump-dom --disable-blink-features=AutomationControlled`); (4) Wayback CDX
+slug discovery; (5) publication-level Substack API; (6) arctic-shift `title=`/`query=` per docs.
+
+### Per-platform retry verdicts (upgraded evidence)
+
+| Platform | Retry technique | Result | Verdict |
+|---|---|---|---|
+| **Reddit** | `www`/`old.reddit.com/search.json` + `r/econometrics` with full browser & XHR header sets | **403**, identical 189,908 B block page (IP/network-level, not header flag); `old.reddit` 302→`/login/?reason=lor2` | **NOT-ACCESSIBLE** |
+| **Reddit** | headless Chrome JS render of search page | 169,848 B, `<title>` **"Reddit - Prove your humanity"** (CAPTCHA wall) — **not solved** per ethics | **NOT-ACCESSIBLE** |
+| **X/Twitter** | `nitter.net/search?q=KLEMS+Colombia` (original instance) | **200** but 0 timeline items; body = announcement: **X Corp cease-and-desist 24 Aug 2026 + 8 Sep 2026** demanding permanent takedown of all Nitter instances/repo; project has no legal counsel | **NOT-ACCESSIBLE** (legally shut down) |
+| **LinkedIn** | Bing `site:linkedin.com/posts KLEMS Colombia capital stock` with full Win-Chrome headers | **200**, 151,862 B, **18 `b_algo` cards = DECOY** (all NBA / Chinese zhihu content), **0** linkedin hits | **NOT-ACCESSIBLE** (bot-decoy SERP) |
+| **Substack** | `<pub>.substack.com/api/v1/posts?limit=20` | **200**, 193,739 B real JSON (noahpinion) | **ACCESSIBLE** |
+| **Substack** | `/api/v1/archive?sort=new&limit=20&after=2025-01-01` | **200** (`offset` & `limit=50` → 400; `search=` param **silently ignored** → generic list) | **ACCESSIBLE** (date-paginated) |
+| **Substack** | free post `astralcodexten…/api/v1/posts/the-ai-forecasting-agenda` | **200**, `audience: everyone`, 21,332-char body (AI forecasting, **not** capital measurement) | **ACCESSIBLE / NOT-FOUND** for Colombia K_ai/K |
+| **Substack** | paywalled post `noahpinion…/humanity-was-hitting-a-wall-before` | **200**, `audience: only_paid`, body = free preview only → **NOT circumvented** | paywall respected |
+| **arctic-shift** | `/api/posts/search?subreddit=AskEconomics&query=inflation\|KLEMS\|title=KLEMS` | **422** `{"data":null,"error":"Timeout. Maybe slow down a bit"}` persistent at 12 s+ spacing & after 3 min cooldown; ids-only endpoints alive | **NOT-ACCESSIBLE** (keyword backend degraded) |
+| **Wayback CDX** | `url=noahpinion.blog/p/*&filter=urlkey:…` | **200**, 4,616 B, 60 rows (slug discovery works); broad `astralcodexten.com/p/*` & domain-wide queries → **000 timeout** | **ACCESSIBLE** (known-prefix only) |
+| **Search engines** | Bing / DDG / Google / Mojeek / searx / Brave | Bing decoy (above); DDG challenge; Google JS shell; others captcha/429 (§1) | **NOT-ACCESSIBLE** |
+
+**Net retry outcome:** Substack is the **only** platform upgraded to ACCESSIBLE, and it yields
+**no** Colombian KLEMS/capital-stock practitioner workaround (NOT-FOUND). Reddit, X, LinkedIn,
+arctic-shift and the engines remain NOT-ACCESSIBLE with stronger, citable evidence (CAPTCHA
+title, legal C&D announcement, decoy SERP, 422 backend error). **No fabricated posts/citations.**
+The substantive find of the retry is the **global `m_AI` anchor (§8)**, reached via the open web
+(Epoch AI + SIA/WSTS), not via the blocked social platforms.
+
+---
+
+## 8. `m_AI = K_AI/K_ICT` headline anchor (RESUME#3 find) — **PARTIAL**
+
+Q11 = YES (user): `m_AI` sweep over {0.01, 0.05, 0.10, 0.25, 0.50, 1.00} after the FINAL
+baseline; constant `m_AI` cancels under `s_t/s0` (invariance certificate expected), so a
+headline anchor is **nice-to-have**, needed only if a branch turns `m_AI`-dependent. The retry
+found a **verifiable, downloadable, primary-ish global anchor**:
+
+### 8a. Numerator — Epoch AI global AI chip sales (open data, no bot wall)
+
+- Page `https://epoch.ai/data/ai-chip-sales` (200); CSVs (all 200, sha256 in
+  `kstock_m_ai_anchor.json`): `ai_chip_sales_timelines_by_chip.csv` (48,644 B),
+  `…_chip_types.csv`, `…_organizations.csv`.
+- **Methodology (Epoch):** chip cost = approximate average **final-customer purchase price ×
+  units** (not production cost); units carry 5th/95th percentiles (~±20–25%); total-cost CI
+  not implemented; estimates generated 2026-11-24; includes Chinese-market chips (Huawei Ascend).
+- **Aggregated global AI chip sales (USD bn, cost estimate):**
+
+| year | sales $B | 90% CI $B | units | H100e |
+|---|---|---|---|---|
+| 2022 | 10.84 | 8.4–14.0 | 937,659 | 303,483 |
+| 2023 | 32.14 | 26.2–39.1 | 2,313,832 | 1,291,181 |
+| 2024 | 107.35 | 87.1–132.0 | 7,726,664 | 5,097,802 |
+| 2025 | 191.96 | 158.5–230.6 | 9,609,807 | 13,605,361 |
+| 2026p | 255.29 | 207.9–309.6 | 8,240,431 | 18,901,586 |
+
+  (2026 = partial year, 6 incomplete quarterly rows.)
+- **Corroboration — compute spend** (`epoch.ai/data-insights/anthropic-openai-compute-spend-growth`,
+  CSV 200): Anthropic compute+infra spend **$433M (2023) → $9.86B Q3 2026 (~$39.5B annualized,
+  ~4×/yr)**; OpenAI ~3×/yr, **$50B 2026 forecast** (Reuters, Brockman testimony May 2026).
+  Underlying sources: **Anthropic SEC Form S-1/A**, Fortune, The Information, Reuters.
+
+### 8b. Denominator — SIA / WSTS global semiconductor sales (primary industry source)
+
+- SIA press release **2026-12-04** (`semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/`,
+  200, sha256 in snapshot): Oct 2026 global sales **$182.7B/month** (3-mo moving avg),
+  +5.9% vs Sep 2026 ($172.6B), **+149.9% YoY** vs Oct 2025 ($73.1B).
+- **WSTS Autumn 2026 forecast: annual global sales +126.6% to $1.8 trillion in 2026; >$2.6T in 2027.**
+  (2025 annual implied ≈ $794B from the 126.6% growth.)
+
+### 8c. Derived share + Colombia interpretation
+
+- **AI chips ≈ 14.2% of global semiconductor sales (2026)** = $255.3B / $1.8T
+  (≈24% on the implied 2025 base). Semiconductors are a **subset** of ICT capital goods
+  (ICT also = software, telecom equipment, assembled computers), so the AI share of the full
+  ICT bundle is **lower** than 14%.
+- **Colombia** is an AI-hardware **importer**, not producer, with **nascent adoption**
+  (ENTIC Empresas: AI adoption ~8–10% of firms 2020; commerce 7.65→8.92%, industry
+  9.44→10.27%, J4 42.2→46.2%). ⇒ Colombian `m_AI` plausibly **low single digits**, consistent
+  with the Q11 grid's lower end {0.01, 0.05, 0.10}; the grid brackets the plausible range and
+  1.00 is the structural upper bound (AI = ALL ICT). Corroborates the lit-note BOTZ ~10%-semis anchor.
+
+### 8d. Verdict + caveats (why PARTIAL, not FITS)
+
+**PARTIAL** — (i) **global**, not Colombia; (ii) hardware **flow** (chip sales), not capital
+**stock** `K_AI`; (iii) **hardware-only**, excludes AI-software capitalization; (iv) Epoch
+**modelled** with ~2× uncertainty; (v) WSTS 2026 is a **forecast**, not actual; (vi) AI chips ⊂
+semis ⊂ ICT, so the share is an **upper bracket** for hardware intensity. Usable as a
+**headline order-of-magnitude anchor** for the Q11 sweep / hybrid AI multiplier, **not** as a
+Colombian `m_AI` measurement. **No Colombian PIM improvement** (asset splits/deflators/software
+row) was found by the retry — Q10 hybrid PIM v2 remains **DERIVED-PARTIAL** (§3); the only
+upgrade is that its ASSUMED AI multiplier is now **evidence-anchored** rather than arbitrary.
+
+**Q10 final wiring recommendation (relay to agent `2f86101e`):** keep `K_ICT/K` **DERIVED**
+(PIM v2, §3) × `m_AI` **ASSUMED-but-anchored** (Epoch global ≈14% of semis; Colombia low-single-
+digit; sweep {0.01…1.00}). `K_ai/K` does **not** upgrade to FITS (no Colombian official series).
+The retry **partially** satisfies the conditional acceptance: it improved the AI-multiplier
+calibration basis (verifiable global anchor) but **not** the Colombian PIM spine. User ruling
+still required for DERIVED wiring; constant `m_AI` invariance under `s_t/s0` means the anchor
+is a headline only if a branch turns `m_AI`-dependent.
