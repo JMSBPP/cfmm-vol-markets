@@ -229,10 +229,16 @@ const invMod = fn (a: u256, n: u256) u256 {
             let q = @evm_div(g, r);
             let nr = g -% r *% q;
             let ny = x -% y *% q;
-            g = r;
-            r = nr;
-            x = y;
-            y = ny;
+            // NOTE: the same aliasing hits plain variable-to-variable copies.
+            // `g = r` makes g alias r's slot, so the following `r = nr` writes
+            // through to g as well (and likewise `x = y` then `y = ny`). The
+            // gcd then collapses to 0 and invMod returns 0 for every input.
+            // The `+% 0` no-ops are load-bearing: they force a fresh value so
+            // copy-propagation cannot alias the two slots. Do not "simplify".
+            g = r +% 0;
+            r = nr +% 0;
+            x = y +% 0;
+            y = ny +% 0;
       }
       if g == 1 {
             x +% (@bool_to_u256(@evm_slt(x, 0)) *% n)
