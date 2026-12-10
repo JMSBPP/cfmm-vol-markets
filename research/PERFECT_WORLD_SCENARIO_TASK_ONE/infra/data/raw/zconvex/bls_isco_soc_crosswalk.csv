@@ -1,0 +1,1124 @@
+isco_08,soc_2010,match_type,isco_title
+0110,55-1011,partial,Commissioned armed forces officers
+0110,55-1012,partial,Commissioned armed forces officers
+0110,55-1013,partial,Commissioned armed forces officers
+0110,55-1014,partial,Commissioned armed forces officers
+0110,55-1015,partial,Commissioned armed forces officers
+0110,55-1016,partial,Commissioned armed forces officers
+0110,55-1017,partial,Commissioned armed forces officers
+0110,55-1019,partial,Commissioned armed forces officers
+0210,55-2011,partial,Non-commissioned armed forces officers
+0210,55-2012,partial,Non-commissioned armed forces officers
+0210,55-2013,partial,Non-commissioned armed forces officers
+0310,55-3011,partial,"Armed forces occupations, other ranks"
+0310,55-3012,partial,"Armed forces occupations, other ranks"
+0310,55-3013,partial,"Armed forces occupations, other ranks"
+0310,55-3014,partial,"Armed forces occupations, other ranks"
+0310,55-3015,partial,"Armed forces occupations, other ranks"
+0310,55-3016,partial,"Armed forces occupations, other ranks"
+0310,55-3017,partial,"Armed forces occupations, other ranks"
+0310,55-3018,partial,"Armed forces occupations, other ranks"
+0310,55-3019,partial,"Armed forces occupations, other ranks"
+1111,11-1031,full,Legislators
+1112,11-1011,partial,Senior government officials
+1112,11-1021,partial,Senior government officials
+1112,11-9161,partial,Senior government officials
+1113,11-1011,partial,Traditional chiefs and heads of villages
+1113,11-1031,partial,Traditional chiefs and heads of villages
+1114,11-1021,partial,Senior officials of special-interest organizations
+1114,11-2031,partial,Senior officials of special-interest organizations
+1114,11-9199,partial,Senior officials of special-interest organizations
+1120,11-1011,partial,Managing directors and chief executives
+1120,11-1021,partial,Managing directors and chief executives
+1211,11-3031,full,Finance managers
+1212,11-3111,partial,Human resource managers
+1212,11-3121,partial,Human resource managers
+1212,11-3131,partial,Human resource managers
+1213,11-9199,full,Policy and planning managers
+1219,11-2031,partial,Business services and administration managers not elsewhere classified
+1219,11-3011,partial,Business services and administration managers not elsewhere classified
+1219,11-3061,partial,Business services and administration managers not elsewhere classified
+1219,11-9061,partial,Business services and administration managers not elsewhere classified
+1219,11-9131,partial,Business services and administration managers not elsewhere classified
+1219,11-9199,partial,Business services and administration managers not elsewhere classified
+1221,11-2021,partial,Sales and marketing managers
+1221,11-2022,partial,Sales and marketing managers
+1222,11-2011,partial,Advertising and public relations managers
+1222,11-2031,partial,Advertising and public relations managers
+1223,11-9041,partial,Research and development managers
+1223,11-9121,partial,Research and development managers
+1311,11-9013,full,Agricultural and forestry production managers
+1312,11-9013,full,Aquaculture and fisheries production managers
+1321,11-3051,full,Manufacturing managers
+1322,11-9199,full,Mining managers
+1323,11-9021,full,Construction managers
+1324,11-3071,full,"Supply, distribution and related managers"
+1330,11-3021,full,Information and communications technology service managers
+1341,11-9031,full,Child care services managers
+1342,11-9111,full,Health services managers
+1343,11-1021,partial,Aged care services managers
+1343,11-9111,partial,Aged care services managers
+1344,11-9151,full,Social welfare managers
+1345,11-9032,partial,Education managers
+1345,11-9033,partial,Education managers
+1345,11-9039,partial,Education managers
+1346,11-1021,partial,Financial and insurance services branch managers
+1346,11-3031,partial,Financial and insurance services branch managers
+1349,11-9199,full,Professional services managers not elsewhere classified
+1411,11-9081,full,Hotel managers
+1412,11-9051,full,Restaurant managers
+1420,11-1021,full,Retail and wholesale trade managers
+1431,11-9071,partial,"Sports, recreation and cultural centre managers"
+1431,11-9199,partial,"Sports, recreation and cultural centre managers"
+1439,11-9199,full,Services managers not elsewhere classified
+2111,19-2011,partial,Physicists and astronomers
+2111,19-2012,partial,Physicists and astronomers
+2112,19-2021,full,Meteorologists
+2113,19-2031,partial,Chemists
+2113,19-2032,partial,Chemists
+2114,19-2042,partial,Geologists and geophysicists
+2114,19-2043,partial,Geologists and geophysicists
+2120,15-2011,partial,"Mathematicians, actuaries and statisticians"
+2120,15-2021,partial,"Mathematicians, actuaries and statisticians"
+2120,15-2031,partial,"Mathematicians, actuaries and statisticians"
+2120,15-2041,partial,"Mathematicians, actuaries and statisticians"
+2120,19-3022,partial,"Mathematicians, actuaries and statisticians"
+2131,19-1011,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1012,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1013,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1021,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1022,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1023,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1029,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1041,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1042,partial,"Biologists, botanists, zoologists and related professionals"
+2131,19-1099,partial,"Biologists, botanists, zoologists and related professionals"
+2132,19-1013,partial,"Farming, forestry and fisheries advisers"
+2132,19-1032,partial,"Farming, forestry and fisheries advisers"
+2132,25-9021,partial,"Farming, forestry and fisheries advisers"
+2133,19-1031,partial,Environmental protection professionals
+2133,19-2041,partial,Environmental protection professionals
+2141,17-2112,full,Industrial and production engineers
+2142,17-2051,full,Civil engineers
+2143,17-2081,full,Environmental engineers
+2144,17-2011,partial,Mechanical engineers
+2144,17-2021,partial,Mechanical engineers
+2144,17-2121,partial,Mechanical engineers
+2144,17-2141,partial,Mechanical engineers
+2145,17-2041,full,Chemical engineers
+2146,17-2131,partial,"Mining engineers, metallurgists and related professionals"
+2146,17-2151,partial,"Mining engineers, metallurgists and related professionals"
+2146,17-2171,partial,"Mining engineers, metallurgists and related professionals"
+2146,19-2032,partial,"Mining engineers, metallurgists and related professionals"
+2149,17-2031,partial,Engineering professionals not elsewhere classified
+2149,17-2111,partial,Engineering professionals not elsewhere classified
+2149,17-2131,partial,Engineering professionals not elsewhere classified
+2149,17-2161,partial,Engineering professionals not elsewhere classified
+2149,17-2199,partial,Engineering professionals not elsewhere classified
+2151,17-2071,full,Electrical engineers
+2152,17-2061,partial,Electronics engineers
+2152,17-2072,partial,Electronics engineers
+2153,17-2072,full,Telecommunications engineers
+2161,17-1011,full,Building architects
+2162,17-1012,full,Landscape architects
+2163,27-1021,partial,Product and garment designers
+2163,27-1022,partial,Product and garment designers
+2163,27-1029,partial,Product and garment designers
+2164,19-3051,full,Town and traffic planners
+2165,17-1021,partial,Cartographers and surveyors
+2165,17-1022,partial,Cartographers and surveyors
+2166,27-1014,partial,Graphic and multimedia designers
+2166,27-1024,partial,Graphic and multimedia designers
+2211,29-1062,partial,Generalist medical practitioners
+2211,29-1063,partial,Generalist medical practitioners
+2211,29-1065,partial,Generalist medical practitioners
+2211,29-1069,partial,Generalist medical practitioners
+2212,29-1061,partial,Specialist medical practitioners
+2212,29-1064,partial,Specialist medical practitioners
+2212,29-1066,partial,Specialist medical practitioners
+2212,29-1067,partial,Specialist medical practitioners
+2212,29-1069,partial,Specialist medical practitioners
+2221,29-1141,partial,Nursing professionals
+2221,29-1151,partial,Nursing professionals
+2221,29-1171,partial,Nursing professionals
+2222,29-1161,full,Midwifery professionals
+2230,29-1199,full,Traditional and complementary medicine professionals
+2240,29-1071,full,Paramedical practitioners
+2250,29-1131,full,Veterinarians
+2261,29-1021,partial,Dentists
+2261,29-1022,partial,Dentists
+2261,29-1023,partial,Dentists
+2261,29-1024,partial,Dentists
+2261,29-1029,partial,Dentists
+2262,29-1051,full,Pharmacists
+2263,21-1091,partial,Environmental and occupational health and hygiene professionals
+2263,29-9011,partial,Environmental and occupational health and hygiene professionals
+2264,29-1123,partial,Physiotherapists
+2264,29-1128,partial,Physiotherapists
+2265,29-1031,full,Dieticians and nutritionists
+2266,29-1127,partial,Audiologists and speech therapists
+2266,29-1181,partial,Audiologists and speech therapists
+2267,29-1041,full,Optometrists and ophthalmic opticians
+2269,29-1011,partial,Health professionals not elsewhere classified
+2269,29-1081,partial,Health professionals not elsewhere classified
+2269,29-1122,partial,Health professionals not elsewhere classified
+2269,29-1125,partial,Health professionals not elsewhere classified
+2269,29-1129,partial,Health professionals not elsewhere classified
+2269,29-1199,partial,Health professionals not elsewhere classified
+2269,29-9092,partial,Health professionals not elsewhere classified
+2310,25-1011,partial,University and higher education teachers
+2310,25-1021,partial,University and higher education teachers
+2310,25-1022,partial,University and higher education teachers
+2310,25-1031,partial,University and higher education teachers
+2310,25-1032,partial,University and higher education teachers
+2310,25-1041,partial,University and higher education teachers
+2310,25-1042,partial,University and higher education teachers
+2310,25-1043,partial,University and higher education teachers
+2310,25-1051,partial,University and higher education teachers
+2310,25-1052,partial,University and higher education teachers
+2310,25-1053,partial,University and higher education teachers
+2310,25-1054,partial,University and higher education teachers
+2310,25-1061,partial,University and higher education teachers
+2310,25-1062,partial,University and higher education teachers
+2310,25-1063,partial,University and higher education teachers
+2310,25-1064,partial,University and higher education teachers
+2310,25-1065,partial,University and higher education teachers
+2310,25-1066,partial,University and higher education teachers
+2310,25-1067,partial,University and higher education teachers
+2310,25-1069,partial,University and higher education teachers
+2310,25-1071,partial,University and higher education teachers
+2310,25-1072,partial,University and higher education teachers
+2310,25-1081,partial,University and higher education teachers
+2310,25-1082,partial,University and higher education teachers
+2310,25-1111,partial,University and higher education teachers
+2310,25-1112,partial,University and higher education teachers
+2310,25-1113,partial,University and higher education teachers
+2310,25-1121,partial,University and higher education teachers
+2310,25-1122,partial,University and higher education teachers
+2310,25-1123,partial,University and higher education teachers
+2310,25-1124,partial,University and higher education teachers
+2310,25-1125,partial,University and higher education teachers
+2310,25-1126,partial,University and higher education teachers
+2310,25-1191,partial,University and higher education teachers
+2310,25-1192,partial,University and higher education teachers
+2310,25-1193,partial,University and higher education teachers
+2310,25-1199,partial,University and higher education teachers
+2320,25-1194,partial,Vocational education teachers
+2320,25-2023,partial,Vocational education teachers
+2320,25-2032,partial,Vocational education teachers
+2330,25-2031,full,Secondary education teachers
+2341,25-2021,partial,Primary school teachers
+2341,25-2022,partial,Primary school teachers
+2342,25-2011,partial,Early childhood educators
+2342,25-2012,partial,Early childhood educators
+2351,25-9031,full,Education methods specialists
+2352,25-2051,partial,Special needs teachers
+2352,25-2052,partial,Special needs teachers
+2352,25-2053,partial,Special needs teachers
+2352,25-2054,partial,Special needs teachers
+2352,25-2059,partial,Special needs teachers
+2353,25-3011,partial,Other language teachers
+2353,25-3021,partial,Other language teachers
+2353,25-3099,partial,Other language teachers
+2354,25-3021,full,Other music teachers
+2355,25-3021,partial,Other arts teachers
+2355,25-3099,partial,Other arts teachers
+2356,13-1151,full,Information technology trainers
+2359,21-1012,partial,Teaching professionals not elsewhere classified
+2359,25-3099,partial,Teaching professionals not elsewhere classified
+2359,25-9099,partial,Teaching professionals not elsewhere classified
+2411,13-2011,partial,Accountants
+2411,13-2031,partial,Accountants
+2411,13-2082,partial,Accountants
+2412,13-2051,partial,Financial and investment advisers
+2412,13-2052,partial,Financial and investment advisers
+2413,13-2041,partial,Financial analysts
+2413,13-2051,partial,Financial analysts
+2413,13-2061,partial,Financial analysts
+2421,13-1081,partial,Management and organization analysts
+2421,13-1111,partial,Management and organization analysts
+2422,13-1199,full,Policy administration professionals
+2423,13-1071,partial,Personnel and careers professionals
+2423,13-1075,partial,Personnel and careers professionals
+2423,13-1141,partial,Personnel and careers professionals
+2423,21-1012,partial,Personnel and careers professionals
+2424,13-1151,full,Training and staff development professionals
+2431,13-1161,partial,Advertising and marketing professionals
+2431,27-3043,partial,Advertising and marketing professionals
+2432,27-3031,full,Public relations professionals
+2433,41-1012,partial,Technical and medical sales professionals (excluding ICT)
+2433,41-4011,partial,Technical and medical sales professionals (excluding ICT)
+2434,41-1012,partial,Information and communications technology sales professionals
+2434,41-4011,partial,Information and communications technology sales professionals
+2434,41-9031,partial,Information and communications technology sales professionals
+2511,15-1111,partial,Systems analysts
+2511,15-1121,partial,Systems analysts
+2512,15-1132,partial,Software developers
+2512,15-1133,partial,Software developers
+2513,15-1134,full,Web and multimedia developers
+2514,15-1131,full,Applications programmers
+2519,15-1199,full,Software and applications developers and analysts not elsewhere classified
+2521,15-1141,full,Database designers and administrators
+2522,15-1142,full,Systems administrators
+2523,15-1143,full,Computer network professionals
+2529,15-1122,partial,Database and network professionals not elsewhere classified
+2529,15-1199,partial,Database and network professionals not elsewhere classified
+2611,23-1011,full,Lawyers
+2612,23-1021,partial,Judges
+2612,23-1023,partial,Judges
+2619,23-1022,full,Legal professionals not elsewhere classified
+2621,25-4011,partial,Archivists and curators
+2621,25-4012,partial,Archivists and curators
+2622,25-4021,partial,Librarians and related information professionals
+2622,25-9011,partial,Librarians and related information professionals
+2631,19-3011,full,Economists
+2632,19-3041,partial,"Sociologists, anthropologists and related professionals"
+2632,19-3091,partial,"Sociologists, anthropologists and related professionals"
+2632,19-3092,partial,"Sociologists, anthropologists and related professionals"
+2633,19-3093,partial,"Philosophers, historians and political scientists"
+2633,19-3094,partial,"Philosophers, historians and political scientists"
+2633,19-3099,partial,"Philosophers, historians and political scientists"
+2634,19-3031,partial,Psychologists
+2634,19-3032,partial,Psychologists
+2634,19-3039,partial,Psychologists
+2635,21-1011,partial,Social work and counselling professionals
+2635,21-1013,partial,Social work and counselling professionals
+2635,21-1014,partial,Social work and counselling professionals
+2635,21-1015,partial,Social work and counselling professionals
+2635,21-1019,partial,Social work and counselling professionals
+2635,21-1021,partial,Social work and counselling professionals
+2635,21-1022,partial,Social work and counselling professionals
+2635,21-1023,partial,Social work and counselling professionals
+2635,21-1029,partial,Social work and counselling professionals
+2635,21-1092,partial,Social work and counselling professionals
+2635,21-1099,partial,Social work and counselling professionals
+2636,21-2011,partial,Religious professionals
+2636,21-2021,partial,Religious professionals
+2641,27-3041,partial,Authors and related writers
+2641,27-3042,partial,Authors and related writers
+2641,27-3043,partial,Authors and related writers
+2642,27-3022,partial,Journalists
+2642,27-3041,partial,Journalists
+2643,19-3099,partial,"Translators, interpreters and other linguists"
+2643,27-3091,partial,"Translators, interpreters and other linguists"
+2651,27-1012,partial,Visual artists
+2651,27-1013,partial,Visual artists
+2652,27-2041,partial,"Musicians, singers and composers"
+2652,27-2042,partial,"Musicians, singers and composers"
+2653,27-2031,partial,Dancers and choreographers
+2653,27-2032,partial,Dancers and choreographers
+2654,27-1011,partial,"Film, stage and related directors and producers"
+2654,27-2012,partial,"Film, stage and related directors and producers"
+2654,27-4032,partial,"Film, stage and related directors and producers"
+2655,27-2011,full,Actors
+2656,27-3011,partial,"Announcers on radio, television and other media"
+2656,27-3012,partial,"Announcers on radio, television and other media"
+2656,27-3021,partial,"Announcers on radio, television and other media"
+2659,27-2099,full,Creative and performing artists not elsewhere classified
+3111,19-4031,partial,Chemical and physical science technicians
+3111,19-4041,partial,Chemical and physical science technicians
+3111,19-4099,partial,Chemical and physical science technicians
+3112,17-3022,partial,Civil engineering technicians
+3112,17-3031,partial,Civil engineering technicians
+3112,33-1021,partial,Civil engineering technicians
+3112,33-2021,partial,Civil engineering technicians
+3112,47-4011,partial,Civil engineering technicians
+3113,17-3023,partial,Electrical engineering technicians
+3113,17-3024,partial,Electrical engineering technicians
+3114,17-3023,full,Electronics engineering technicians
+3115,17-3021,partial,Mechanical engineering technicians
+3115,17-3024,partial,Mechanical engineering technicians
+3115,17-3027,partial,Mechanical engineering technicians
+3115,17-3029,partial,Mechanical engineering technicians
+3116,17-3029,full,Chemical engineering technicians
+3117,17-3029,partial,Mining and metallurgical technicians
+3117,19-4041,partial,Mining and metallurgical technicians
+3118,17-3011,partial,Draughtspersons
+3118,17-3012,partial,Draughtspersons
+3118,17-3013,partial,Draughtspersons
+3118,17-3019,partial,Draughtspersons
+3118,27-1013,partial,Draughtspersons
+3119,17-3025,partial,Physical and engineering science technicians not elsewhere classified
+3119,17-3026,partial,Physical and engineering science technicians not elsewhere classified
+3119,17-3029,partial,Physical and engineering science technicians not elsewhere classified
+3119,19-4051,partial,Physical and engineering science technicians not elsewhere classified
+3119,19-4092,partial,Physical and engineering science technicians not elsewhere classified
+3119,19-4099,partial,Physical and engineering science technicians not elsewhere classified
+3119,33-1021,partial,Physical and engineering science technicians not elsewhere classified
+3119,33-2021,partial,Physical and engineering science technicians not elsewhere classified
+3119,33-2022,partial,Physical and engineering science technicians not elsewhere classified
+3119,53-6041,partial,Physical and engineering science technicians not elsewhere classified
+3121,47-1011,full,Mining supervisors
+3122,51-1011,full,Manufacturing supervisors
+3123,47-1011,full,Construction supervisors
+3131,51-1011,partial,Power production plant operators
+3131,51-8011,partial,Power production plant operators
+3131,51-8012,partial,Power production plant operators
+3131,51-8013,partial,Power production plant operators
+3132,51-1011,partial,Incinerator and water treatment plant operators
+3132,51-8031,partial,Incinerator and water treatment plant operators
+3132,51-8099,partial,Incinerator and water treatment plant operators
+3132,53-7072,partial,Incinerator and water treatment plant operators
+3133,51-8091,full,Chemical processing plant controllers
+3134,51-8092,partial,Petroleum and natural gas refining plant operators
+3134,51-8093,partial,Petroleum and natural gas refining plant operators
+3134,53-7071,partial,Petroleum and natural gas refining plant operators
+3134,53-7072,partial,Petroleum and natural gas refining plant operators
+3135,51-4051,full,Metal production process controllers
+3139,51-4012,full,Process control technicians not elsewhere classified
+3141,19-4021,partial,Life science technicians (excluding medical)
+3141,19-4091,partial,Life science technicians (excluding medical)
+3142,19-4011,full,Agricultural technicians
+3143,19-4093,full,Forestry technicians
+3151,53-1031,partial,Ships' engineers
+3151,53-5031,partial,Ships' engineers
+3152,53-1031,partial,Ships' deck officers and pilots
+3152,53-5021,partial,Ships' deck officers and pilots
+3153,53-1031,partial,Aircraft pilots and related associate professionals
+3153,53-2011,partial,Aircraft pilots and related associate professionals
+3153,53-2012,partial,Aircraft pilots and related associate professionals
+3154,53-1031,partial,Air traffic controllers
+3154,53-2021,partial,Air traffic controllers
+3155,17-3023,full,Air traffic safety electronics technicians
+3211,29-1124,partial,Medical imaging and therapeutic equipment technicians
+3211,29-2032,partial,Medical imaging and therapeutic equipment technicians
+3211,29-2033,partial,Medical imaging and therapeutic equipment technicians
+3211,29-2034,partial,Medical imaging and therapeutic equipment technicians
+3211,29-2035,partial,Medical imaging and therapeutic equipment technicians
+3212,29-2011,partial,Medical and pathology laboratory technicians
+3212,29-2012,partial,Medical and pathology laboratory technicians
+3213,29-2052,full,Pharmaceutical technicians and assistants
+3214,29-2091,partial,Medical and dental prosthetic technicians
+3214,29-2092,partial,Medical and dental prosthetic technicians
+3214,51-9081,partial,Medical and dental prosthetic technicians
+3214,51-9082,partial,Medical and dental prosthetic technicians
+3221,29-2061,full,Nursing associate professionals
+3222,29-9099,full,Midwifery associate professionals
+3230,29-9099,full,Traditional and complementary medicine associate professionals
+3240,29-2056,partial,Veterinary technicians and assistants
+3240,31-9096,partial,Veterinary technicians and assistants
+3251,29-2021,partial,Dental assistants and therapists
+3251,31-9091,partial,Dental assistants and therapists
+3252,29-2071,full,Medical records and health information technicians
+3253,21-1094,full,Community health workers
+3254,29-2081,full,Dispensing opticians
+3255,29-1199,partial,Physiotherapy technicians and assistants
+3255,31-2021,partial,Physiotherapy technicians and assistants
+3255,31-9011,partial,Physiotherapy technicians and assistants
+3256,29-2057,partial,Medical assistants
+3256,31-9092,partial,Medical assistants
+3257,29-9012,partial,Environmental and occupational health inspectors and associates
+3257,45-2011,partial,Environmental and occupational health inspectors and associates
+3257,53-1031,partial,Environmental and occupational health inspectors and associates
+3257,53-6051,partial,Environmental and occupational health inspectors and associates
+3258,29-2041,full,Ambulance workers
+3259,29-1126,partial,Health associate professionals not elsewhere classified
+3259,29-2031,partial,Health associate professionals not elsewhere classified
+3259,29-2051,partial,Health associate professionals not elsewhere classified
+3259,29-2053,partial,Health associate professionals not elsewhere classified
+3259,29-2054,partial,Health associate professionals not elsewhere classified
+3259,29-2055,partial,Health associate professionals not elsewhere classified
+3259,29-2099,partial,Health associate professionals not elsewhere classified
+3259,29-9099,partial,Health associate professionals not elsewhere classified
+3259,31-2011,partial,Health associate professionals not elsewhere classified
+3259,31-9099,partial,Health associate professionals not elsewhere classified
+3311,41-1012,partial,Securities and finance dealers and brokers
+3311,41-3031,partial,Securities and finance dealers and brokers
+3312,13-2071,partial,Credit and loans officers
+3312,13-2072,partial,Credit and loans officers
+3313,43-3031,full,Accounting associate professionals
+3314,15-2091,partial,"Statistical, mathematical and related associate professionals"
+3314,15-2099,partial,"Statistical, mathematical and related associate professionals"
+3314,19-4061,partial,"Statistical, mathematical and related associate professionals"
+3314,43-9111,partial,"Statistical, mathematical and related associate professionals"
+3315,13-1031,partial,Valuers and loss assessors
+3315,13-1032,partial,Valuers and loss assessors
+3315,13-2021,partial,Valuers and loss assessors
+3321,13-2053,partial,Insurance representatives
+3321,41-1012,partial,Insurance representatives
+3321,41-3021,partial,Insurance representatives
+3322,41-1012,partial,Commercial sales representatives
+3322,41-3099,partial,Commercial sales representatives
+3322,41-4011,partial,Commercial sales representatives
+3322,41-4012,partial,Commercial sales representatives
+3323,13-1021,partial,Buyers
+3323,13-1022,partial,Buyers
+3323,13-1023,partial,Buyers
+3324,41-1012,partial,Trade brokers
+3324,41-3031,partial,Trade brokers
+3324,43-5011,partial,Trade brokers
+3331,43-5011,partial,Clearing and forwarding agents
+3331,43-5071,partial,Clearing and forwarding agents
+3332,13-1121,full,Conference and event planners
+3333,13-1071,partial,Employment agents and contractors
+3333,13-1074,partial,Employment agents and contractors
+3334,11-9141,partial,Real estate agents and property managers
+3334,41-1012,partial,Real estate agents and property managers
+3334,41-9021,partial,Real estate agents and property managers
+3334,41-9022,partial,Real estate agents and property managers
+3339,13-1011,partial,Business services agents not elsewhere classified
+3339,13-1051,partial,Business services agents not elsewhere classified
+3339,13-1199,partial,Business services agents not elsewhere classified
+3339,13-2099,partial,Business services agents not elsewhere classified
+3339,41-1012,partial,Business services agents not elsewhere classified
+3339,41-3011,partial,Business services agents not elsewhere classified
+3339,41-3041,partial,Business services agents not elsewhere classified
+3339,41-9099,partial,Business services agents not elsewhere classified
+3341,43-1011,full,Office supervisors
+3342,43-6012,full,Legal secretaries
+3343,23-2091,partial,Administrative and executive secretaries
+3343,43-6011,partial,Administrative and executive secretaries
+3344,31-9094,partial,Medical secretaries
+3344,43-6013,partial,Medical secretaries
+3351,13-1041,partial,Customs and border inspectors
+3351,33-1012,partial,Customs and border inspectors
+3351,33-3051,partial,Customs and border inspectors
+3352,13-2081,full,Government tax and excise officials
+3353,13-1041,partial,Government social benefits officials
+3353,43-4061,partial,Government social benefits officials
+3354,13-1041,partial,Government licensing officials
+3354,43-4031,partial,Government licensing officials
+3355,33-1012,partial,Police inspectors and detectives
+3355,33-3021,partial,Police inspectors and detectives
+3359,45-2011,full,Regulatory government associate professionals not elsewhere classified
+3411,23-1012,partial,Legal and related associate professionals
+3411,23-2011,partial,Legal and related associate professionals
+3411,23-2093,partial,Legal and related associate professionals
+3411,23-2099,partial,Legal and related associate professionals
+3411,33-3011,partial,Legal and related associate professionals
+3411,33-9021,partial,Legal and related associate professionals
+3411,33-9031,partial,Legal and related associate professionals
+3412,21-1093,full,Social work associate professionals
+3413,21-2099,full,Religious associate professionals
+3421,27-2021,full,Athletes and sports players
+3422,25-3021,partial,"Sports coaches, instructors and officials"
+3422,27-2022,partial,"Sports coaches, instructors and officials"
+3422,27-2023,partial,"Sports coaches, instructors and officials"
+3423,25-3021,partial,Fitness and recreation instructors and program leaders
+3423,29-9091,partial,Fitness and recreation instructors and program leaders
+3423,39-1021,partial,Fitness and recreation instructors and program leaders
+3423,39-9031,partial,Fitness and recreation instructors and program leaders
+3431,27-4021,full,Photographers
+3432,27-1025,partial,Interior designers and decorators
+3432,27-1026,partial,Interior designers and decorators
+3432,27-1027,partial,Interior designers and decorators
+3433,25-4013,partial,"Gallery, museum and library technicians"
+3433,25-4031,partial,"Gallery, museum and library technicians"
+3433,27-1012,partial,"Gallery, museum and library technicians"
+3434,35-1011,partial,Chefs
+3434,35-1012,partial,Chefs
+3435,27-1019,partial,Other artistic and cultural associate professionals
+3435,27-2099,partial,Other artistic and cultural associate professionals
+3435,27-3099,partial,Other artistic and cultural associate professionals
+3435,27-4099,partial,Other artistic and cultural associate professionals
+3435,39-3092,partial,Other artistic and cultural associate professionals
+3435,39-3099,partial,Other artistic and cultural associate professionals
+3511,43-9011,full,Information and communications technology operations technicians
+3512,15-1151,full,Information and communications technology user support technicians
+3513,15-1152,full,Computer network and systems technicians
+3514,15-1134,partial,Web technicians
+3514,15-1142,partial,Web technicians
+3521,27-4011,partial,Broadcasting and audio-visual technicians
+3521,27-4012,partial,Broadcasting and audio-visual technicians
+3521,27-4013,partial,Broadcasting and audio-visual technicians
+3521,27-4014,partial,Broadcasting and audio-visual technicians
+3521,27-4031,partial,Broadcasting and audio-visual technicians
+3521,27-4099,partial,Broadcasting and audio-visual technicians
+3522,17-3023,full,Telecommunications engineering technicians
+4110,43-3061,partial,General office clerks
+4110,43-9061,partial,General office clerks
+4120,43-6014,full,Secretaries (general)
+4131,43-9022,full,Typists and word processing operators
+4132,43-9021,full,Data entry clerks
+4211,43-3071,partial,Bank tellers and related clerks
+4211,43-5051,partial,Bank tellers and related clerks
+4212,39-1011,partial,"Bookmakers, croupiers and related gaming workers"
+4212,39-1012,partial,"Bookmakers, croupiers and related gaming workers"
+4212,39-3011,partial,"Bookmakers, croupiers and related gaming workers"
+4212,39-3012,partial,"Bookmakers, croupiers and related gaming workers"
+4212,39-3019,partial,"Bookmakers, croupiers and related gaming workers"
+4212,43-3041,partial,"Bookmakers, croupiers and related gaming workers"
+4213,41-9099,partial,Pawnbrokers and money-lenders
+4213,43-3099,partial,Pawnbrokers and money-lenders
+4214,13-1131,partial,Debt-collectors and related workers
+4214,43-3011,partial,Debt-collectors and related workers
+4221,41-1012,partial,Travel consultants and clerks
+4221,41-3041,partial,Travel consultants and clerks
+4221,43-4181,partial,Travel consultants and clerks
+4222,43-4051,partial,Contact centre information clerks
+4222,43-4171,partial,Contact centre information clerks
+4223,43-2011,partial,Telephone switchboard operators
+4223,43-2021,partial,Telephone switchboard operators
+4224,39-6012,partial,Hotel receptionists
+4224,43-4081,partial,Hotel receptionists
+4225,43-4021,partial,Enquiry clerks
+4225,43-4171,partial,Enquiry clerks
+4226,43-4171,full,Receptionists (general)
+4227,43-4111,full,Survey and market research interviewers
+4229,43-2099,partial,Client information workers not elsewhere classified
+4229,43-4061,partial,Client information workers not elsewhere classified
+4229,43-4199,partial,Client information workers not elsewhere classified
+4311,43-3021,partial,Accounting and bookkeeping clerks
+4311,43-3031,partial,Accounting and bookkeeping clerks
+4312,43-3099,partial,"Statistical, finance and insurance clerks"
+4312,43-4011,partial,"Statistical, finance and insurance clerks"
+4312,43-4041,partial,"Statistical, finance and insurance clerks"
+4312,43-4131,partial,"Statistical, finance and insurance clerks"
+4312,43-4141,partial,"Statistical, finance and insurance clerks"
+4312,43-9041,partial,"Statistical, finance and insurance clerks"
+4313,43-3051,full,Payroll clerks
+4321,43-5071,partial,Stock clerks
+4321,43-5081,partial,Stock clerks
+4321,43-5111,partial,Stock clerks
+4322,43-5061,full,Production clerks
+4323,43-5032,full,Transport clerks
+4411,25-4031,partial,Library clerks
+4411,43-4121,partial,Library clerks
+4412,43-5021,partial,Mail carriers and sorting clerks
+4412,43-5051,partial,Mail carriers and sorting clerks
+4412,43-5052,partial,Mail carriers and sorting clerks
+4412,43-5053,partial,Mail carriers and sorting clerks
+4412,43-9051,partial,Mail carriers and sorting clerks
+4413,43-9081,full,"Coding, proof-reading and related clerks"
+4414,39-1021,partial,Scribes and related workers
+4414,39-9021,partial,Scribes and related workers
+4415,43-4071,partial,Filing and copying clerks
+4415,43-9071,partial,Filing and copying clerks
+4416,43-4161,full,Personnel clerks
+4419,43-4021,partial,Clerical support workers not elsewhere classified
+4419,43-4151,partial,Clerical support workers not elsewhere classified
+4419,43-4199,partial,Clerical support workers not elsewhere classified
+4419,43-9199,partial,Clerical support workers not elsewhere classified
+5111,53-1031,partial,Travel attendants and travel stewards
+5111,53-2031,partial,Travel attendants and travel stewards
+5111,53-6061,partial,Travel attendants and travel stewards
+5112,53-1031,partial,Transport conductors
+5112,53-6061,partial,Transport conductors
+5113,39-1021,partial,Travel guides
+5113,39-7011,partial,Travel guides
+5113,39-7012,partial,Travel guides
+5120,35-1012,partial,Cooks
+5120,35-2012,partial,Cooks
+5120,35-2013,partial,Cooks
+5120,35-2014,partial,Cooks
+5120,35-2015,partial,Cooks
+5120,35-2019,partial,Cooks
+5131,35-3031,partial,Waiters
+5131,35-3041,partial,Waiters
+5132,35-3011,full,Bartenders
+5141,39-1021,partial,Hairdressers
+5141,39-5011,partial,Hairdressers
+5141,39-5012,partial,Hairdressers
+5142,39-1021,partial,Beauticians and related workers
+5142,39-5012,partial,Beauticians and related workers
+5142,39-5091,partial,Beauticians and related workers
+5142,39-5092,partial,Beauticians and related workers
+5142,39-5093,partial,Beauticians and related workers
+5142,39-5094,partial,Beauticians and related workers
+5151,37-1011,full,"Cleaning and housekeeping supervisors in offices, hotels and other establishments"
+5152,37-1011,partial,Domestic housekeepers
+5152,39-9099,partial,Domestic housekeepers
+5153,37-2011,full,Building caretakers
+5161,27-2099,full,"Astrologers, fortune-tellers and related workers"
+5162,39-1021,partial,Companions and valets
+5162,39-9021,partial,Companions and valets
+5162,39-9099,partial,Companions and valets
+5163,39-4011,partial,Undertakers and embalmers
+5163,39-4021,partial,Undertakers and embalmers
+5163,39-4031,partial,Undertakers and embalmers
+5164,31-9096,partial,Pet groomers and animal care workers
+5164,39-1021,partial,Pet groomers and animal care workers
+5164,39-2011,partial,Pet groomers and animal care workers
+5164,39-2021,partial,Pet groomers and animal care workers
+5165,25-3021,full,Driving instructors
+5169,35-9031,partial,Personal services workers not elsewhere classified
+5169,39-9099,partial,Personal services workers not elsewhere classified
+5169,39-1021,partial,Personal services workers not elsewhere classified
+5169,39-9032,partial,Personal services workers not elsewhere classified
+5169,39-9041,partial,Personal services workers not elsewhere classified
+5211,41-9091,full,Stall and market salespersons
+5212,35-3041,partial,Street food salespersons
+5212,41-9091,partial,Street food salespersons
+5221,11-1021,full,Shopkeepers
+5222,41-1011,full,Shop supervisors
+5223,41-2022,partial,Shop sales assistants
+5223,41-2031,partial,Shop sales assistants
+5230,41-2011,partial,Cashiers and ticket clerks
+5230,41-2012,partial,Cashiers and ticket clerks
+5241,41-9012,full,Fashion and other models
+5242,41-9011,full,Sales demonstrators
+5243,41-9091,full,Door to door salespersons
+5244,41-9041,full,Contact centre salespersons
+5245,53-1031,partial,Service station attendants
+5245,53-6031,partial,Service station attendants
+5246,35-3021,partial,Food service counter attendants
+5246,35-3022,partial,Food service counter attendants
+5246,35-9011,partial,Food service counter attendants
+5249,41-2021,partial,Sales workers not elsewhere classified
+5249,41-9099,partial,Sales workers not elsewhere classified
+5311,39-1021,partial,Child care workers
+5311,39-9011,partial,Child care workers
+5312,25-9041,full,Teachers' aides
+5321,31-1013,partial,Health care assistants
+5321,31-1014,partial,Health care assistants
+5322,31-1011,partial,Home-based personal care workers
+5322,39-1021,partial,Home-based personal care workers
+5322,39-9021,partial,Home-based personal care workers
+5329,31-1015,partial,Personal care workers in health services not elsewhere classified
+5329,31-2012,partial,Personal care workers in health services not elsewhere classified
+5329,31-2022,partial,Personal care workers in health services not elsewhere classified
+5329,31-9091,partial,Personal care workers in health services not elsewhere classified
+5329,31-9093,partial,Personal care workers in health services not elsewhere classified
+5329,31-9095,partial,Personal care workers in health services not elsewhere classified
+5329,31-9097,partial,Personal care workers in health services not elsewhere classified
+5329,31-9099,partial,Personal care workers in health services not elsewhere classified
+5411,33-1021,partial,Fire-fighters
+5411,33-2011,partial,Fire-fighters
+5412,33-1012,partial,Police officers
+5412,33-3051,partial,Police officers
+5412,33-3052,partial,Police officers
+5413,33-1011,partial,Prison guards
+5413,33-3012,partial,Prison guards
+5414,33-1099,partial,Security guards
+5414,33-9031,partial,Security guards
+5414,33-9032,partial,Security guards
+5414,33-9093,partial,Security guards
+5419,33-1099,partial,Protective services workers not elsewhere classified
+5419,33-3031,partial,Protective services workers not elsewhere classified
+5419,33-3041,partial,Protective services workers not elsewhere classified
+5419,33-9011,partial,Protective services workers not elsewhere classified
+5419,33-9091,partial,Protective services workers not elsewhere classified
+5419,33-9092,partial,Protective services workers not elsewhere classified
+5419,33-9099,partial,Protective services workers not elsewhere classified
+5419,43-5031,partial,Protective services workers not elsewhere classified
+6111,45-1011,partial,Field crop and vegetable growers
+6111,45-2091,partial,Field crop and vegetable growers
+6112,45-1011,partial,Tree and shrub crop growers
+6112,45-2091,partial,Tree and shrub crop growers
+6113,37-1012,partial,"Gardeners, horticultural and nursery growers"
+6113,37-3013,partial,"Gardeners, horticultural and nursery growers"
+6113,45-2091,partial,"Gardeners, horticultural and nursery growers"
+6114,45-1011,partial,Mixed crop growers
+6114,45-2091,partial,Mixed crop growers
+6121,45-1011,partial,Livestock and dairy producers
+6121,45-2021,partial,Livestock and dairy producers
+6122,45-1011,partial,Poultry producers
+6122,45-2021,partial,Poultry producers
+6123,45-1011,partial,Apiarists and sericulturists
+6123,45-2021,partial,Apiarists and sericulturists
+6129,45-1011,partial,Animal producers not elsewhere classified
+6129,45-2021,partial,Animal producers not elsewhere classified
+6130,45-1011,partial,Mixed crop and animal producers
+6130,45-2021,partial,Mixed crop and animal producers
+6130,45-2091,partial,Mixed crop and animal producers
+6210,45-1011,partial,Forestry and related workers
+6210,45-4011,partial,Forestry and related workers
+6210,45-4021,partial,Forestry and related workers
+6210,45-4022,partial,Forestry and related workers
+6210,45-4023,partial,Forestry and related workers
+6210,45-4029,partial,Forestry and related workers
+6221,45-1011,partial,Aquaculture workers
+6221,45-2021,partial,Aquaculture workers
+6222,45-1011,partial,Inland and coastal waters fishery workers
+6222,45-3011,partial,Inland and coastal waters fishery workers
+6223,45-1011,partial,Deep-sea fishery workers
+6223,45-3011,partial,Deep-sea fishery workers
+6224,45-1011,partial,Hunters and trappers
+6224,45-3021,partial,Hunters and trappers
+6310,45-2092,full,Subsistence crop farmers
+6320,45-2093,full,Subsistence livestock farmers
+6330,45-2092,partial,Subsistence mixed crop and livestock farmers
+6330,45-2093,partial,Subsistence mixed crop and livestock farmers
+6340,45-3011,partial,"Subsistence fishers, hunters, trappers and gatherers"
+6340,45-3021,partial,"Subsistence fishers, hunters, trappers and gatherers"
+7111,11-9021,full,House builders
+7112,47-2021,partial,Bricklayers and related workers
+7112,49-9045,partial,Bricklayers and related workers
+7113,47-2022,partial,"Stonemasons, stone cutters, splitters and carvers"
+7113,47-4091,partial,"Stonemasons, stone cutters, splitters and carvers"
+7114,47-2051,partial,"Concrete placers, concrete finishers and related workers"
+7114,47-2053,partial,"Concrete placers, concrete finishers and related workers"
+7114,47-4091,partial,"Concrete placers, concrete finishers and related workers"
+7115,47-2031,full,Carpenters and joiners
+7119,47-2231,partial,Building frame and related trades workers not elsewhere classified
+7119,47-4031,partial,Building frame and related trades workers not elsewhere classified
+7119,47-4041,partial,Building frame and related trades workers not elsewhere classified
+7119,47-4099,partial,Building frame and related trades workers not elsewhere classified
+7119,49-9095,partial,Building frame and related trades workers not elsewhere classified
+7121,47-2181,full,Roofers
+7122,47-2041,partial,Floor layers and tile setters
+7122,47-2042,partial,Floor layers and tile setters
+7122,47-2043,partial,Floor layers and tile setters
+7122,47-2044,partial,Floor layers and tile setters
+7123,47-2081,partial,Plasterers
+7123,47-2082,partial,Plasterers
+7123,47-2161,partial,Plasterers
+7124,47-2131,partial,Insulation workers
+7124,47-2132,partial,Insulation workers
+7125,47-2121,full,Glaziers
+7126,47-2151,partial,Plumbers and pipe fitters
+7126,47-2152,partial,Plumbers and pipe fitters
+7127,49-1011,partial,Air conditioning and refrigeration mechanics
+7127,49-9021,partial,Air conditioning and refrigeration mechanics
+7131,47-2141,partial,Painters and related workers
+7131,47-2142,partial,Painters and related workers
+7132,51-9121,partial,Spray painters and varnishers
+7132,51-9122,partial,Spray painters and varnishers
+7133,37-2019,full,Building structure cleaners
+7211,51-4071,partial,Metal moulders and coremakers
+7211,51-4072,partial,Metal moulders and coremakers
+7212,51-4121,partial,Welders and flamecutters
+7212,51-4122,partial,Welders and flamecutters
+7213,47-2011,partial,Sheet-metal workers
+7213,47-2211,partial,Sheet-metal workers
+7213,51-4192,partial,Sheet-metal workers
+7214,47-2171,partial,Structural-metal preparers and erectors
+7214,47-2221,partial,Structural-metal preparers and erectors
+7214,51-2041,partial,Structural-metal preparers and erectors
+7215,49-9096,full,Riggers and cable splicers
+7221,51-4022,partial,"Blacksmiths, hammersmiths and forging press workers"
+7221,51-4199,partial,"Blacksmiths, hammersmiths and forging press workers"
+7222,49-9094,partial,Toolmakers and related workers
+7222,51-4012,partial,Toolmakers and related workers
+7222,51-4061,partial,Toolmakers and related workers
+7222,51-4062,partial,Toolmakers and related workers
+7222,51-4111,partial,Toolmakers and related workers
+7222,51-4192,partial,Toolmakers and related workers
+7223,51-4011,partial,Metal working machine tool setters and operators
+7223,51-4021,partial,Metal working machine tool setters and operators
+7223,51-4022,partial,Metal working machine tool setters and operators
+7223,51-4023,partial,Metal working machine tool setters and operators
+7223,51-4031,partial,Metal working machine tool setters and operators
+7223,51-4032,partial,Metal working machine tool setters and operators
+7223,51-4033,partial,Metal working machine tool setters and operators
+7223,51-4034,partial,Metal working machine tool setters and operators
+7223,51-4035,partial,Metal working machine tool setters and operators
+7223,51-4041,partial,Metal working machine tool setters and operators
+7223,51-4081,partial,Metal working machine tool setters and operators
+7223,51-4199,partial,Metal working machine tool setters and operators
+7224,51-4194,partial,"Metal polishers, wheel grinders and tool sharpeners"
+7224,51-9022,partial,"Metal polishers, wheel grinders and tool sharpeners"
+7231,49-1011,partial,Motor vehicle mechanics and repairers
+7231,49-3021,partial,Motor vehicle mechanics and repairers
+7231,49-3022,partial,Motor vehicle mechanics and repairers
+7231,49-3023,partial,Motor vehicle mechanics and repairers
+7231,49-3031,partial,Motor vehicle mechanics and repairers
+7231,49-3051,partial,Motor vehicle mechanics and repairers
+7231,49-3052,partial,Motor vehicle mechanics and repairers
+7231,49-3053,partial,Motor vehicle mechanics and repairers
+7231,49-3092,partial,Motor vehicle mechanics and repairers
+7231,49-3093,partial,Motor vehicle mechanics and repairers
+7232,49-1011,partial,Aircraft engine mechanics and repairers
+7232,49-3011,partial,Aircraft engine mechanics and repairers
+7233,49-1011,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-3041,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-3042,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-3043,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-9041,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-9043,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-9044,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-9045,partial,Agricultural and industrial machinery mechanics and repairers
+7233,49-9081,partial,Agricultural and industrial machinery mechanics and repairers
+7234,49-1011,partial,Bicycle and related repairers
+7234,49-3091,partial,Bicycle and related repairers
+7311,49-1011,partial,Precision-instrument makers and repairers
+7311,49-9061,partial,Precision-instrument makers and repairers
+7311,49-9062,partial,Precision-instrument makers and repairers
+7311,49-9064,partial,Precision-instrument makers and repairers
+7311,49-9069,partial,Precision-instrument makers and repairers
+7312,49-1011,partial,Musical instrument makers and tuners
+7312,49-9063,partial,Musical instrument makers and tuners
+7313,51-9071,full,Jewellery and precious-metal workers
+7314,27-1012,partial,Potters and related workers
+7314,51-9195,partial,Potters and related workers
+7315,51-9022,partial,"Glass makers, cutters, grinders and finishers"
+7315,51-9031,partial,"Glass makers, cutters, grinders and finishers"
+7315,51-9195,partial,"Glass makers, cutters, grinders and finishers"
+7316,51-9123,partial,"Sign writers, decorative painters, engravers and etchers"
+7316,51-9194,partial,"Sign writers, decorative painters, engravers and etchers"
+7317,27-1012,partial,"Handicraft workers in wood, basketry and related materials"
+7317,51-7099,partial,"Handicraft workers in wood, basketry and related materials"
+7318,51-6041,full,"Handicraft workers in textile, leather and related materials"
+7319,27-1012,full,Handicraft workers not elsewhere classified
+7321,43-9031,partial,Pre-press technicians
+7321,51-5111,partial,Pre-press technicians
+7322,51-5112,full,Printers
+7323,51-5113,full,Print finishing and binding workers
+7411,47-2111,partial,Building and related electricians
+7411,47-2231,partial,Building and related electricians
+7412,47-4021,partial,Electrical mechanics and fitters
+7412,49-1011,partial,Electrical mechanics and fitters
+7412,49-2092,partial,Electrical mechanics and fitters
+7412,49-2093,partial,Electrical mechanics and fitters
+7412,49-2094,partial,Electrical mechanics and fitters
+7412,49-2095,partial,Electrical mechanics and fitters
+7412,49-2096,partial,Electrical mechanics and fitters
+7412,49-2098,partial,Electrical mechanics and fitters
+7412,49-3053,partial,Electrical mechanics and fitters
+7412,49-9011,partial,Electrical mechanics and fitters
+7412,49-9012,partial,Electrical mechanics and fitters
+7412,49-9031,partial,Electrical mechanics and fitters
+7412,49-9097,partial,Electrical mechanics and fitters
+7413,49-1011,partial,Electrical line installers and repairers
+7413,49-9051,partial,Electrical line installers and repairers
+7421,49-1011,partial,Electronics mechanics and servicers
+7421,49-2011,partial,Electronics mechanics and servicers
+7421,49-2091,partial,Electronics mechanics and servicers
+7421,49-2093,partial,Electronics mechanics and servicers
+7421,49-2094,partial,Electronics mechanics and servicers
+7421,49-2095,partial,Electronics mechanics and servicers
+7421,49-2096,partial,Electronics mechanics and servicers
+7422,49-1011,partial,Information and communications technology installers and servicers
+7422,49-2011,partial,Information and communications technology installers and servicers
+7422,49-2021,partial,Information and communications technology installers and servicers
+7422,49-2022,partial,Information and communications technology installers and servicers
+7422,49-2093,partial,Information and communications technology installers and servicers
+7422,49-9052,partial,Information and communications technology installers and servicers
+7422,49-2097,partial,Information and communications technology installers and servicers
+7511,51-3021,partial,"Butchers, fishmongers and related food preparers"
+7511,51-3022,partial,"Butchers, fishmongers and related food preparers"
+7511,51-3023,partial,"Butchers, fishmongers and related food preparers"
+7511,51-3091,partial,"Butchers, fishmongers and related food preparers"
+7512,51-3011,full,"Bakers, pastry-cooks and confectionery makers"
+7513,51-3092,partial,Dairy-products makers
+7513,51-9012,partial,Dairy-products makers
+7514,51-3093,partial,"Fruit, vegetable and related preservers"
+7514,51-3099,partial,"Fruit, vegetable and related preservers"
+7515,45-2011,partial,Food and beverage tasters and graders
+7515,45-2041,partial,Food and beverage tasters and graders
+7516,45-2041,partial,Tobacco preparers and tobacco products makers
+7516,51-9041,partial,Tobacco preparers and tobacco products makers
+7516,51-9195,partial,Tobacco preparers and tobacco products makers
+7521,51-9051,partial,Wood treaters
+7521,51-9191,partial,Wood treaters
+7522,51-7011,partial,Cabinet-makers and related workers
+7522,51-7021,partial,Cabinet-makers and related workers
+7522,51-7031,partial,Cabinet-makers and related workers
+7522,51-7032,partial,Cabinet-makers and related workers
+7523,51-7042,full,Woodworking-machine tool setters and operators
+7531,51-6052,full,"Tailors, dressmakers, furriers and hatters"
+7532,51-6062,partial,Garment and related pattern-makers and cutters
+7532,51-6092,partial,Garment and related pattern-makers and cutters
+7532,51-9031,partial,Garment and related pattern-makers and cutters
+7533,49-9093,partial,"Sewing, embroidery and related workers"
+7533,51-6041,partial,"Sewing, embroidery and related workers"
+7533,51-6051,partial,"Sewing, embroidery and related workers"
+7534,51-6093,full,Upholsterers and related workers
+7535,45-2041,partial,"Pelt dressers, tanners and fellmongers"
+7535,51-6099,partial,"Pelt dressers, tanners and fellmongers"
+7536,51-6041,full,Shoemakers and related workers
+7541,49-9092,full,Underwater divers
+7542,47-5031,full,Shotfirers and blasters
+7543,51-9061,full,Product graders and testers (excluding foods and beverages)
+7544,37-1012,partial,Fumigators and other pest and weed controllers
+7544,37-2021,partial,Fumigators and other pest and weed controllers
+7544,37-3012,partial,Fumigators and other pest and weed controllers
+7549,27-1023,partial,Craft and related workers not elsewhere classified
+7549,51-9083,partial,Craft and related workers not elsewhere classified
+8111,47-5021,partial,Miners and quarriers
+8111,47-5041,partial,Miners and quarriers
+8111,47-5042,partial,Miners and quarriers
+8111,47-5049,partial,Miners and quarriers
+8111,47-5051,partial,Miners and quarriers
+8111,47-5061,partial,Miners and quarriers
+8111,53-7032,partial,Miners and quarriers
+8111,53-7033,partial,Miners and quarriers
+8112,51-9021,partial,Mineral and stone processing plant operators
+8112,51-9192,partial,Mineral and stone processing plant operators
+8113,47-5011,partial,Well drillers and borers and related workers
+8113,47-5012,partial,Well drillers and borers and related workers
+8113,47-5013,partial,Well drillers and borers and related workers
+8113,47-5021,partial,Well drillers and borers and related workers
+8113,47-5071,partial,Well drillers and borers and related workers
+8113,53-7073,partial,Well drillers and borers and related workers
+8114,51-8099,partial,"Cement, stone and other mineral products machine operators"
+8114,51-9021,partial,"Cement, stone and other mineral products machine operators"
+8114,51-9023,partial,"Cement, stone and other mineral products machine operators"
+8114,51-9032,partial,"Cement, stone and other mineral products machine operators"
+8121,51-4021,partial,Metal processing plant operators
+8121,51-4023,partial,Metal processing plant operators
+8121,51-4051,partial,Metal processing plant operators
+8121,51-4052,partial,Metal processing plant operators
+8121,51-4191,partial,Metal processing plant operators
+8122,51-4193,partial,"Metal finishing, plating and coating machine operators"
+8122,51-9121,partial,"Metal finishing, plating and coating machine operators"
+8122,51-9192,partial,"Metal finishing, plating and coating machine operators"
+8131,51-9011,partial,Chemical products plant and machine operators
+8131,51-9012,partial,Chemical products plant and machine operators
+8131,51-9195,partial,Chemical products plant and machine operators
+8132,51-9151,full,Photographic products machine operators
+8141,51-9021,partial,Rubber products machine operators
+8141,51-9041,partial,Rubber products machine operators
+8141,51-9051,partial,Rubber products machine operators
+8141,51-9195,partial,Rubber products machine operators
+8141,51-9197,partial,Rubber products machine operators
+8142,51-2091,partial,Plastic products machine operators
+8142,51-4021,partial,Plastic products machine operators
+8142,51-4022,partial,Plastic products machine operators
+8142,51-4023,partial,Plastic products machine operators
+8142,51-4031,partial,Plastic products machine operators
+8142,51-4032,partial,Plastic products machine operators
+8142,51-4033,partial,Plastic products machine operators
+8142,51-4034,partial,Plastic products machine operators
+8142,51-4035,partial,Plastic products machine operators
+8142,51-4072,partial,Plastic products machine operators
+8142,51-4191,partial,Plastic products machine operators
+8142,51-4193,partial,Plastic products machine operators
+8142,51-4199,partial,Plastic products machine operators
+8143,51-9191,partial,Paper products machine operators
+8143,51-9196,partial,Paper products machine operators
+8151,51-6064,full,"Fibre preparing, spinning and winding machine operators"
+8152,51-6063,full,Weaving and knitting machine operators
+8153,51-6031,full,Sewing machine operators
+8154,51-6061,full,"Bleaching, dyeing and fabric cleaning machine operators"
+8155,51-6099,full,Fur and leather preparing machine operators
+8156,51-6042,full,Shoemaking and related machine operators
+8157,51-6011,full,Laundry machine operators
+8159,51-6099,full,"Textile, fur and leather products machine operators not elsewhere classified"
+8160,51-3091,partial,Food and related products machine operators
+8160,51-3092,partial,Food and related products machine operators
+8160,51-3093,partial,Food and related products machine operators
+8160,51-3099,partial,Food and related products machine operators
+8160,51-9041,partial,Food and related products machine operators
+8160,51-9193,partial,Food and related products machine operators
+8171,51-9192,partial,Pulp and papermaking plant operators
+8171,51-9196,partial,Pulp and papermaking plant operators
+8172,51-7041,full,Wood processing plant operators
+8181,51-6091,partial,Glass and ceramics plant operators
+8181,51-9021,partial,Glass and ceramics plant operators
+8181,51-9023,partial,Glass and ceramics plant operators
+8181,51-9041,partial,Glass and ceramics plant operators
+8181,51-9051,partial,Glass and ceramics plant operators
+8181,51-9195,partial,Glass and ceramics plant operators
+8182,51-8021,full,Steam engine and boiler operators
+8183,51-9111,full,"Packing, bottling and labelling machine operators"
+8189,51-9141,partial,Stationary plant and machine operators not elsewhere classified
+8189,51-9191,partial,Stationary plant and machine operators not elsewhere classified
+8189,51-9193,partial,Stationary plant and machine operators not elsewhere classified
+8189,53-7011,partial,Stationary plant and machine operators not elsewhere classified
+8211,51-2011,partial,Mechanical machinery assemblers
+8211,51-2031,partial,Mechanical machinery assemblers
+8212,51-2021,partial,Electrical and electronic equipment assemblers
+8212,51-2022,partial,Electrical and electronic equipment assemblers
+8212,51-2023,partial,Electrical and electronic equipment assemblers
+8212,51-2093,partial,Electrical and electronic equipment assemblers
+8212,51-9194,partial,Electrical and electronic equipment assemblers
+8219,51-2092,partial,Assemblers not elsewhere classified
+8219,51-2099,partial,Assemblers not elsewhere classified
+8311,53-1031,partial,Locomotive engine drivers
+8311,53-4011,partial,Locomotive engine drivers
+8311,53-4012,partial,Locomotive engine drivers
+8311,53-4013,partial,Locomotive engine drivers
+8311,53-4041,partial,Locomotive engine drivers
+8311,53-7111,partial,Locomotive engine drivers
+8312,53-1031,partial,"Railway brake, signal and switch operators"
+8312,53-4021,partial,"Railway brake, signal and switch operators"
+8312,53-4031,partial,"Railway brake, signal and switch operators"
+8312,53-4099,partial,"Railway brake, signal and switch operators"
+8321,43-5021,partial,Motorcycle drivers
+8321,53-1031,partial,Motorcycle drivers
+8321,53-3099,partial,Motorcycle drivers
+8322,53-1031,partial,"Car, taxi and van drivers"
+8322,53-3011,partial,"Car, taxi and van drivers"
+8322,53-3031,partial,"Car, taxi and van drivers"
+8322,53-3033,partial,"Car, taxi and van drivers"
+8322,53-3041,partial,"Car, taxi and van drivers"
+8331,53-1031,partial,Bus and tram drivers
+8331,53-3021,partial,Bus and tram drivers
+8331,53-3022,partial,Bus and tram drivers
+8331,53-4041,partial,Bus and tram drivers
+8332,53-1031,partial,Heavy truck and lorry drivers
+8332,53-3032,partial,Heavy truck and lorry drivers
+8341,45-2091,partial,Mobile farm and forestry plant operators
+8341,45-4022,partial,Mobile farm and forestry plant operators
+8342,47-2071,partial,Earthmoving and related plant operators
+8342,47-2072,partial,Earthmoving and related plant operators
+8342,47-2073,partial,Earthmoving and related plant operators
+8342,53-7031,partial,Earthmoving and related plant operators
+8342,53-7032,partial,Earthmoving and related plant operators
+8343,39-3091,partial,"Crane, hoist and related plant operators"
+8343,53-1031,partial,"Crane, hoist and related plant operators"
+8343,53-6011,partial,"Crane, hoist and related plant operators"
+8343,53-7021,partial,"Crane, hoist and related plant operators"
+8343,53-7041,partial,"Crane, hoist and related plant operators"
+8344,53-1031,partial,Lifting truck operators
+8344,53-7051,partial,Lifting truck operators
+8350,53-5011,partial,Ships' deck crews and related workers
+8350,53-5022,partial,Ships' deck crews and related workers
+9111,37-2012,full,Domestic cleaners and helpers
+9112,37-2011,partial,"Cleaners and helpers in offices, hotels and other establishments"
+9112,37-2012,partial,"Cleaners and helpers in offices, hotels and other establishments"
+9112,53-7061,partial,"Cleaners and helpers in offices, hotels and other establishments"
+9121,51-6021,full,Hand launderers and pressers
+9122,53-7061,full,Vehicle cleaners
+9123,37-2011,full,Window cleaners
+9129,37-2019,partial,Other cleaning workers
+9129,47-4071,partial,Other cleaning workers
+9211,45-2092,partial,Crop farm labourers
+9211,45-2099,partial,Crop farm labourers
+9212,45-2093,partial,Livestock farm labourers
+9212,45-2099,partial,Livestock farm labourers
+9213,45-2092,partial,Mixed crop and livestock farm labourers
+9213,45-2093,partial,Mixed crop and livestock farm labourers
+9213,45-2099,partial,Mixed crop and livestock farm labourers
+9214,37-3011,partial,Garden and horticultural labourers
+9214,37-3019,partial,Garden and horticultural labourers
+9214,45-2092,partial,Garden and horticultural labourers
+9215,45-4011,partial,Forestry labourers
+9215,45-4029,partial,Forestry labourers
+9216,45-2093,partial,Fishery and aquaculture labourers
+9216,45-3011,partial,Fishery and aquaculture labourers
+9311,47-5081,partial,Mining and quarrying labourers
+9311,47-5099,partial,Mining and quarrying labourers
+9312,47-3019,partial,Civil engineering labourers
+9312,47-4051,partial,Civil engineering labourers
+9312,47-4061,partial,Civil engineering labourers
+9313,47-2061,partial,Building construction labourers
+9313,47-3011,partial,Building construction labourers
+9313,47-3012,partial,Building construction labourers
+9313,47-3013,partial,Building construction labourers
+9313,47-3014,partial,Building construction labourers
+9313,47-3015,partial,Building construction labourers
+9313,47-3016,partial,Building construction labourers
+9313,47-3019,partial,Building construction labourers
+9321,53-7064,full,Hand packers
+9329,51-9198,partial,Manufacturing labourers not elsewhere classified
+9329,51-9199,partial,Manufacturing labourers not elsewhere classified
+9329,53-7062,partial,Manufacturing labourers not elsewhere classified
+9329,53-7063,partial,Manufacturing labourers not elsewhere classified
+9331,43-5021,partial,Hand and pedal vehicle drivers
+9331,53-6099,partial,Hand and pedal vehicle drivers
+9331,53-7199,partial,Hand and pedal vehicle drivers
+9332,53-6099,partial,Drivers of animal-drawn vehicles and machinery
+9332,53-7199,partial,Drivers of animal-drawn vehicles and machinery
+9333,53-1011,partial,Freight handlers
+9333,53-1021,partial,Freight handlers
+9333,53-7062,partial,Freight handlers
+9333,53-7121,partial,Freight handlers
+9334,43-5081,full,Shelf fillers
+9411,35-2011,partial,Fast food preparers
+9411,35-2015,partial,Fast food preparers
+9412,35-2021,partial,Kitchen helpers
+9412,35-9011,partial,Kitchen helpers
+9412,35-9021,partial,Kitchen helpers
+9412,35-9099,partial,Kitchen helpers
+9510,39-9099,full,Street and related service workers
+9520,41-9091,full,Street vendors (excluding food)
+9611,53-1031,partial,Garbage and recycling collectors
+9611,53-7081,partial,Garbage and recycling collectors
+9612,53-7081,full,Refuse sorters
+9613,37-3019,full,Sweepers and related labourers
+9621,39-6011,partial,"Messengers, package deliverers and luggage porters"
+9621,43-5021,partial,"Messengers, package deliverers and luggage porters"
+9622,37-3019,partial,Odd job persons
+9622,49-9071,partial,Odd job persons
+9622,49-9098,partial,Odd job persons
+9622,49-9099,partial,Odd job persons
+9623,43-5041,partial,Meter readers and vending-machine collectors
+9623,49-9091,partial,Meter readers and vending-machine collectors
+9624,53-7062,full,Water and firewood collectors
+9629,39-3021,partial,Elementary workers not elsewhere classified
+9629,39-3031,partial,Elementary workers not elsewhere classified
+9629,39-3091,partial,Elementary workers not elsewhere classified
+9629,39-3093,partial,Elementary workers not elsewhere classified
+9629,53-6021,partial,Elementary workers not elsewhere classified
