@@ -7,4 +7,3 @@ solady/=lib/solady/src/
 utils/=src/lib/
 test/=test/
 scripts/=foundry-scripts/
-cfmm-types-test/=lib/cfmm-types/test/
