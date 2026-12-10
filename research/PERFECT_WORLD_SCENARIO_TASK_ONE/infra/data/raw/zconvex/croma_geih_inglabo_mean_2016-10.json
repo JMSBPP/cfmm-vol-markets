@@ -1,0 +1,20 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/query/v1",
+  "body": {
+   "survey": "geih",
+   "period": "2016-10",
+   "period_to": "2016-12",
+   "measure": "mean",
+   "measure_variable": "INGLABO"
+  }
+ },
+ "status": 400,
+ "response": {
+  "error": {
+   "type": "invalid_request_error",
+   "code": "invalid_param",
+   "message": "geih 2016-10, 2016-11, 2016-12 are not available. Available: 2023-01 to 2026-09."
+  }
+ }
+}

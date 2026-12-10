@@ -55,6 +55,18 @@ def _a_side(cfg):
     elif src == "anberd_us":
         rec = cal.fetch_anberd_us_ict()
         label = "OECD ANBERDi4 USA (C26+J)/_T BERD share (I_ai/I proxy; US-j consistency)"
+    elif src == "wb_rd":
+        import croma
+        rec = croma.fetch_wb_rd_col()
+        label = "World Bank R&D %GDP COL (I_ai/I proxy; Colombian, NOT AI-specific)"
+    elif src == "wb_patents":
+        import croma
+        rec = croma.fetch_wb_patents_col()
+        label = "World Bank resident patents COL (I_ai/I proxy; Colombian, NOT AI-specific)"
+    elif src == "secop_ai":
+        import croma
+        rec = croma.fetch_secop_ai()
+        label = "SECOP AI public-procurement value (I_ai/I proxy; Colombian, AI-specific, PROCUREMENT-ONLY)"
     else:
         raise ValueError(src)
     if rec["source"] != "real":
@@ -65,6 +77,8 @@ def _a_side(cfg):
     vals = np.asarray(rec["values"], dtype=float)
     periods = rec["periods"]
     notes = [rec["provider"]]
+    if rec.get("note"):
+        notes.append(rec["note"])
     vol_under = False
     n_obs = len(vals)
     if rec.get("freq") == "A":
@@ -105,6 +119,15 @@ def _a_side(cfg):
             "months_used": len(vals), "n_observed_months": n_obs,
             "window": [periods[0], periods[-1]],
             "raw_record": {k: rec.get(k) for k in ("provider", "fetched_at")}}
+    if src == "botz" and cfg.get("j_mode") == "colombia_croma":
+        prov["geo_mismatch_caveat"] = (
+            "GEO + CURRENCY MISMATCH: Colombian j-side x BOTZ (US-listed, "
+            "USD-denominated global AI/robotics ETF). BOTZ is a tradable "
+            "AI-capital proxy, NOT a Colombian series; no Colombian "
+            "AI-capital equivalent exists in Croma. NOT deflated by a US "
+            "deflator for this estimand (US deflator policy retired).")
+        prov["notes"].append("Colombian estimand x US-listed BOTZ — "
+                             "geo/currency mismatch caveat")
     if src == "botz":
         # B's sanity anchor: BOTZ annualized vol ~24.7%
         rv = cal.realized_rv_log(vals)
@@ -125,13 +148,15 @@ def _align(drec, periods):
 
 def _j_side(cfg):
     mode = cfg["j_mode"]
+    if mode == "colombia_croma":
+        return cal.j_side_colombia(cfg["j_kind"],
+                                   cfg.get("labour_share_mode", "tbd"))
     if mode == "global_assumed":
         p = cal.assumed_params(cfg["j_kind"])
         return p, {"source": "assumed", "reason":
-                   "ILO WLD world aggregates removed from ILOSTAT API (2026-12-10 "
-                   "probe: no World code in ref_area metadata; legacy SDMX 404). "
-                   "US-series swap is a user calibration decision (SERIES_IDS.md) "
-                   "— global-assumed mode selected."}, None, None
+                   "SUPERSEDED by the Colombia/Croma estimand (user decision "
+                   "2026-12-10); retained for reference. ILO WLD world "
+                   "aggregates removed from ILOSTAT API (2026-12-10 probe)."}, None, None
     if mode == "us_fred":
         return cal.j_side_us_fred(cfg["j_kind"])
     raise ValueError(mode)
@@ -293,7 +318,13 @@ def run_one(cfg, outdir):
 
     # certificates
     s_lo, s_hi = float(s.min()), float(s.max())
-    cvx = certs.convex_grid_cert(f, s_lo, s_hi)
+    # RULING 2026-12-10: quantile-spaced 4001-pt grid over the run's
+    # STOCHASTIC s support (t=1..120; deterministic t=0 excluded), second
+    # DIVIDED differences, per-run [p1,p99] resolution + min spacing.
+    s_stoch = s[:, 1:].ravel()
+    p1, p99 = np.quantile(s_stoch, [0.01, 0.99])
+    cvx = certs.convex_grid_cert_quantile(
+        f, s_stoch, run_supports=[(float(p1), float(p99))])
     jen = certs.jensen_cert_with(f, s, batches=10)
     rvc = certs.rv_cert(rv_s)
     swc = certs.s_wiring_cert(cfg["u"])
@@ -318,6 +349,8 @@ def run_one(cfg, outdir):
 
     calibration = {"j_side": {"params": pj, "provenance": pj_prov},
                    "a_side": {"params": pa, "provenance": pa_prov},
+                   "estimand": ("Colombia (Croma API)" if cfg["j_mode"] == "colombia_croma"
+                                else "SUPERSEDED non-Colombia mode (reference only)"),
                    "rho_ja": rho_prov,
                    "rho_leverage": cal.RHO_LEV,
                    "rho_ces": cal.RHO_CES if cfg["u"] == "ces" else None,
@@ -425,9 +458,13 @@ def _summary(cfg, meta, calibration, stats, cert_bundle, valid, limit):
     lines += [
         "",
         "## Certificates (Bool, LAWS.bend shape)",
-        f"- z_convex_in_s: grid [{cvx['grid']['lo']:.4f}, {cvx['grid']['hi']:.4f}] "
-        f"n={cvx['grid']['n']}, min d2={cvx['min_second_difference']:.3e}, "
-        f"all_pass={cvx['all_pass']}",
+        f"- z_convex_in_s: {cvx['grid'].get('type', 'uniform')} grid "
+        f"[{cvx['grid']['lo']:.4f}, {cvx['grid']['hi']:.4f}] "
+        f"n={cvx['grid'].get('n', cvx['grid'].get('n_unique'))}, "
+        f"min d2={cvx['min_second_difference']:.3e}, "
+        + (f"min in-support spacing={cvx['resolution']['min_in_support_spacing']:.3e}, "
+           if cvx.get("resolution", {}).get("min_in_support_spacing") is not None else "")
+        + f"all_pass={cvx['all_pass']}",
         f"- jensen_gap_nonneg: {sum(b['gap_nonneg'] for b in jen['batches'])}/10 "
         f"batches, all_pass={jen['all_pass']}",
         f"- rv_nondegenerate: std/mean={rvc['dispersion_std_over_mean']:.4f} "

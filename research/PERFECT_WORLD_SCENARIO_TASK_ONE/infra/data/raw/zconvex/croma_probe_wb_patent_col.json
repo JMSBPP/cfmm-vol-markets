@@ -1,0 +1,219 @@
+{
+ "request": {
+  "path": "/global/world-bank/indicator-values/v1",
+  "body": {
+   "indicator_code": "IP.PAT.RESD",
+   "country_code": "COL",
+   "year_from": 2010
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-05T08:00:01.448Z",
+   "indicator_code": "IP.PAT.RESD",
+   "country_code": "COL",
+   "year": null,
+   "year_from": 2010,
+   "year_to": null,
+   "indicator": {
+    "indicator_code": "IP.PAT.RESD",
+    "indicator": "Patent applications, residents",
+    "unit": null,
+    "topics": [
+     "Science & Technology"
+    ],
+    "source_note": "Patent applications are worldwide patent applications filed through the Patent Cooperation Treaty procedure or with a national patent office for exclusive rights for an invention--a product or process that provides a new way of doing something or offers a new technical solution to a problem. A patent provides protection for the invention to the owner of the patent for a limited period, generally 20 years.",
+    "source_organization": "WIPO Patent Report: Statistics on Worldwide Patent Activity, World Intellectual Property Organization (WIPO), note: The International Bureau of WIPO assumes no responsibility with respect to the transformation of these data."
+   },
+   "total": 15,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 50,
+   "total_pages": 1,
+   "count": 15,
+   "results": [
+    {
+     "id": "COL:IP.PAT.RESD:2024",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2024,
+     "value": 270,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2023",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2023,
+     "value": 266,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2022",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2022,
+     "value": 1104,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2021",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2021,
+     "value": 432,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2020",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2020,
+     "value": 369,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2019",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2019,
+     "value": 422,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2018",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2018,
+     "value": 415,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2017",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2017,
+     "value": 595,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2016",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2016,
+     "value": 545,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2015",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2015,
+     "value": 321,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2014",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2014,
+     "value": 260,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2013",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2013,
+     "value": 251,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2012",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2012,
+     "value": 213,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2011",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2011,
+     "value": 183,
+     "decimals": 0,
+     "obs_status": null
+    },
+    {
+     "id": "COL:IP.PAT.RESD:2010",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "year": 2010,
+     "value": 133,
+     "decimals": 0,
+     "obs_status": null
+    }
+   ]
+  }
+ }
+}

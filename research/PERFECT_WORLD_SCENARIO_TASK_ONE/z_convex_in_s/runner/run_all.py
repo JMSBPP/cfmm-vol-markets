@@ -2,12 +2,28 @@
 run_all.py — subagent A's 20 closed-form runs (firm_profit 12 + worker_income 8).
 
 Usage:
-  python run_all.py --j-mode global_assumed --constants constants.json
-  python run_all.py --j-mode us_fred --constants constants.json
-  python run_all.py --j-mode global_assumed --pilot --out-root /tmp/scratch
+  python run_all.py --j-mode colombia_croma --constants constants.json
+      [--ai-proxy {wb_rd,wb_patents,secop_ai,tbd}] [--labour-share {proxy,tbd}]
+  python run_all.py --j-mode us_fred --constants constants.json   (SUPERSEDED)
+  python run_all.py --j-mode colombia_croma --pilot --out-root /tmp/scratch
       (--pilot computes PROVISIONAL pooling constants for infrastructure
        testing only; final runs must use B's piloted constants relayed by
        the coordinator, passed via --constants.)
+
+ESTIMAND: COLOMBIA via the Croma API (user decision 2026-12-10).
+global_assumed / us_fred are retained but SUPERSEDED for this estimand.
+
+a3 (I_ai/I) source is PARAMETERIZED pending the user's choice:
+  --ai-proxy wb_rd      World Bank R&D %GDP COL (annual, ends 2020, not AI-specific)
+  --ai-proxy wb_patents World Bank resident patents COL (annual 2010-2024, not AI-specific)
+  --ai-proxy secop_ai   SECOP AI procurement value (monthly, AI-specific, procurement-only)
+  --ai-proxy tbd        ASSUMED sim-only (default; no silent substitution)
+labour_share has NO published Colombian series: --labour-share tbd (default,
+ASSUMED) or proxy (GEIH sum(INGLABO)/PIB nominal — mixed estimand, flagged).
+
+Legacy a-side mapping (SUPERSEDED modes): global_assumed -> OECD MSTI;
+us_fred -> ANBERDi4 USA (July-anchor interpolation, NO tail-fill,
+kappa/xi ASSUMED — B's fixes).
 
 Canonical Z constants (coordinator 2026-12-10, UNION POOLING): constants
 must be IDENTICAL across all 30 runs (A's 20 + B's 10). Sequence: user Q1
@@ -21,7 +37,6 @@ a-side source for I_ai/I flips with j-mode for geographic consistency:
   global_assumed -> OECD-aggregate MSTI BERD/GERD
   us_fred        -> ANBERDi4 USA (C26+J)/_T (July-anchor interpolation,
                     NO tail-fill, kappa/xi flagged ASSUMED — B's fixes)
-
 Run-id injectivity (LAWS.one_output_per_run): ((z*3+u)*2+j)*3+a, asserted
 distinct across all 20 runs before any output is written.
 """
@@ -90,19 +105,26 @@ print(json.dumps(result, indent=1))
 '''
 
 
-def build_configs(j_mode, constants):
+def build_configs(j_mode, constants, ai_proxy="tbd", labour_share_mode="tbd"):
     cfgs = []
     for z, pairs in (("firm_profit", FIRM_PAIRS), ("worker_income", WORKER_PAIRS)):
         for (ji, ai, jname, aname, jkind, asrc, defl) in pairs:
             a_source = asrc
             if asrc == "rd_share":
-                a_source = "anberd_us" if j_mode == "us_fred" else "msti"
+                if j_mode == "colombia_croma":
+                    a_source = {"wb_rd": "wb_rd", "wb_patents": "wb_patents",
+                                "secop_ai": "secop_ai", "tbd": "assumed_tbd"}[ai_proxy]
+                else:
+                    a_source = "anberd_us" if j_mode == "us_fred" else "msti"
+            if j_mode == "colombia_croma" and defl is not None:
+                defl = None  # US deflator policy RETIRED for this estimand
             for u in ("ces", "cobb_douglas"):
                 cfg = {
                     "z": z, "z_idx": Z_IDX[z], "u": u, "u_idx": U_IDX[u],
                     "j_idx": ji, "a_idx": ai, "j_name": jname, "a_name": aname,
                     "j_kind": jkind, "j_mode": j_mode,
                     "a_source": a_source, "deflator": defl,
+                    "ai_proxy": ai_proxy, "labour_share_mode": labour_share_mode,
                     "z_constants": constants[z],
                     "run_dir_name": DIR_NAMES[(z, ji, ai)],
                 }
@@ -114,22 +136,29 @@ def build_configs(j_mode, constants):
     return cfgs
 
 
-def pilot_constants(j_mode):
+def pilot_constants(j_mode, ai_proxy="tbd", labour_share_mode="tbd"):
     """PROVISIONAL pooling pilot (testing only; final constants come from B).
 
-    Pooling: for each pair of Z and each U, simulate (j,a) with the run's
-    calibrated/assumed params and seed, compute s per path per step, pool
-    ALL values across runs of that Z; c = p95, s* = median.
+    Pooling (RULING 2026-12-10): pool STOCHASTIC levels t=1..120 only — the
+    deterministic t=0 (s0=1) is EXCLUDED. c = p95, s* = median per Z.
     """
     out = {}
     for z, pairs in (("firm_profit", FIRM_PAIRS), ("worker_income", WORKER_PAIRS)):
         pooled = []
         for (ji, ai, jname, aname, jkind, asrc, defl) in pairs:
+            if asrc == "rd_share":
+                if j_mode == "colombia_croma":
+                    asrc = {"wb_rd": "wb_rd", "wb_patents": "wb_patents",
+                            "secop_ai": "secop_ai", "tbd": "assumed_tbd"}[ai_proxy]
+                else:
+                    asrc = "anberd_us" if j_mode == "us_fred" else "msti"
+            if j_mode == "colombia_croma" and defl is not None:
+                defl = None
             cfg = {"z": z, "z_idx": Z_IDX[z], "j_idx": ji, "a_idx": ai,
                    "j_kind": jkind, "j_mode": j_mode,
-                   "a_source": ("anberd_us" if j_mode == "us_fred" else "msti")
-                   if asrc == "rd_share" else asrc,
-                   "deflator": defl, "j_name": jname, "a_name": aname}
+                   "a_source": asrc, "deflator": defl,
+                   "j_name": jname, "a_name": aname,
+                   "ai_proxy": ai_proxy, "labour_share_mode": labour_share_mode}
             pj, jprov, j_real, j_periods = pipeline._j_side(cfg)
             if pj is None:
                 raise RuntimeError(f"pilot: j fetch failed for {jname}")
@@ -146,14 +175,15 @@ def pilot_constants(j_mode):
                                            rho_lev=cal.RHO_LEV, seed=42 + rid)
                 s = (mrs.ces_s(sim["j"], sim["a"], rho=cal.RHO_CES)
                      if u == "ces" else mrs.cd_s(sim["j"], sim["a"]))
-                pooled.append(s.ravel())
+                pooled.append(s[:, 1:].ravel())  # t=1..120 (ruling: drop t=0)
         pooled = np.concatenate(pooled)
         out[z] = {"c": float(np.quantile(pooled, 0.95)),
                   "s_star": float(np.median(pooled)), "b": 0.8,
                   "source": "PROVISIONAL pilot by A (testing only — replace "
                             "with B's relayed constants for final runs)",
-                  "pooling": "all simulated s values across Z's U-variants "
-                             "and j/a pairs (N=1000 x 121 x runs)",
+                  "pooling": "stochastic s levels t=1..120 across Z's U-variants "
+                             "and j/a pairs (N=1000 x 120 x runs); deterministic "
+                             "t=0 EXCLUDED (coordinator ruling 2026-12-10)",
                   "n_pooled": int(pooled.size)}
     return out
 
@@ -172,17 +202,40 @@ def main():
     ap.add_argument("--out-root", default=None,
                     help="override output root (scratch testing)")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--ai-proxy", choices=("wb_rd", "wb_patents", "secop_ai", "tbd"),
+                    default="tbd",
+                    help="Colombia a3 (I_ai/I) proxy — user decision pending; "
+                         "tbd = ASSUMED sim-only (no silent substitution)")
+    ap.add_argument("--labour-share", choices=("proxy", "tbd"), default="tbd",
+                    help="Colombia labour_share: tbd = ASSUMED (no published "
+                         "series); proxy = GEIH sum(INGLABO)/PIB nominal "
+                         "(mixed estimand, heavily flagged)")
     args = ap.parse_args()
 
     if args.constants:
         constants = json.loads(Path(args.constants).read_text())
     elif args.pilot:
-        constants = pilot_constants(args.j_mode)
+        constants = pilot_constants(args.j_mode, args.ai_proxy, args.labour_share)
         print("PROVISIONAL pilot constants:", json.dumps(constants, indent=1))
     else:
         sys.exit("need --constants (final) or --pilot (testing only)")
 
-    cfgs = build_configs(args.j_mode, constants)
+    cfgs = build_configs(args.j_mode, constants, args.ai_proxy, args.labour_share)
+    if args.j_mode == "colombia_croma":
+        # Pre-warm the 24h Croma disk cache SEQUENTIALLY in this process so
+        # the 4 pool workers never race duplicate fresh calls (the quarterly
+        # GEIH wage alone is 40 calls; 4x duplication would breach the
+        # 100-requests/24h per-endpoint rate limit).
+        seen = set()
+        for cfg in cfgs:
+            jkey = ("j", cfg["j_kind"], cfg["labour_share_mode"])
+            if jkey not in seen:
+                seen.add(jkey)
+                pipeline._j_side(cfg)
+            akey = ("a", cfg["a_source"])
+            if akey not in seen:
+                seen.add(akey)
+                pipeline._a_side(cfg)
     root = Path(args.out_root) if args.out_root else Z_ROOT
     jobs = []
     for cfg in cfgs:
@@ -211,19 +264,25 @@ def main():
                        "shape": [kernel.N_PATHS, kernel.W_STEPS + 1],
                        "note": "121 recorded levels / 120 increments"},
         "union_pooling_alignment": {
-            "convention": "pool the s each run's Z actually consumes "
-                          "(coordinator relay 2026-12-10)",
+            "convention": "RULING (coordinator 2026-12-10): union pooling "
+                          "EXCLUDES the deterministic t=0; pool stochastic "
+                          "levels t=1..120 only, across all 30 runs.",
             "A_closed_form": "UNCLIPPED s, (1000,121) LEVELS t=0..120; "
-                             "Z consumes every level incl. t=0 (s0=1)",
+                             "pooler slices [:, 1:] (120 levels). Z itself "
+                             "consumes every level incl. t=0.",
             "B_ar": "POST-CLIP s (AR box clip applies to s itself), "
-                    "(1000,120), keys=run_id, in "
+                    "(1000,121) levels t=0..120 (B implemented ruling 2), "
+                    "pool [:, 1:]; keys=run_id, in "
                     "z_convex_in_s/{firm_profit,worker_income}/"
                     "tasks_automation_reinstatement/s_arrays.npz",
-            "alignment_note": "A 121 levels vs B 120: if B's 120 are levels "
-                              "t=1..120, drop A's t=0 column for like-for-like "
-                              "level pooling; if increments, do NOT pool "
-                              "against A levels. B decides + documents the "
-                              "chosen alignment in the union-pool artifact.",
+            "cert_grid": "quantile-spaced 4001-point grid over the pooled s "
+                         "support (uniform REJECTED; B's quantile_grid recipe, "
+                         "endpoints +/-1%, log-spaced fallback if degenerate); "
+                         "convexity = diff of first divided differences >= "
+                         "-1e-10*max(1,mean|z|) (B's runner.convexity_cert; "
+                         "sign-equivalent to 2nd divided differences, "
+                         "spacing>0); every run's [p1,p99] resolved; min "
+                         "in-support spacing reported in certificates.json",
         },
         "entries": [{"run_id": r["run_id"], "z": c["z"], "u": c["u"],
                      "j": c["j_name"], "a": c["a_name"],
@@ -234,20 +293,37 @@ def main():
     }
     (root / "s_manifest.json").write_text(json.dumps(manifest, indent=1))
 
-    # Z-level convexity certs on a wide grid (canonical forms, U-agnostic)
+    # Z-level convexity certs: QUANTILE-spaced 4001-pt grid over the pooled
+    # STOCHASTIC s support of each Z's valid runs (t=1..120, ruling 2+3),
+    # second divided differences, per-run [p1,p99] resolution.
     certdir = root / "certificates"
     certdir.mkdir(parents=True, exist_ok=True)
     import z_funcs
     for z in ("firm_profit", "worker_income"):
         f = z_funcs.make_z(z, constants[z])
-        c = certs.convex_grid_cert(f, 0.02, 50.0, n=4001)
+        pools, supports = [], []
+        for cfg, r in zip(cfgs, results):
+            if cfg["z"] != z or not r["valid"]:
+                continue
+            sp = np.load(Path(r["dir"]) / "s_paths.npz")["s"][:, 1:]
+            pools.append(sp.ravel())
+            q1, q99 = np.quantile(sp, [0.01, 0.99])
+            supports.append((float(q1), float(q99)))
+        if pools:
+            c = certs.convex_grid_cert_quantile(
+                f, np.concatenate(pools), run_supports=supports)
+        else:
+            c = {"law": "z_convex_in_s", "all_pass": False,
+                 "note": "no valid runs for this Z — grid cert not computed"}
         c["z"] = z
         c["z_constants"] = constants[z]
         (certdir / f"{z}.json").write_text(json.dumps(c, indent=1))
 
     valid = [r for r in results if r["valid"]]
     lines = ["# Closed-form branches (subagent A) — summary", "",
-             f"j_mode: {args.j_mode}",
+             f"j_mode: {args.j_mode}"
+             + (f" (ai_proxy={args.ai_proxy}, labour_share={args.labour_share})"
+                if args.j_mode == "colombia_croma" else " (SUPERSEDED mode)"),
              f"constants: {json.dumps({z: {k: constants[z][k] for k in ('c', 's_star', 'b') if k in constants[z]} for z in constants})}",
              "",
              "| run_id | Z | U | dir | valid | corr (SIM-ONLY) | RV disp | envelope |",

@@ -87,8 +87,14 @@ ASSUMED_A_TBD = dict(mu=0.02, kappa=2.0, theta=0.04, xi=0.3,
 ASSUMED_RHO_JA = -0.3   # used unless both sides real (then calibrated)
 RHO_LEV = -0.5          # within-series leverage, assumed (archive convention)
 
-# --- j-source modes (coordinator 2026-12-10: decision WITH THE USER) --------
-J_MODES = ("global_assumed", "us_fred")
+# --- j-source modes -------------------------------------------------------
+# USER DECISION 2026-12-10: estimand = COLOMBIA via the Croma API.
+#   colombia_croma  <- SELECTED estimand (croma.py fetchers; fail-loud).
+#   global_assumed  <- SUPERSEDED for this estimand (retained for reference).
+#   us_fred         <- SUPERSEDED for this estimand (retained for reference).
+# The US-vs-global open question is RETIRED by the Colombia decision.
+J_MODES = ("colombia_croma", "global_assumed", "us_fred")
+SUPERSEDED_J_MODES = ("global_assumed", "us_fred")
 US_J_FRED = {
     "real_product_wage":       {"series": "CES0500000003", "deflator": "GDPDEF",
                                 "note": "US avg hourly earnings / GDPDEF"},
@@ -331,5 +337,141 @@ def j_side_us_fred(j_kind):
     return p, {"source": "real-calibrated", "series": spec["series"],
                "notes": notes, "months_used": len(vals),
                "window": [periods[0], periods[-1]],
-               "estimand_note": "US series — user-approved estimand change "
-                                "from global ILO (decision pending)"}, vals, periods
+               "estimand_note": "US series — SUPERSEDED by the Colombia/Croma "
+                                "estimand (user decision 2026-12-10)"}, vals, periods
+
+
+# --- COLOMBIA / Croma j-side (SELECTED estimand, user decision 2026-12-10) --
+COLOMBIA_DEFLATORS = {
+    "real_product_wage": "gdp",        # PIB nominal/real (product wage)
+    "real_consumption_wage": "ipc",    # Banrep IPC 15000 (consumption wage)
+}
+
+
+def _interp_j_assume(p, kind):
+    """Quarterly->monthly interpolated j-series: kappa/xi are interpolation
+    artifacts -> override with scale-aware ASSUMED values (B's rule, same as
+    the annual a-side). mu/theta/v0 stay data-calibrated. Flagged."""
+    est_k, est_x = p["kappa"], p["xi"]
+    a = ASSUMED_J[kind]
+    rel = a["xi"] / np.sqrt(a["theta"])
+    p["kappa"] = a["kappa"]
+    p["xi"] = float(rel * np.sqrt(p["theta"]))
+    p["diagnostics"]["kappa_xi_assumed"] = True
+    p["diagnostics"]["kappa_xi_assumed_rule"] = (
+        f"xi={rel:.4f}*sqrt(theta) (scale-aware); kappa={a['kappa']}")
+    p["diagnostics"]["kappa_estimated_unused"] = est_k
+    p["diagnostics"]["xi_estimated_unused"] = est_x
+    return p
+
+
+def _fail(error, series):
+    return None, {"source": "fetch_failed", "series": series,
+                  "error": error,
+                  "policy": "loud failure — run INVALID, no silent fallback"}, None, None
+
+
+def j_side_colombia(j_kind, labour_share_mode="tbd"):
+    """Colombian j-side via Croma. FAILS LOUDLY (params=None -> run INVALID).
+    unemployment: real monthly GEIH. wages: GEIH INGLABO quarterly->monthly
+    deflated by Colombian IPC (consumption) / GDP deflator (product), kappa/xi
+    ASSUMED. labour_share: no published series -> ASSUMED TBD pending user
+    decision, or optional GEIH sum(INGLABO)/PIB-nominal proxy (flagged)."""
+    import croma
+    if j_kind == "unemployment_rate":
+        rec = croma.fetch_unemployment()
+        if rec["source"] != "real":
+            return _fail(rec.get("error", "unknown"), "DANE GEIH unemployment_rate")
+        vals = np.asarray(rec["values"], float)
+        vals = vals / vals[0]
+        p = heston_moments(vals)
+        p["source"] = "real-calibrated"
+        return p, {"source": "real-calibrated", "series": rec["provider"],
+                   "notes": ["Colombian national monthly TD (percent)",
+                             "real monthly — kappa/xi data-calibrated"],
+                   "months_used": len(vals),
+                   "window": [rec["periods"][0], rec["periods"][-1]],
+                   "estimand": "Colombia (Croma)"}, vals, rec["periods"]
+    if j_kind in ("real_product_wage", "real_consumption_wage"):
+        wage = croma.fetch_geih_wage("mean")
+        if wage["source"] != "real":
+            return _fail(wage.get("error", "unknown"), "GEIH INGLABO mean")
+        dmode = COLOMBIA_DEFLATORS[j_kind]
+        drec = croma.fetch_ipc() if dmode == "ipc" else croma.fetch_gdp_deflator()
+        if drec["source"] != "real":
+            return _fail(drec.get("error", "unknown"), f"Colombian {dmode} deflator")
+        w = pd.Series(wage["values"], index=pd.PeriodIndex(wage["periods"], freq="M"))
+        d = pd.Series(drec["values"], index=pd.PeriodIndex(drec["periods"], freq="M"))
+        d = d.reindex(w.index).interpolate("linear")
+        d0 = float(d.dropna().iloc[0])  # first VALID deflator level (leading
+        # months before the first quarterly anchor stay NaN — no backfill)
+        real = (w / d * d0).dropna()
+        vals = real.values / real.values[0]
+        periods = [str(x) for x in real.index]
+        p = heston_moments(vals)
+        p = _interp_j_assume(p, j_kind)
+        p["source"] = "real-calibrated"
+        return p, {"source": "real-calibrated", "series": wage["provider"],
+                   "notes": [f"GEIH INGLABO mean deflated by Colombian {dmode} "
+                             f"({drec['provider']})",
+                             "quarterly->monthly interpolation; kappa/xi ASSUMED",
+                             "US deflator policy RETIRED for this estimand"],
+                   "months_used": len(vals), "n_real_anchors": wage["n_real_anchors"],
+                   "coverage_span": wage.get("coverage_span"),
+                   "short_history": "GEIH microdata covers 2023-01..2026-09 only "
+                                    "(not the full 2016-10 window); calibrated on "
+                                    "the covered span, no backfill",
+                   "window": [periods[0], periods[-1]],
+                   "deflator": dmode, "estimand": "Colombia (Croma)"}, vals, periods
+    if j_kind == "labour_share":
+        if labour_share_mode == "proxy":
+            num = croma.fetch_geih_wage("sum")
+            # labour-share proxy needs PIB NOMINAL level, not the deflator.
+            nom = _pib_nominal_monthly()
+            if num["source"] != "real" or nom is None:
+                return _fail("GEIH sum(INGLABO) or PIB nominal unavailable",
+                             "labour-share proxy")
+            ns = pd.Series(num["values"], index=pd.PeriodIndex(num["periods"], freq="M"))
+            share = (ns / nom.reindex(ns.index)).dropna()
+            vals = share.values / share.values[0]
+            periods = [str(x) for x in share.index]
+            p = heston_moments(vals)
+            p = _interp_j_assume(p, "labour_share")
+            p["source"] = "real-calibrated"
+            return p, {"source": "real-calibrated", "series": "GEIH sum(INGLABO)/PIB nominal",
+                       "notes": ["PROXY labour share (user-flagged option)",
+                                 "MIXED ESTIMAND: household labour income / "
+                                 "national-accounts GDP — not the production "
+                                 "labour share; heavily flagged",
+                                 "quarterly->monthly; kappa/xi ASSUMED"],
+                       "months_used": len(vals), "window": [periods[0], periods[-1]],
+                       "estimand": "Colombia (Croma), proxy"}, vals, periods
+        # DEFAULT: no published Colombian labour-share series -> ASSUMED TBD.
+        p = assumed_params("labour_share")
+        return p, {"source": "assumed", "series": "labour_share (TBD)",
+                   "notes": ["NO published Colombian labour-share series in Croma "
+                             "(banrep remuneracion/asalariados/excedente/costo "
+                             "laboral = 0 hits; DANE labour-market = rates only)",
+                             "GAP reported to user; ASSUMED TBD pending decision",
+                             "optional proxy GEIH sum(INGLABO)/PIB nominal available "
+                             "via --labour-share proxy (mixed estimand, flagged)"],
+                   "estimand": "Colombia (Croma), labour-share GAP"}, None, None
+    raise ValueError(j_kind)
+
+
+def _pib_nominal_monthly():
+    """PIB nominal (15151) quarterly -> monthly, for the labour-share proxy."""
+    import croma
+    try:
+        resp = croma._post("/co/banrep/series/v1",
+                           {"series_code": croma.PIB_NOMINAL,
+                            "from_date": "2016-01-01", "to_date": "2026-09-30"},
+                           "banrep_pib_nom")
+        obs = [o for o in resp["data"].get("observations", [])
+               if o.get("value") is not None]
+        obs.sort(key=lambda o: o["date"])
+        qs = pd.Series([float(o["value"]) for o in obs],
+                       index=pd.PeriodIndex([o["date"][:7] for o in obs], freq="M"))
+        return qs.reindex(pd.period_range(WINDOW_START, WINDOW_END, freq="M")).interpolate("linear")
+    except Exception:
+        return None

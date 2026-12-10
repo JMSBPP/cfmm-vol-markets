@@ -40,6 +40,80 @@ def convex_grid_cert(f, lo: float, hi: float, n: int = 2001):
     }
 
 
+def quantile_grid(sp, n=4001):
+    """Quantile-spaced cert grid — EXACT recipe of B's
+    firm_profit/tasks_automation_reinstatement/runner.py:quantile_grid
+    (coordinator ruling 2026-12-10; single shared recipe across A and B).
+    Endpoints extended 1% beyond pooled min/max; duplicate quantiles deduped;
+    log-spaced top-up if heavily degenerate. Returns (grid, kind)."""
+    sp = np.asarray(sp, dtype=float).ravel()
+    lo, hi = float(sp.min()) * 0.99, float(sp.max()) * 1.01
+    q = np.quantile(sp, np.linspace(0.0, 1.0, n))
+    g = np.unique(np.concatenate(([lo], q, [hi])))
+    kind = "quantile"
+    if g.size < n // 2:  # heavily degenerate -> log-spaced fallback
+        g = np.unique(np.concatenate(
+            ([lo], np.geomspace(max(lo, 1e-12), hi, n), [hi])))
+        kind = "log-spaced (quantiles degenerate)"
+    return g, kind
+
+
+def convex_grid_cert_quantile(f, pooled_s, run_supports=None, n=4001):
+    """QUANTILE-SPACED grid certificate (coordinator ruling 2026-12-10).
+
+    Uniform grids were REJECTED: B's entire support fell between grid points
+    1 and 2, so the grid resolved nothing. The grid is the n quantiles of the
+    POOLED s support (deterministic t=0 excluded by the pooler, ruling 2),
+    concentrating points where the mass is (B's quantile_grid recipe).
+
+    Convexity test ALIGNED TO B's runner.convexity_cert (single source):
+    slopes = first divided differences diff(z)/diff(grid); convexity <=>
+    slopes nondecreasing <=> d2 = diff(slopes) >= -tol, with
+    tol = 1e-10 * max(1, mean|z|). This is sign-equivalent to the true second
+    divided difference diff(slopes)/(x[i+2]-x[i]) (spacing > 0) but does NOT
+    divide by the outer spacing, avoiding amplification of floating-point
+    cancellation noise on dense quantile grids (which caused false INVALIDs).
+
+    For every run support [p1, p99] we report the count of grid points inside
+    and the MIN in-support spacing, requiring >= 3 points.
+    run_supports: list of (p1, p99) per run; defaults to pooled [p1, p99].
+    """
+    pooled = np.asarray(pooled_s, dtype=float).ravel()
+    grid, kind = quantile_grid(pooled, n)
+    z = f(grid)
+    slopes = np.diff(z) / np.diff(grid)
+    d2 = np.diff(slopes)
+    tol = CONVEX_TOL * max(1.0, float(np.abs(z).mean()))
+    ok = [bool(v >= -tol) for v in d2]
+    if run_supports is None:
+        lo, hi = np.quantile(pooled, [0.01, 0.99])
+        run_supports = [(float(lo), float(hi))]
+    per, min_spacing = [], None
+    for (lo, hi) in run_supports:
+        inside = grid[(grid >= lo) & (grid <= hi)]
+        ni = int(inside.size)
+        sp = float(np.min(np.diff(inside))) if ni >= 2 else None
+        per.append({"p1": float(lo), "p99": float(hi), "n_grid_inside": ni,
+                    "min_spacing": sp, "resolved": bool(ni >= 3)})
+        if sp is not None:
+            min_spacing = sp if min_spacing is None else min(min_spacing, sp)
+    all_resolved = all(r["resolved"] for r in per)
+    return {"law": "z_convex_in_s",
+            "grid": {"type": kind, "n_requested": int(n),
+                     "n_unique": int(grid.size), "lo": float(grid[0]),
+                     "hi": float(grid[-1])},
+            "tolerance": tol,
+            "second_difference_type": "diff of first divided differences "
+                                      "(B's runner.convexity_cert; sign-equivalent "
+                                      "to 2nd divided difference, spacing>0)",
+            "min_second_difference": float(np.min(d2)),
+            "second_diff_nonneg": ok,
+            "resolution": {"per_support": per,
+                           "min_in_support_spacing": min_spacing,
+                           "all_resolved": bool(all_resolved)},
+            "all_pass": bool(all(ok) and all_resolved)}
+
+
 def jensen_cert_with(f, s_paths: np.ndarray, batches: int = 10):
     """s_paths: (N, T). Pool all steps within each batch of paths."""
     n = s_paths.shape[0]
