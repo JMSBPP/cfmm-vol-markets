@@ -12,10 +12,15 @@ Tracking: issue #201, PR #202.
   - **B — AR model:** tasks_automation_reinstatement under both Z candidates;
         numerical MRS solver (no closed form), own calibration phase; 10 runs.
         **[x] B 2026-12-10 (subagent-B):** solver validated ALL_PASS (V1–V6,
-        validation.md); calibration live (PROVISIONAL US-j, pending user Q1);
-        10/10 pilot runs VALID (pre-union-constants); docs + s_arrays.npz
-        persisted; commits held for Q1; final union re-pool pending A's
-        s-arrays (coordinator 2026-12-10).
+        validation.md); calibration envelope ALL 8 PASS; ANBERD corrected to
+        ANNUAL 2014–2023 (CSV), ξ=6√θ scale-aware; 10/10 pilot runs VALID
+        (121 levels / 120 increments, t=1..120 pool, quantile cert grid —
+        coordinator rulings 2026-12-10). **USER Q1 ANSWERED 2026-12-10:
+        estimand COLOMBIA via Croma** — US-j pilot SUPERSEDED; default
+        J_SOURCE=COLOMBIA_CROMA fails loudly until A's fetcher/manifest
+        (croma_probe.md). Union dry-run done (read-only); s/s0-normalization
+        vs winsorization vs per-U constants HELD for user. Final union
+        re-pool awaits final Colombian sims from both agents.
 - [ ] Resolve TBD series before real-data runs of those pairs: STAN ICT
       capital share (K_ai/K), AEI time-series construction (w24196 weights ×
       employment-by-occupation). Until then those pairs are simulation-only.
@@ -64,7 +69,10 @@ only, and every corr headline is simulation-only and labeled.
 - [x] j-source findings: ILO WLD aggregates gone (rplumber probe); OECD SDMX
       wd-JSON truncates observations → csv fetches; provenance snapshot in
       `infra/data/raw/zconvex/` (runtime `cache/` is gitignored).
-- [ ] A final 20 run outputs: HELD for (1) user Q1 j-mode decision, then
-      (2) A sims → B READ-ONLY union pool of all 30 runs' s arrays →
-      coordinator relays FINAL constants (identical across 30 runs) →
-      A regenerates certs + corr. Pilot constants PROVISIONAL only.
+- [ ] A final 20 run outputs: HELD — user Q1 ANSWERED 2026-12-10
+      (COLOMBIA via Croma); awaits A's Croma fetcher + final Colombian sims,
+      then B READ-ONLY union pool of all 30 runs' s arrays (t=1..120,
+      quantile grid — coordinator 2026-12-10) → coordinator relays FINAL
+      constants (identical across 30 runs) → both regenerate certs + corr.
+      Pilot constants PROVISIONAL only. Normalization/winsorization choice
+      HELD for user (B diagnostic: dryrun_s_diagnostics.md).
