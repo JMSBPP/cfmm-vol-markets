@@ -18,9 +18,16 @@ const TickVarianceValueFromWord = fn (w: u256) TickVarianceValue {
       unwrap(try_cast_uint(w,u88))
 };
 
-// TODO: This is duplicated on VariancePoints for readablity
-// \(\sigma_{(\cdot)} \, (i, T) \, = \, \frac{\sigma_{(\cdot)} \, (s(i), T)}{\ln(1.0001)^{2}}\)
-
+// Price-domain -> tick-domain for the IMPLIED leg (inverse of
+// `ImpliedVarianceToPriceVariancePoints`).
+//
+// \(\sigma_{\texttt{iv}} \, (i, T) \, = \, \frac{\sigma_{\texttt{iv}} \, (s(i), T)}{\ln(1.0001)}\)
+//
+// Single power, not squared: this carries Premia's annualized VOLATILITY
+// (std-dev), which is linear in the log-return \(\gamma = \Delta i\,\ln(1.0001)\).
+// The squared factor \(\ln(1.0001)^2\) applies to a VARIANCE — the realized
+// u88 leg \(\sigma_{\texttt{rv}}(i,T) = \frac{1}{T}\sum (i_t-i_\mu)^2\) — not here.
+// See `ImpliedVarianceToPriceVariancePoints` for the full dimensional argument.
 const VarianceValueFromPriceVariancePoints = fn(var_pts : VariancePoints(Price)) TickVarianceValue {
      TickVarianceValueFromWord(divUD60x18(PriceVariancePointsValue(var_pts), LN_10001_UD60x18()))
 };

@@ -8,7 +8,7 @@ init {
      return_runtime();
 }
 use custom_utils::unmerged_std::event::emit;
-use custom_utils::numerics::UD60x18::{mulUD60x18, fromUintToUD60x18, LN_10001_UD60x18};
+use custom_utils::numerics::UD60x18::{mulUD60x18, LN_10001_UD60x18};
 use custom_utils::time::Window::{WindowV2, WindowLenOnWindow, WindowIdxOnWindow, WindowFromRaw};
 use custom_utils::cfmm_types::Tick::{Tick, TickWord, tickTickSpacing, TickCalldata, build_tick, PriceFromTick, TickOn};
 
@@ -160,10 +160,28 @@ const SelfImpliedVarianceArgs = fn (self: ImpliedVariance(Tick)) ImpliedVariance
 
 // ======================================INPUT================================================
 
-// \(\sigma_{\texttt{iv}} \, (s (i), T) \, = \, \ln(1.0001)^{2}\,\sigma_{\texttt{iv}}\,(i, T)\)
+// \(\sigma_{\texttt{iv}} \, (s (i), T) \, = \, \ln(1.0001)\,\sigma_{\texttt{iv}}\,(i, T)\)
+//
+// DIMENSIONS — why the exponent is 1 here and 2 on the realized leg:
+//   \(\ln p = i\,\ln(1.0001) \implies \gamma = \Delta i\,\ln(1.0001)\).
+//   A VARIANCE is quadratic in \(\gamma\): \(\sigma^2(s(i)) = \ln(1.0001)^2\,\sigma^2(i)\).
+//   A VOLATILITY is linear in \(\gamma\): \(\sigma(s(i)) = \ln(1.0001)\,\sigma(i)\).
+//
+// This leg carries a VOLATILITY, not a variance: Premia's `getVolatility`
+// returns `(w / timeToMaturity).sqrt()` (v3-contracts VolatilityOracle.sol),
+// i.e. annualized std-dev, matching the spec's
+// \(\sigma_{\texttt{iv}} = \sqrt{\sigma^{\Sigma}_{\texttt{iv}}/T}\) :: UD60x18.
+// The realized leg is the quadratic one —
+// \(\sigma_{\texttt{rv}}(i,T) = \frac{1}{T}\sum (i_t - i_\mu)^2\) :: u88 —
+// and it is there that \(\ln(1.0001)^2\) belongs.
+//
+// Inverse of `VarianceValueFromPriceVariancePoints` (TickVariance.plk), which
+// divides by the same single power. `TickVarianceValueWord` is ALREADY a
+// UD60x18 word (it came out of `divUD60x18`); re-scaling it through
+// `fromUintToUD60x18` applied 1e18 a second time.
 const ImpliedVarianceToPriceVariancePoints = fn(var_S : ImpliedVariance(Tick)) VariancePoints(Price) {
      VariancePoints(Price) {
-     	   pts: mulUD60x18(fromUintToUD60x18(TickVarianceValueWord(ImpliedVarianceVal(var_S))),mulUD60x18(LN_10001_UD60x18(),LN_10001_UD60x18()))
+     	   pts: mulUD60x18(TickVarianceValueWord(ImpliedVarianceVal(var_S)), LN_10001_UD60x18())
      }
 };
 
