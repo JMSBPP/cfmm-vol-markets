@@ -1,0 +1,16 @@
+{
+ "request": {
+  "url": "https://www.dane.gov.co/files/operaciones/EDITS/anex-EDITS-2021.xlsx",
+  "method": "GET"
+ },
+ "status": 200,
+ "note": "EDITS VIII 2020-2021 (services/commerce). Anexo has 'Monto invertido en ACTI (Actividades Científicas, Tecnológicas y de Innovación)' by financing source/personnel/sector. ACTI = R&D+innovation spend, NOT AI-specific. Biennial (2004-05,2008-09,2010-11,2012-13,2014-15,2016-17,2018-19,2020-21); EDIT manufacturera X 2019-2020. No 2022-23 edition. Cannot drive monthly s; innovation-investment context only. Fetched 2026-12-10.",
+ "sheets_sample": [
+  "Índice",
+  "A.1",
+  "C.1.1",
+  "C.7.4"
+ ],
+ "latest_edition": "VIII 2020-2021",
+ "manufacturing": "EDIT X 2019-2020"
+}

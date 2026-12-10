@@ -1,0 +1,74 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/files/v1",
+  "body": {
+   "survey": "emicron",
+   "page": "2"
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-10T12:24:48.382Z",
+   "survey": "emicron",
+   "year": null,
+   "total": 23,
+   "total_is_exact": true,
+   "page": 2,
+   "per_page": 20,
+   "total_pages": 2,
+   "count": 3,
+   "has_more": false,
+   "results": [
+    {
+     "file_id": "24194",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_TIC-2024.zip",
+     "modules": [
+      "ict"
+     ],
+     "rows": 78501,
+     "bytes": 3571453,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:54:15.687Z"
+    },
+    {
+     "file_id": "24195",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Ventas_Ingresos-2024.zip",
+     "modules": [
+      "sales_income"
+     ],
+     "rows": 78501,
+     "bytes": 8576536,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:55:11.739Z"
+    },
+    {
+     "file_id": "24196",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-Factores_Departamental-EMICRON-2024.zip",
+     "modules": [
+      "department_weights"
+     ],
+     "rows": 78501,
+     "bytes": 2386267,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:47:03.880Z"
+    }
+   ]
+  }
+ }
+}

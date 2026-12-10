@@ -1,0 +1,67 @@
+{
+ "request": {
+  "path": "/co/sic-ip/patents-search/v1",
+  "body": {
+   "query": "inteligencia artificial",
+   "page": 1,
+   "per_page": 3
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-10T11:05:01.581Z",
+   "query": "inteligencia artificial",
+   "status": null,
+   "from_date": null,
+   "to_date": null,
+   "total": 11,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 3,
+   "total_pages": 4,
+   "count": 3,
+   "results": [
+    {
+     "file_number": "NC2026/0015896",
+     "status": "Publicado sin pago",
+     "filing_date": "2026-10-30",
+     "owners": [
+      "LENOVO (BEIJING) LIMITED"
+     ],
+     "certificate_number": null,
+     "title": "MÉTODO Y DISPOSITIVO PARA EL APOYO DE APLICACIONES DE INTELIGENCIA ARTIFICIAL (IA) EN COMUNICACIONES INALÁMBRICAS",
+     "expires_on": null,
+     "figure_url": "https://files.croma.run/sic-ip/patents/NC2026%252F0015896/0900000282611158/Dibujos%2520yo%2520Figuras%2520-%2520PatenteModeloTrazado.pdf?sig=YaVEkunqzw2h896nJDy5tGB19nZRoTA3",
+     "source_figure_url": "https://sipi.sic.gov.co/sipi/Common/Utils/GetFile.aspx?&id=0900000282611158"
+    },
+    {
+     "file_number": "NC2026/0011792",
+     "status": "Publicado con pago",
+     "filing_date": "2026-08-17",
+     "owners": [
+      "STRATEGY TECHNOLOGY & SERVICE SAS"
+     ],
+     "certificate_number": null,
+     "title": "PTI - SISTEMA DE SEGUIMIENTO DE DESEMPEÑO MEDIANTE INTELIGENCIA ARTIFICIAL: SISTEMA Y MÉTODO AVANZADO DE CONFINAMIENTO VIRTUAL TRIDIMENSIONAL SOBERANO CON TELEMETRÍA PASIVA OCULTA, FRICCIÓN BIOMÉTRICA ADAPTATIVA Y DESPACHO OPERATIVO CIEGO.",
+     "expires_on": null,
+     "figure_url": "https://files.croma.run/sic-ip/patents/NC2026%252F0011792/090000028252ef52/Dibujos%2520yo%2520Figuras%2520-%2520PatenteModeloTrazado.pdf?sig=CBd8KI3VdhDbmF8uqWeWn9bcZyvAWArZ",
+     "source_figure_url": "https://sipi.sic.gov.co/sipi/Common/Utils/GetFile.aspx?&id=090000028252ef52"
+    },
+    {
+     "file_number": "NC2026/0006285",
+     "status": "Bajo Examen de Fondo",
+     "filing_date": "2026-05-07",
+     "owners": [
+      "WALTER ROLANDO GALVEZ RENDON"
+     ],
+     "certificate_number": null,
+     "title": "DISPOSITIVO DE ALTA EFICIENCIA ENERGÉTICA PARA EL PROCESAMIENTO DE INTELIGENCIA ARTIFICIAL DE LENGUAJE NATURAL EN BORDE",
+     "expires_on": null,
+     "figure_url": "https://files.croma.run/sic-ip/patents/NC2026%252F0006285/09000002823f2e69/Dibujos%2520yo%2520Figuras%2520-%2520PatenteModeloTrazado.pdf?sig=X06dIiRfCmitOBuLghQ7_GNwYJT1i2P6",
+     "source_figure_url": "https://sipi.sic.gov.co/sipi/Common/Utils/GetFile.aspx?&id=09000002823f2e69"
+    }
+   ]
+  }
+ }
+}
