@@ -50,7 +50,9 @@ coverage — a2 options are WITH THE USER (no silent substitution).
 - **Union dry-run caveat:** union s*≈0.83–0.88 sits above almost all B worker
   s (max 0.902; frac>0.84 ≤ 0.001) → V nearly flat → near-degenerate VarZ.
   Winsorization vs per-run s/s0 normalization vs per-U constants is HELD for
-  the user; diagnostics in firm dir `dryrun_s_diagnostics.md`.
+  the user; diagnostics in firm dir `dryrun_s_diagnostics.md`. A's s0≡1.0
+  exactly (closed-form), so s/s0 normalization is identity on A and only
+  re-levels B (A relay 2026-12-10); UNIMPLEMENTED pending approval.
 - Runs (4): `z1xu3xj1xa1`, `z1xu3xj1xa2`, `z1xu3xj2xa1`, `z1xu3xj2xa2`.
   N=1000 × 121 levels t=0..120 = W=120 increments (coordinator ruling
   2026-12-10; LAWS window_len()=120 counts increments).

@@ -182,6 +182,17 @@ handled.
   winsorization vs per-run s/s0 normalization vs per-U constants. Diagnostic:
   per-run s/s0 normalization moves B medians to 0.96–1.02, aligning with A's
   ≈0.97–1.2 bulk (`dryrun_s0_normalization_preview.json`).
+- **A's read-only normalization-impact estimate (relayed 2026-12-10):**
+  A's s0 ≡ 1.0 EXACTLY in all 20 closed-form runs (j0=a0=1 ⇒ CES/CD s0=1),
+  so s_t/s0 is an IDENTITY on A — normalization is effectively "B to A's
+  unit-level convention". Winsorizing p99.5 constants-only does NOT move
+  c=p95 or s*=median (grid hygiene only). A's worker c=p95≈37 is tail-driven
+  (CES unemp×BOTZ p99≈640), intrinsic to the estimand — coordinator keeps
+  c=p95 as-is (large c ⇒ x* interior, economically coherent, no INVALID
+  risk). Pooling must use BOTH B dirs per Z (firm A12+B6, worker A8+B4) —
+  `union_pool.py load_b` already selects the per-Z directory. Normalization
+  remains UNIMPLEMENTED pending user approval; Colombia refresh will pool
+  A's Colombia pilot arrays, not the us/global scratch.
 
 ## Runs (10) and code layout
 
