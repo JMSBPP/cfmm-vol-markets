@@ -2,19 +2,19 @@
 # Resolve d2p-finance/main for root submodules, verify upstream check-runs, auto-bump gitlinks.
 set -euo pipefail
 
-ROOT_SUBMODULES=(spec offchain evm-spec-bridge refs)
+# refs/ was retired in 528f987 (gitlink deleted). Requiring it here aborted the gate
+# with "pathspec 'refs' did not match any file(s)" before the pins were verified.
+ROOT_SUBMODULES=(spec offchain evm-spec-bridge)
 
 declare -A SUBMODULE_REPOS
 SUBMODULE_REPOS[spec]=d2p-finance/cfmm-vol-markets-spec
 SUBMODULE_REPOS[offchain]=d2p-finance/gams-evm-transport
 SUBMODULE_REPOS[evm-spec-bridge]=d2p-finance/evm-spec-bridge
-SUBMODULE_REPOS[refs]=d2p-finance/cfmm-refs
 
 declare -A SUBMODULE_CHECKS
 SUBMODULE_CHECKS[spec]='stack build && stack test'
 SUBMODULE_CHECKS[offchain]='build-test|gate'
 SUBMODULE_CHECKS[evm-spec-bridge]='seam|build'
-SUBMODULE_CHECKS[refs]='shelf'
 
 checks_for_path() {
   local path=$1
@@ -170,15 +170,14 @@ auto_bump_if_needed() {
   git config user.name "github-actions[bot]"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-  local spec_sha offchain_sha bridge_sha refs_sha
+  local spec_sha offchain_sha bridge_sha
   spec_sha=$(git rev-parse :spec)
   offchain_sha=$(git rev-parse :offchain)
   bridge_sha=$(git rev-parse :evm-spec-bridge)
-  refs_sha=$(git rev-parse :refs)
 
   git commit -m "chore(ci): auto-bump root submodule pins to d2p-finance/main
 
-spec@${spec_sha} offchain@${offchain_sha} evm-spec-bridge@${bridge_sha} refs@${refs_sha}"
+spec@${spec_sha} offchain@${offchain_sha} evm-spec-bridge@${bridge_sha}"
 
   git push origin "HEAD:${GITHUB_HEAD_REF:?}"
 }

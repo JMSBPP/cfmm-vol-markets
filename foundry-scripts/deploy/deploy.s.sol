@@ -4,7 +4,16 @@ pragma solidity ^0.8.0;
 import {Script} from "forge-std/Script.sol";
 import {Vm} from "forge-std/Vm.sol";
 
-import "@cfmm-vol-markets/BaseTest.t.sol";
+import {
+    PoolKey,
+	PoolKeyPeriphery,
+    Context,
+	PoolId, PoolIdLibrary,
+    IEnv,
+	IMarketBuilder,
+	IMarketLens,
+	Currency
+} from "@test/base/BaseTest.t.sol";
 
 import {PlankTestBase} from "@plank-integration/base/PlankTestBase.sol";
 import {ITickSpacing} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
@@ -13,6 +22,7 @@ import {IWindow} from "@type-interfaces/time/IWindow.sol";
 import {console2} from "forge-std/console2.sol";
 import {CommonBase} from "forge-std/Base.sol";
 import {IApp} from "@app/IApp.sol";
+import {ControlContext} from "@test/base/BaseTest.t.sol";
 
 import {ISys} from "@type-interfaces/sys/ISys.sol";
 

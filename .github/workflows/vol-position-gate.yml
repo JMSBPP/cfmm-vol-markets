@@ -115,9 +115,6 @@ jobs:
       # Protocol forks are links in .ref/protocol_references.ref.
       - run: |
           git submodule sync --recursive
-          git submodule update --init lib/cfmm-types
-          git -C lib/cfmm-types config submodule.lib/v4-hooks-public.update none
-          git submodule update --init --recursive lib/cfmm-types
           git submodule update --init --recursive -- lib/
       - run: just plank-toolchain
       - run: npm ci --ignore-scripts

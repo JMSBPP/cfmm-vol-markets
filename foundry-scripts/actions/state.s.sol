@@ -8,7 +8,6 @@ import {LiveContext} from "@script/deploy/deploy.s.sol";
 import {ITick, usableMax, usableMin} from "@type-interfaces/cfmm_types/ITick.sol";
 import {ITickSpacing} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
 import {IWindow} from "@type-interfaces/time/IWindow.sol";
-import {IObserver} from "@type-interfaces/sys/IObserver.sol";
 import {ISocket} from "@type-interfaces/sys/observer/ISocket.sol";
 import {SocketContext} from "@script/protocol_interactions/Reactive/deploy.s.sol";
 
@@ -50,7 +49,7 @@ contract VolMarketsStateTestAndScript is Script, Test ,LiveContext {
 	    ITick(liveGlobalContext().io).set_tick(tickCalldata);
 	    liveSleep(fixedSecondsDelay);
 	    waitOnCallback();
-	    assertGt(IObserver(liveControlContext().observer).windowDelta(IWindow.WindowDeltaType.Seconds), fixedSecondsDelay);
+	    assertGt(IWindow(liveControlContext().sys).windowDelta(IWindow.WindowDeltaType.Seconds), fixedSecondsDelay);
 	    windowIdx++;
 	} while(windowIdx<= windowCalldata);
     }

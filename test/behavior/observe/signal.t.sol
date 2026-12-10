@@ -30,6 +30,9 @@ contract ObserveSignalTest is BaseTest {
 	
 	uint256 windowLenCalldata = bound(args.windowLen, 1, 5);
 	
+	// Bound into the storable range before writing: raw fuzz calldata can exceed
+	// MAX_TICK_SPACING and revert TickSpacingOutOfBounds. Same range as setMarket.
+	args.tickSpacing = uint24(bound(args.tickSpacing, 60, MAX_TICK_SPACING));
 	ITickSpacing(ctx.io).set_tick_spacing(args.tickSpacing);
 	IWindow(ctx.io).set_window(windowLenCalldata);
 
@@ -38,6 +41,10 @@ contract ObserveSignalTest is BaseTest {
 	ctx.args = args;
         ctx.marketKeyPeriphery.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());
         ctx.marketKey.tickSpacing = int24(ITickSpacing(ctx.io).read_tick_spacing());
+	// ctx.target is the sys contract. globalContext leaves it unset (address(0)), so without
+	// this setSys(0) clobbers the wiring done by initControlContext and the calls below hit
+	// the zero address ("call to non-contract address").
+	ctx.target = ctx.controlContext.sys;
 	ISysExt(ctx.io).setSys(ctx.target);
 	ISys(ctx.target).setStateObserver(stateObserver);
 	IEnv(ctx.target).setIO(ctx.io);
