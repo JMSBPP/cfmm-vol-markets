@@ -1,7 +1,7 @@
 {
  "test": "committed_data.py loaders \u2014 ZERO-NETWORK re-run (milestone 8, A3)",
- "generated_at": "2026-12-10T20:10:34Z",
- "head_at_test": "806a495b",
+ "generated_at": "2026-12-10T20:19:07Z",
+ "head_at_test": "39d6e5c1",
  "window": [
   "2016-10",
   "2026-09"
@@ -90,7 +90,7 @@
    "finite": true,
    "all_positive": true,
    "min": 1150619.9743798876,
-   "max": 1737191.9354482149,
+   "max": 1737756.5807608506,
    "provider": "Q14a employee P6500 real consumption wage (IPC15000, dic/2018=100), FULL 120mo REAL"
   },
   "wage_product": {
@@ -102,7 +102,7 @@
    "finite": true,
    "all_positive": true,
    "min": 1011234.2325653608,
-   "max": 1545289.1623984682,
+   "max": 1545791.432910097,
    "provider": "Q14a employee P6500 real PRODUCT wage (GDP deflator 15151/15152)",
    "interpolated_deflator": true
   },
@@ -163,10 +163,10 @@
  },
  "all_finite": true,
  "notes": [
-  "aei: 57 DERIVED months 2022-01..2026-09, values NEGATIVE [-0.3314,-0.2535] (standardized AIOE x GEIH fex shares); 63 ASSUMED CNO-70 months 2016-10..2021-12 EXCLUDED from calibration span. Q18 PROVISIONAL mapping a_t=exp(AEI_t-AEI_0) (tag aei_exp_transform_ASSUMED) awaits user ruling; log-increments = delta AEI exactly.",
-  "iaii: 77 nonzero REAL-flow months 2018-12..2026-09; 43 zeros (26 pre-history secop_prehistory_zero + 17 in-window zero-procurement) EXCLUDED from log-calibration span.",
-  "labour_share: 117 REAL-anchored months + 3 ASSUMED nowcast_tail 2026-07/08/09 (hold 2026Q2) excluded from calibration span.",
-  "wage_consumption/wage_product: FULL 120mo REAL (Q14a employee P6500); head 78 DANE-direct + tail 42 Croma (seam 0.1296%); Q17 single-source swap HELD for user.",
-  "kaik: K_ai/K = (K_ICT/K)_PIM x m_AI=0.02 DERIVED-PARTIAL (m_AI ASSUMED-anchored, never FITS); level cancels in a_t/a0."
+  "aei: 57 DERIVED months 2022-01..2026-09, values NEGATIVE [-0.3314,-0.2535] (standardized AIOE x GEIH fex shares); 63 ASSUMED CNO-70 months 2016-10..2021-12 EXCLUDED from calibration span. Q18 APPROVED (user 2026-12-10) mapping a_t=exp(AEI_t-AEI_0); tag aei_exp_transform_ASSUMED retained (level modeling assumption, user-sanctioned); log-increments = delta AEI exactly.",
+  "iaii: 77 nonzero SECOP II months 2018-12..2026-09; 43 TRUE zeros (26 pre-history 2016-10..2018-11 + 17 in-window zero-procurement) EXCLUDED from log-calibration, never backfilled.",
+  "wage_consumption/wage_product: Q17 APPROVED tail swap DONE (runner/wage_q17_swap.py) \u2014 FULL 120mo SINGLE-SOURCE DANE-direct employee P6500; seam max rel diff vs Croma 0.135% < 1% gate (wage_tail_dane_vs_croma_seam.json); head 78 + INGLABO sensitivity UNTOUCHED.",
+  "labour_share: 117 REAL-anchored + 3 ASSUMED nowcast_tail 2026-07/08/09 (hold 2026Q2) EXCLUDED from calibration span.",
+  "kaik: DERIVED-PARTIAL PIM v2 x m_AI=.02 (ASSUMED-anchored, never FITS); Q11 m_AI sweep POST-FINAL."
  ]
 }

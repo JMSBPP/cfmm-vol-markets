@@ -22,6 +22,11 @@ Live requests only (own minimal .env parser; no croma.py 24h disk cache).
 Aggregates only — no microdata rows persisted (Ley 79/1993).
 Outputs: wage_j_monthly.json + wage_j_evidence.json under WAGE_OUT
 (default: repo infra/data/raw/zconvex).  PROVISIONAL until user FINAL.
+
+Q17 APPROVED (user, 2026-12-10): the committed wage_j_monthly.json tail was
+SWAPPED to DANE-direct single source by runner/wage_q17_swap.py (ZERO
+network) — this live script is retained as the historical generator only;
+the committed series is now 120/120 geih_dane_micro_aggregate.
 """
 import json, math, os, sys, time, urllib.request, urllib.error
 

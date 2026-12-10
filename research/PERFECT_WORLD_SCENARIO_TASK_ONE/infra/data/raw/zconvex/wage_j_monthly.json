@@ -713,506 +713,464 @@
  },
  {
   "month": "2023-04",
-  "p6500_nom_cop": 1868401.4722119356,
+  "p6500_nom_cop": 1870458.3019514855,
   "ipc_15000_dic2018": 132.8,
-  "real_consumption_wage_cop_dic2018": 1406928.8194366985,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1408477.6370116607,
+  "emp_coverage_frac": 0.9851101846337106,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-05",
-  "p6500_nom_cop": 2017837.958375118,
+  "p6500_nom_cop": 2019114.0588702438,
   "ipc_15000_dic2018": 133.38,
-  "real_consumption_wage_cop_dic2018": 1512848.9716412642,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1513805.7121534294,
+  "emp_coverage_frac": 0.9843770687144181,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-06",
-  "p6500_nom_cop": 1927371.2112317674,
+  "p6500_nom_cop": 1928111.3865442753,
   "ipc_15000_dic2018": 133.78,
-  "real_consumption_wage_cop_dic2018": 1440702.0565344351,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1441255.3345375056,
+  "emp_coverage_frac": 0.9820422073666274,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-07",
-  "p6500_nom_cop": 1984478.9014996171,
+  "p6500_nom_cop": 1985835.6888313645,
   "ipc_15000_dic2018": 134.45,
-  "real_consumption_wage_cop_dic2018": 1475997.6954255244,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1477006.8343855448,
+  "emp_coverage_frac": 0.9837328767123288,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-08",
-  "p6500_nom_cop": 1962977.8829743136,
+  "p6500_nom_cop": 1963950.7212344636,
   "ipc_15000_dic2018": 135.39,
-  "real_consumption_wage_cop_dic2018": 1449869.1801272721,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1450587.725263656,
+  "emp_coverage_frac": 0.9854043135466215,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-09",
-  "p6500_nom_cop": 1950849.6701628275,
+  "p6500_nom_cop": 1951809.9557226324,
   "ipc_15000_dic2018": 136.11,
-  "real_consumption_wage_cop_dic2018": 1433289.0090094977,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1433994.5306903475,
+  "emp_coverage_frac": 0.9827982404307005,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-10",
-  "p6500_nom_cop": 1971182.718004054,
+  "p6500_nom_cop": 1972080.23114978,
   "ipc_15000_dic2018": 136.45,
-  "real_consumption_wage_cop_dic2018": 1444619.0677933707,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1445276.8275190769,
+  "emp_coverage_frac": 0.9802099351474226,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-11",
-  "p6500_nom_cop": 2038184.8555567155,
+  "p6500_nom_cop": 2039521.2783993208,
   "ipc_15000_dic2018": 137.09,
-  "real_consumption_wage_cop_dic2018": 1486749.4752036731,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1487724.325916785,
+  "emp_coverage_frac": 0.9796395193591455,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2023-12",
-  "p6500_nom_cop": 2057693.5653997583,
+  "p6500_nom_cop": 2058950.2973208707,
   "ipc_15000_dic2018": 137.72,
-  "real_consumption_wage_cop_dic2018": 1494113.8290733069,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1495026.355882131,
+  "emp_coverage_frac": 0.9802816901408451,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-01",
-  "p6500_nom_cop": 2086428.5411682765,
+  "p6500_nom_cop": 2089248.7234033763,
   "ipc_15000_dic2018": 138.98,
-  "real_consumption_wage_cop_dic2018": 1501243.7337518178,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1503272.9338058543,
+  "emp_coverage_frac": 0.9796308954203691,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-02",
-  "p6500_nom_cop": 1999726.2409248399,
+  "p6500_nom_cop": 2001606.8860467426,
   "ipc_15000_dic2018": 140.49,
-  "real_consumption_wage_cop_dic2018": 1423394.0073491635,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1424732.6400788259,
+  "emp_coverage_frac": 0.9813582767933601,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-03",
-  "p6500_nom_cop": 2056776.4751175262,
+  "p6500_nom_cop": 2059256.4778394427,
   "ipc_15000_dic2018": 141.48,
-  "real_consumption_wage_cop_dic2018": 1453757.7573632502,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1455510.657223242,
+  "emp_coverage_frac": 0.9803712821877704,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-04",
-  "p6500_nom_cop": 2076238.0175697312,
+  "p6500_nom_cop": 2077431.4551075604,
   "ipc_15000_dic2018": 142.32,
-  "real_consumption_wage_cop_dic2018": 1458851.895425612,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1459690.4546849076,
+  "emp_coverage_frac": 0.9784768211920529,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-05",
-  "p6500_nom_cop": 2064643.1400013715,
+  "p6500_nom_cop": 2066331.7572229863,
   "ipc_15000_dic2018": 142.92,
-  "real_consumption_wage_cop_dic2018": 1444614.5675912201,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1445796.079780987,
+  "emp_coverage_frac": 0.977672573731687,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-06",
-  "p6500_nom_cop": 2106558.1187205636,
+  "p6500_nom_cop": 2107405.5647722967,
   "ipc_15000_dic2018": 143.38,
-  "real_consumption_wage_cop_dic2018": 1469213.3621987472,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1469804.4111956316,
+  "emp_coverage_frac": 0.9783132530120482,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-07",
-  "p6500_nom_cop": 2108184.1697001453,
+  "p6500_nom_cop": 2108878.985831597,
   "ipc_15000_dic2018": 143.67,
-  "real_consumption_wage_cop_dic2018": 1467379.5292685637,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1467863.1487656415,
+  "emp_coverage_frac": 0.9764085667215815,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-08",
-  "p6500_nom_cop": 2125078.0104767517,
+  "p6500_nom_cop": 2126320.5378945433,
   "ipc_15000_dic2018": 143.67,
-  "real_consumption_wage_cop_dic2018": 1479138.3103478472,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1480003.1585540082,
+  "emp_coverage_frac": 0.9776765074962024,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-09",
-  "p6500_nom_cop": 2052539.2035894815,
+  "p6500_nom_cop": 2052947.6488289216,
   "ipc_15000_dic2018": 144.02,
-  "real_consumption_wage_cop_dic2018": 1425176.505755785,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1425460.108893849,
+  "emp_coverage_frac": 0.9723640324007896,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-10",
-  "p6500_nom_cop": 2078153.4845630708,
+  "p6500_nom_cop": 2079509.44850893,
   "ipc_15000_dic2018": 143.83,
-  "real_consumption_wage_cop_dic2018": 1444867.8888709384,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1445810.6434741917,
+  "emp_coverage_frac": 0.9800295857988166,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-11",
-  "p6500_nom_cop": 2212030.712822389,
+  "p6500_nom_cop": 2212470.5421202187,
   "ipc_15000_dic2018": 144.22,
-  "real_consumption_wage_cop_dic2018": 1533789.1504800923,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1534094.1215644286,
+  "emp_coverage_frac": 0.9888950583009439,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2024-12",
-  "p6500_nom_cop": 2199098.7070147153,
+  "p6500_nom_cop": 2199311.7065534247,
   "ipc_15000_dic2018": 144.88,
-  "real_consumption_wage_cop_dic2018": 1517875.9711586938,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1518022.9890622755,
+  "emp_coverage_frac": 0.9867726779906035,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-01",
-  "p6500_nom_cop": 2249934.765717053,
+  "p6500_nom_cop": 2251741.527990341,
   "ipc_15000_dic2018": 146.24,
-  "real_consumption_wage_cop_dic2018": 1538522.1319181158,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1539757.6094025855,
+  "emp_coverage_frac": 0.9898613697496379,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-02",
-  "p6500_nom_cop": 2057583.6923994815,
+  "p6500_nom_cop": 2057907.054042262,
   "ipc_15000_dic2018": 147.9,
-  "real_consumption_wage_cop_dic2018": 1391199.251115268,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1391417.8864383108,
+  "emp_coverage_frac": 0.9915190989890766,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-03",
-  "p6500_nom_cop": 2123971.5826868895,
+  "p6500_nom_cop": 2124224.2705094167,
   "ipc_15000_dic2018": 148.68,
-  "real_consumption_wage_cop_dic2018": 1428552.3155010017,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1428722.2696458276,
+  "emp_coverage_frac": 0.9937487259631719,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-04",
-  "p6500_nom_cop": 2482770.7796820947,
+  "p6500_nom_cop": 2484046.7439428954,
   "ipc_15000_dic2018": 149.66,
-  "real_consumption_wage_cop_dic2018": 1658940.7855686855,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1659793.360913334,
+  "emp_coverage_frac": 0.9961775751072961,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-05",
-  "p6500_nom_cop": 2220031.431769254,
+  "p6500_nom_cop": 2220368.2378452136,
   "ipc_15000_dic2018": 150.14,
-  "real_consumption_wage_cop_dic2018": 1478640.889682466,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1478865.2176936285,
+  "emp_coverage_frac": 0.9954925096115604,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-06",
-  "p6500_nom_cop": 2227301.549125055,
+  "p6500_nom_cop": 2227567.894615815,
   "ipc_15000_dic2018": 150.3,
-  "real_consumption_wage_cop_dic2018": 1481903.8916334363,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1482081.100875459,
+  "emp_coverage_frac": 0.9964332892998679,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-07",
-  "p6500_nom_cop": 2262978.386093799,
+  "p6500_nom_cop": 2263212.6663464373,
   "ipc_15000_dic2018": 150.71,
-  "real_consumption_wage_cop_dic2018": 1501544.9446578189,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1501700.3956913524,
+  "emp_coverage_frac": 0.9945555919973762,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-08",
-  "p6500_nom_cop": 2220834.5084106885,
+  "p6500_nom_cop": 2222126.358519683,
   "ipc_15000_dic2018": 150.99,
-  "real_consumption_wage_cop_dic2018": 1470848.7372744477,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1471704.3238093138,
+  "emp_coverage_frac": 0.9943842235862609,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-09",
-  "p6500_nom_cop": 2230246.242966112,
+  "p6500_nom_cop": 2231615.319993179,
   "ipc_15000_dic2018": 151.48,
-  "real_consumption_wage_cop_dic2018": 1472304.0949076528,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1473207.8954272373,
+  "emp_coverage_frac": 0.9950183534347142,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-10",
-  "p6500_nom_cop": 2232675.2505191737,
+  "p6500_nom_cop": 2233895.6916249134,
   "ipc_15000_dic2018": 151.76,
-  "real_consumption_wage_cop_dic2018": 1471188.2251707788,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1471992.416727012,
+  "emp_coverage_frac": 0.9957073170731707,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-11",
-  "p6500_nom_cop": 2307650.2413401892,
+  "p6500_nom_cop": 2307682.057066807,
   "ipc_15000_dic2018": 151.87,
-  "real_consumption_wage_cop_dic2018": 1519490.51250424,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1519511.461820509,
+  "emp_coverage_frac": 0.9972419985889295,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2025-12",
-  "p6500_nom_cop": 2387381.5913958675,
+  "p6500_nom_cop": 2388151.238912284,
   "ipc_15000_dic2018": 152.27,
-  "real_consumption_wage_cop_dic2018": 1567860.7679752198,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1568366.217188076,
+  "emp_coverage_frac": 0.996963696369637,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-01",
-  "p6500_nom_cop": 2558393.4158830303,
+  "p6500_nom_cop": 2560226.8299193154,
   "ipc_15000_dic2018": 154.07,
-  "real_consumption_wage_cop_dic2018": 1660539.6351548193,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1661729.6228463138,
+  "emp_coverage_frac": 0.9971938950106084,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-02",
-  "p6500_nom_cop": 2705329.001073505,
+  "p6500_nom_cop": 2706208.3232188723,
   "ipc_15000_dic2018": 155.73,
-  "real_consumption_wage_cop_dic2018": 1737191.9354482149,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1737756.5807608506,
+  "emp_coverage_frac": 0.9962788875832355,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-03",
-  "p6500_nom_cop": 2625153.5851516942,
+  "p6500_nom_cop": 2625489.0527495816,
   "ipc_15000_dic2018": 156.94,
-  "real_consumption_wage_cop_dic2018": 1672711.6000711701,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1672925.3553903287,
+  "emp_coverage_frac": 0.9967880085653105,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-04",
-  "p6500_nom_cop": 2574638.9148602867,
+  "p6500_nom_cop": 2575659.244899668,
   "ipc_15000_dic2018": 158.17,
-  "real_consumption_wage_cop_dic2018": 1627766.9057724518,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1628411.9902002073,
+  "emp_coverage_frac": 0.9959721951536412,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-05",
-  "p6500_nom_cop": 2607529.8957971917,
+  "p6500_nom_cop": 2609434.431858217,
   "ipc_15000_dic2018": 158.91,
-  "real_consumption_wage_cop_dic2018": 1640884.7119735647,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1642083.2117917167,
+  "emp_coverage_frac": 0.9977315444941344,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-06",
-  "p6500_nom_cop": 2688743.662630887,
+  "p6500_nom_cop": 2689451.5956989485,
   "ipc_15000_dic2018": 159.53,
-  "real_consumption_wage_cop_dic2018": 1685415.697756464,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1685859.4594740479,
+  "emp_coverage_frac": 0.998414166776794,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-07",
-  "p6500_nom_cop": 2772273.619328762,
+  "p6500_nom_cop": 2773141.168621801,
   "ipc_15000_dic2018": 159.79,
-  "real_consumption_wage_cop_dic2018": 1734948.1315030742,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1735491.0624080363,
+  "emp_coverage_frac": 0.997874601487779,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-08",
-  "p6500_nom_cop": 2635358.4108119356,
+  "p6500_nom_cop": 2636615.8167793043,
   "ipc_15000_dic2018": 160.42,
-  "real_consumption_wage_cop_dic2018": 1642786.691691769,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1643570.5128907273,
+  "emp_coverage_frac": 0.9968419607304683,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  },
  {
   "month": "2026-09",
-  "p6500_nom_cop": 2741292.432271259,
+  "p6500_nom_cop": 2744972.074745573,
   "ipc_15000_dic2018": 161.0,
-  "real_consumption_wage_cop_dic2018": 1702666.107000782,
-  "emp_coverage_frac": null,
-  "source": "croma_geih_microdata",
+  "real_consumption_wage_cop_dic2018": 1704951.5992208528,
+  "emp_coverage_frac": 0.9975456053067994,
+  "source": "geih_dane_micro_aggregate",
   "flags": [
-   "tail_reuse_same_session_live_fetch",
-   "croma_tail_seam_diff_lt_0.1pct"
+   "q17_dane_direct_tail_swap_APPROVED"
   ]
  }
 ]

@@ -203,7 +203,7 @@ positive): `raw/zconvex/committed_loaders_evidence.json` (all finite; window
 | unemployment / employed | 120 | 2016-10..2026-09 | REAL monthly GEIH (DANE TD) |
 | pib_real / gdp_deflator / ipc | 120 | 2016-10..2026-09 | REAL quarterly anchors → monthly inside-interp (IPC monthly REAL) |
 | botz | 120 | 2016-10..2026-09 | REAL yfinance monthly close |
-| wage_consumption / wage_product | 120 | 2016-10..2026-09 | REAL Q14a employee P6500 (78 DANE-direct + 42 Croma tail, seam .1296%; Q17 swap HELD) |
+| wage_consumption / wage_product | 120 | 2016-10..2026-09 | REAL Q14a employee P6500, **FULL 120mo SINGLE-SOURCE DANE-direct** (Q17 APPROVED tail swap: 42 Croma tail months replaced by committed geih_agg_* p6500_wmean_emp; seam max .135% < 1% gate, wage_tail_dane_vs_croma_seam.json; runner/wage_q17_swap.py) |
 | labour_share | 120 | 2016-10..2026-09 | 117 REAL-anchored + **3 ASSUMED nowcast_tail 2026-07/08/09** (excluded from calibration span) |
 | aei | **57** | 2022-01..2026-09 | DERIVED; **values NEGATIVE** [−.3314, −.2535]; 63 ASSUMED CNO-70 months excluded |
 | kaik | 120 | 2016-10..2026-09 | DERIVED-PARTIAL PIM v2 × m_AI=.02 (ASSUMED-anchored, never FITS) |

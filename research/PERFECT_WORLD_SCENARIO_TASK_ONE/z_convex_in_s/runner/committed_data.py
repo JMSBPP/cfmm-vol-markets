@@ -122,7 +122,10 @@ def wage_consumption():
             'values': [float(r['real_consumption_wage_cop_dic2018']) for r in rows],
             'n_obs': len(rows), 'n_observed_months': len(rows),
             'provider': 'Q14a employee P6500 real consumption wage (IPC15000, dic/2018=100), FULL 120mo REAL',
-            'note': 'head 78 DANE-direct + tail 42 Croma (seam 0.1296%); wage_j_evidence.json'}
+            'note': 'FULL 120mo SINGLE-SOURCE DANE-direct (Q17 APPROVED tail '
+                    'swap: 42 Croma tail months replaced by committed '
+                    'geih_agg_* p6500_wmean_emp; seam max 0.135% < 1% gate); '
+                    'wage_j_evidence.json q17_tail_swap'}
 
 
 def wage_product():

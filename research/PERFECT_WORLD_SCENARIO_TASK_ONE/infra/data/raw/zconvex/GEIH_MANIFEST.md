@@ -65,9 +65,23 @@ non-finite ⇒ **MISSING**, never a value. Check every aggregate for
 committed artifacts in this directory (GEIH aggregates, wage_j_monthly.json,
 labour_share_monthly.json, aei_2digit_monthly.json, kstock_pim_v2_monthly.json,
 secop_ai_monthly.json, botz.json, croma_* snapshots). Loader test evidence:
-`committed_loaders_evidence.json` (12 loaders, all finite). Wage j stays the
-committed b9312ef0 series (78 DANE-direct + 42 Croma tail, seam .1296%);
-**Q17 single-source swap HELD for user**. AEI loader returns the 57 DERIVED
+`committed_loaders_evidence.json` (12 loaders, all finite).
+
+**Q17 APPROVED (user) — wage j tail single-source swap DONE:** the 42 Croma
+tail months (2023-04..2026-09) of `wage_j_monthly.json` were replaced by the
+committed DANE-direct GEIH aggregates (`geih_agg_<month>.json`,
+`p6500_wmean_emp`, same employee P6500 estimand, same IPC 15000 deflator).
+Wage j is now a FULL 120mo single-source DANE-direct series (per-month
+`source=geih_dane_micro_aggregate`, flag `q17_dane_direct_tail_swap_APPROVED`).
+Seam gate re-verified at swap time: max rel diff vs Croma **0.135% < 1%**
+(42/42 months, `wage_tail_dane_vs_croma_seam.json`); head 78 months UNTOUCHED;
+INGLABO sensitivity UNTOUCHED (pandemic 2020-03..07 gap stays documented,
+never interpolated into baseline). Reproducible ZERO-network script:
+`z_convex_in_s/runner/wage_q17_swap.py`; evidence block `q17_tail_swap` in
+`wage_j_evidence.json` (historical Croma `tail_provenance` retained,
+marked SUPERSEDED).
+
+AEI loader returns the 57 DERIVED
 months only (NEGATIVE values; Q18 provisional exp transform tagged
 `aei_exp_transform_ASSUMED`); SECOP loader returns 77 nonzero months (43 zeros
 excluded from log-calibration).
