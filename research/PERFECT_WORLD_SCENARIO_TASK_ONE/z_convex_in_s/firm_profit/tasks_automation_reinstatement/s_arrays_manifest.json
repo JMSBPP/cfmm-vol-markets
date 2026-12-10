@@ -1,5 +1,5 @@
 {
-  "status": "COLOMBIA estimand \u2014 PROVISIONAL own-branch constants, pre-union (final = UNION over all 30 runs' FINAL Colombian sims)",
+  "status": "FINAL \u2014 UNION constants over all 30 runs (A 20 closed-form @ e05ece88b7c676e020137f0c17955f770a793e13 + B 10 AR normalized; user Q1-Q4 approved 2026-12-10)",
   "normalization": "keys=run_id are NORMALIZED s_t/s_0 (Q1 approved 2026-12-10); '<run_id>__raw' keys keep pre-normalization s",
   "n_paths": 1000,
   "w_levels": 121,

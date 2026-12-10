@@ -26,7 +26,9 @@ Canonical conventions (coordinator rulings + user decisions 2026-12-10):
   Nothing here commits run outputs.
 """
 import json
+import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +37,7 @@ from runner import quantile_grid  # single source for the grid recipe
 
 HERE = Path(__file__).resolve().parent
 WORKER = HERE.parent.parent / "worker_income" / "tasks_automation_reinstatement"
+ZROOT = HERE.parent.parent  # z_convex_in_s (A's in-repo s_manifest.json lives here)
 GRID_N = 4001
 S_STAR_CANDIDATES = [0.57, 0.77, 0.84, 1.0]
 MODES = ("colombia", "global", "us")  # colombia = current estimand
@@ -222,11 +225,179 @@ def dry_run():
     print("diagnostics:", HERE / "dryrun_s_diagnostics.md")
 
 
+def load_a_repo(zlevel):
+    """A's FINAL in-repo s arrays via z_convex_in_s/s_manifest.json (READ-ONLY)."""
+    man = json.load(open(ZROOT / "s_manifest.json"))
+    arrays, issues = {}, []
+    for e in man["entries"]:
+        if e["z"] != zlevel:
+            continue
+        if not e["valid"]:
+            issues.append(f"{e['dir']}: valid=false — EXCLUDED from pool")
+            continue
+        p = ZROOT / e["s_path"]
+        if not p.exists():
+            issues.append(f"{e['dir']}: MISSING {p}")
+            continue
+        s = np.load(p)["s"]
+        if s.shape != (1000, 121):
+            issues.append(f"{e['dir']}: shape {s.shape} != (1000,121)")
+            continue
+        if not np.isfinite(s).all():
+            issues.append(f"{e['dir']}: non-finite values")
+            continue
+        if s.dtype != np.float64:
+            issues.append(f"{e['dir']}: dtype {s.dtype} != float64")
+        s0 = np.unique(s[:, 0])
+        if s0.size != 1 or not np.isclose(s0[0], 1.0):
+            issues.append(f"{e['dir']}: A s_0={s0[:3]} != 1 identity — "
+                          "FLAGGED, used as-is (no silent re-leveling)")
+        arrays[e["dir"]] = s
+    return arrays, man, issues
+
+
+def final_pool():
+    """FINAL union pool: A's FINAL 20 in-repo arrays + B's 10 normalized.
+
+    Writes union_pooled_constants.json (consumed by runner.py) ONLY if the
+    degeneracy gate passes: for worker, BOTH sources must straddle the kink
+    (aggregate frac(s>s*) >= 1e-4); a source with frac~0 is a degeneracy
+    failure to REPORT, not winsorize away.  Firm: flag any source with
+    frac(s>=c)~1 (x* pinned at 1 -> VarZ degenerate).
+    """
+    try:
+        sha = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ZROOT, text=True).strip()
+    except Exception:
+        sha = "unknown"
+    report = {"generated_at": datetime.now(timezone.utc).isoformat(),
+              "agent": "subagent-B", "manifest_commit": sha,
+              "convention": "t=1..120 stochastic; per-run s_t/s_0 (Q1; A "
+                            "s0=1 identity, B normalized); pool winsorized "
+                            "p99.5 for constants/grid cap ONLY; quantile "
+                            "grid 4001 pts, deduped, min relative spacing "
+                            "1e-5; divided-diff certs tol 1e-10*max(1,mean|Z|)",
+              "z_levels": {}}
+    stop = []
+    for zl in ("firm_profit", "worker_income"):
+        b, bman, bissues = load_b(zl)
+        a, aman, aissues = load_a_repo(zl)
+        issues = bissues + aissues
+        bs, as_ = stochastic(b), stochastic(a)
+        pool = list(as_.values()) + list(bs.values())
+        uc, grid = constants(pool)
+        ac, _ = constants(list(as_.values()))
+        bc, _ = constants(list(bs.values()))
+        s_star, c = uc["s_star_median"], uc["c_p95"]
+        frac = {}
+        for name, s in as_.items():
+            frac[f"A:{name}"] = float((s > s_star).mean())
+        for name, s in bs.items():
+            frac[f"B:{name}"] = float((s > s_star).mean())
+        a_frac = float(np.mean([(s > s_star).mean() for s in as_.values()]))
+        b_frac = float(np.mean([(s > s_star).mean() for s in bs.values()]))
+        a_pin = float(np.mean([(s >= c).mean() for s in as_.values()]))
+        b_pin = float(np.mean([(s >= c).mean() for s in bs.values()]))
+        coverage = {}
+        for name, s in {**{f"A:{k}": v for k, v in as_.items()},
+                        **{f"B:{k}": v for k, v in bs.items()}}.items():
+            p1, p99 = np.percentile(s, [1, 99])
+            gin = grid[(grid >= p1) & (grid <= p99)]
+            coverage[name] = {
+                "grid_pts_in_p1_p99": int(gin.size),
+                "grid_min_spacing_in_p1_p99":
+                    float(np.diff(gin).min()) if gin.size >= 2 else None,
+                "median": float(np.median(s)), "max": float(s.max())}
+        if zl == "worker_income":
+            if a_frac < 1e-4:
+                stop.append(f"worker A-source frac(s>s*)={a_frac:.6g} ~ 0 — "
+                            "kink NOT straddled by A; DEGENERACY, STOP")
+            if b_frac < 1e-4:
+                stop.append(f"worker B-source frac(s>s*)={b_frac:.6g} ~ 0 — "
+                            "kink NOT straddled by B; DEGENERACY, STOP")
+        else:
+            if a_pin > 1 - 1e-4:
+                stop.append(f"firm A-source frac(s>=c)={a_pin:.6g} ~ 1 — "
+                            "x* pinned at 1; DEGENERACY, STOP")
+            if b_pin > 1 - 1e-4:
+                stop.append(f"firm B-source frac(s>=c)={b_pin:.6g} ~ 1 — "
+                            "x* pinned at 1; DEGENERACY, STOP")
+        report["z_levels"][zl] = {
+            "c": c, "s_star": s_star, "b": 0.8,
+            "winsor_p99_5": uc["winsor_p99_5"],
+            "n_winsorized": uc["n_winsorized"],
+            "raw_pool_max": uc["raw_max"],
+            "normalization": uc["normalization"],
+            "grid": uc["grid"], "grid_kind": uc["grid_kind"],
+            "grid_n": uc["grid_n"],
+            "grid_values": [float(x) for x in grid],
+            "n_s_values": uc["n_values"],
+            "pooling": "UNION: A 12 firm / 8 worker (in-repo FINAL, "
+                       "unclipped closed-form) + B 6 firm / 4 worker "
+                       "(post-clip AR normalized); stochastic t=1..120",
+            "n_A_runs": len(a), "n_B_runs": len(b),
+            "A_only_constants": ac, "B_only_constants": bc,
+            "frac_above_s_star_per_run": frac,
+            "frac_above_s_star_A_aggregate": a_frac,
+            "frac_above_s_star_B_aggregate": b_frac,
+            "frac_at_or_above_c_A_aggregate": a_pin,
+            "frac_at_or_above_c_B_aggregate": b_pin,
+            "coverage_per_run": coverage,
+            "issues": issues,
+        }
+    json.dump(report, open(HERE / "final_union_report.json", "w"), indent=1)
+    if stop:
+        print("STOP — degeneracy gate failed (NO union constants written):")
+        for s_ in stop:
+            print(" ", s_)
+        sys.exit(2)
+    out = {"status": "FINAL UNION constants over all 30 runs (A 20 + B 10)",
+           "manifest_commit": sha,
+           "generated_at": report["generated_at"],
+           "agent": "subagent-B",
+           "convention": report["convention"],
+           "z_levels": {zl: {k: v for k, v in d.items()
+                             if k not in ("A_only_constants", "B_only_constants",
+                                          "frac_above_s_star_per_run",
+                                          "coverage_per_run", "issues")}
+                        for zl, d in report["z_levels"].items()}}
+    json.dump(out, open(HERE / "union_pooled_constants.json", "w"), indent=1)
+    anchors = {"firm_profit": (4.1916, 0.93755, 20.087),
+               "worker_income": (34.892, 1.14096, 1585.88)}
+    for zl, d in report["z_levels"].items():
+        ac = d["A_only_constants"]
+        ca, sa, wa = anchors[zl]
+        print(f"=== {zl} FINAL UNION (A{d['n_A_runs']}+B{d['n_B_runs']}, "
+              f"n={d['n_s_values']}) ===")
+        print(f"  c={d['c']:.6f} s*={d['s_star']:.6f} "
+              f"winsor_p99.5={d['winsor_p99_5']:.6g} "
+              f"(n_wins={d['n_winsorized']}, raw_max={d['raw_pool_max']:.6g})")
+        print(f"  grid=[{d['grid'][0]:.6g},{d['grid'][1]:.6g}] "
+              f"{d['grid_kind']} {d['grid_n']} pts")
+        print(f"  A-only sanity: c={ac['c_p95']:.4f} (anchor {ca}) "
+              f"s*={ac['s_star_median']:.5f} (anchor {sa}) "
+              f"cap={ac['winsor_p99_5']:.4g} (anchor {wa})")
+        print(f"  delta vs A-only: dc={d['c']-ac['c_p95']:+.4f} "
+              f"ds*={d['s_star']-ac['s_star_median']:+.5f}")
+        print(f"  frac(s>s*): A={d['frac_above_s_star_A_aggregate']:.4f} "
+              f"B={d['frac_above_s_star_B_aggregate']:.4f} | "
+              f"frac(s>=c): A={d['frac_at_or_above_c_A_aggregate']:.4f} "
+              f"B={d['frac_at_or_above_c_B_aggregate']:.4f}")
+        zero = [k for k, v in d["frac_above_s_star_per_run"].items() if v == 0.0]
+        if zero:
+            print("  WARNING per-run frac(s>s*)==0:", zero)
+        for i in d["issues"]:
+            print("  ISSUE:", i)
+    print("union constants:", HERE / "union_pooled_constants.json")
+    print("report:", HERE / "final_union_report.json")
+
+
 if __name__ == "__main__":
-    if "--dry-run" in sys.argv:
+    if "--final" in sys.argv:
+        final_pool()
+    elif "--dry-run" in sys.argv:
         dry_run()
     else:
-        print("FINAL union pass awaits A's FINAL 20 s-arrays committed "
-              "in-repo (coordinator relays SHA) + Q2-exposure-normalized / "
-              "Q4-constructed series. Use --dry-run for the PROVISIONAL "
-              "Colombia preview.")
+        print("--final: FINAL union pool from A's in-repo s_manifest.json + "
+              "B's normalized arrays (writes union_pooled_constants.json). "
+              "--dry-run: PROVISIONAL preview vs A's /tmp scratch.")

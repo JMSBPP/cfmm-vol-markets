@@ -1,10 +1,10 @@
 {
   "convex_grid_pass": true,
-  "min_second_diff": 0.0,
+  "min_second_diff": -5.484501741648273e-14,
   "convex_tol": 1e-10,
   "grid_kind": "quantile",
-  "grid_n": 3954,
-  "grid_min_spacing_in_run_p1_p99": 3.105298236660836e-05,
+  "grid_n": 3974,
+  "grid_min_spacing_in_run_p1_p99": 6.267063740383882e-05,
   "run_s_p1": 0.6970709943308111,
   "run_s_p99": 1.1439802426464234,
   "jensen_signs": [

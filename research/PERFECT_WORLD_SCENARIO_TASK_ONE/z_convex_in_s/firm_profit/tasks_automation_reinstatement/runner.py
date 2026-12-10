@@ -170,11 +170,25 @@ def main():
 
     # ---- pooled constants per Z-level (fixed rule) ----
     co = cal["j_source"] == "COLOMBIA_CROMA"
-    pilot_label = ("COLOMBIA estimand — PROVISIONAL own-branch constants, "
-                   "pre-union (final = UNION over all 30 runs' FINAL "
-                   "Colombian sims)" if co else
-                   "US-j PILOT — SUPERSEDED by Colombia decision (user "
-                   "2026-12-10); reproducibility record only")
+    # FINAL union mode: union_pooled_constants.json (written by
+    # union_pool.py --final from A's FINAL 20 in-repo arrays + B's 10
+    # normalized) OVERRIDES own-branch constants.  Own-branch values kept
+    # nested as 'own_branch_provisional' for the record.
+    union_path = os.path.join(HERE, "union_pooled_constants.json")
+    union_mode = os.path.exists(union_path)
+    union = json.load(open(union_path)) if union_mode else None
+    if union_mode:
+        pilot_label = ("FINAL — UNION constants over all 30 runs (A 20 "
+                       "closed-form @ " + union["manifest_commit"] +
+                       " + B 10 AR normalized; user Q1-Q4 approved "
+                       "2026-12-10)")
+    elif co:
+        pilot_label = ("COLOMBIA estimand — PROVISIONAL own-branch constants, "
+                       "pre-union (final = UNION over all 30 runs' FINAL "
+                       "Colombian sims)")
+    else:
+        pilot_label = ("US-j PILOT — SUPERSEDED by Colombia decision (user "
+                       "2026-12-10); reproducibility record only")
     pooled = {}
     for zl in ("firm_profit", "worker_income"):
         # stochastic levels t=1..120 only (coordinator ruling 2026-12-10:
@@ -207,6 +221,15 @@ def main():
                                   "simulated s across this Z-level's runs, "
                                   "post-clip, simulated paths only; "
                                   "deterministic t=0 excluded")
+        if union_mode:
+            own = pooled[zl]
+            pcu = dict(union["z_levels"][zl])
+            pcu["own_branch_provisional"] = {
+                k: own[k] for k in ("c", "s_star", "winsor_p99_5", "n_s_values")}
+            pcu["status"] = pilot_label + " — t=1..120, normalized s_t/s_0, " \
+                "pool winsorized p99.5, quantile grid w/ min-relative-spacing " \
+                "1e-5 (coordinator rulings + user Q1 2026-12-10)."
+            pooled[zl] = pcu
         with open(os.path.join(BRANCH_DIRS[zl], "pooled_constants.json"), "w") as f:
             json.dump(pooled[zl], f, indent=2)
         # persist post-clip per-path s arrays for independent union verification
@@ -340,6 +363,13 @@ def main():
                                   and float(s.max()) <= pc["s_star"] else ""))
             json.dump(dict(run_id=rid, reasons=reasons, date=date),
                       open(os.path.join(rd, "REASON.json"), "w"), indent=2)
+        else:
+            # artifact hygiene (fix 2026-12-10): a VALID run must not carry a
+            # stale REASON.json from an earlier INVALID pass (e.g. the
+            # pre-grid-fix worker INVALIDs).  Remove it on re-run.
+            rp = os.path.join(rd, "REASON.json")
+            if os.path.exists(rp):
+                os.remove(rp)
         with open(os.path.join(rd, "summary.md"), "w") as f:
             rtxt = (f"Pearson {res['corr_pearson']:.4f} "
                     f"(p={res['corr_pearson_p']:.3g}), Spearman {res['corr_spearman']:.4f}"
