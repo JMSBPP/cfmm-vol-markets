@@ -2,7 +2,7 @@
 pragma solidity ^0.8.0;
 
 import {Script} from "forge-std/Script.sol";
-import {PlankTestBase} from "@test/PlankTestBase.sol";
+import {PlankTestBase} from "@plank-integration/base/PlankTestBase.sol";
 
 contract FundsGetterScript is Script, PlankTestBase {
 

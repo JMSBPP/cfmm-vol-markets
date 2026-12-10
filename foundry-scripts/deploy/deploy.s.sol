@@ -13,15 +13,15 @@ import {
 	IMarketBuilder,
 	IMarketLens,
 	Currency
-} from "@test/BaseTest.t.sol";
+} from "@test/base/BaseTest.t.sol";
 
-import {PlankTestBase} from "@test/PlankTestBase.sol";
-import {ITickSpacing} from "@test/TickSpacing.t.sol";
-import {IWindow} from "@test/Window.t.sol";
+import {PlankTestBase} from "@plank-integration/base/PlankTestBase.sol";
+import {ITickSpacing} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
+import {IWindow} from "@type-interfaces/time/IWindow.sol";
 
 import {console2} from "forge-std/console2.sol";
 import {CommonBase} from "forge-std/Base.sol";
-import {ControlContext} from "@test/protocol_integrations/Reactive/ExecFrame.t.sol";
+import {ControlContext} from "@test/base/BaseTest.t.sol";
 
 interface ISysSetter{
     function setSys(address) external;

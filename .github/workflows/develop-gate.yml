@@ -116,16 +116,26 @@ jobs:
           }
 
       # Protocol forks are links in .ref/protocol_references.ref. Forge only needs
-      # solady, forge-std, plank-*, and cfmm-types. Block cfmm-types' nested v4-hooks
-      # before recursive lib/ so that tree cannot pull protocol forks back in.
+      # solady, forge-std, and plank-*. lib/cfmm-types was retired in #196 (its gitlink
+      # and .gitmodules entry are gone), so initializing it here aborted the job with
+      # "pathspec 'lib/cfmm-types' did not match any file(s)" before any test ran.
       - run: |
           # Persistent self-hosted runner caches submodule URLs in .git/config; `update --init`
           # reads that, NOT .gitmodules. Sync first so a repointed URL is honored.
           git submodule sync --recursive
-          git submodule update --init lib/cfmm-types
-          git -C lib/cfmm-types config submodule.lib/v4-hooks-public.update none
-          git submodule update --init --recursive lib/cfmm-types
-          git submodule update --init --recursive -- lib/
+          # panoptic-helper is unused here (no remap or import reaches it), but its nested
+          # panoptic-v2-core -> v4-core pin is where a cached, half-finished clone on this
+          # persistent runner aborts the whole job: git sees an initialized submodule with an
+          # unborn HEAD, never re-fetches, and dies with "Unable to find current revision".
+          # Skip that one subtree; every remap we do use (v3-core/v3-periphery, top-level
+          # v4-core) still initializes.
+          git submodule update --init -- lib/panoptic-v2-core
+          git -C lib/panoptic-v2-core config submodule.lib/panoptic-helper.update none
+          # --force is load-bearing: actions/checkout's `clean -ffdx` wipes submodule
+          # working trees but leaves .git/modules, so HEAD already matches the recorded
+          # SHA and a plain update silently skips them, leaving empty dirs and
+          # "Source ... not found" at compile time. --force re-checks-out regardless.
+          git submodule update --init --recursive --force -- lib/
       - run: just plank-toolchain
       # node_modules supplies @perfect-abstractions/compose (foundry.toml remap).
       - run: npm ci --ignore-scripts
