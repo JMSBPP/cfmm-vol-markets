@@ -2,10 +2,15 @@ use std::constructor::return_runtime;
 
 init {return_runtime();}
 
-use Instrument::Actuator::Actuator;
+
+use Instrument::Instrument::{ InstrumentId, UnassignedInstrumentId};
+use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth};
+use Instrument::Bandwidth::Bandwidth;
 use Instrument::Signal::Signal;
 use Variance::InputVariance::InputVariance;
 
+
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 //  \(\sum_{j=1}^{4} \, \ell^{Z (j)}\, (i_k (j), \iota \, (j)) = 1 \)
 const Ensemble = struct {
       	lowerTail: Actuator,
@@ -14,17 +19,18 @@ const Ensemble = struct {
 	upperTail: Actuator
 };
 
+const allActuators = struct {};
 
 const SingleBandwidthEnsemble = fn ( l : Bandwidth) Ensemble {
-      // iterate over the tails asking on each tail actuator to assign the
-      // bandwidth
+      let mut resSingleBandwidthEnsemble : Ensemble = @uninit(Ensemble);
+      comptime let mut actuatorIdx = 0;
+      inline while actuatorIdx < NumberOfActuatorsOnEmsemble() {
+      	     resSingleBandwidthEnsemble = @set_field(resSingleBandwidthEnsemble, @field_name(Ensemble, actuatorIdx), ActuatorWithOnlyBandwidth(l));      	           	     
+      	     actuatorIdx = actuatorIdx + 1;
+      }
+      resSingleBandwidthEnsemble
 };
 
-const ProtocolEnsemble = fn(protocol: type, E: Ensemble) type {
-      struct {
-      	     id: u256
-      }
-}
 
 //========================== OUTPUT =====================================
 // \( \mathcal{E} \, (\sigma_K,  W_{\texttt{idx}})= \sum_{j=1}^{j^{\star}} d_j \, \texttt{put}(j)\,\ell_j^{\star} \Big ( \sigma_K , W_{\texttt{idx}} \Big ) + \sum_{j^{\star}}^{4} d_j\, \, \texttt{call}(j)\, \ell_j^{\star} \Big (\sigma_K , W_{\texttt{idx}} \Big )\)
@@ -34,6 +40,19 @@ const tdb_ensemble= fn (var_S :InputVariance(Signal)) Ensemble {
 };
 
 
+
+// ======================= INPUT ============================================
+const EnsembleDensityBandwidthsToInstrumentId = fn(protocol : type, actuators : type, E : Ensemble) InstrumentId {
+      let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
+      // if protocol == panoptic {
+      // 	 if actuators = allActuators {
+
+      // 	 }
+      // }
+      resInstrumentId
+};
+
 const NumberOfActuatorsOnEmsemble = fn () u256 {
       @field_count(Ensemble)
 };
+

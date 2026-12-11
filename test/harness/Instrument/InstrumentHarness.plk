@@ -1,6 +1,12 @@
 use std::constructor::return_runtime;
 
 
+use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord};
+use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble };
+use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument};
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
+// use Instrument::Instrument::ReturnInstrument;
+
 // TODO: This is not definite. This is decinidign on which selectors are only oif the harness and which ones are meant to be API's from Instrument
 
 
@@ -16,6 +22,32 @@ const  UPPER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0xb772d8ae;
 // cast sig "upperTailInstrumentEnsembleBandwidth(uint256)"
 const UPPER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0x5e9afdf5;
 
+init {return_runtime();}
+
+
+run {
+    let selector: u256 = @evm_shr(224,@evm_calldataload(0));
+    if selector == SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR {
+       let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
+       let singleBandwidthEnsemble: Ensemble = SingleBandwidthEnsemble(inputBandwidth);
+       let panopticInstrument : InstrumentV2(panoptic) = OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths(singleBandwidthEnsemble);
+       ReturnInstrument(panopticInstrument);
+    }
+
+    else if selector == LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR {
+    	 // ReturnBandwidth
+    }
+
+    else if selector == LOWER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH {
+    	 // ReturnBandwidth
+    }
+
+    else if selector == UPPER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH {
+    	 // ReturnBandwidth
+    }
+
+    @evm_return(@malloc_uninit(0),0);
+}
 
 
 

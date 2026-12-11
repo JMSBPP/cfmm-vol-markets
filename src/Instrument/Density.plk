@@ -10,9 +10,7 @@ const Density = struct {
       anchor: Signal,
       bandwidth: Bandwidth
 };
-
 const geometric = struct {};
-
 const Xi = u256;
 const DensityParams = fn( D: type) type {
       if D == geometric {
@@ -29,7 +27,17 @@ const DensityParams = fn( D: type) type {
 // \(\ell \, (\xi, \iota) =  \frac{\xi}{1 - \xi}\)
 const GeometricDensity = fn (D: DensityParams(geometric)) Density {};
 
+
+// ========================== INPUT ==========================================
+
 // ========================== OUTPUT ==========================================
 // \(\ell_j^{\star} \Big (\cdot;  (\sigma_K , W_{\texttt{idx}} )\Big ) = \ell_j^{\star} ((s_K)_{j}^{\star}, \iota_j^{\star})\)
 
 const tbd_density = fn( input_sigma : InputVariance(Signal)) Density {};
+
+
+const DensityFromBandwidthOnly = fn(l: Bandwidth) Density {
+      let mut resDensity: Density = @uninit(Density);
+      resDensity = @set_field(resDensity , "bandwidth", l);
+      resDensity
+};

@@ -57,6 +57,10 @@ const UniformBandwidth = fn (N: u256, ts: TickSpacing) Bandwidth {
       // TODO: This is partial      
 };
 
+const BandwidthFromWord = fn( W: u256) Bandwidth {
+      @set_field(@uninit(Bandwidth), "value", unwrap(try_cast_uint(W, u24)))
+};
+
 
 // \(\, \iota_j^{\star}| \, \ell^{\cdot (j)}\,(\cdot,  \iota_j \, (\Delta i ; \omega^{\star}_{\iota} (j)) ) = \ell^{\cdot (j)} (\cdot , \iota_j^{\star})\)
 const TargetActuatorBandwidth = fn(A: Actuator) Bandwidth {};
