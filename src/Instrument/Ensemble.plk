@@ -2,10 +2,11 @@ use std::constructor::return_runtime;
 
 init {return_runtime();}
 
+use std::core::ops::less_equals;
 
 use Instrument::Instrument::{ InstrumentId, UnassignedInstrumentId};
-use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth};
-use Instrument::Bandwidth::Bandwidth;
+use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator};
+use Instrument::Bandwidth::{Bandwidth, BandwidthPanopticWord} ;
 use Instrument::Signal::Signal;
 use Variance::InputVariance::InputVariance;
 
@@ -24,7 +25,7 @@ const allActuators = struct {};
 const SingleBandwidthEnsemble = fn ( l : Bandwidth) Ensemble {
       let mut resSingleBandwidthEnsemble : Ensemble = @uninit(Ensemble);
       comptime let mut actuatorIdx = 0;
-      inline while actuatorIdx < NumberOfActuatorsOnEmsemble() {
+      inline while less_equals(actuatorIdx,NumberOfActuatorsOnEmsemble()) {
       	     resSingleBandwidthEnsemble = @set_field(resSingleBandwidthEnsemble, @field_name(Ensemble, actuatorIdx), ActuatorWithOnlyBandwidth(l));      	           	     
       	     actuatorIdx = actuatorIdx + 1;
       }
@@ -42,13 +43,25 @@ const tdb_ensemble= fn (var_S :InputVariance(Signal)) Ensemble {
 
 
 // ======================= INPUT ============================================
+
+const ActuatorOnEnsembleIdx = fn (E: Ensemble ,i: u256 ) Actuator { @get_field(E, @field_name(Ensemble, i)) };
+
+
 const EnsembleDensityBandwidthsToInstrumentId = fn(protocol : type, actuators : type, E : Ensemble) InstrumentId {
       let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
-      // if protocol == panoptic {
-      // 	 if actuators = allActuators {
 
-      // 	 }
-      // }
+      if protocol == panoptic {
+	 if actuators == allActuators {
+	    comptime let mut actuatorsIdx = 0;
+	    inline while less_equals(actuatorsIdx, NumberOfActuatorsOnEmsemble()) {
+	    	  let targetBandwidth: Bandwidth = BandwidthOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));	
+	    	   resInstrumentId = @evm_shl(
+		   		   64+% (actuatorsIdx*48) + 36,
+				   @evm_mod(BandwidthPanopticWord(targetBandwidth),4096)
+		    );
+	    }
+	 }
+      }
       resInstrumentId
 };
 

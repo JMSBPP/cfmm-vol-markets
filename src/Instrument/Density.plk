@@ -29,6 +29,7 @@ const GeometricDensity = fn (D: DensityParams(geometric)) Density {};
 
 
 // ========================== INPUT ==========================================
+const BandwidthOnDensity = fn (D: Density) Bandwidth { @get_field(D, "bandwidth")};
 
 // ========================== OUTPUT ==========================================
 // \(\ell_j^{\star} \Big (\cdot;  (\sigma_K , W_{\texttt{idx}} )\Big ) = \ell_j^{\star} ((s_K)_{j}^{\star}, \iota_j^{\star})\)

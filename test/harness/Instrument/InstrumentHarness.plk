@@ -1,7 +1,7 @@
 use std::constructor::return_runtime;
 
 
-use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord};
+use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord, SameBandwidthOnProtocolInstrumentId};
 use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble };
 use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument};
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
@@ -35,15 +35,15 @@ run {
     }
 
     else if selector == LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR {
-    	 // ReturnBandwidth
+    	 ReturnBandwidth(SameBandwidthOnProtocolInstrumentId(panoptic,@evm_calldataload(4)));
     }
 
     else if selector == LOWER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH {
-    	 // ReturnBandwidth
+    	 ReturnBandwidth(SameBandwidthOnProtocolInstrumentId(panoptic,@evm_calldataload(4)));
     }
 
     else if selector == UPPER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH {
-    	 // ReturnBandwidth
+    	 ReturnBandwidth(SameBandwidthOnProtocolInstrumentId(panoptic,@evm_calldataload(4)));
     }
 
     @evm_return(@malloc_uninit(0),0);

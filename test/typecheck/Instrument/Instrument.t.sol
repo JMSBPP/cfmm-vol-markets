@@ -20,7 +20,7 @@ contract InstrumentTest is BaseTest {
     function setUp() public override{
 	super.setUp();
 	deployCodeTo(bandwidthHarness, compilePlank("test/harness/Instrument/BandwidthHarness.plk"));
-	deployCodeTo(panopticInstrumentHarness, compilePlank("test/harness/InstrumentHarness.plk"));
+	deployCodeTo(panopticInstrumentHarness, compilePlank("test/harness/Instrument/InstrumentHarness.plk"));
     }
     
     function SingleBandwidthUniformInstrumentOnPanoptic(Context memory ctx)
@@ -40,21 +40,21 @@ contract InstrumentTest is BaseTest {
 	    assertEq(panopticInstrumentRef.width(actuatorIdx), int24(resUniformBandwidth));
 	    
 	    if (actuatorIdx == 0) {
-		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleBandwidth(actuatorIdx)));
+		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleBandwidth(panoticInstrument)));
 	    }
 
 	    if (actuatorIdx == 1) {
-		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerCoreInstrumentEnsembleBandwidth(actuatorIdx)));
+		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerCoreInstrumentEnsembleBandwidth(panoticInstrument)));
 
 	    }
 
 	    if (actuatorIdx == 2) {
-	       assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperCoreInstrumentEnsembleBandwidth(actuatorIdx)));
+	       assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperCoreInstrumentEnsembleBandwidth(panoticInstrument)));
 
 	    }
 
 	    if (actuatorIdx == 3) {
-	      assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperTailInstrumentEnsembleBandwidth(actuatorIdx)));
+	      assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperTailInstrumentEnsembleBandwidth(panoticInstrument)));
 	    }
 	    
 	    actuatorIdx++;

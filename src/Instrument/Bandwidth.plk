@@ -5,6 +5,7 @@ use std::core::uint::{u24,try_cast_uint};
 use std::option::{unwrap,Option};
 use std::membytes::{membytes, membytes_write, membytes_new};
 
+use Instrument::Instrument::InstrumentId;
 use Instrument::Signal::Signal;
 use Instrument::Actuator::Actuator;
 
@@ -13,6 +14,8 @@ use Variance::InputVariance::InputVariance;
 use custom_utils::cfmm_types::TickSpacing::TickSpacing;
 use custom_utils::cfmm_types::Tick::{Tick, MinTickPerTickSpacing, MaxTickPerTickSpacing};
 use custom_utils::cfmm_types::TickDistance::{TickDistance,AbsTickDistance};
+
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 // (9) width            12bits     36bits     : width; defined as (tickUpper - tickLower) / tickSpacing
 // \(\iota (\Delta_i) =  \lfloor \rfloor\)
 
@@ -62,6 +65,18 @@ const BandwidthFromWord = fn( W: u256) Bandwidth {
 };
 
 
+
+const SameBandwidthOnProtocolInstrumentId = fn (protocol: type ,I: InstrumentId) Bandwidth {
+      let mut resBandwidth: Bandwidth = @uninit(Bandwidth);
+      if protocol == panoptic {
+      	 // NOTE: This assumes the bandwidth is the same for all actuators
+      	 let bandwidthOnInstrumentIdWord: u256 = @evm_mod(@evm_shr(100, I), 4096);
+      	 resBandwidth =  BandwidthFromWord(bandwidthOnInstrumentIdWord);
+      }
+      resBandwidth
+};
+
+
 // \(\, \iota_j^{\star}| \, \ell^{\cdot (j)}\,(\cdot,  \iota_j \, (\Delta i ; \omega^{\star}_{\iota} (j)) ) = \ell^{\cdot (j)} (\cdot , \iota_j^{\star})\)
 const TargetActuatorBandwidth = fn(A: Actuator) Bandwidth {};
 
@@ -93,6 +108,8 @@ const TargetBandwidthWeight = fn( A: Actuator, params: type) BandwidthWeight(A) 
 
 const BandwidthValue = fn (self: Bandwidth) u24 { @get_field(self, "value") };
 const BandwidthWord = fn (self: Bandwidth) u256 { unwrap(try_cast_uint( BandwidthValue(self),u256))};
+const BandwidthPanopticWord = fn (self: Bandwidth) u256 { @evm_and(BandwidthWord(self), 0xFFF) };
+
 
 const ReturnBandwidth = fn (self: Bandwidth) never {
       let retBandwidth: membytes = membytes_new(32);

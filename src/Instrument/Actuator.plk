@@ -3,7 +3,7 @@ init {return_runtime();}
 
 use Instrument::PutOrCall::PutOrCall;
 use Instrument::Polarity::Polarity;
-use Instrument::Density::{Density, DensityFromBandwidthOnly};
+use Instrument::Density::{Density, DensityFromBandwidthOnly, BandwidthOnDensity};
 use Instrument::Bandwidth::Bandwidth;
 
 // \((d, \texttt{put} \mid \texttt{call}, \ell\, (i_k , \iota \, (\Delta i)))\)
@@ -12,6 +12,11 @@ const Actuator = struct {
       node: tuple {Density,Polarity(Density), PutOrCall}
 };
 
+// ========================INPUT ===============================
+const BandwidthOnActuator = fn (A: Actuator) Bandwidth { BandwidthOnDensity(DensityOnActuator(A))};
+const DensityOnActuator = fn (A: Actuator) Density { @get_field(@get_field(A, "node"),0) };
+
+/// ====================== OUTPUT =================================
 const ActuatorWithOnlyBandwidth = fn (l: Bandwidth) Actuator {
       let mut resActuator: Actuator = @uninit(Actuator);
       resActuator = @set_field(resActuator, "node", (DensityFromBandwidthOnly(l),@uninit(Polarity(Density)),@uninit(PutOrCall)));
