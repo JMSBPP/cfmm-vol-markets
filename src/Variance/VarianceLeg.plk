@@ -5,10 +5,10 @@ init {return_runtime();}
 use custom_utils::cfmm_types::Tick::Tick;
 use custom_utils::numerics::bps::bps;
 
-use custom_utils::time::Window::{WindowLen, WindowLenOnWindow};
+use custom_utils::time::Window::{WindowLen, WindowLenOnWindow, WindowV2};
 use Variance::RealizedVariance::RealizedVariance;
 use Variance::InputVariance::{InputVariance, TickInputVarianceValue, InputExpirationWindow};
-use Variance::VariancePoints::{VariancePoints,TickVariancePointsValue, VariancePointsFromTickVarianceValue};
+use Variance::VariancePoints::{VariancePoints,TickVariancePointsValue, VariancePointsFromTickVarianceValue, PriceVariancePointsValue};
 use Variance::TickVariance::TickVarianceValue;
 
 use custom_utils::unmerged_std::event::emit;
@@ -21,6 +21,14 @@ const variable = struct{};
 // \((\sigma_K (W) , \sigma_{\texttt{RV}} (W))\)
 const VarianceLegPair = struct {
       pair: tuple {VarianceLeg(InputVariance(Tick)), VarianceLeg(RealizedVariance(Tick))}
+};
+
+const VarianceLegPairFromRaw =
+      fn ( vl_i: VarianceLeg(InputVariance(Tick)) , vl_r : VarianceLeg(RealizedVariance(Tick)))
+      	 VarianceLegPair {
+      let mut resVarianceLegPairFromRaw: VarianceLegPair = @uninit(VarianceLegPair);
+      resVarianceLegPairFromRaw = @set_field(resVarianceLegPairFromRaw, "pair", (vl_i,vl_r));
+      resVarianceLegPairFromRaw
 };
 
 // \(\sigma_K (W) \mid \sigma_{\texttt{RV}} \, (W)\)
@@ -52,10 +60,14 @@ const FixedLegVariance = struct {
       expiration     : WindowLen
 };
 
+const FloatingVarianceLeg = struct {
+     expiration     : WindowLen
+};
 const FixedLegVarianceLogData = fn (VLP: VarianceLeg(InputVariance(Tick))) FixedLegVariance {
       let mut resFixedLegVariance: FixedLegVariance = @uninit(FixedLegVariance);
       let undInputVariance: InputVariance(Tick) = UnderlyingFixedVarianceLegInputVariance(VLP);
-      resFixedLegVariance = @set_field(resFixedLegVariance,"varianceStrike",TickVariancePointsValue(VariancePointsFromTickVarianceValue(TickInputVarianceValue(undInputVariance))));
+      // TODO: This reads wrong by calling Price not tick, this is because the VariancePonts (...) bps need to be passed from UD60x18 to SD59x18 once SD59x18 is implemented 
+      resFixedLegVariance = @set_field(resFixedLegVariance,"varianceStrike",PriceVariancePointsValue(VariancePointsFromTickVarianceValue(TickInputVarianceValue(undInputVariance))));
       resFixedLegVariance = @set_field(resFixedLegVariance,"expiration", WindowLenOnWindow(InputExpirationWindow(undInputVariance)));
       resFixedLegVariance
 };
@@ -66,9 +78,29 @@ const LogFixedVarianceLeg = fn ( VLP: VarianceLeg(InputVariance(Tick))) void {
       emit(FixedLegVarianceLogData(VLP));
 };
 
+
+const FloatingVarianceLegLogData = fn (expirationData : WindowV2) FloatingVarianceLeg {
+      let mut resFloatingLegVariance: FloatingVarianceLeg = @uninit(FloatingVarianceLeg);
+      resFloatingLegVariance = @set_field(resFloatingLegVariance, "expiration",WindowLenOnWindow(expirationData));            
+      resFloatingLegVariance
+};
+
+const LogFloatingVarianceLeg = fn ( expirationData : WindowV2 ) void {
+      emit(FloatingVarianceLegLogData(expirationData));
+};
+
 const FixedLegFromInputVariance = fn ( I_V : InputVariance(Tick)) VarianceLeg(InputVariance(Tick)) {
       let mut resFixedLegFromInputVariance : VarianceLeg(InputVariance(Tick)) = @uninit(VarianceLeg(InputVariance(Tick)));
       resFixedLegFromInputVariance = @set_field(resFixedLegFromInputVariance, "underlying", I_V);           resFixedLegFromInputVariance
+};
+
+const FloatingLegFromRealizedVariance = fn (VL_R: RealizedVariance(Tick)) VarianceLeg(RealizedVariance(Tick)) {
+      let mut resFloatingLegFromRealizedVariance: VarianceLeg(RealizedVariance(Tick)) = @uninit(VarianceLeg(RealizedVariance(Tick)));
+      resFloatingLegFromRealizedVariance = @set_field(resFloatingLegFromRealizedVariance, "underlying",
+      					 VL_R
+      );
+      resFloatingLegFromRealizedVariance
+
 };
 
 

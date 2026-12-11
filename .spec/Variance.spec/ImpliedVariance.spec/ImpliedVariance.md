@@ -51,6 +51,7 @@ struct InputImpliedVariancePremiumCalldata {
 |     }    -------------------------------------         |
 |                  |                            |        |
 |     |            |                            |        |
+
 |     |     ((SD59x18,SD59x18) d1d2)            |        |       
 |     |                                 (SD59x18 optionDelta)
 |   ((UD60x18,UD60x18) optionPrices)                     |

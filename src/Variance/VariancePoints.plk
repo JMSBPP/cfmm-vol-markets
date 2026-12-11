@@ -1,6 +1,10 @@
+
+use std::constructor::return_runtime;
+init {return_runtime();}
 use custom_utils::cfmm_types::Tick::Tick;
 use custom_utils::numerics::bps::bps;
 use custom_utils::numerics::UD60x18::{BASE, LN_10001_UD60x18};
+use custom_utils::numerics::SD59x18::SD59x18;
 use custom_utils::math::mulDivRoundingUp;
 use custom_utils::economics::price::Price;
 
@@ -9,16 +13,14 @@ use Variance::TickVariance::{TickVarianceValue, TickVarianceValueWord};
 const VariancePoints = fn (comptime over: type) type {
       if over == Tick {
       	 struct {
-	 	pts: bps
+	 	pts: SD59x18
 	 }
       }
-
       else if over == Price {
       	 struct {
 	 	pts: bps
 	 }
       }
-
       else {
       	   struct {}
       }
@@ -42,8 +44,10 @@ const VariancePointsPriceFromRaw = fn ( pts : bps) VariancePoints(Price) {
 // Round UP: the forward map floors (`divUD60x18`), so ceil is its exact
 // right inverse — for v = floor(x*1e18/L), v*L/1e18 ∈ (x-1, x], hence
 // ceil(v*L/1e18) == x and price -> tick -> price is lossless.
-const VariancePointsFromTickVarianceValue = fn (V_T: TickVarianceValue ) VariancePoints(Tick) {
-     let mut resVariancePoints : VariancePoints(Tick) = @uninit(VariancePoints(Tick));
+
+// TODO: This ressul seems to apply more to VariancePoints(Price)
+const VariancePointsFromTickVarianceValue = fn (V_T: TickVarianceValue ) VariancePoints(Price) {
+     let mut resVariancePoints : VariancePoints(Price) = @uninit(VariancePoints(Price));
      resVariancePoints = @set_field(resVariancePoints,"pts", mulDivRoundingUp(TickVarianceValueWord(V_T), LN_10001_UD60x18(), BASE));
      resVariancePoints
 };

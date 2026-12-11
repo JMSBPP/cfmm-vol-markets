@@ -81,6 +81,7 @@ const TickWord = fn (self: Tick) u256 {
 // Compat for modules still importing tickWord
 const tickWord = TickWord;
 
+const TickSpacingOnTick  = fn (self: Tick) TickSpacing { tickTickSpacing(self)};
 const tickTickSpacing = fn (self: Tick) TickSpacing {
       self.ts
 };
@@ -167,8 +168,8 @@ const NormAbsTick = fn (t1: Tick, t2: Tick) Tick {
 
 
 // ============================ OUTPUT: Tick =================================
-// Spacing-aligned extremes, inset by one tickSpacing when they equal MIN/MAX_TICK so
-// set_tick → Align/swap never targets exact MIN/MAX_SQRT_PRICE (V4 rejects those limits).
+
+// TODO: This is to be renamed to only MaxTick
 const MaxTickPerTickSpacing = fn( tickSpacing: $ts) Tick {
       let tsWord: u256 = tickSpacingWord(tickSpacing);
       let mut val: u256 = @evm_sdiv(MAX_TICK, tsWord) *% tsWord;
@@ -177,9 +178,10 @@ const MaxTickPerTickSpacing = fn( tickSpacing: $ts) Tick {
       }
       Tick{ val: val, ts: tickSpacing }
 };
-// Compat for modules still importing maxTick
 const maxTick = MaxTickPerTickSpacing;
 
+
+// TODO: This is to be renamed to only MinTick
 const MinTickPerTickSpacing = fn( tickSpacing: $ts) Tick {
       let tsWord: u256 = tickSpacingWord(tickSpacing);
       let mut val: u256 = @evm_sdiv(MIN_TICK, tsWord) *% tsWord;
@@ -188,6 +190,8 @@ const MinTickPerTickSpacing = fn( tickSpacing: $ts) Tick {
       }
       Tick{ val: val, ts: tickSpacing }
 };
+
+
 // Compat for modules still importing minTick
 const minTick = MinTickPerTickSpacing;
 

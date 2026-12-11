@@ -1,9 +1,11 @@
 use custom_utils::numerics::WAD::WAD;
 use Exposure::Exposure::{Exposure, exposureSizeVal, exposureSizeWord};
 use custom_utils::cfmm_types::TickDirection::TickDirection;
-use custom_utils::cfmm_types::Tick::Tick;
-use custom_utils::cfmm_types::TickSpacing::DefaultTickSpacing;
+use custom_utils::cfmm_types::Tick::{Tick,TickWord, TickSpacingOnTick};
+use custom_utils::cfmm_types::TickSpacing::{TickSpacingWord, DefaultTickSpacing};
 use custom_utils::cfmm_types::SqrtPrice::{sqrtPriceFromTick, sqrtPriceWord};
+
+use custom_utils::math::{abs, rawSub, rawDiv};
 use ProtocolSync::AlignCalldata::AlignCalldata;
 
 // TODO: This type needs refinement as it can be missread; This ends up being mapped to amountSpecified
@@ -13,6 +15,12 @@ const TickDistance = u256;
 // =========================== INPUT: TickDistance =================================
 
 // ============================ OUTPUT: TickDistance =================================
+
+
+const AbsTickDistance = fn (t1:Tick, t2 : Tick) TickDistance {
+      rawDiv(abs(rawSub(TickWord(t2), TickWord(t1))), TickSpacingWord(TickSpacingOnTick(t1)))
+};
+
 const nullTickDistance = fn () TickDistance {
       0
 };

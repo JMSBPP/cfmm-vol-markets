@@ -1,0 +1,22 @@
+use std::constructor::return_runtime;
+
+
+// TODO: This is not definite. This is decinidign on which selectors are only oif the harness and which ones are meant to be API's from Instrument
+
+
+// cast sig "singleBandwidthInstrument(uint24)"
+const SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR = 0xa66c30eb;
+// cast sig "lowerTailInstrumentEnsembleBandwidth(uint256)"
+const LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR = 0x79e11706;
+
+// cast sig "lowerCoreInstrumentEnsembleBandwidth(uint256)"
+const LOWER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0x5c672d2d; 	
+// cast sig "upperCoreInstrumentEnsembleBandwidth(uint256)"
+const  UPPER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0xb772d8ae;
+// cast sig "upperTailInstrumentEnsembleBandwidth(uint256)"
+const UPPER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0x5e9afdf5;
+
+
+
+
+

@@ -1,9 +1,11 @@
 use std::constructor::return_runtime;
 
-use Variance::VarianceLeg::{VarianceLeg, FixedLegFromInputVariance, LogFixedVarianceLeg};
+use Variance::VarianceLeg::{VarianceLeg, FixedLegFromInputVariance, LogFixedVarianceLeg, LogFloatingVarianceLeg, VarianceLegPairFromRaw, VarianceLegPair, FloatingLegFromRealizedVariance};
 use Variance::VariancePoints::{VariancePointsPriceFromRaw, VariancePoints};
+use Variance::RealizedVariance::{TickRealizedVarianceOnExt, RealizedVariance};
 use Variance::InputVariance::{InputVariance,InputVarianceFromVariancePointsAndExpiration,INPUT_VARIANCE_SELECTOR};
 
+use Preferences::ClaimTerms::POST_INPUT_VARIANCE_CLAIM_TERMS_SELECTOR;
 use custom_utils::cfmm_types::Tick::Tick;
 use custom_utils::economics::price::Price;
 use custom_utils::time::Window::{WindowV2, TemporalWindow};
@@ -19,13 +21,40 @@ init {return_runtime();}
 
 run {
      let selector = @evm_shr(224, @evm_calldataload(0));
-     if selector == INPUT_VARIANCE_SELECTOR {
+     if selector == POST_INPUT_VARIANCE_CLAIM_TERMS_SELECTOR {
+     	// TODO: From now is a duplication of what is done on INPUT_VARIANCE. This is to be refactored.
+	// what is added is the construction of a claim
+     	  let sys: u256 = sysOn(storage);
      	  let priceVariancePts : VariancePoints(Price) = VariancePointsPriceFromRaw(@evm_calldataload(4));
 	  let expirationData : WindowV2 = TemporalWindow(@evm_calldataload(36));
  	  
 	  let inputVariance: InputVariance(Tick) = InputVarianceFromVariancePointsAndExpiration(priceVariancePts,expirationData);
 	  let fixedLegInputVariance : VarianceLeg(InputVariance(Tick)) = FixedLegFromInputVariance(inputVariance);
 	  LogFixedVarianceLeg(fixedLegInputVariance);
+	  // TODO: This is tmp as stated on .spec/ 
+	  let toBeRealizedVariance : RealizedVariance(Tick) = TickRealizedVarianceOnExt(sys);
+	  let floatingLegRealizedVariance: VarianceLeg(RealizedVariance(Tick)) = FloatingLegFromRealizedVariance(toBeRealizedVariance);
+	  // TODO: This is tmp as we discover the best fit to realized variance floating leg
+	  LogFloatingVarianceLeg(expirationData);
+	  let varianceLegPair : VarianceLegPair = VarianceLegPairFromRaw(fixedLegInputVariance,floatingLegRealizedVariance);
+	  
+
+     }
+     else if selector == INPUT_VARIANCE_SELECTOR {
+     	  let sys: u256 = sysOn(storage);
+     	  let priceVariancePts : VariancePoints(Price) = VariancePointsPriceFromRaw(@evm_calldataload(4));
+	  let expirationData : WindowV2 = TemporalWindow(@evm_calldataload(36));
+ 	  
+	  let inputVariance: InputVariance(Tick) = InputVarianceFromVariancePointsAndExpiration(priceVariancePts,expirationData);
+	  let fixedLegInputVariance : VarianceLeg(InputVariance(Tick)) = FixedLegFromInputVariance(inputVariance);
+	  LogFixedVarianceLeg(fixedLegInputVariance);
+	  // TODO: This is tmp as stated on .spec/ 
+	  let toBeRealizedVariance : RealizedVariance(Tick) = TickRealizedVarianceOnExt(sys);
+	  let floatingLegRealizedVariance: VarianceLeg(RealizedVariance(Tick)) = FloatingLegFromRealizedVariance(toBeRealizedVariance);
+	  // TODO: This is tmp as we discover the best fit to realized variance floating leg
+	  LogFloatingVarianceLeg(expirationData);
+	  let varianceLegPair : VarianceLegPair = VarianceLegPairFromRaw(fixedLegInputVariance,floatingLegRealizedVariance);
+	  
      }
 
     else if selector == SET_SYS_SELECTOR {

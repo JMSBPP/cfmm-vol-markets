@@ -1,0 +1,6 @@
+
+// TODO: This needs to be implemented as it was done the UD60x18
+const SD59x18 = u256;
+
+
+

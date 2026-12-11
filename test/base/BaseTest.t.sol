@@ -40,6 +40,8 @@ import {Currency as CurrencyPeriphery} from "v4-periphery/PositionDescriptor.sol
 import {IHooks as IHooksPeriphery} from "v4-periphery/libraries/PathKey.sol";
 import {PoolIdLibrary} from "v4-periphery/lens/ReservesLens.sol";
 import {TickMath} from "v4-core/libraries/TickMath.sol";
+import {FixedPointMathLib} from "solady/utils/FixedPointMathLib.sol";
+import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {FullMath} from "v4-core/libraries/FullMath.sol";
 import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
 
@@ -58,6 +60,9 @@ function  emptyMarketKey() pure returns (PoolKey memory marketKey) {
 function emptyMarketKeyPeriphery () pure returns (PoolKeyPeriphery memory marketKeyPeriphery) {
     marketKeyPeriphery = PoolKeyPeriphery(CurrencyPeriphery.wrap(address(0x00)),CurrencyPeriphery.wrap(address(0x00)),uint24(0),int24(0),IHooksPeriphery(address(0x00)));
 }
+
+
+uint8 constant ENSEMBLER_NUMBER_ACTUATORS  = uint8(4);
 
 UD60x18 constant LOW_IMPLIED_VARIANCE = UD60x18.wrap(825272784893893846); 
     uint256 constant ONE_DAY_WINDOW = 86400;
@@ -236,6 +241,11 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    IWindow(ctx.io).set_window(windowLen);
 	    _;
 	}
+	function setWindow (FuzzInputsCommon memory args) internal returns (Context memory ctx) {
+	    	    ctx = globalContext;
+	            ctx.args.windowLen = bound(args.windowLen, 1, 5);
+		    IWindow(ctx.io).set_window(ctx.args.windowLen);
+	}
 
         function setMarket (FuzzInputsCommon memory args) internal returns (Context memory ctx){
 	            ctx = globalContext;
@@ -362,6 +372,13 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
             assertPass(reason);
         }
     }
+
+    // additional helpers
+    function assertBetween(uint256 actual, uint256 min, uint256 max) internal pure {
+	assertGe(actual, min, "Value below lower bound");
+	assertLe(actual, max, "Value above upper bound");
+    }
+
        
 }
 

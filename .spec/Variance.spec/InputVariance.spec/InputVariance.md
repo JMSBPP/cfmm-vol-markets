@@ -1,141 +1,63 @@
 
+Let [\(W = (W_T, W_0)\)](@.spec/time/Window.spec/Window.md)
 
-cbytes to represent floats and pass them TickRealizedVariance values.
+\[
+	\begin{aligned}
+		\sigma_K \, (\sigma_k, W) \, \equiv \, \sigma_k \, \mathbb{I}_{t:[W_0, W_T]}
+	\end{aligned}
+\]
 
-3 day 20 bps volatility -> TickRealizedVolatilityValue
+
+Now, our goal is to define 
+\[
+	\begin{aligned}
+		:: \, \sigma_K \, (\sigma_k, W) \, \mapsto \, \{i_k (0), i_k (1) , i_k(2), i_k (3)\}
+	\end{aligned}
+\]
 
 
-## BpsToTickVarianceValue= fn(v:bps) TickVarianceValue ^ TickVarianceValue= fn(tv :TickVarianceValue) bps
+> This intuitiviely connected as selecting poles on a control system as they can be regarded as independent directions on where the underlaying variance claim payoff will "move"
 
 
-// CHECKPOINT
-Let's read and interpret a trace:
-    │   ├─ [0] VM::getBlockTimestamp() [staticcall]
-    │   ├─ [28184] VolatilityOracleTest::initialize(InitializeParams({ time: 1795874758 [1.795e9], tick:     │   ├─ [20199] cfmm-vol-markets.stateObserver::syncStateObserverWrtSys()
-    │   ├─ [3095] cfmm-vol-markets.main::read_tick_spacing()
-    │   │   └─ ← [Return] 280
-    │   │   ├─ [3385143] cfmm-vol-markets.sys::updateTick(0, 288680 [2.886e5])
-    │   │   │   ├─ [3260250] cfmm-vol-markets.stateObserver::updateTick(0, 288680 [2.886e5])
-    │   │   │   │   ├─ [25064] 0x1d2343575D376f36fd4B890c692840C14A4B1697::update(UpdateParams({ advanceTimeBy: 10, tick: 288680 [2.886e5] })) [delegatecall]
-    │   │   │   │   │   └─ ← [Return]
-    │   │   │   │   ├─ [3755] 0x1d2343575D376f36fd4B890c692840C14A4B1697::getAverageVolatility() [delegatecall]
-    │   │   │   │   │   └─ ← [Return] 23479697988 [2.347e10]
-    │   │   │   ├─ emit WindowDeltaTimeData(: 1795874748 [1.795e9], : 20, : 1795874768 [1.795e9])
-    │   │   │   ├─ [299] cfmm-vol-markets.stateObserver::syncStateObserverWrtSys()
-    │   ├─ [1893] cfmm-vol-markets.main::read_tick()
-    │   │   │   │   └─ ← [Return] 288680 [2.886e5]
-    │   ├─ [0] VM::getBlockTimestamp() [staticcall]
-    │   │   └─ ← [Return] 1795874778 [1.795e9]
-    │   │   ├─ [149679] cfmm-vol-markets.sys::updateTick(288680 [2.886e5], 366240 [3.662e5])
-    │   │   │   ├─ [50961] cfmm-vol-markets.stateObserver::updateTick(288680 [2.886e5], 366240 [3.662e5])
-    │   │   │   │   ├─ [25064] 0x1d2343575D376f36fd4B890c692840C14A4B1697::update(UpdateParams({ advanceTimeBy: 40, tick: 366240 [3.662e5] })) [delegatecall]
-    │   │   │   │   │   └─ ← [Return]
-    │   │   │   │   ├─ [3755] 0x1d2343575D376f36fd4B890c692840C14A4B1697::getAverageVolatility() [delegatecall]
-    │   │   │   │   │   └─ ← [Return] 15092086796 [1.509e10]
-    │   │   │   ├─ emit WindowDeltaTimeData(: 1795874768 [1.795e9], : 20, : 1795874788 [1.795e9])
-    │   │   │   ├─ [299] cfmm-vol-markets.stateObserver::syncStateObserverWrtSys()
-    │   │   ├─ [970] cfmm-vol-markets.sys::read_tick() [staticcall]
-    │   │   │   ├─ [311] cfmm-vol-markets.stateObserver::read_tick() [staticcall]
-    │   │   │   │   └─ ← [Return] 366240 [3.662e5]
-    │   │   ├─ [230771] cfmm-vol-markets.sys::updateTick(366240 [3.662e5], -880600 [-8.806e5])
-    │   │   │   ├─ [50961] cfmm-vol-markets.stateObserver::updateTick(366240 [3.662e5], -880600 [-8.806e5    │   │   │   │   ├─ [25064] 0x1d2343575D376f36fd4B890c692840C14A4B1697::update(UpdateParams({ advanceTimeBy: 40, tick: -880600 [-8.806e5] })) [delegatecall]
-    │   │   │   │   │   └─ ← [Return]
-    │   │   │   │   ├─ [3755] 0x1d2343575D376f36fd4B890c692840C14A4B1697::getAverageVolatility() [delegatecall]
-    │   │   │   │   │   └─ ← [Return] 13412163149 [1.341e10]
-    │   │   │   ├─ emit WindowDeltaTimeData(: 1795874788 [1.795e9], : 20, : 1795874808 [1.795e9])
-    │   │   │   ├─ [299] cfmm-vol-markets.stateObserver::syncStateObserverWrtSys()
-    │   ├─ [0] VM::getBlockTimestamp() [staticcall]
-    │   │   ├─ [970] cfmm-vol-markets.sys::read_tick() [staticcall]
-    │   │   │   ├─ [311] cfmm-vol-markets.stateObserver::read_tick() [staticcall]
-    │   │   │   │   └─ ← [Return] -880600 [-8.806e5]
-    │   │   ├─ [202814] cfmm-vol-markets.sys::updateTick(-880600 [-8.806e5], 321160 [3.211e5])
-    │   │   │   ├─ [50961] cfmm-vol-markets.stateObserver::updateTick(-880600 [-8.806e5], 321160 [3.211e5    │   │   │   │   ├─ [25064] 0x1d2343575D376f36fd4B890c692840C14A4B1697::update(UpdateParams({ advanceTimeBy: 40, tick: 321160 [3.211e5] })) [delegatecall]
-    │   │   │   │   │   └─ ← [Return]
-    │   │   │   │   ├─ [3755] 0x1d2343575D376f36fd4B890c692840C14A4B1697::getAverageVolatility() [delegatecall]
-    │   │   │   │   │   └─ ← [Return] 297144225070 [2.971e11]
-    │   │   │   ├─ emit WindowDeltaTimeData(: 1795874808 [1.795e9], : 20, : 1795874828 [1.795e9])
-    │   │   │   ├─ [299] cfmm-vol-markets.stateObserver::syncStateObserverWrtSys()
-    │   ├─ [0] VM::getBlockTimestamp() [staticcall]
-    │   │   └─ ← [Return] 1795874828 [1.795e9]
-    │   ├─ [0] VM::warp(1795874838 [1.795e9])
-    │   │   ├─ [970] cfmm-vol-markets.sys::read_tick() [staticcall]
-    │   │   │   ├─ [311] cfmm-vol-markets.stateObserver::read_tick() [staticcall]
-    │   │   │   │   └─ ← [Return] 321160 [3.211e5]
-    │   │   ├─ [179392] cfmm-vol-markets.sys::updateTick(321160 [3.211e5], -450520 [-4.505e5])
-    │   │   │   ├─ [50961] cfmm-vol-markets.stateObserver::updateTick(321160 [3.211e5], -450520 [-4.505e5    │   │   │   │   ├─ [25064] 0x1d2343575D376f36fd4B890c692840C14A4B1697::update(UpdateParams({ advanceTimeBy: 40, tick: -450520 [-4.505e5] })) [delegatecall]
-    │   │   │   │   │   └─ ← [Return]
-    │   │   │   │   ├─ [3755] 0x1d2343575D376f36fd4B890c692840C14A4B1697::getAverageVolatility() [delegatecall]
-    │   │   │   │   │   └─ ← [Return] 254474366736 [2.544e11]
-    │   │   │   ├─ emit WindowDeltaTimeData(: 1795874828 [1.795e9], : 20, : 1795874848 [1.795e9])
-    │   │   │   ├─ [299] cfmm-vol-markets.stateObserver::syncStateObserverWrtSys()
+Now, let's start with a opinionated simple case. We have the full range
+
+1.
+
+\[
+	\begin{aligned}
+		\forall_{j:[0,3]} \, i_k(\Delta_i\, , \, j) \, \in \, [i_{\texttt{min}} (\Delta_i), i_{\texttt{max}} (\Delta_i)]
+	\end{aligned}	
+\]  (DONE)
 
 
 
-From here:
- \(\Delta i = 280\)
+2. Consider the following:
 
-(  0,     288680 , 10  )       -> 23479697988  -> 11
-( 288680 , 366240,  40 )       -> 15092086796  -> 11
-( 366240 , -880600,  40)       -> 13412163149  -> 11
-(-880600 , 321160,   40)       -> 297144225070 -> 12
-(321160  , -450520,   40)      -> 254474366736 -> 12
-
+\[
+	\begin{aligned}
+		\iota_{\texttt{full-range}} \, (\Delta_i) = \lfloor \frac{\mid \, i_{\texttt{min}} (\Delta_i) \, - \,  i_{\texttt{max}} (\Delta_i)\, \mid}{\Delta_i} \rfloor
+	\end{aligned}
+\]  (DONE)
 
 
-With:
+We want to select \(\iota^{\star}\) such that:
 
-\(\Delta i = 77\)
-	                                            -> 10
+\[
+	\begin{aligned}
+		1 < \iota^{\star} < \iota_{\texttt{full-range}} \, (\Delta_i) \\
+	\end{aligned}
+\] (DONE)
+3. \(\iota\) is assigned to the width of the leg.
+4.\(\ell\, (i_k (j), \iota \, (j)) \)  is assigned to the optionSize of the leg
+5. Consider \(\iota^{\star} = \frac{\iota_{\texttt{full-range}} \, (\Delta_i)}{4} \, \)  and
 
-\(\Delta i = 1\)
-	                                            -> 10
+\[
+	\begin{aligned}
+		        i_k(\Delta_i\, , \, j; \iota^{\star}) =  i_{\texttt{min}} (\Delta_i) \, + \, \iota^{\star} \, (j + 1)
+	\end{aligned}
+\]
 
-
-> \(\Delta i\) does not alter the scaling of volatility. \(Delta t\) DOES
-
-A fixed \(\Delta t = 40 \) leaves scaling between 10 and 11
-
-### RawBaseTenCut
-Under `RawBaseTenCut` heuristic of dividing by 10^{11}
-
-We have :
-        RawBaseTenCut:
-                        - >  23 bps 
-                        - >  15 bps
-                        - >  13 bps
-                        - >  29 bps   
-                        - >  26 bps 
-
-> The inverse mapping looses LOTS of precision
-
-## TimePeriodToWindowTimestamp = fn ( t :TimePeriod) WindowTimestamp
-
-We aim to obtain the terminal WindowTimestamp given a time period.
-
-<### RawAdditiveForward
-
-Consider We have t  = '3 hours' then `RawAdditiveForward` outputs 
-
-WindowTimestamp =  now + 3 hours
-
-
-## WindowTimestampToWindow fn (W_T :WindowTimestamp) WindowV2
-
-> This MUST force WindowFinished at WindowTimestamp input W_T
-
-WindowFinished = (WindowLen == WindowIdx)
-
-t = W_T -> (WindowLen == WindowIdx)
-
-
-### WindowCurrentTimeFollower 
-
-Consider a WindowIdx = t and WindowLen = W_T clearly This is the simplest implementation that satisfies the requirement
-
-
-## fn ( RawBaseTenCut ,RawAdditiveForward) RawMostInexactVarianceOrder
-
-
-
+6. first two are puts, the other two are calls
+7. what bout risk partners
 
 

@@ -497,7 +497,7 @@ run-app:
     exec bash scripts/RunApp.sh . "{{app-bytecode-dir}}"
 
 test-current:
-	forge clean && forge test --match-test test__fuzz__InputVarianceEmitsImplictFloatingLeg --fuzz-runs 1 -vvvv
+	forge clean && forge test --match-test test__fuzz__SingleBandwidthUniformInstrumentOnPanoptic --fuzz-runs 1 -vvvv
 
 get-funds:
 	forge clean && forge script ./foundry-scripts/protocol_interactions/Reactive/FundsGetter.s.sol:FundsGetterScript -s driftAll --broadcast --legacy  --skip-simulation --non-interactive --private-key $TESTNET_PRIVATE_KEY --rpc-url sepolia -vvvv

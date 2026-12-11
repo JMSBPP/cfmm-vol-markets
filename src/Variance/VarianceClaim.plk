@@ -35,7 +35,8 @@ const VarianceClaim = fn ( U : type ) type {
 const LinearVarianceSpread = fn ( V_V :type ) type {
       if V_V == VarianceLegPair {
       	 struct {
-	 	diff: VariancePoints(Signal)
+	 	ref: VarianceLegPair,
+	 	claim: VariancePoints(Signal)
          }
       }
       else {
@@ -45,3 +46,12 @@ const LinearVarianceSpread = fn ( V_V :type ) type {
 
 
 
+
+const PostedLinearVarianceSpread = fn (VLP: VarianceLegPair) LinearVarianceSpread(VarianceLegPair) {
+      let mut resPostedLinearVarianceSpread: LinearVarianceSpread(VarianceLegPair) = @uninit(LinearVarianceSpread(VarianceLegPair));
+      resPostedLinearVarianceSpread = @set_field(resPostedLinearVarianceSpread, "ref", VLP);
+      // TODO: This is to be researched as intuitivily seems like the raw diff from current realized variance with input variance is not correct. The user is betting on expecteations oin realizd variance not variance built from the past which is history and does not contain information, this is why the realized variance must be resetted per order such that on posted order it is zero and the diff shown starts at negative input variance. This implies the VariancePoints(Tick) can be negative
+      resPostedLinearVarianceSpread = @set_field(resPostedLinearVarianceSpread, "claim",);				    
+      resPostedLinearVarianceSpread      
+
+};
