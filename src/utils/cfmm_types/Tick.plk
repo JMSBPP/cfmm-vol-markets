@@ -4,7 +4,7 @@ use custom_utils::more_regions::storage;
 use custom_utils::math::{smin,smax};
 use custom_utils::eth::NO_VALUE;
 use custom_utils::cfmm_types::TickSpacing::{
-    DefaultTickSpacing, TICK_SPACING_SLOT, TickSpacing,
+    DefaultTickSpacing, TICK_SPACING_SLOT, TickSpacing, TickSpacingFromWord, 
     tickSpacingOn, tickSpacingOnExternal, tickSpacingVal, tickSpacingWord
 };
 use custom_utils::protocol_integrations::UniswapV4Consumer::{
@@ -27,9 +27,7 @@ use std::slice::{Slice,get,new};
 use std::option::{unwrap,Some};
 use std::core::ops::{neg_u256, less_equals};
 
-use std::membytes::{
-    membytes, membytes_write
-};
+use std::membytes::{membytes, membytes_write, membytes_new};
 
 // TODO: Migrate to WindowV2
 
@@ -72,6 +70,11 @@ const tickReturnEVM = fn() never {
 // =========================== INPUT: Tick =================================
 
 
+const ReturnTick = fn (s: Tick) never {
+     let returnTickMemBuffer: membytes = membytes_new(32);
+     membytes_write(returnTickMemBuffer,0,TickWord(s));
+     @evm_return(returnTickMemBuffer.ptr, returnTickMemBuffer.length);
+};
 
 // todo: This is to be updated everywhere where is with lower caps
 
@@ -169,6 +172,8 @@ const NormAbsTick = fn (t1: Tick, t2: Tick) Tick {
 
 // ============================ OUTPUT: Tick =================================
 
+
+
 // TODO: This is to be renamed to only MaxTick
 const MaxTickPerTickSpacing = fn( tickSpacing: $ts) Tick {
       let tsWord: u256 = tickSpacingWord(tickSpacing);
@@ -194,6 +199,13 @@ const MinTickPerTickSpacing = fn( tickSpacing: $ts) Tick {
 
 // Compat for modules still importing minTick
 const minTick = MinTickPerTickSpacing;
+
+
+const TickFromWordAndTickSpacing = fn (W: u256, ts: TickSpacing) Tick {
+      let mut inputTickWord: u256 = W;
+      let tickCalldata : TickCalldata =  (inputTickWord, tickSpacingWord(ts));
+      build_tick(tickCalldata)
+};
 
 // NOTE: This definitions is somewhat arbitrary and can be changed
 const toUpdateTick = fn() Tick {

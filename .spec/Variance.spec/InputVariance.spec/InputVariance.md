@@ -40,15 +40,10 @@ Now, let's start with a opinionated simple case. We have the full range
 \]  (DONE)
 
 
-We want to select \(\iota^{\star}\) such that:
+1. \(\iota^{\star} \, \leftarrow \, \iota_{\text{uniform}} = \frac{\iota_{\texttt{full-range}} \, (\Delta_i)}{4} \, \quad 1 < \iota^{\star} < \iota_{\texttt{full-range}} \, (\Delta_i) \) (DONE)
 
-\[
-	\begin{aligned}
-		1 < \iota^{\star} < \iota_{\texttt{full-range}} \, (\Delta_i) \\
-	\end{aligned}
-\] (DONE)
-3. \(\iota\) is assigned to the width of the leg. (DONE)
-4. Consider \(\iota^{\star} = \frac{\iota_{\texttt{full-range}} \, (\Delta_i)}{4} \, \)  and
+2. \(\iota\) is assigned to the width of the leg. (DONE)
+3. 
 
 \[
 	\begin{aligned}
@@ -59,8 +54,12 @@ We want to select \(\iota^{\star}\) such that:
 5.\(\ell\, (i_k (j), \iota \, (j)) \)  is assigned to the optionRatio of the leg
 
 6. first two are puts, the other two are calls
-7. what bout risk partners
+7. All are longs
+8. what bout risk partners
 
+9. Compare this with an ATM Straddle
+
+10. Track payoff over the path
 
 
 

@@ -22,7 +22,7 @@ use custom_utils::cfmm_types::Market::MarketId;
 use custom_utils::cfmm_types::TickSpacing::TickSpacing;
 use custom_utils::cfmm_types::Asset::Asset;
 use std::option::Option;
-use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId};
+use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId };
 use Variance::InputVariance::InputVariance;
 use Instrument::Signal::Signal;
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
@@ -152,6 +152,13 @@ const OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths = fn (E: Ensemble )
       resOrphanPanopticInstrument
 };
 
+
+const LinearDensityAnchorSignalPanopticInstrument = fn (E: Ensemble) InstrumentV2(panoptic) {
+      let mut resLinearDensityAnchorSignalPanopticInstrument: InstrumentV2(panoptic) = OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths(E);
+      resLinearDensityAnchorSignalPanopticInstrument = @set_field(resLinearDensityAnchorSignalPanopticInstrument,"id", EnsembleDensityAnchorSignalsToInstrumentId(panoptic,allActuators,E));      
+      resLinearDensityAnchorSignalPanopticInstrument= @set_field(resLinearDensityAnchorSignalPanopticInstrument,"ensemble", E);
+      resLinearDensityAnchorSignalPanopticInstrument
+};
 
 const instrumentWord = fn (ins: Instrument) u256 {ins}; 
 

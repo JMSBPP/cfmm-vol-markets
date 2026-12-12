@@ -1,11 +1,17 @@
 use std::option::Option;
+use std::membytes::{membytes, membytes_new, membytes_write};
+
+
 use custom_utils::cfmm_types::TickSpacing::TickSpacing;
-use custom_utils::cfmm_types::Tick::Tick;
+use custom_utils::cfmm_types::Tick::{Tick,ReturnTick, TickFromWordAndTickSpacing, TickWord};
 use Variance::InputVariance::InputVariance;
 use custom_utils::numerics::constants::TWO;
 
+use Instrument::Instrument::InstrumentId;
 use Instrument::Actuator::Actuator;
+use Instrument::Ensemble::ActuatorsIdx;
 
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 // \(s_{Y/X}\)
 const Signal = Tick;
 // \(\Delta s\)
@@ -43,6 +49,31 @@ const TargetAnchorSignalWeight = fn (A: Actuator, params: type) AnchorSignalWeig
 
 const AnchorSignal = Signal;
 // /// TODO: This is tmp as in reality is indexed by actuator
+// ======================== OUTPUT ===================================
+
+const AnchorSignalFromWordAndTickSpacing = fn (W: u256, ts: TickSpacing) AnchorSignal {
+      TickFromWordAndTickSpacing(W,ts)
+};
+
+const AnchorSignalOnProtocolInstrumentId =
+fn ( protocol: type , I: InstrumentId, ts: TickSpacing ,idx: ActuatorsIdx) AnchorSignal {
+      let mut resAnchorSignal : AnchorSignal = @uninit(AnchorSignal);
+      if protocol == panoptic {
+      	 let anchorSignalWord: u256 = @evm_and(@evm_shr(64+%(idx*48)+%12,I), 0xFFFFFF);
+	 let debugMemBuff: membytes = membytes_new(32);
+	 membytes_write(debugMemBuff,0,anchorSignalWord);
+	 @evm_log0(debugMemBuff.ptr, debugMemBuff.length);
+	 resAnchorSignal = AnchorSignalFromWordAndTickSpacing(anchorSignalWord, ts);
+      }
+      resAnchorSignal
+};
+
+// ======================== INPUT ====================================
+const ReturnAnchorSignal = fn (s_K : AnchorSignal) never {
+     let returnTickMemBuffer: membytes = membytes_new(32);
+     membytes_write(returnTickMemBuffer,0,TickWord(s_K));
+     @evm_return(returnTickMemBuffer.ptr, returnTickMemBuffer.length);
+};
 
 // const DiscountFactor = u256;
 // const AnchorSignalFromInputVariance = fn(var_s: InputVariance(Signal)) AnchorSignal {

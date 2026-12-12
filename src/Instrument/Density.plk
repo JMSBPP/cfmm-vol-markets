@@ -1,5 +1,10 @@
-use Instrument::Signal::Signal;
-use Instrument::Bandwidth::Bandwidth;
+use custom_utils::cfmm_types::TickSpacing::TickSpacing;
+use custom_utils::cfmm_types::Tick::{MinTickPerTickSpacing, TickWord, TickFromWordAndTickSpacing};
+use custom_utils::math::{rawAdd, rawMul};
+
+use Instrument::Ensemble::ActuatorsIdx;
+use Instrument::Signal::AnchorSignal;
+use Instrument::Bandwidth::{Bandwidth, BandwidthWord};
 use Variance::InputVariance::InputVariance;
 
 // (4) optionRatio       7bits     1bits      : number of contracts per leg
@@ -7,7 +12,7 @@ use Variance::InputVariance::InputVariance;
 // \(\ell\, (i_k , \iota \, (\Delta i))\) : [0,1]
 
 const Density = struct {
-      anchor: Signal,
+      anchor: AnchorSignal,
       bandwidth: Bandwidth
 };
 const geometric = struct {};
@@ -30,15 +35,30 @@ const GeometricDensity = fn (D: DensityParams(geometric)) Density {};
 
 // ========================== INPUT ==========================================
 const BandwidthOnDensity = fn (D: Density) Bandwidth { @get_field(D, "bandwidth")};
-
+const AnchorSignalOnDensity = fn(D: Density) AnchorSignal {@get_field(D, "anchor")};
 // ========================== OUTPUT ==========================================
 // \(\ell_j^{\star} \Big (\cdot;  (\sigma_K , W_{\texttt{idx}} )\Big ) = \ell_j^{\star} ((s_K)_{j}^{\star}, \iota_j^{\star})\)
 
-const tbd_density = fn( input_sigma : InputVariance(Signal)) Density {};
+const tbd_density = fn( input_sigma : InputVariance(AnchorSignal)) Density {};
 
 
 const DensityFromBandwidthOnly = fn(l: Bandwidth) Density {
       let mut resDensity: Density = @uninit(Density);
       resDensity = @set_field(resDensity , "bandwidth", l);
+      resDensity
+};
+
+const DensityLinearAnchorSignal = fn (l : Bandwidth, ts: TickSpacing, j: ActuatorsIdx) Density {
+      let mut resDensity: Density = @uninit(Density);
+      resDensity = @set_field(resDensity , "bandwidth", l);
+      resDensity = @set_field(resDensity, "anchor",
+      		   	TickFromWordAndTickSpacing(
+				@evm_sdiv(rawAdd(
+					TickWord(MinTickPerTickSpacing(ts)),
+					rawMul(BandwidthWord(l),rawAdd(j,1))
+				),1),
+				ts
+			)
+		);
       resDensity
 };

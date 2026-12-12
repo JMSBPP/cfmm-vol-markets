@@ -3,14 +3,18 @@ use std::constructor::return_runtime;
 init {return_runtime();}
 
 use std::core::ops::less_equals;
+use std::core::uint::try_cast_uint;
+use std::option::unwrap;
 
 use Instrument::Instrument::{ InstrumentId, UnassignedInstrumentId};
-use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator};
+use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator, ActuatorWithLinearDensityAnchorSignal, AnchorSignalOnActuator};
 use Instrument::Bandwidth::{Bandwidth, BandwidthPanopticWord} ;
-use Instrument::Signal::Signal;
+use Instrument::Signal::{Signal, AnchorSignal};
 use Variance::InputVariance::InputVariance;
 
 
+use custom_utils::cfmm_types::TickSpacing::TickSpacing;
+use custom_utils::cfmm_types::Tick::TickWord;
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 //  \(\sum_{j=1}^{4} \, \ell^{Z (j)}\, (i_k (j), \iota \, (j)) = 1 \)
 const Ensemble = struct {
@@ -21,11 +25,13 @@ const Ensemble = struct {
 };
 
 const allActuators = struct {};
+const ActuatorsIdx = u256;
+//========================== OUTPUT =====================================
 
 const SingleBandwidthEnsemble = fn ( l : Bandwidth) Ensemble {
       let mut resSingleBandwidthEnsemble : Ensemble = @uninit(Ensemble);
       comptime let mut actuatorIdx = 0;
-      inline while less_equals(actuatorIdx,NumberOfActuatorsOnEmsemble()-%1) {
+      inline while less_equals(actuatorIdx,MaxEnsembleActuatorsIndex()) {
       	     resSingleBandwidthEnsemble = @set_field(resSingleBandwidthEnsemble, @field_name(Ensemble, actuatorIdx), ActuatorWithOnlyBandwidth(l));      	           	     
       	     actuatorIdx = actuatorIdx + 1;
       }
@@ -33,7 +39,28 @@ const SingleBandwidthEnsemble = fn ( l : Bandwidth) Ensemble {
 };
 
 
-//========================== OUTPUT =====================================
+const LinearDensityAnchorSignalEnsemble = fn (l : Bandwidth, ts: TickSpacing ) Ensemble {
+      let mut resLinearDensityAnchorSignalEnsemble: Ensemble = SingleBandwidthEnsemble(l);
+      let mut actuatorIdx = 0;
+      while less_equals(actuatorIdx,MaxEnsembleActuatorsIndex()) {
+	    // TODO: Here it ties it to MinTick(ts), however the API does not mentions it and it should
+	    if actuatorIdx == 0 {
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "lowerTail", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	     }
+	    if actuatorIdx == 1 {
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "lowerCore", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	    }
+	    if actuatorIdx == 2 {
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "upperCore", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	    }
+
+	    if actuatorIdx == 3 {
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "upperTail", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	    }
+	    actuatorIdx = actuatorIdx+%1;
+       }   
+      resLinearDensityAnchorSignalEnsemble
+};
 // \( \mathcal{E} \, (\sigma_K,  W_{\texttt{idx}})= \sum_{j=1}^{j^{\star}} d_j \, \texttt{put}(j)\,\ell_j^{\star} \Big ( \sigma_K , W_{\texttt{idx}} \Big ) + \sum_{j^{\star}}^{4} d_j\, \, \texttt{call}(j)\, \ell_j^{\star} \Big (\sigma_K , W_{\texttt{idx}} \Big )\)
 
 const tdb_ensemble= fn (var_S :InputVariance(Signal)) Ensemble {
@@ -70,7 +97,6 @@ const EnsembleDensityBandwidthsToInstrumentId = fn(protocol : type, actuators : 
 
       if protocol == panoptic {
 	 if actuators == allActuators {
-	 let targetBandwidth: Bandwidth = BandwidthOnActuator(ActuatorOnEnsembleIdx(E, 0));
 	 let mut actuatorsIdx = 0;
 	 while less_equals(actuatorsIdx,MaxEnsembleActuatorsIndex()) {
 	       let targetBandwidth: Bandwidth = BandwidthOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));
@@ -82,6 +108,29 @@ const EnsembleDensityBandwidthsToInstrumentId = fn(protocol : type, actuators : 
 			
           	}
       	  }   
+      }
+      resInstrumentId
+};
+
+
+const EnsembleDensityAnchorSignalsToInstrumentId = fn(protocol : type, actuators : type, E : Ensemble) InstrumentId {
+      let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
+      if protocol == panoptic {
+	 if actuators == allActuators {
+	    let mut actuatorsIdx = 0;
+	    while less_equals(actuatorsIdx,MaxEnsembleActuatorsIndex()) {
+	    	  let actuator : Actuator = ActuatorOnEnsembleIdx(E, actuatorsIdx);
+	    	  let bandwidth: Bandwidth = BandwidthOnActuator(actuator);
+		  let targetAnchorSignal: AnchorSignal = AnchorSignalOnActuator(actuator);
+		  resInstrumentId = resInstrumentId +% unwrap(try_cast_uint(
+		  		  @evm_shl(
+					64+%(actuatorsIdx*48)+%12,
+				  	@evm_and(TickWord(targetAnchorSignal),0xFFFFFF)
+				) ,u256)); 		  
+		  actuatorsIdx =actuatorsIdx+%1;
+	    }
+
+	 }
       }
       resInstrumentId
 };
