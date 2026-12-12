@@ -91,7 +91,7 @@ contract InstrumentTest is BaseTest {
 	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
 	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
 
-	    int24 strikeOnActuator = normTickVal(usableMin(int24(tickSpacing)) + int24(resUniformBandwidth)*int24(uint24(actuatorIdx + 1)), tickSpacing);
+	    int24 strikeOnActuator = normTickVal(usableMin(int24(tickSpacing)) + int24(resUniformBandwidth)*int24(tickSpacing)*int24(uint24(actuatorIdx + 1)), tickSpacing);
 	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
 	    assertEq(strikeOnActuator, panopticInstrumentRef.strike(actuatorIdx));
 	   if (actuatorIdx == 0) {

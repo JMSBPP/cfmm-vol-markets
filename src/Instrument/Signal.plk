@@ -56,16 +56,15 @@ const AnchorSignalFromWordAndTickSpacing = fn (W: u256, ts: TickSpacing) AnchorS
 };
 
 const AnchorSignalOnProtocolInstrumentId =
-fn ( protocol: type , I: InstrumentId, ts: TickSpacing ,idx: ActuatorsIdx) AnchorSignal {
-      let mut resAnchorSignal : AnchorSignal = @uninit(AnchorSignal);
-      if protocol == panoptic {
-      	 let anchorSignalWord: u256 = @evm_and(@evm_shr(64+%(idx*48)+%12,I), 0xFFFFFF);
-	 let debugMemBuff: membytes = membytes_new(32);
-	 membytes_write(debugMemBuff,0,anchorSignalWord);
-	 @evm_log0(debugMemBuff.ptr, debugMemBuff.length);
-	 resAnchorSignal = AnchorSignalFromWordAndTickSpacing(anchorSignalWord, ts);
-      }
-      resAnchorSignal
+fn (protocol: type, I: InstrumentId, ts: TickSpacing, idx: ActuatorsIdx) AnchorSignal {
+    let mut resAnchorSignal: AnchorSignal = @uninit(AnchorSignal);
+    if protocol == panoptic {
+        let packedStrike: u256 =
+            @evm_and(@evm_shr(64 +% (idx * 48) +% 12, I), 0xFFFFFF);
+        let strikeWord: u256 = @evm_signextend(2, packedStrike);
+        resAnchorSignal = AnchorSignalFromWordAndTickSpacing(strikeWord, ts);
+    }
+    resAnchorSignal
 };
 
 // ======================== INPUT ====================================

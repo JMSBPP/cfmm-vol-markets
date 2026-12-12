@@ -155,7 +155,8 @@ const OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths = fn (E: Ensemble )
 
 const LinearDensityAnchorSignalPanopticInstrument = fn (E: Ensemble) InstrumentV2(panoptic) {
       let mut resLinearDensityAnchorSignalPanopticInstrument: InstrumentV2(panoptic) = OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths(E);
-      resLinearDensityAnchorSignalPanopticInstrument = @set_field(resLinearDensityAnchorSignalPanopticInstrument,"id", EnsembleDensityAnchorSignalsToInstrumentId(panoptic,allActuators,E));      
+      let instrumentIdWithOnlyAnchorSignals: InstrumentId = EnsembleDensityAnchorSignalsToInstrumentId(panoptic,allActuators,E);
+      resLinearDensityAnchorSignalPanopticInstrument = @set_field(resLinearDensityAnchorSignalPanopticInstrument,"id", @evm_or(InstrumentIdOnInstrument(resLinearDensityAnchorSignalPanopticInstrument), instrumentIdWithOnlyAnchorSignals));      
       resLinearDensityAnchorSignalPanopticInstrument= @set_field(resLinearDensityAnchorSignalPanopticInstrument,"ensemble", E);
       resLinearDensityAnchorSignalPanopticInstrument
 };
