@@ -25,7 +25,7 @@ const allActuators = struct {};
 const SingleBandwidthEnsemble = fn ( l : Bandwidth) Ensemble {
       let mut resSingleBandwidthEnsemble : Ensemble = @uninit(Ensemble);
       comptime let mut actuatorIdx = 0;
-      inline while less_equals(actuatorIdx,NumberOfActuatorsOnEmsemble()) {
+      inline while less_equals(actuatorIdx,NumberOfActuatorsOnEmsemble()-%1) {
       	     resSingleBandwidthEnsemble = @set_field(resSingleBandwidthEnsemble, @field_name(Ensemble, actuatorIdx), ActuatorWithOnlyBandwidth(l));      	           	     
       	     actuatorIdx = actuatorIdx + 1;
       }
@@ -44,7 +44,25 @@ const tdb_ensemble= fn (var_S :InputVariance(Signal)) Ensemble {
 
 // ======================= INPUT ============================================
 
-const ActuatorOnEnsembleIdx = fn (E: Ensemble ,i: u256 ) Actuator { @get_field(E, @field_name(Ensemble, i)) };
+const ActuatorOnEnsembleIdx = fn (E: Ensemble ,i: u256 ) Actuator {
+      let mut resActuator: Actuator = @uninit(Actuator); 
+      if i == 0 {
+      	 resActuator = @get_field(E, "lowerTail");
+      }
+
+      if i == 1 {
+      	 resActuator = @get_field(E, "lowerCore");     	       	 
+      }
+
+      if i == 2 {
+      	 resActuator = @get_field(E, "upperCore");	 
+      }
+      if i == 3 {
+      	 resActuator = @get_field(E, "upperTail");
+      } 
+
+      resActuator
+};
 
 
 const EnsembleDensityBandwidthsToInstrumentId = fn(protocol : type, actuators : type, E : Ensemble) InstrumentId {
@@ -52,20 +70,21 @@ const EnsembleDensityBandwidthsToInstrumentId = fn(protocol : type, actuators : 
 
       if protocol == panoptic {
 	 if actuators == allActuators {
-	    comptime let mut actuatorsIdx = 0;
-	    inline while less_equals(actuatorsIdx, NumberOfActuatorsOnEmsemble()) {
-	    	  let targetBandwidth: Bandwidth = BandwidthOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));	
-	    	   resInstrumentId = @evm_shl(
-		   		   64+% (actuatorsIdx*48) + 36,
+	 let targetBandwidth: Bandwidth = BandwidthOnActuator(ActuatorOnEnsembleIdx(E, 0));
+	 let mut actuatorsIdx = 0;
+	 while less_equals(actuatorsIdx,MaxEnsembleActuatorsIndex()) {
+	       let targetBandwidth: Bandwidth = BandwidthOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));
+	 	resInstrumentId = resInstrumentId +%
+				( @evm_shl(64+% (actuatorsIdx*48) + 36,
 				   @evm_mod(BandwidthPanopticWord(targetBandwidth),4096)
-		    );
-	    }
-	 }
+			  	));
+		actuatorsIdx = actuatorsIdx+%1;		
+			
+          	}
+      	  }   
       }
       resInstrumentId
 };
 
-const NumberOfActuatorsOnEmsemble = fn () u256 {
-      @field_count(Ensemble)
-};
-
+const NumberOfActuatorsOnEmsemble = fn () u256 {@field_count(Ensemble) };
+const MaxEnsembleActuatorsIndex = fn () u256 {NumberOfActuatorsOnEmsemble()-%1};

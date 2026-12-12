@@ -35,8 +35,8 @@ contract InstrumentTest is BaseTest {
 	uint256 panoticInstrument = IInstrumentHarness(panopticInstrumentHarness).singleBandwidthInstrument(resUniformBandwidth);
 
 	do {
-	    assertEq(TokenId.unwrap(panopticInstrumentRef),panoticInstrument);
-	    panopticInstrumentRef.addWidth(int24(resUniformBandwidth),actuatorIdx);
+	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
+	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
 	    assertEq(panopticInstrumentRef.width(actuatorIdx), int24(resUniformBandwidth));
 	    
 	    if (actuatorIdx == 0) {
@@ -59,6 +59,7 @@ contract InstrumentTest is BaseTest {
 	    
 	    actuatorIdx++;
 	} while(actuatorIdx<=3);
+	assertEq(TokenId.unwrap(panopticInstrumentRef),panoticInstrument);
     }
 
     function test__fuzz__SingleBandwidthUniformInstrumentOnPanoptic(FuzzInputsCommon memory args) external {

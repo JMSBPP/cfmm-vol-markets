@@ -18,7 +18,7 @@ const LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR = 0x79e11706;
 // cast sig "lowerCoreInstrumentEnsembleBandwidth(uint256)"
 const LOWER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0x5c672d2d; 	
 // cast sig "upperCoreInstrumentEnsembleBandwidth(uint256)"
-const  UPPER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0xb772d8ae;
+const UPPER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0xb772d8ae;
 // cast sig "upperTailInstrumentEnsembleBandwidth(uint256)"
 const UPPER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH = 0x5e9afdf5;
 
@@ -43,6 +43,10 @@ run {
     }
 
     else if selector == UPPER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH {
+    	 ReturnBandwidth(SameBandwidthOnProtocolInstrumentId(panoptic,@evm_calldataload(4)));
+    }
+
+    else if selector == UPPER_CORE_INSTRUMENT_ENSEMBLE_BANDWIDTH {
     	 ReturnBandwidth(SameBandwidthOnProtocolInstrumentId(panoptic,@evm_calldataload(4)));
     }
 
