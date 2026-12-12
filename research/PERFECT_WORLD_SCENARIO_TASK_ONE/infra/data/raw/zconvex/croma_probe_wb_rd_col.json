@@ -1,0 +1,171 @@
+{
+ "request": {
+  "path": "/global/world-bank/indicator-values/v1",
+  "body": {
+   "indicator_code": "GB.XPD.RSDV.GD.ZS",
+   "country_code": "COL",
+   "year_from": 2010
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-05T08:00:01.448Z",
+   "indicator_code": "GB.XPD.RSDV.GD.ZS",
+   "country_code": "COL",
+   "year": null,
+   "year_from": 2010,
+   "year_to": null,
+   "indicator": {
+    "indicator_code": "GB.XPD.RSDV.GD.ZS",
+    "indicator": "Research and development expenditure (% of GDP)",
+    "unit": "% of GDP",
+    "topics": [
+     "Science & Technology"
+    ],
+    "source_note": "Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.",
+    "source_organization": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02"
+   },
+   "total": 11,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 50,
+   "total_pages": 1,
+   "count": 11,
+   "results": [
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2020",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2020,
+     "value": 0.2894,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2019",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2019,
+     "value": 0.32201,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2018",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2018,
+     "value": 0.31233,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2017",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2017,
+     "value": 0.26109,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2016",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2016,
+     "value": 0.27051,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2015",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2015,
+     "value": 0.36542,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2014",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2014,
+     "value": 0.30317,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2013",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2013,
+     "value": 0.25761,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2012",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2012,
+     "value": 0.22116,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2011",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2011,
+     "value": 0.19842,
+     "decimals": 2,
+     "obs_status": null
+    },
+    {
+     "id": "COL:GB.XPD.RSDV.GD.ZS:2010",
+     "country_code": "COL",
+     "country": "Colombia",
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "year": 2010,
+     "value": 0.19358,
+     "decimals": 2,
+     "obs_status": null
+    }
+   ]
+  }
+ }
+}

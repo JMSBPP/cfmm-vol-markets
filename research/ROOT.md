@@ -70,5 +70,19 @@ FOR THE FIRST EXAMPLE:
 ## [task_1][ANSWER]
 #### [PERFECT_WORLD_SCENARIO](./PERFECT_WORLD_SCENARIO/)
 
+If s_{j/a} never appears at all what does corr_Var_Z_σ_RV results contribute, enable at all ?
+
+**Answer (grill session 2026-12-03):** nothing economic. With s absent from the dynamics, the corr measured Hendry taxonomy artifacts, not the Jensen/hedging mechanism — the scenario was archived (`PERFECT_WORLD_SCENARIO_TASK_ONE/.archived/corr_Var_Z_σ_RV/REASON.json`). Successor:
+
+#### [z_convex_in_s](./PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/)
+
+Settled decisions (grill rounds 1–3, issue #201 / PR #202):
+
+- **s = MRS(j,a)** of a well-defined U, computed **per simulated path**; kernel on (j,a), never on Z or s. Hendry demoted to real-data fit diagnostics.
+- **Z-top hierarchy**: `firm_profit/` (Π, envelope theorem) and `worker_income/` (lifetime income near s*, Kambourov–Manovskii); convexity certificate U-agnostic, proved once per Z.
+- **U forms**: CES (α=0.5, calibrated ρ), Cobb-Douglas (ρ→0 check), and `tasks_automation_reinstatement` (Acemoglu–Restrepo 2022 task model; numerical MRS; dedicated subagent). Baseline 20 closed-form runs + 10 task-model runs.
+- **Data**: real paths = calibration + validation anchor; corr headline simulation-only (N=1000, W=120, window **2016-10→2026-09**, zero backfill). Deflators GDPDEF/CPIAUCSL (+PCEPI alt) documented; US-vs-WLD mismatch flagged.
+- **Gates**: six Bend laws, no `?TODO`; `bend PROOF.bend` → ALL PROOFS CHECK. INVALID protocol at RV dispersion < 10%. Closure: certificate passes for ≥1 Z AND corr reported on valid runs only.
+- **Downstream**: tradable-proxy hunting from obtained results; multiple-paths-on-real-data strategies reminder in `z_convex_in_s/TASKS.md`.
 
 

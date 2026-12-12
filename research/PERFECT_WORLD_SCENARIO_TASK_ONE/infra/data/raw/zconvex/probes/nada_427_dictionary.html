@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html>
+
+<head>    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Colombia - Gran Encuesta Integrada de Hogares - GEIH - 2016</title>
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/bootstrap.min.css">
+    
+
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/style.css?v03212019">
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/custom.css?v03212019">
+
+    <script src="https://microdatos.dane.gov.co/javascript/jquery/jquery.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/popper.min.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/bootstrap.min.js"></script>
+
+<script src="https://microdatos.dane.gov.co/themes/nada/js/script.js"></script>
+<script type="text/javascript" src="https://microdatos.dane.gov.co/javascript/jquery.ba-bbq.js"></script>
+
+<script type="text/javascript">
+    var CI = {'base_url': 'https://microdatos.dane.gov.co/index.php'};
+
+    if (top.frames.length!=0) {
+        top.location=self.document.location;
+    }
+
+    $(document).ready(function()  {
+        /*global ajax error handler */
+        $( document ).ajaxError(function(event, jqxhr, settings, exception) {
+            if(jqxhr.status==401){
+                window.location=CI.base_url+'/auth/login/?destination=catalog/';
+            }
+            else if (jqxhr.status>=500){
+                alert(jqxhr.responseText);
+            }
+        });
+
+    }); //end-document-ready
+
+</script>
+
+
+</head>
+<body>
+
+<!-- site header -->
+<header id="header" class="header shadow-sm">
+      <div class="container-fluid">
+        <div class="row contenedor-header">
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-1">
+            <!-- <img src=https://microdatos.dane.gov.co/themes/nada/images/header/LogoAnda.svg alt="LogoANDA"
+              class="img-fluid logoANDA" /> -->
+              <img src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_colombia_potencia_de_vida.svg alt="">
+          </div>
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-2">
+            <div class="col-box">
+              <a href="#"><img class="log1" src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_anda.svg alt=""></a>
+              <a href="https://www.dane.gov.co/"><img class="log2" src="https://www.dane.gov.co/files/images/logos/logo-dane-blanco.svg" alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header><!-- page body -->
+<div class="container-fluid-n">    
+           
+                            <div class="body-content-wrap">
+                    
+                                        <!--breadcrumbs -->
+                    <div class="container">
+                                                                <ol class="breadcrumb wb-breadcrumb">
+                            	    <div class="breadcrumbs" xmlns:v="http://rdf.data-vocabulary.org/#">
+           <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/" rel="v:url" property="v:title">Página principal</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/catalog" rel="v:url" property="v:title">Catálogo Central de Datos</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos" rel="v:url" property="v:title">MERCLAB-MICRODATOS</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+        	         	         <a class="active" href="https://microdatos.dane.gov.co/index.php/catalog/427" rel="v:url" property="v:title">DANE-DIMPE-GEIH-2016</a>
+                        
+       </span>
+               </div>
+                        </ol>
+                                        </div>
+                    <!-- /breadcrumbs -->
+                                        
+<div class="page-body-full study-metadata-page">
+	<span 
+		id="dataset-metadata-info" 
+		data-repositoryid="MERCLAB-Microdatos"
+		data-id="427"
+		data-idno="DANE-DIMPE-GEIH-2016"
+	></span>
+
+<div class="container-fluid page-header">
+<div class="container">
+
+
+<div class="row">
+			<div class="col-md-2">
+	<div class="collection-thumb-container">
+		<a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos">
+		<img  src="https://microdatos.dane.gov.co/files/images/Mercado_laboral.png" class="mr-3 img-fluid img-thumbnail" alt="MERCLAB-Microdatos" title="Mercado Laboral."/>
+		</a>
+			</div>
+	</div>
+			
+	<div class="col-md-10">
+		<h1 class="mt-0 mb-1" id="dataset-title">Gran Encuesta Integrada de Hogares - GEIH - 2016</h1>
+		<h6 class="sub-title" id="dataset-sub-title"><span id="dataset-country">Colombia</span>, <span id="dataset-year">2016</span>
+		                    
+							<div class="collection badge badge-light"><a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos">Mercado Laboral.</a></div>
+			                    
+		
+		</h6>
+					
+
+		<div class="producers mb-3">
+					Dirección de Metodología y Producción Estadística - DIMPE				</div>
+	
+
+		<div class="dataset-footer-bar mt-2">					
+			
+			<span class="mr-3 link-col float-left">
+				<small>
+					Creado el 
+					<strong>May 13, 2020</strong>
+				</small>
+			</span>
+			
+			<span class="mr-3 link-col float-left">
+				<small>
+					Última modificación 
+					<strong>May 13, 2020</strong>
+				</small>
+			</span>
+			
+                        <span class="mr-3 link-col float-left">
+                <small>
+				<i class="fa fa-eye" aria-hidden="true"></i> 
+				Visitas a la página 
+				<strong>791.174</strong>
+			</small>
+            </span>
+			
+			            <span class="mr-3 link-col float-left">
+                <small>
+				<i class="fa fa-eye" aria-hidden="true"></i> 
+				Descargar 
+				<strong>164.047</strong>
+			</small>
+            </span>
+						
+										<span class="mr-3 link-col float-left">
+					<small><a href="https://microdatos.dane.gov.co/index.php/catalog/427/pdf-documentation" title="PDF" >
+					<i class="fa fa-file-pdf-o" aria-hidden="true"> </i> Documentación en PDF					</a> 
+					</small>
+				</span>            
+			
+					
+			
+			<span class="mr-3 link-col  float-left">
+				<small><i class="fa fa-download" aria-hidden="true"> </i> metadata</small>
+									<a href="https://microdatos.dane.gov.co/index.php/metadata/export/427/ddi" title="metadata_in_ddi_xml">
+						<span class="badge badge-primary"> DDI/XML</span>
+					</a>
+				
+				<a href="https://microdatos.dane.gov.co/index.php/metadata/export/427/json" title="metadata_in_json">
+					<span class="badge badge-info">JSON</span>
+				</a>
+			</span>			
+
+		</div>
+
+	</div>
+</div>
+
+
+
+
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs wb-nav-tab-space flex-wrap" role="tablist">
+								<li class="nav-item tab-study_description "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/427/study-description" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Descripción de la operación estadística</a>
+			</li>
+										<li class="nav-item tab-related_materials "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/427/related-materials" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Materiales Relacionados</a>
+			</li>
+										<li class="nav-item tab-data_dictionary active"  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary" class="nav-link wb-nav-link wb-text-link active" role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Diccionario de Datos</a>
+			</li>
+										<li class="nav-item nav-item-get-microdata tab-get_microdata" >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/427/get-microdata" class="nav-link wb-nav-link wb-text-link " role="tab" data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">
+					<span class="get-microdata icon-da-direct"></span> Obtener Microdatos				</a>
+			</li>                            
+								
+	<!--review-->
+	</ul>
+<!-- end nav tabs -->
+</div>
+</div>
+
+
+
+<div class="container study-metadata-body-content " >
+
+
+<!-- tabs -->
+<div id="tabs" class="study-metadata ui-tabs ui-widget ui-widget-content ui-corner-all study-tabs" >	
+  
+  <div id="tabs-1" aria-labelledby="ui-id-1" class="ui-tabs-panel ui-widget-content ui-corner-bottom" role="tabpanel" >
+  	
+        <div class="tab-body-no-sidebar-x"><style>
+    .data-file-bg1 tr,.data-file-bg1 td {vertical-align: top;}
+    .data-file-bg1 .col-1{width:100px;}
+    .data-file-bg1 {margin-bottom:20px;}
+    .var-info-panel{display:none;}
+    .table-variable-list td{
+        cursor:pointer;
+    }
+    
+    .nada-list-group-item {
+        position: relative;
+        display: block;
+        padding: 10px 15px;
+        margin-bottom: -1px;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-left:0px;
+        border-right:0px;
+        font-size: small;
+        border-bottom: 1px solid gainsboro;
+        word-wrap: break-word;
+        padding: 5px;
+        padding-right: 10px;
+
+    }
+
+    .nada-list-group-title{
+        font-weight:bold;
+        border-top:0px;
+    }
+
+    .variable-groups-sidebar
+    .nada-list-vgroup {
+        padding-inline-start: 0px;
+        font-size:small;
+        list-style-type: none;
+    }
+
+    .nada-list-vgroup {
+        list-style-type: none;
+    }
+
+    .nada-list-subgroup{
+        padding-left:10px;
+    }
+    
+    .table-variable-list .var-breadcrumb{
+        display:none;
+    }
+
+    .nada-list-subgroup .nada-list-vgroup-item {
+        padding-left: 24px;
+        position: relative;
+        list-style:none;
+    }
+
+    .nada-list-subgroup .nada-list-vgroup-item:before {
+        position: absolute;
+        font-family: 'FontAwesome';
+        top: 0;
+        left: 10px;
+        content: "\f105";
+    }
+
+</style>
+
+<div class="row">
+
+    <div class="col-sm-2 col-md-2 col-lg-2 tab-sidebar hidden-sm-down sidebar-files">       
+
+        <form method="get" action="https://microdatos.dane.gov.co/index.php/catalog/427/search" class="dictionary-search">
+        <div class="input-group input-group-sm">            
+            <input type="text" name="vk" class="form-control" placeholder="Search for...">
+            <span class="input-group-btn">
+                <button class="btn btn-outline-primary btn-sm" type="submit"><i class="fa fa-search"></i></button>
+            </span>
+        </div>
+        </form>
+        
+        <ul class="nada-list-group">
+            <li class="nada-list-group-item nada-list-group-title">Archivos de Datos</li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F2?file_name=Cabecera - Vivienda y Hogares">Cabecera -<BR>Vivienda y<BR>Hogares</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F3?file_name=Cabecera - Características generales (Personas)">Cabecera -<BR>Características<BR>generales<BR>(Personas)</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F8?file_name=Cabecera - Otras actividades y ayudas en la semana">Cabecera -<BR>Otras<BR>actividades y<BR>ayudas en la<BR>semana</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F10?file_name=Área - Vivienda y Hogares">Área -<BR>Vivienda y<BR>Hogares</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F11?file_name=Área - Características generales (Personas)">Área -<BR>Características<BR>generales<BR>(Personas)</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F16?file_name=Área - Otras actividades y ayudas en la semana">Área - Otras<BR>actividades y<BR>ayudas en la<BR>semana</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F18?file_name=Resto - Vivienda y Hogares">Resto -<BR>Vivienda y<BR>Hogares</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F19?file_name=Resto - Características generales (Personas)">Resto -<BR>Características<BR>generales<BR>(Personas)</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F20?file_name=Resto - Fuerza de trabajo">Resto - Fuerza<BR>de trabajo</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F22?file_name=Resto - Desocupados">Resto -<BR>Desocupados</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F24?file_name=Resto - Otras actividades y ayudas en la semana">Resto - Otras<BR>actividades y<BR>ayudas en la<BR>semana</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F27?file_name=Área - Otros ingresos">Área - Otros<BR>ingresos</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F45?file_name=Área - Fuerza de trabajo">Área - Fuerza<BR>de trabajo</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F50?file_name=Cabecera - Fuerza de trabajo">Cabecera -<BR>Fuerza de<BR>trabajo</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F53?file_name=Área - Ocupados">Área -<BR>Ocupados</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F54?file_name=Área - Desocupados">Área -<BR>Desocupados</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F55?file_name=Área - Inactivos">Área -<BR>Inactivos</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F56?file_name=Cabecera - Ocupados">Cabecera -<BR>Ocupados</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F57?file_name=Cabecera - Desocupados">Cabecera -<BR>Desocupados</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F58?file_name=Cabecera - Inactivos">Cabecera -<BR>Inactivos</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F59?file_name=Cabecera - Otros ingresos">Cabecera -<BR>Otros ingresos</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F60?file_name=Resto - Ocupados">Resto -<BR>Ocupados</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F61?file_name=Resto - Inactivos">Resto -<BR>Inactivos</a>
+                </li>
+                            <li class="nada-list-group-item">
+                    <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F62?file_name=Resto - Otros ingresos">Resto - Otros<BR>ingresos</a>
+                </li>
+                    </ul>
+
+                <div class="variable-groups-sidebar">
+            <div class="nada-list-group-item nada-list-group-title">Grupo de variables</div>
+            <ul class="nada-list-vgroup"><li class="nada-list-vgroup-item "><span class="nav-link-x" xhref="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG1"><i class="fa fa-angle-double-down" aria-hidden="true"></i> ESTRUCTURA  GEIH</span><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG2">CAPÍTULO  A. I - IDENTIFICACIÓN</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG3">CAPÍTULO A. II - CONTROL DE CALIDAD DE LA ENCUESTA</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG4">CAPÍTULO B - DATOS DE LA VIVIENDA</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG5">CAPÍTULO C - DATOS DEL HOGAR</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG6">CAPÍTULO D - REGISTRO DE PERSONAS</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG7">CAPÍTULO E - CARACTERÍSTICAS GENERALES</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG8">CAPITULO F- SEGURIDAD SOCIAL EN SALUD</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG9">CAPITULO G – EDUCACIÓN</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG10">CAPITULO H - FUERZA DE TRABAJO</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG11">CAPÍTULO I - OCUPADOS</a></li><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG12">Empleo principal</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG13">Asalariados</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG14">Independientes</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG15">Total ocupados (asalariados, independientes y trabajadores sin remuneración)</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG16">Trabajo secundario</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG17">EMPLEO CON INSUFICIENCIA DE HORAS Y SITUACIONES DE EMPLEO INADECUADO</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG18">CALIDAD DEL EMPLEO PRINCIPAL</a></li></ul></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG19">CAPÍTULO J - DESOCUPADOS</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG20">CAPÍTULO K - INACTIVOS</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG21">CAPÍTULO L - OTRAS ACTIVIDADES Y AYUDAS EN LA SEMANA PASADA</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG22">CAPÍTULO M - OTROS INGRESOS</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG23">CAPÍTULO N. MÓDULO DE MICRONEGOCIOS</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG24">CAPÍTULO O. MÓDULO DE FECUNDIDAD</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG25">CAPÍTULO P. MÓDULO DE MIGRACIÓN</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG26">CAPÍTULO Q. MÓDULO DE LIMITACIONES EN EL FUNCIONAMIENTO HUMANO</a></li></ul><ul class="nada-list-subgroup"><li class="nada-list-vgroup-item"><a class="nav-link-x" href="https://microdatos.dane.gov.co/index.php/catalog/427/variable-groups/VG27">CAPÍTULO R. MÓDULO DE TRABAJO INFANTIL</a></li></ul></li></ul>        </div>
+        
+    </div>
+
+    <div class="col-sm-10 col-md-10 col-lg-10 wb-border-left tab-body body-files">
+        
+        <div class="variable-metadata">
+            <style>
+.table-data-files td{
+    cursor:pointer;
+    border-bottom:1px solid gainsboro;
+}
+
+</style>
+
+<h3>Diccionario de Datos</h3>
+<table class="table table-data-files ddi-table data-dictionary" >
+    <tbody>
+    <tr>
+        <th>archivo de datos</th>
+        <th>Casos</th>
+        <th>variables</th>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F2">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F2?file_name=Cabecera - Vivienda y Hogares">Cabecera - Vivienda y Hogares</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F2?file_name=Cabecera - Vivienda y Hogares">Cabecera - Vivienda y Hogares</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>17481</td>
+        <td>61</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F3">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F3?file_name=Cabecera - Características generales (Personas)">Cabecera - Características generales (Personas)</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F3?file_name=Cabecera - Características generales (Personas)">Cabecera - Características generales (Personas)</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>58621</td>
+        <td>33</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F8">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F8?file_name=Cabecera - Otras actividades y ayudas en la semana">Cabecera - Otras actividades y ayudas en la semana</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F8?file_name=Cabecera - Otras actividades y ayudas en la semana">Cabecera - Otras actividades y ayudas en la semana</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>47850</td>
+        <td>30</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F10">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F10?file_name=Área - Vivienda y Hogares">Área - Vivienda y Hogares</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F10?file_name=Área - Vivienda y Hogares">Área - Vivienda y Hogares</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>9181</td>
+        <td>60</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F11">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F11?file_name=Área - Características generales (Personas)">Área - Características generales (Personas)</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F11?file_name=Área - Características generales (Personas)">Área - Características generales (Personas)</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>30486</td>
+        <td>32</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F16">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F16?file_name=Área - Otras actividades y ayudas en la semana">Área - Otras actividades y ayudas en la semana</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F16?file_name=Área - Otras actividades y ayudas en la semana">Área - Otras actividades y ayudas en la semana</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>25455</td>
+        <td>29</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F18">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F18?file_name=Resto - Vivienda y Hogares">Resto - Vivienda y Hogares</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F18?file_name=Resto - Vivienda y Hogares">Resto - Vivienda y Hogares</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>1860</td>
+        <td>60</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F19">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F19?file_name=Resto - Características generales (Personas)">Resto - Características generales (Personas)</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F19?file_name=Resto - Características generales (Personas)">Resto - Características generales (Personas)</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>6481</td>
+        <td>32</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F20">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F20?file_name=Resto - Fuerza de trabajo">Resto - Fuerza de trabajo</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F20?file_name=Resto - Fuerza de trabajo">Resto - Fuerza de trabajo</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>5270</td>
+        <td>26</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F22">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F22?file_name=Resto - Desocupados">Resto - Desocupados</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F22?file_name=Resto - Desocupados">Resto - Desocupados</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>167</td>
+        <td>39</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F24">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F24?file_name=Resto - Otras actividades y ayudas en la semana">Resto - Otras actividades y ayudas en la semana</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F24?file_name=Resto - Otras actividades y ayudas en la semana">Resto - Otras actividades y ayudas en la semana</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>5270</td>
+        <td>29</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F27">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F27?file_name=Área - Otros ingresos">Área - Otros ingresos</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F27?file_name=Área - Otros ingresos">Área - Otros ingresos</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>25455</td>
+        <td>46</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F45">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F45?file_name=Área - Fuerza de trabajo">Área - Fuerza de trabajo</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F45?file_name=Área - Fuerza de trabajo">Área - Fuerza de trabajo</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>25455</td>
+        <td>27</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F50">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F50?file_name=Cabecera - Fuerza de trabajo">Cabecera - Fuerza de trabajo</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F50?file_name=Cabecera - Fuerza de trabajo">Cabecera - Fuerza de trabajo</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>47850</td>
+        <td>28</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F53">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F53?file_name=Área - Ocupados">Área - Ocupados</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F53?file_name=Área - Ocupados">Área - Ocupados</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>14557</td>
+        <td>154</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F54">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F54?file_name=Área - Desocupados">Área - Desocupados</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F54?file_name=Área - Desocupados">Área - Desocupados</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>1751</td>
+        <td>39</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F55">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F55?file_name=Área - Inactivos">Área - Inactivos</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F55?file_name=Área - Inactivos">Área - Inactivos</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>9147</td>
+        <td>23</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F56">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F56?file_name=Cabecera - Ocupados">Cabecera - Ocupados</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F56?file_name=Cabecera - Ocupados">Cabecera - Ocupados</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>26831</td>
+        <td>155</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F57">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F57?file_name=Cabecera - Desocupados">Cabecera - Desocupados</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F57?file_name=Cabecera - Desocupados">Cabecera - Desocupados</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>3421</td>
+        <td>40</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F58">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F58?file_name=Cabecera - Inactivos">Cabecera - Inactivos</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F58?file_name=Cabecera - Inactivos">Cabecera - Inactivos</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>17598</td>
+        <td>24</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F59">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F59?file_name=Cabecera - Otros ingresos">Cabecera - Otros ingresos</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F59?file_name=Cabecera - Otros ingresos">Cabecera - Otros ingresos</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>47850</td>
+        <td>47</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F60">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F60?file_name=Resto - Ocupados">Resto - Ocupados</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F60?file_name=Resto - Ocupados">Resto - Ocupados</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>2789</td>
+        <td>154</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F61">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F61?file_name=Resto - Inactivos">Resto - Inactivos</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F61?file_name=Resto - Inactivos">Resto - Inactivos</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>2314</td>
+        <td>23</td>
+    </tr>
+          
+       
+   
+    <tr class="data-file-row row-color1" data-url="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F62">
+        <td>
+            <a href="https://microdatos.dane.gov.co/index.php/catalog/427/data-dictionary/F62?file_name=Resto - Otros ingresos">Resto - Otros ingresos</a>
+            <!--<a href="https://microdatos.dane.gov.co/index.php/study/data_file/427/F62?file_name=Resto - Otros ingresos">Resto - Otros ingresos</a>-->
+        
+        <div class="file-description">La estructura de esta base de datos aplica para el 2016. Los Microdatos se podrán visualizar a través de la página del Archivo Nacional de Datos (ANDA).<br />
+<br />
+Mediante esta base de datos se genera información básica acerca del tamaño y estructura de la fuerza de trabajo (empleo, desempleo e inactividad). Además, permite obtener datos de otras variables de la población como: sexo, edad, estado civil, educación, etc. También facilita medir los ingresos de los hogares tanto en dinero como en especie, las características generales de la población, vivienda, acceso a servicios públicos, acceso a los programas públicos o privados, sistema de protección social y proporciona información sobre calidad del empleo.</div>
+    </td>
+        <td>5270</td>
+        <td>45</td>
+    </tr>
+        </tbody>
+</table>        </div>
+
+    </div>
+</div>
+
+<script type="application/javascript">
+    $(document).ready(function () {
+
+        //show/hide variable info
+        $(document.body).on("click",".data-dictionary .var-row", function(){
+            var variable=$(this).find(".var-id");
+            if(variable){
+                get_variable(variable);
+            }
+            return false;
+        });
+
+    });
+
+    function get_variable(var_obj)
+    {
+        var i18n={
+		'js_loading':"Cargando, por favor espere...",
+		};
+
+        //panel id
+        var pnl="#pnl-"+var_obj.attr("id");
+        var pnl_body=$(pnl).find(".panel-td");
+
+        //collapse
+        if ($(var_obj).closest(".var-row").is(".pnl-active")){
+            $(var_obj).closest(".var-row").toggleClass("pnl-active");
+            $(pnl).hide();
+            return;
+        }
+
+        //hide any open panels
+        $('.data-dictionary .var-info-panel').hide();
+
+        //unset any active panels
+        $(".data-dictionary .var-row").removeClass("pnl-active");
+
+        //error handler
+        variable_error_handler(pnl_body);
+
+        $(pnl).show();
+        $(var_obj).closest(".var-row").toggleClass("pnl-active");
+        $(pnl_body).html('<i class="fa fa-spinner fa-pulse fa-2x fa-fw"></i> '+ i18n.js_loading); 
+        $(pnl_body).load(var_obj.attr("href")+'&ajax=true', function(){
+            var fooOffset = jQuery('.pnl-active').offset(),
+                destination = fooOffset.top;
+            $('html,body').animate({scrollTop: destination-50}, 500);
+        })
+    }
+
+
+    //show/hide resource
+    function toggle_resource(element_id){
+        $("#"+element_id).toggle();
+    }
+
+    function variable_error_handler(pnl)
+    {
+        $.ajaxSetup({
+            error:function(XHR,e)	{
+                $(pnl).html('<div class="error">'+XHR.responseText+'</div>');
+            }
+        });
+    }
+
+</script></div>
+      </div>
+</div>
+<!-- end-tabs-->    
+   </div> 
+</div>
+
+
+<!--survey summary resources-->
+<script type="text/javascript">
+	function toggle_resource(element_id){
+		$("#"+element_id).parent(".resource").toggleClass("active");
+		$("#"+element_id).toggle();
+	}
+	
+	$(document).ready(function () { 
+		bind_behaviours();
+		
+		$(".show-datafiles").click(function(){
+			$(".data-files .hidden").removeClass("hidden");
+			$(".show-datafiles").hide();
+			return false;
+		});
+
+	});	
+	
+	function bind_behaviours() {
+		//show variable info by id
+		$(".resource-info").unbind('click');
+		$(".resource-info").click(function(){
+			if($(this).attr("id")!=''){
+				toggle_resource('info_'+$(this).attr("id"));
+			}
+			return false;
+		});			
+	}
+</script>                </div>
+                       
+
+</div>
+
+<!-- page footer -->
+ <!-- footer -->
+ <div id="footer">
+    <!-- contedores de footer se pueden incluir los que sean necesarios. de debe crear una clase de flexbox para el contenedor principal y a ese elementos los atribuitos que se deseen para su alineacion y posicionamiento la clase creada es content_footerinfo, que esta en custom.css. Esta nueva libreria de flexbox esta inlcuida dentro del header del archivo y puede ser mezclado con boostrap sin problemas-->
+    <div class="container-fluid bg-footer footer-enc content_footerinfo">
+       <div class="content-footer_dane container-fluid row" style="">
+
+          <div class="item-info_dane col-12 col-lg-3">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/call-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>CALL CENTER</h5>
+                <p><strong>Conmutador:</strong> (+57 601) 597 8300 ó (+57 601) 597 8398 / <strong> <br>Línea gratuita de
+                      atención:</strong> 01 8000
+                   912002 </p>
+             </div>
+          </div>
+
+          <!--espacio 2-->
+          <div class="col-12 col-lg-3 item-info_dane">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/clock-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>HORARIO DE ATENCIÓN</h5>
+                <p>Lunes a viernes 8:00 a 17:00</p>
+             </div>
+          </div>
+
+          <!--espacio 3-->
+          <div class="col-12 col-lg-3 item-info_dane" style="border: none;">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/location-icon.png>
+             </div>
+             <div class="text-info_dane">
+                <h5>DIRECCIÓN</h5>
+                <p>Carrera 59 No. 26-70 Interior I - CAN / <strong>Bogotá D.C. - Colombia </strong></p>
+                <p><strong></strong></p>
+             </div>
+          </div>
+
+          <div class="logo-gobierno col-12 col-lg-3">
+             <!-- <img class="pull-right img-fluid hidden-xs mx-auto"
+                src="https://www.dane.gov.co/files/images/nuevaImg/logo-gobierno.png" style="width: 70%; "> -->
+          </div>
+       </div>
+    </div>
+ </div></body>
+
+</html>

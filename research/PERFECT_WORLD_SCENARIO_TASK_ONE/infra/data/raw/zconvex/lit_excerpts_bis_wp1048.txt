@@ -1,0 +1,106 @@
+--- bis_wp1048.txt lines 55-80 ---
+                                             José Pulido1
+                                      jpulidpe@banrep.gov.co
+
+
+                                               Abstract
+                                           November 2022
+
+
+This paper assesses whether the Covid-19 pandemic accelerated automation in developing
+countries. We studied the case of Colombia, a country with low R&D and productivity and
+with high labor informality and unemployment. We estimated event-study models to assess
+the differential effect of the pandemic on job openings and salaried employment by the
+potential degree of automation of each occupation. Our results suggest that both vacancies
+and salaried employment fell more in highly automatable occupations during the pandemic
+and have since experienced a slower recovery. The effect of the pandemic on automation is
+mostly driven by sectors that were affected by mobility restrictions. We also found
+heterogeneous effects by age and gender. The acceleration of automation is mainly affecting
+the labor market for females and individuals over the age of 40. Finally, we explored the
+differential effect on occupations with wages around the minimum wage. We found that
+occupations with wages close to the minimum wage exhibit the highest effect, especially at
+the onset of the pandemic.
+
+
+
+JEL Classification: J23, O30, J60
+
+--- bis_wp1048.txt lines 384-392 ---
+
+                                  Figure 3
+                 Panel A.                           Panel B.
+      Gross Fixed Capital Formation        Firms Investing in R&D (%)
+
+
+
+
+8
+--- bis_wp1048.txt lines 470-500 ---
+and the expired date suggested by the firm (Cardozo-Tovar, 2020).
+12
+   Formal workers report contributing to the Colombian social security system.
+13
+   Due to a change in the implementation of the survey in the first months of the pandemic, (DANE introduced
+telephone interviews instead of in-person), the household survey trimmed many questions of the original roster,
+and particularly those that allow us to compute hires. This explains why hires are not available for the total
+2020.
+14
+   By replicating the exercise in the pooled data but exploring now differences in major occupation codes (1-
+digit ISCO 08 adapted for Colombia), in Panel A of Table A1 we show that the above ratio can be as high as
+55 percent for some occupations, especially for those related to professional activities.
+
+                                                                                                           11
+
+Thus, we estimated the probability that a specific profession can be automated based on data
+from the Programme for the International Assessment of Adult Competencies (PIACC),
+which is available for all countries in the OECD15. In our case, the training data corresponds
+to individuals in all OCDE countries, in occupations that matched the 70 occupations
+classified by Frey and Osborne (2017) by their automation potential. The explanatory
+variables are the same as in Nedelkoska and Quintini (2018) who use a set of questions related
+to finger dexterity, the ability to solve simple and complex problems, and the requirement
+for teaching, advice, and negotiation, among others, in order to capture the bottlenecks
+identified by Frey and Osborne (2017)16. The estimated coefficients were applied to the
+remaining individuals in the data. Thus, we obtained a prediction of the automation potential
+for all occupations (4-digit ISCO08 codes).
+         At this point, because the automation potential varies across individuals in OECD
+countries, we adapted this probability to the Colombian standards. First, we averaged the
+probability for each occupation at 2-digit ISCO08 level (to account by the adaptation process
+of technology in Colombia this average is obtained by weighting the participation of each
+OECD country in the Colombian imports); then the probability was standardized, resulting
+--- bis_wp1048.txt lines 590-625 ---
+
+17
+   This parameter can also capture any potential disruption on the labor supply given by the exposition of the
+disease, that may affect the probability of firm´s to fill a vacancy. However, after the pandemic, we see than the
+number of people searching for a job increased more in occupations with a high probability of automation.
+Therefore, it is unlikely that the difficulty to fill a vacancy is driving automation.
+18
+   This correction works well when the number of groups is large (in our case there are 10*23=207 groups). See
+also literature related such as: Clarke and Tapia-Schythe (2021), Angrist and Pischke (2008), Cameron and
+Miller (2015); Mackinnon and Webb (2017), among others.
+
+                                                                                                              14
+
+5.1. Automation, Job Posting, and Employment
+We began our analysis by estimating the differential effects of the pandemic by the likelihood
+of automation on new job vacancies in Figure 5. This measure reflects the demand for new
+formal jobs, and is therefore related with the more formal segment of the economy. The first
+result to highlight is that we found no evidence of pre-trends, which suggests that occupations
+with high probability of automation exhibit similar trends in job vacancies before the
+pandemic began.
+       We found that, as early as January 2020, automatable occupations were losing
+vacancies more rapidly than the rest, suggesting a quick adjustment process of the country’s
+relative labor demand. Between January and March, the estimated differential effect was near
+-0.13 pp (percentage points), which implies that occupations that are more likely to be
+automatable (those which have an automation index one standard deviation above the
+average) exhibited an additional reduction on the job posting vacancies, when the first
+announcements of a public health emergency were released by the WHO.
+
+
+                                                    Figure 5
+                                          Event study (Log-Vacancies)
+
+
+
+
+       Note: Base period: December 2019 – Confidence interval 95%. Each monthly coefficient indicates the estimated

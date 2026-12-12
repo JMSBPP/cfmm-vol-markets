@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-10T13:13:06.730803+00:00",
+  "window": [
+    "2016-10",
+    "2026-09"
+  ],
+  "dt": 0.08333333333333333,
+  "j_source": "COLOMBIA_CROMA",
+  "j_source_status": "USER DECISION 2026-12-10: estimand COLOMBIA via Croma; wired to A's RAW snapshots via croma_raw.py (read-only, no network); A's committed manifest pending \u2014 switch + re-verify when the coordinator relays its SHA",
+  "series": {
+    "firm_j1_real_product_wage": {
+      "mu": 0.06756224461496682,
+      "theta": 0.0014369210768875697,
+      "kappa": 2.0,
+      "xi": 0.09476685459878528,
+      "v0": 0.0002319441260586536,
+      "n_increments": 42,
+      "rho1_sq": 0.4462325539665319,
+      "flags": [
+        "xi rough MoM from 6-period rolling RV (smoothing attenuation)",
+        "kappa/xi ASSUMED (quarterly->monthly interpolation artifact, A policy): kappa=2.0, xi=2.5*sqrt(theta) (rel from A ASSUMED_J 0.05/0.02); estimated-unused kappa=9.683 xi=0.159",
+        "Feller violated at assumed kappa/xi (kernel full truncation v>=0 keeps it stable)",
+        "GEIH INGLABO coverage 2023-01..2026-09 only \u2014 short history flagged, no backfill. USER Q3 APPROVED 2026-12-10: kept as-is (43 mo); rationale: AI is recent, pre-2023 wage obs uninformative for the automation estimand; mu/theta/v0 data-calibrated, kappa/xi ASSUMED + short_history flags"
+      ],
+      "source": "Croma DANE GEIH INGLABO mean (quarterly->monthly, coverage 2023-01..2026-09) / Colombian GDP deflator (Banrep PIB 15151/15152) * d0 \u2014 A's j_side_colombia mapping",
+      "tag": "estimated-interp",
+      "span": [
+        "2023-02-01",
+        "2026-08-01"
+      ],
+      "level0": 1492333.1097657569
+    },
+    "firm_j2_labour_share": {
+      "mu": 0.0,
+      "theta": 0.0009,
+      "kappa": 2.0,
+      "xi": 0.08,
+      "v0": 0.0009,
+      "source": "GAP: no published Colombian labour-share series (A's finding); ASSUMED TBD, same policy as A \u2014 no invented proxy; optional sum(INGLABO)/PIB-nominal proxy NOT used pending user decision",
+      "tag": "assumed",
+      "flags": [
+        "GAP (interim): no published Colombian labour-share series; ASSUMED (A's ASSUMED_J policy)",
+        "USER Q4 APPROVED 2026-12-10: labour share becomes a CONSTRUCTED estimand = wage bill / nominal PIB (A builds; prefer mean INGLABO x employed if DANE TO available). Replace this ASSUMED block with A's constructed series once published (consume via manifest, do not fork); same short_history/ASSUMED-moment policy. sum(INGLABO)/PIB mixed-estimand proxy remains REJECTED"
+      ],
+      "level0": 1.0
+    },
+    "worker_j1_employment": {
+      "mu": 0.0006720492015589534,
+      "theta": 0.0032621077982487377,
+      "kappa": 2.0,
+      "xi": 0.1130874326008613,
+      "v0": 0.0009532944757510643,
+      "n_increments": 119,
+      "rho1_sq": 0.004987989564165273,
+      "flags": [
+        "kappa ASSUMED=2.0 (rho1=0.005 not identifying)",
+        "xi rough MoM from 6-period rolling RV (smoothing attenuation)",
+        "xi capped to 0.99*sqrt(2*kappa*theta) (Feller)"
+      ],
+      "source": "Croma DANE GEIH national monthly unemployment TD -> L = 1 - TD/100 (B model employment semantics; same TD series as A's worker unemp j)",
+      "tag": "estimated",
+      "span": [
+        "2016-10-01",
+        "2026-09-01"
+      ],
+      "level0": 0.91372
+    },
+    "worker_j2_real_consumption_wage": {
+      "mu": 0.06340095266666067,
+      "theta": 0.0011349953438126784,
+      "kappa": 2.0,
+      "xi": 0.0842242298797041,
+      "v0": 0.00020162452630856595,
+      "n_increments": 42,
+      "rho1_sq": 0.40338848601698934,
+      "flags": [
+        "xi rough MoM from 6-period rolling RV (smoothing attenuation)",
+        "kappa/xi ASSUMED (quarterly->monthly interpolation artifact, A policy): kappa=2.0, xi=2.5*sqrt(theta) (rel from A ASSUMED_J 0.05/0.02); estimated-unused kappa=10.89 xi=0.1551",
+        "Feller violated at assumed kappa/xi (kernel full truncation v>=0 keeps it stable)",
+        "GEIH INGLABO coverage 2023-01..2026-09 only \u2014 short history flagged, no backfill. USER Q3 APPROVED 2026-12-10: kept as-is (43 mo); rationale: AI is recent, pre-2023 wage obs uninformative for the automation estimand; mu/theta/v0 data-calibrated, kappa/xi ASSUMED + short_history flags"
+      ],
+      "source": "Croma DANE GEIH INGLABO mean / Banrep IPC 15000 * d0 (consumption wage; A's j_side_colombia mapping)",
+      "tag": "estimated-interp",
+      "span": [
+        "2023-02-01",
+        "2026-08-01"
+      ],
+      "level0": 1492333.109765757
+    },
+    "firm_a1_K_ai_over_L": {
+      "mu": 0.02,
+      "theta": 0.0036,
+      "kappa": 3.0,
+      "xi": 0.36,
+      "v0": 0.0036,
+      "source": "OECD STAN ICT capital services / labour \u2014 TBD (no verified live series); SIM-ONLY per contract",
+      "tag": "sim-only",
+      "flags": [
+        "fully ASSUMED dynamics (TBD series)"
+      ],
+      "a0": 0.2,
+      "level0": 1.0
+    },
+    "firm_a2_K_ai_over_K_botz": {
+      "mu": 0.09012425488524574,
+      "theta": 0.06057682282823382,
+      "kappa": 2.0,
+      "xi": 0.37605429502580867,
+      "v0": 0.06415893224996799,
+      "n_increments": 119,
+      "rho1_sq": 0.0035888633394193987,
+      "flags": [
+        "kappa ASSUMED=2.0 (rho1=0.004 not identifying)",
+        "xi rough MoM from 6-period rolling RV (smoothing attenuation)"
+      ],
+      "source": "BOTZ monthly close, NOMINAL (no deflator per shared manifest botz.deflator=NONE in colombia_croma mode), rebased /botz[0]; PROXY (price, not quantity) for K_ai/K; GEO+CURRENCY MISMATCH: US-listed USD global robotics ETF vs Colombian COP estimand. USER Q2 APPROVED 2026-12-10: international index stays; Colombian-exposure normalization a_t=(X_t/X_0)*(PIB_CO_t/PIB_CO_0) (Banrep REAL PIB 15152, rebased at window start) implemented by A in the shared fetcher/calibrate \u2014 B consumes via manifest once published; PROVISIONAL nominal until then. NVDA later sensitivity; intensity form (divide by PIB) later sensitivity",
+      "tag": "proxy-estimated",
+      "span": [
+        "2016-10-01",
+        "2026-09-01"
+      ],
+      "a0": 0.1,
+      "level0": 1.0
+    },
+    "firm_a3_I_ai_over_I_anberd": {
+      "mu": 0.0045385748232385816,
+      "theta": 0.00041778160234458766,
+      "kappa": 2.0,
+      "xi": 0.12263823907902933,
+      "v0": 0.00041778160234458766,
+      "n_increments": 9,
+      "flags": [
+        "ANBERD ANNUAL 2014-2023 (CSV; wd-JSON truncates): mu/theta from 9 annual log-changes (noisy)",
+        "kappa ASSUMED=2.0 (not identifiable from annual data)",
+        "xi=0.1226 SCALE-AWARE ASSUMED (6*sqrt(theta), A convention); Feller not satisfied at kappa=2 (kernel full truncation)",
+        "monthly display = linear interp between July anchors; used only for rho_ja overlap + validation envelope",
+        "no backfill before 2014-07; no tail fill after 2023-07",
+        "GEOGRAPHIC MISMATCH: US ANBERD share used for the COLOMBIA estimand \u2014 labeled pilot proxy, NOT a Colombian series. USER Q2 RESOLVED 2026-12-10: a-side stays international index (BOTZ primary); wb_rd/wb_patents/secop_ai SHELVED as later robustness; ENTIC ruled out (2024 cross-section). Colombian-exposure normalization (real PIB 15152) to be consumed from A's shared series/manifest once published; PROVISIONAL until then; no silent substitution"
+      ],
+      "source": "OECD ANBERD USA (C26+J)/_T current-price BERD share (OECD.STI.STP,DSD_ANBERD@DF_ANBERDi4,1.0); intensity = 0.5 * share (ASSUMED map)",
+      "tag": "estimated+assumed",
+      "span": [
+        "2014-07-01",
+        "2023-07-01"
+      ],
+      "a0": 0.21818429949989435,
+      "level0": 0.4363685989997887
+    },
+    "worker_a1_AEI_botz_proxy": {
+      "mu": 0.09012425488524574,
+      "theta": 0.06057682282823382,
+      "kappa": 2.0,
+      "xi": 0.37605429502580867,
+      "v0": 0.06415893224996799,
+      "n_increments": 119,
+      "rho1_sq": 0.0035888633394193987,
+      "flags": [
+        "kappa ASSUMED=2.0 (rho1=0.004 not identifying)",
+        "xi rough MoM from 6-period rolling RV (smoothing attenuation)"
+      ],
+      "source": "AEI(t) has NO time series (AR2018 w24196 cross-section only) -> BOTZ NOMINAL price PROXY (no deflator per manifest), rebased /botz[0], labeled; not the AEI estimand; GEO+CURRENCY MISMATCH caveat. USER Q2 APPROVED 2026-12-10: Colombian-exposure normalization (real PIB 15152) pending A's shared series; PROVISIONAL nominal until published",
+      "tag": "proxy-estimated",
+      "span": [
+        "2016-10-01",
+        "2026-09-01"
+      ],
+      "a0": 0.1,
+      "level0": 1.0
+    },
+    "worker_a2_I_ai_over_I_anberd": {
+      "mu": 0.0045385748232385816,
+      "theta": 0.00041778160234458766,
+      "kappa": 2.0,
+      "xi": 0.12263823907902933,
+      "v0": 0.00041778160234458766,
+      "n_increments": 9,
+      "flags": [
+        "ANBERD ANNUAL 2014-2023 (CSV; wd-JSON truncates): mu/theta from 9 annual log-changes (noisy)",
+        "kappa ASSUMED=2.0 (not identifiable from annual data)",
+        "xi=0.1226 SCALE-AWARE ASSUMED (6*sqrt(theta), A convention); Feller not satisfied at kappa=2 (kernel full truncation)",
+        "monthly display = linear interp between July anchors; used only for rho_ja overlap + validation envelope",
+        "no backfill before 2014-07; no tail fill after 2023-07",
+        "GEOGRAPHIC MISMATCH: US ANBERD share used for the COLOMBIA estimand \u2014 labeled pilot proxy, NOT a Colombian series. USER Q2 RESOLVED 2026-12-10: a-side stays international index (BOTZ primary); wb_rd/wb_patents/secop_ai SHELVED as later robustness; ENTIC ruled out (2024 cross-section). Colombian-exposure normalization (real PIB 15152) to be consumed from A's shared series/manifest once published; PROVISIONAL until then; no silent substitution"
+      ],
+      "source": "same ANBERD USA share as firm_a3",
+      "tag": "estimated+assumed",
+      "span": [
+        "2014-07-01",
+        "2023-07-01"
+      ],
+      "a0": 0.21818429949989435,
+      "level0": 0.4363685989997887
+    }
+  },
+  "pairs": {
+    "z2xu3xj1xa1": {
+      "j": "firm_j1_real_product_wage",
+      "a": "firm_a1_K_ai_over_L",
+      "rho_ja": -0.2,
+      "rho_flag": "rho_ja ASSUMED (sim-only/assumed leg)",
+      "rho_leverage": 0.0
+    },
+    "z2xu3xj1xa2": {
+      "j": "firm_j1_real_product_wage",
+      "a": "firm_a2_K_ai_over_K_botz",
+      "rho_ja": 0.06595083156790535,
+      "rho_flag": "rho_ja estimated on overlapping observed months",
+      "rho_leverage": 0.0
+    },
+    "z2xu3xj1xa3": {
+      "j": "firm_j1_real_product_wage",
+      "a": "firm_a3_I_ai_over_I_anberd",
+      "rho_ja": -0.1317307189164687,
+      "rho_flag": "rho_ja on interpolated-ANBERD overlap (attenuation flagged)",
+      "rho_leverage": 0.0
+    },
+    "z2xu3xj2xa1": {
+      "j": "firm_j2_labour_share",
+      "a": "firm_a1_K_ai_over_L",
+      "rho_ja": -0.2,
+      "rho_flag": "rho_ja ASSUMED (sim-only/assumed leg)",
+      "rho_leverage": 0.0
+    },
+    "z2xu3xj2xa2": {
+      "j": "firm_j2_labour_share",
+      "a": "firm_a2_K_ai_over_K_botz",
+      "rho_ja": -0.2,
+      "rho_flag": "rho_ja ASSUMED (sim-only/assumed leg)",
+      "rho_leverage": 0.0
+    },
+    "z2xu3xj2xa3": {
+      "j": "firm_j2_labour_share",
+      "a": "firm_a3_I_ai_over_I_anberd",
+      "rho_ja": -0.2,
+      "rho_flag": "rho_ja ASSUMED (sim-only/assumed leg)",
+      "rho_leverage": 0.0
+    },
+    "z1xu3xj1xa1": {
+      "j": "worker_j1_employment",
+      "a": "worker_a1_AEI_botz_proxy",
+      "rho_ja": -0.08664224581214244,
+      "rho_flag": "rho_ja estimated on overlapping observed months",
+      "rho_leverage": 0.0
+    },
+    "z1xu3xj1xa2": {
+      "j": "worker_j1_employment",
+      "a": "worker_a2_I_ai_over_I_anberd",
+      "rho_ja": -0.22409697789552188,
+      "rho_flag": "rho_ja on interpolated-ANBERD overlap (attenuation flagged)",
+      "rho_leverage": 0.0
+    },
+    "z1xu3xj2xa1": {
+      "j": "worker_j2_real_consumption_wage",
+      "a": "worker_a1_AEI_botz_proxy",
+      "rho_ja": 0.024474418141218826,
+      "rho_flag": "rho_ja estimated on overlapping observed months",
+      "rho_leverage": 0.0
+    },
+    "z1xu3xj2xa2": {
+      "j": "worker_j2_real_consumption_wage",
+      "a": "worker_a2_I_ai_over_I_anberd",
+      "rho_ja": -0.5666106355523842,
+      "rho_flag": "rho_ja on interpolated-ANBERD overlap (attenuation flagged)",
+      "rho_leverage": 0.0
+    }
+  },
+  "assumed_model_params": {
+    "sigma": 0.5,
+    "lambda": 0.5,
+    "gamma0": 4.0,
+    "R": 1.0,
+    "phi": 1.0,
+    "nu": 0.5,
+    "support_j": [
+      0.6,
+      1.4
+    ],
+    "support_a": [
+      0.05,
+      0.5
+    ],
+    "a0_botz": 0.1,
+    "a0_simonly": 0.2,
+    "anberd_scale": 0.5,
+    "rho_leverage": 0.0
+  },
+  "notes": [
+    "COLOMBIA PILOT (pre-union): j calibrated on Colombian Croma series via A's mapping. COVERAGE GAPS: GEIH INGLABO wage only 2023-01..2026-09 (monthly anchors 2023-02..2026-08, 15 quarters; no backfill); GDP deflator 2016-12..2026-09 (2-month leading gap vs window). Firm labour-share j2 ASSUMED interim (Q4 APPROVED: constructed wage-bill/nominal-PIB, A building; replace once published). a-side BOTZ NOMINAL (manifest botz.deflator=NONE) + US-ANBERD keep geographic/currency-mismatch caveats; Q2 APPROVED Colombian-exposure normalization (real PIB 15152) pending A's shared series \u2014 PROVISIONAL until published.",
+    "xi scale-aware convention: assumed xi = 6*sqrt(theta) (ANBERD, sim-only, global-assumed j); estimated xi keeps MoM + Feller cap. Envelope: real obs vs simulated [q05,q95], PASS >= 0.90 inside (heuristic)."
+  ],
+  "croma_wiring": {
+    "transport": "croma_raw.py: A's parsers served from A's stable RAW snapshots (no network, no credentials, no parallel fetcher); missing snapshot = fail loud",
+    "raw_dir": "/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/infra/data/raw/zconvex",
+    "manifest": "/home/jmsbpp/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/infra/data/croma/manifest.json",
+    "manifest_commit": "d189994e (A: Colombia Croma estimand wiring + shared series manifest; 44 sanitized snapshots)",
+    "snapshots_consumed": [
+      {
+        "file": "croma_dane_unemp_p1.json",
+        "path": "/co/dane/labour-market/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_dane_unemp_p2.json",
+        "path": "/co/dane/labour-market/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2023-01.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2023-04.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2023-07.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2023-10.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2024-01.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2024-04.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2024-07.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2024-10.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2025-01.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2025-04.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2025-07.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2025-10.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_probe_geih_inglabo_q.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2026-04.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_geih_inglabo_mean_2026-07.json",
+        "path": "/co/dane-microdata/query/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_probe_banrep_ipc.json",
+        "path": "/co/banrep/series/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_probe_banrep_pib_nom.json",
+        "path": "/co/banrep/series/v1",
+        "status": 200
+      },
+      {
+        "file": "croma_probe_banrep_pib_real.json",
+        "path": "/co/banrep/series/v1",
+        "status": 200
+      }
+    ],
+    "geih_coverage": [
+      "2023-01",
+      "2026-09"
+    ],
+    "wage_n_real_anchors": 15,
+    "gdpdef_span": [
+      "2016-12",
+      "2026-09"
+    ]
+  },
+  "envelope": {
+    "firm_j1_real_product_wage": {
+      "n_obs": 43,
+      "inside_fraction": 1.0,
+      "pass_": true,
+      "n_paths": 1000,
+      "span": [
+        "2023-02-01",
+        "2026-08-01"
+      ],
+      "v0_head_envelope": 0.0019562071752882225,
+      "v0_tail_forward": 0.0002319441260586536,
+      "v0_seeding": "envelope seeds head-6 vol (sim starts at first obs); kernel forward-sim v0 = tail-6 (unchanged)",
+      "rule": "obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)"
+    },
+    "worker_j1_employment": {
+      "n_obs": 120,
+      "inside_fraction": 1.0,
+      "pass_": true,
+      "n_paths": 1000,
+      "span": [
+        "2016-10-01",
+        "2026-09-01"
+      ],
+      "v0_head_envelope": 0.003312475262520961,
+      "v0_tail_forward": 0.0009532944757510643,
+      "v0_seeding": "envelope seeds head-6 vol (sim starts at first obs); kernel forward-sim v0 = tail-6 (unchanged)",
+      "rule": "obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)"
+    },
+    "worker_j2_real_consumption_wage": {
+      "n_obs": 43,
+      "inside_fraction": 1.0,
+      "pass_": true,
+      "n_paths": 1000,
+      "span": [
+        "2023-02-01",
+        "2026-08-01"
+      ],
+      "v0_head_envelope": 0.0010855144211313467,
+      "v0_tail_forward": 0.00020162452630856595,
+      "v0_seeding": "envelope seeds head-6 vol (sim starts at first obs); kernel forward-sim v0 = tail-6 (unchanged)",
+      "rule": "obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)"
+    },
+    "firm_a2_K_ai_over_K_botz": {
+      "n_obs": 120,
+      "inside_fraction": 0.975,
+      "pass_": true,
+      "n_paths": 1000,
+      "span": [
+        "2016-10-01",
+        "2026-09-01"
+      ],
+      "v0_head_envelope": 0.021192387346715257,
+      "v0_tail_forward": 0.06415893224996799,
+      "v0_seeding": "envelope seeds head-6 vol (sim starts at first obs); kernel forward-sim v0 = tail-6 (unchanged)",
+      "rule": "obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)"
+    },
+    "firm_a3_I_ai_over_I_anberd": {
+      "n_obs": 10,
+      "inside_fraction": 1.0,
+      "pass_": true,
+      "n_paths": 1000,
+      "span": [
+        "2014-07-01",
+        "2023-07-01"
+      ],
+      "v0_head_envelope": 0.005561585833501642,
+      "v0_tail_forward": 0.00041778160234458766,
+      "v0_seeding": "envelope seeds head-6 vol (sim starts at first obs); kernel forward-sim v0 = tail-6 (unchanged)",
+      "rule": "obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)"
+    },
+    "worker_a1_AEI_botz_proxy": {
+      "n_obs": 120,
+      "inside_fraction": 0.9583333333333334,
+      "pass_": true,
+      "n_paths": 1000,
+      "span": [
+        "2016-10-01",
+        "2026-09-01"
+      ],
+      "v0_head_envelope": 0.021192387346715257,
+      "v0_tail_forward": 0.06415893224996799,
+      "v0_seeding": "envelope seeds head-6 vol (sim starts at first obs); kernel forward-sim v0 = tail-6 (unchanged)",
+      "rule": "obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)"
+    },
+    "worker_a2_I_ai_over_I_anberd": {
+      "n_obs": 10,
+      "inside_fraction": 1.0,
+      "pass_": true,
+      "n_paths": 1000,
+      "span": [
+        "2014-07-01",
+        "2023-07-01"
+      ],
+      "v0_head_envelope": 0.005561585833501642,
+      "v0_tail_forward": 0.00041778160234458766,
+      "v0_seeding": "envelope seeds head-6 vol (sim starts at first obs); kernel forward-sim v0 = tail-6 (unchanged)",
+      "rule": "obs within simulated [q05,q95]; PASS >= 0.90 (heuristic)"
+    }
+  }
+}

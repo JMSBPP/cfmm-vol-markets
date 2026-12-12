@@ -1,0 +1,35 @@
+{
+  "status": "FINAL \u2014 UNION constants over all 30 runs (A 20 closed-form @ e05ece88b7c676e020137f0c17955f770a793e13 + B 10 AR normalized; user Q1-Q4 approved 2026-12-10)",
+  "normalization": "keys=run_id are NORMALIZED s_t/s_0 (Q1 approved 2026-12-10); '<run_id>__raw' keys keep pre-normalization s",
+  "n_paths": 1000,
+  "w_levels": 121,
+  "w_increments": 120,
+  "dtype": "float64",
+  "content": "post-clip simulated s per run (keys=run_id), 121 levels t=0..120; UNION POOL uses t=1..120 (deterministic t=0 excluded, coordinator 2026-12-10)",
+  "runs": {
+    "z1xu3xj1xa1": {
+      "seed": 20261216,
+      "s0": 0.6167319560153,
+      "clip_j": 0.011851239669421488,
+      "clip_a": 0.0571900826446281
+    },
+    "z1xu3xj1xa2": {
+      "seed": 20261217,
+      "s0": 0.5582762677687733,
+      "clip_j": 0.010512396694214877,
+      "clip_a": 0.0
+    },
+    "z1xu3xj2xa1": {
+      "seed": 20261218,
+      "s0": 0.6167319560153,
+      "clip_j": 0.4510082644628099,
+      "clip_a": 0.061867768595041325
+    },
+    "z1xu3xj2xa2": {
+      "seed": 20261219,
+      "s0": 0.5582762677687733,
+      "clip_j": 0.445900826446281,
+      "clip_a": 0.0
+    }
+  }
+}

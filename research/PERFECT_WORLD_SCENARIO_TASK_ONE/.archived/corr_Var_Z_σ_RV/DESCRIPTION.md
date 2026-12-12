@@ -19,7 +19,7 @@ REQUIREMENTS:
 
 [TASK_ONE](X : PERFECT_WORLD_SCENARIO) {
 	X.types <- {
-		- \(U \leftarrow u\); where \(u\) is the [Acemoglu-Restrepo(2022)](place readable ref) task model;
+		- \(U \leftarrow u\); where \(u\) is the [Acemoglu & Restrepo (2022), *Tasks, Automation, and the Rise in U.S. Wage Inequality*, Econometrica 90(5), 1973–2016](https://doi.org/10.3982/ECTA19815) task model;
 		- \(Z\) ITERATE OVER {
               | Firm profit $\Pi$          | ✅ envelope theorem | Standard micro          |
               | Worker lifetime income     | ✅ near $s^*$       | Kambourov & Manovskii 2009 |

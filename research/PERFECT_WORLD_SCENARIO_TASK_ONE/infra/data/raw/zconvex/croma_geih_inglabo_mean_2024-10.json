@@ -1,0 +1,52 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/query/v1",
+  "body": {
+   "survey": "geih",
+   "period": "2024-10",
+   "period_to": "2024-12",
+   "measure": "mean",
+   "measure_variable": "INGLABO"
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-07T12:13:58.182Z",
+   "survey": "geih",
+   "period": "2024-10",
+   "period_to": "2024-12",
+   "months": 3,
+   "year": 2024,
+   "module": "employed",
+   "joined_modules": [],
+   "measure": "mean",
+   "measure_variable": "INGLABO",
+   "measure_label": "Ingresos laborales",
+   "weight": "weight",
+   "unit": "people",
+   "total": null,
+   "cases": 86205,
+   "suppressed": 0,
+   "suppressed_cases": 0,
+   "truncated": false,
+   "groups": [
+    {
+     "keys": {},
+     "labels": {},
+     "cases": 86205,
+     "value": 1800861.0133870398,
+     "share": null,
+     "share_margin": null,
+     "value_margin": 39055.28547172672
+    }
+   ],
+   "notes": [
+    "Counts only people with a row in module employed, not everyone surveyed.",
+    "Pools 3 months (2024-10 to 2024-12): `value` and `total` are the average month, each month's expansion factor divided by 3; `cases` counts the rows of every month.",
+    "Estimates from a sample. `value_margin` is each figure's 95% margin either way, and a minimum: it treats survey rows as independent, while DANE's sample is drawn in clusters of neighbouring dwellings, so the true margin is wider. Give each figure with its margin. Where two figures' ranges (figure ± margin) overlap, the answer does not show they differ: do not rank them or call one higher.",
+    "The answer holds counts and amounts, not reasons: state what it shows and mark any explanation as your own reading."
+   ]
+  }
+ }
+}

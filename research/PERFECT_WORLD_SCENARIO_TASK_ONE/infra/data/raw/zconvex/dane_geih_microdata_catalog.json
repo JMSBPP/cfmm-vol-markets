@@ -1,0 +1,81 @@
+{
+ "source": "DANE microdatos (NADA) — GEIH annual studies",
+ "catalog_api": "https://microdatos.dane.gov.co/index.php/api/catalog/search?sk=GEIH&ps=200",
+ "retrieved": "2026-12-10",
+ "data_access_type": "direct (no registration; monthly ZIP downloads)",
+ "license": "Free use with mandatory citation \"Fuente: DANE www.dane.gov.co\"; no multi-user redistribution without written DANE approval; Ley 79/1993 Art.5 statistical confidentiality.",
+ "download_url_pattern": "https://microdatos.dane.gov.co/index.php/catalog/<id>/download/<file_id>",
+ "get_microdata_pattern": "https://microdatos.dane.gov.co/index.php/catalog/<id>/get_microdata",
+ "variables_api_pattern": "https://microdatos.dane.gov.co/index.php/api/catalog/DANE-DIMPE-GEIH-<year>/variables?ps=2500",
+ "studies": [
+  {
+   "year": 2016,
+   "catalog_id": 427,
+   "idno": "DANE-DIMPE-GEIH-2016"
+  },
+  {
+   "year": 2017,
+   "catalog_id": 458,
+   "idno": "DANE-DIMPE-GEIH-2017"
+  },
+  {
+   "year": 2018,
+   "catalog_id": 547,
+   "idno": "DANE-DIMPE-GEIH-2018"
+  },
+  {
+   "year": 2019,
+   "catalog_id": 599,
+   "idno": "DANE-DIMPE-GEIH-2019"
+  },
+  {
+   "year": 2020,
+   "catalog_id": 780,
+   "idno": "DANE-DIMPE-GEIH-2020"
+  },
+  {
+   "year": 2021,
+   "catalog_id": 701,
+   "idno": "DANE-DIMPE-GEIH-2021"
+  },
+  {
+   "year": 2022,
+   "catalog_id": 771,
+   "idno": "DANE-DIMPE-GEIH-2022"
+  },
+  {
+   "year": 2023,
+   "catalog_id": 782,
+   "idno": "DANE-DIMPE-GEIH-2023"
+  },
+  {
+   "year": 2024,
+   "catalog_id": 819,
+   "idno": "DANE-DIMPE-GEIH-2024"
+  },
+  {
+   "year": 2025,
+   "catalog_id": 853,
+   "idno": "DANE-DIMPE-GEIH-2025"
+  },
+  {
+   "year": 2026,
+   "catalog_id": 900,
+   "idno": "DANE-DIMPE-GEIH-2026"
+  }
+ ],
+ "occupation_coding": {
+  "2016-2021": "OFICIO (CIUO-88 adaptation)",
+  "2022-2026": "OFICIO_C8 (CIUO-08 / ISCO-08 4-digit)"
+ },
+ "verified": {
+  "2016_INGLABO": true,
+  "2016_OFICIO": true,
+  "2016_RAMA4D": true,
+  "2016_Agosto.zip_bytes": 8661496,
+  "2016_download_http": 200,
+  "2022_OFICIO_C8": true,
+  "2018_OFICIO_C8": false
+ },
+ "note": "Annual studies contain monthly microdata files (Enero..Diciembre .zip), Ocupados module carries INGLABO (Ingresos laborales), OFICIO/OFICIO_C8 (occupation), RAMA4D (CIIU rev4). Fills 2016-10..2022-12 wage gap and full-window occupation shares. Croma microdata endpoint only holds 2023-01..2026-09."
+}

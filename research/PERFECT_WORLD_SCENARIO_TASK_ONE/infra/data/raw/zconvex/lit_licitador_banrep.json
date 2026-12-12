@@ -1,0 +1,23 @@
+{
+ "request": {
+  "path": "/global/extract/markdown/v1",
+  "body": {
+   "url": "https://licitador.co/oportunidades/40232",
+   "scope": "main",
+   "include_metadata": true
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "url": "https://licitador.co/oportunidades/40232",
+   "markdown": "Realización de proyecto de investigación sobre impactos económicos de la Inteligencia Artificial | Licitador.co\n\n# Realización de proyecto de investigación sobre impactos económicos de la Inteligencia Artificial \n\n Presupuesto: $24.000.000 COP \n\nPublicación informativa, sin convocatoria abierta a oferentes.\n\n## Información oficial del proceso \n\nEntidad contratante\n\nBANCO DE LA REPUBLICA\n\nModalidad de contratación\n\nContratación régimen especial\n\nEstado del proceso\n\nAbierto\n\nDuración estimada del contrato\n\n4 Mes(es)\n\nTipo de contrato\n\nOtro\n\nFase\n\nPresentación de oferta\n\nSede de la entidad\n\nNo Aplica, Distrito Capital de Bogotá\n\nPresupuesto oficial\n\n$24.000.000 COP\n\nRecepción de ofertas\n\n Publicación informativa, sin convocatoria abierta a oferentes. \n\n Consulta el expediente oficial en SECOP II — Colombia Compra Eficiente. \n\n## Descripción del Objeto \n\n EL CONTRATISTA, por su cuenta y riesgo, bajo su propia dirección y responsabilidad, se obliga para con EL BANCO a Realizar proyecto de investigación: Impactos Económicos de la Inteligencia Artificial (IA) en Colombia: Medidas de Exposición para el Mercado Laboral y Efectos en la Estructura Productiva brindando apoyo técnico y especializado en el desarrollo del proyecto mediante la construcción de indicadores de exposición a la inteligencia artificial, el procesamiento y análisis de información \n\n## Resumen de la oportunidad \n\n Desarrollo de proyecto de investigación y análisis de datos sobre los impactos económicos de la inteligencia artificial",
+   "metadata": {
+    "title": "Realización de proyecto de investigación sobre impactos económicos de la Inteligencia Artificial | Licitador.co",
+    "author": null,
+    "published_at": null,
+    "image": "https://licitador.co/assets/brand/og-licitador-co-1200x630-771f98cd.png"
+   }
+  }
+ }
+}

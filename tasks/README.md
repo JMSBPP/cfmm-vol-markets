@@ -105,6 +105,7 @@ Premium -> VarianceClaim {
 ## [PLANNED_INTEGRATIONS][INTEGRATIONS][PLAN](tasks/20261202-220844/TASK.md)
 ## [agent -> task mapping][ai][human](tasks/20261202-220701/TASK.md)
 ## [Brainstorm_Data_problem][data][human][ai][plan][spec](./tasks/20261202-224747/TASK.md)
+## [z_convex_in_s_FINAL_pool][ai][spec][impl][plan][PAUSED](tasks/20261210-154029/TASK.md) — #205 / PR #202, resume handoff
 
 
 ## AGENTS TASKS

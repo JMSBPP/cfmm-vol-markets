@@ -1,0 +1,272 @@
+{
+ "request": {
+  "url": "https://www.dane.gov.co/files/investigaciones/boletines/entic/cuadros_salida_evoluci%C3%B3n_ENTIC_empresas_2020.xlsx",
+  "sheet": "Cuadro 10",
+  "method": "GET"
+ },
+ "status": 200,
+ "note": "ENTIC Empresas 2020 Cuadro 10 'Analítica de Datos e Inteligencia Artificial'. Firm AI/analytics adoption by sector, 2019 & 2020 (panel). Cols: sector, total firms, implemented AI tools (units+%), developed AI tools (units+%). TWO annual obs only - cross-section, cannot drive monthly s. Fetched 2026-12-10.",
+ "columns": [
+  "sector",
+  "total_firms",
+  "impl_2019_n",
+  "impl_2019_pct",
+  "impl_2020_n",
+  "impl_2020_pct",
+  "dev_2019_n",
+  "dev_2019_pct",
+  "dev_2020_n",
+  "dev_2020_pct"
+ ],
+ "rows": [
+  [
+   "Total comercio1",
+   8348,
+   639,
+   7.654528030666029,
+   745,
+   8.92429324389075,
+   399,
+   4.779587925251558,
+   420,
+   5.031145184475324
+  ],
+  [
+   "Total industria2",
+   6184,
+   584,
+   9.44372574385511,
+   635,
+   10.268434670116424,
+   399,
+   6.4521345407503246,
+   360,
+   5.821474773609314
+  ],
+  [
+   "Servicios3:"
+  ],
+  [
+   "H Correo y almacenamiento",
+   463,
+   86,
+   18.574514038876888,
+   87,
+   18.79049676025918,
+   62,
+   13.390928725701944,
+   70,
+   15.118790496760251
+  ],
+  [
+   "I1 Alojamiento",
+   575,
+   99,
+   17.217391304347824,
+   97,
+   16.8695652173913,
+   47,
+   8.17391304347826,
+   38,
+   6.608695652173912
+  ],
+  [
+   "I2 Servicios de comidas y bebidas",
+   430,
+   39,
+   9.069767441860467,
+   52,
+   12.093023255813952,
+   22,
+   5.116279069767444,
+   27,
+   6.279069767441864
+  ],
+  [
+   "J0 Actividades de edición",
+   105,
+   28,
+   26.666666666666675,
+   32,
+   30.47619047619049,
+   18,
+   17.14285714285714,
+   13,
+   12.380952380952378
+  ],
+  [
+   "J1 Cinematografía, grabación de sonido y edición de música",
+   36,
+   5,
+   13.88888888888889,
+   3,
+   8.33333333333333,
+   5,
+   13.88888888888889,
+   2,
+   5.555555555555556
+  ],
+  [
+   "J2 Programación y transmisión de TV y agencias de noticias",
+   43,
+   14,
+   32.55813953488372,
+   16,
+   37.2093023255814,
+   4,
+   9.302325581395351,
+   5,
+   11.627906976744184
+  ],
+  [
+   "J3 Telecomunicaciones",
+   176,
+   47,
+   26.70454545454545,
+   48,
+   27.272727272727273,
+   24,
+   13.636363636363637,
+   21,
+   11.93181818181818
+  ],
+  [
+   "J4 Desarrollo de sistemas informáticos y procesamiento de datos",
+   372,
+   157,
+   42.20430107526881,
+   172,
+   46.236559139784944,
+   111,
+   29.83870967741936,
+   102,
+   27.41935483870968
+  ],
+  [
+   "L-N1 Actividades inmobiliarias y de alquiler",
+   345,
+   42,
+   12.173913043478262,
+   49,
+   14.202898550724639,
+   30,
+   8.695652173913043,
+   31,
+   8.985507246376812
+  ],
+  [
+   "M Profesionales, científicas y técnicas",
+   822,
+   194,
+   23.600973236009736,
+   211,
+   25.669099756691004,
+   104,
+   12.65206812652068,
+   119,
+   14.476885644768858
+  ],
+  [
+   "N2 Agencias de viajes",
+   81,
+   25,
+   30.8641975308642,
+   15,
+   18.51851851851852,
+   17,
+   20.987654320987644,
+   10,
+   12.34567901234568
+  ],
+  [
+   "N3 Empleo, seguridad privada y servicios a edificios",
+   847,
+   82,
+   9.681227863046049,
+   94,
+   11.097992916174736,
+   66,
+   7.79220779220779,
+   76,
+   8.972845336481697
+  ],
+  [
+   "N4 Administrativas y de apoyo de oficina",
+   148,
+   55,
+   37.162162162162154,
+   66,
+   44.59459459459459,
+   39,
+   26.351351351351344,
+   41,
+   27.702702702702705
+  ],
+  [
+   "P Educación superior privada",
+   156,
+   57,
+   36.538461538461526,
+   67,
+   42.94871794871795,
+   36,
+   23.07692307692308,
+   42,
+   26.92307692307692
+  ],
+  [
+   "Q Salud humana privada",
+   794,
+   137,
+   17.2544080604534,
+   206,
+   25.944584382871543,
+   79,
+   9.94962216624685,
+   113,
+   14.23173803526448
+  ],
+  [
+   "R Juegos de azar, actividades deportivas, recreativas y de esparcimiento",
+   182,
+   35,
+   19.230769230769237,
+   29,
+   15.93406593406594,
+   24,
+   13.186813186813184,
+   23,
+   12.637362637362639
+  ],
+  [
+   "S Otras actividades de servicios",
+   136,
+   16,
+   11.76470588235294,
+   21,
+   15.441176470588236,
+   12,
+   8.823529411764705,
+   4,
+   2.9411764705882355
+  ],
+  [
+   "Fuente: DANE, ENTIC-EMPRESAS"
+  ],
+  [
+   "* La metodología implementada corresponde al denominado panel longitudinal 1 a 1, en el cual se calculan indicadores TIC para cada sector únicamente sobre las empresas activas que rindieron información tanto en el período de referencia como en el período inmediatamente anterior, en este caso, 2019 y 2020. "
+  ],
+  [
+   "1/ Empresas comerciales según CIIU Rev. 4 A.C., que ocupan 10 o más personas ocupadas y/o con ingresos mayores o iguales a $1.890 millones en el año 2020. "
+  ],
+  [
+   "2/ Empresas industriales manufactureras según CIIU Rev. 4 A.C., que ocupan 10 o más personas y/o que hayan obtenido una producción industrial igual o superior a $557,8millones de pesos en el año 2020."
+  ],
+  [
+   "3/ Empresas de servicios según CIIU Rev. 4 A.C. I1: 10 o más trabajadores y 1.000 millones de pesos en ingresos; J0: 10 o más trabajadores y 1.000 millones de pesos en ingresos; P: 20 o más trabajadores y 1.000 millones de pesos en ingresos; J1, R y S: 40 o más trabajadores y 2.000 millones de pesos en ingresos; H, I2, J2, J3, N2 y Q: 40 o más trabajadores y 3.000 millones de pesos en ingresos;  J4, L-N1, M, N3 y N4: 75 o más trabajadores y 3.000 millones de pesos en ingresos, en el año 2020."
+  ],
+  [
+   "4/ Proporción respecto al total de empresas que usan internet. El total de proporciones no suma 100% dado que la empresa puede usar o tener plataforma para comprar o vender al mismo tiempo."
+  ]
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "title": "PIM v2 rebuild \u2014 official-volume-anchored ICT capital share (Q6/Q10), issue #201",
+ "generated": "2026-12-10T12:46:36",
+ "status": "DERIVED \u2014 not an official series; PROVISIONAL pending FINAL declaration",
+ "sha256_gate": {
+  "anex-CuentasNalANuales-OfertaUtilizacionPreciosCorrientes-2024p.xlsx": {
+   "sha256": "e6304ac993a5950874597ac3f102cb741da78de8f5e5ba2faa59c3d037b6a317",
+   "expected": "e6304ac993a5950874597ac3f102cb741da78de8f5e5ba2faa59c3d037b6a317",
+   "match": true,
+   "bytes": 5140270
+  },
+  "anex-GastoConstantes-IIItrim2026.xlsx": {
+   "sha256": "1a7504838f59ad22cf573e80ba1583c2c453b572e27e3997a65e872c4b59a934",
+   "expected": "1a7504838f59ad22cf573e80ba1583c2c453b572e27e3997a65e872c4b59a934",
+   "match": true,
+   "bytes": 495732
+  },
+  "anex-PTF-StockCapital-acervos-2024.xlsx": {
+   "sha256": "82f05d935d01c093f8e6e3b9c9428e17a16b93162c60104619998cda84272896",
+   "expected": "82f05d935d01c093f8e6e3b9c9428e17a16b93162c60104619998cda84272896",
+   "match": true,
+   "bytes": 108539
+  },
+  "anex-IMP-MensCapiArancel-sep2026.xlsx": {
+   "sha256": "bdd80367da572433c0d2f08a7e8a3c9a448c79c4bd3f64b57f51195fe3b7f733",
+   "expected": "bdd80367da572433c0d2f08a7e8a3c9a448c79c4bd3f64b57f51195fe3b7f733",
+   "match": true,
+   "bytes": 419935
+  }
+ },
+ "recipe": "PIM v2 \u2014 official-volume-anchored ICT capital stock for Colombia (issue #201, Q6/Q10).\n\nRecipe (DATA_SOURCES_K_STOCK_WORKAROUNDS.md \u00a73, v2):\n  s_IT_t = (CPC450100 + CPC450200 GFCF basic) / total GFCF basic   [W1 annual 2014-2024p]\n  s_CT_t = CPC470200 / total GFCF basic                            [W1, BROAD caveat]\n  I_vol_t = s_t x FBKF_total_vol_t                                 [W3 chained-2015 quarterly sums]\n  K_t = (1-d) K_{t-1} + I_t ; K_2013 = I_2014/(d+.03)              [W5 d_IT=.315 d_CT=.115; init ASSUMED]\n  share_t = (K_IT+K_CT)/K_total_net_t                              [W5 Cuadro 2 Total nacional]\n  2025-26: shares held at 2024 (ASSUMED); FBKF official thru 2026Q3, 2026 annualized x4/3 (nowcast)\n  K_total 2025-26: grow at mean official 2022-24 growth (ASSUMED nowcast)\n  monthly W=2016-10..2026-09: within-year import-cumulative interpolation (ch84+85, W4) of ICT stock;\n           K_total linear between year-ends. K_ai/K = m_AI(.02) x K_ICT/K.\nAll 4 annexes live-fetched + sha256-gated vs research-note goldens. DERIVED, not official.",
+ "cpc450100_resolution": {
+  "finding": "v2 goldens INCLUDE CPC450100 (office/accounting machinery): 2014 s_IT=(84+3269)/159267=2.105% matches demo v2 exactly; rebuild with 450100+450200 reproduces all 11 golden years (max diff < 0.011 pp)",
+  "narrow_variant_450200_only": {
+   "2014": {
+    "IT_share_pct_narrow": 0.7006215407792562,
+    "ICT_share_pct_narrow": 3.358855610704708
+   },
+   "2015": {
+    "IT_share_pct_narrow": 0.6439463070646795,
+    "ICT_share_pct_narrow": 3.233399230643086
+   },
+   "2016": {
+    "IT_share_pct_narrow": 0.5720689258537327,
+    "ICT_share_pct_narrow": 3.019522562150063
+   },
+   "2017": {
+    "IT_share_pct_narrow": 0.5067348720033936,
+    "ICT_share_pct_narrow": 2.86186768711087
+   },
+   "2018": {
+    "IT_share_pct_narrow": 0.46314726004115025,
+    "ICT_share_pct_narrow": 2.764326428501174
+   },
+   "2019": {
+    "IT_share_pct_narrow": 0.4603158496091595,
+    "ICT_share_pct_narrow": 2.75830066977113
+   },
+   "2020": {
+    "IT_share_pct_narrow": 0.46691898236827134,
+    "ICT_share_pct_narrow": 2.7375869094313177
+   },
+   "2021": {
+    "IT_share_pct_narrow": 0.4958277594056827,
+    "ICT_share_pct_narrow": 2.8158603124787365
+   },
+   "2022": {
+    "IT_share_pct_narrow": 0.5453141936210479,
+    "ICT_share_pct_narrow": 2.9518783554162518
+   },
+   "2023": {
+    "IT_share_pct_narrow": 0.4873640003886277,
+    "ICT_share_pct_narrow": 2.8436472530597916
+   },
+   "2024": {
+    "IT_share_pct_narrow": 0.49417791641845965,
+    "ICT_share_pct_narrow": 2.8053480129549846
+   }
+  },
+  "decision": "keep 450100+450200 (matches goldens); 450100 small (84-114 bn COP, <=0.07pp of GFCF); narrow variant logged as sensitivity"
+ },
+ "golden_reconciliation": {
+  "max_abs_diff_pp": 0.004826393582918254,
+  "per_year": {
+   "2014": {
+    "rebuilt_ICT_share_pct": 3.3984,
+    "demo_ICT_share_pct": 3.4,
+    "diff_pp": -0.0016
+   },
+   "2015": {
+    "rebuilt_ICT_share_pct": 3.2663,
+    "demo_ICT_share_pct": 3.27,
+    "diff_pp": -0.0037
+   },
+   "2016": {
+    "rebuilt_ICT_share_pct": 3.0475,
+    "demo_ICT_share_pct": 3.05,
+    "diff_pp": -0.0025
+   },
+   "2017": {
+    "rebuilt_ICT_share_pct": 2.8866,
+    "demo_ICT_share_pct": 2.89,
+    "diff_pp": -0.0034
+   },
+   "2018": {
+    "rebuilt_ICT_share_pct": 2.7864,
+    "demo_ICT_share_pct": 2.79,
+    "diff_pp": -0.0036
+   },
+   "2019": {
+    "rebuilt_ICT_share_pct": 2.7786,
+    "demo_ICT_share_pct": 2.78,
+    "diff_pp": -0.0014
+   },
+   "2020": {
+    "rebuilt_ICT_share_pct": 2.7552,
+    "demo_ICT_share_pct": 2.76,
+    "diff_pp": -0.0048
+   },
+   "2021": {
+    "rebuilt_ICT_share_pct": 2.8325,
+    "demo_ICT_share_pct": 2.83,
+    "diff_pp": 0.0025
+   },
+   "2022": {
+    "rebuilt_ICT_share_pct": 2.972,
+    "demo_ICT_share_pct": 2.97,
+    "diff_pp": 0.002
+   },
+   "2023": {
+    "rebuilt_ICT_share_pct": 2.8648,
+    "demo_ICT_share_pct": 2.86,
+    "diff_pp": 0.0048
+   },
+   "2024": {
+    "rebuilt_ICT_share_pct": 2.8252,
+    "demo_ICT_share_pct": 2.83,
+    "diff_pp": -0.0048
+   }
+  },
+  "golden_source": "/tmp/kstock/pim_demo_v2.json (research-agent demo, HANDOFF goldens 2016 3.05 / 2020 2.76 / 2024 2.83)"
+ },
+ "level_shift_log": {
+  "old_sim_K_ai_K_mu": 0.02,
+  "new_K_ai_K_range_mAI_0.02": [
+   0.000545667186873,
+   0.0006165608669169634
+  ],
+  "drop_factor_approx": 35.19302282758267,
+  "note": "K_ai/K ~ .00056-.00062 vs old ASSUMED mu .02 (~35x level drop). Constant m_AI cancels in a_t/a0 and Heston log-increments; level shift is headline-only unless a branch turns m_AI-dependent. m_AI remains ASSUMED-anchored (Epoch AI chip-sales bracket), never FITS."
+ },
+ "assumed_flags": [
+  "K_2013_init_steady_state_g.03",
+  "shares_2025_26_hold_2024",
+  "FBKF_2026_3q_annualized_x4/3",
+  "K_total_2025_26_nowcast_gK_2022_24",
+  "m_AI_0.02",
+  "s_CT_broad_includes_nonICT_transmission_TV_video"
+ ],
+ "annual": {
+  "2014": {
+   "s_IT": 0.021052697671206214,
+   "s_CT_broad": 0.031776827591403115,
+   "FBKF_vol": 183685.0,
+   "I_IT": 3867.0647717355137,
+   "I_CT_broad": 5836.926576126881,
+   "K_IT": 11545.149898224867,
+   "K_CT_broad": 41462.306023521975,
+   "K_total_net": 1559768.813913545,
+   "ICT_share_pct": 3.398417473724727,
+   "IT_share_pct": 0.7401834037992756,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "ASSUMED_steady_state_K2013=I2014/(d+.03)_recurse_from_2014",
+   "K_total_source": "W5_official"
+  },
+  "2015": {
+   "s_IT": 0.01760557308640698,
+   "s_CT_broad": 0.03311319182200151,
+   "FBKF_vol": 188095.0,
+   "I_IT": 3311.5202696877213,
+   "I_CT_broad": 6228.425815759374,
+   "K_IT": 11219.947949971756,
+   "K_CT_broad": 42922.56664657632,
+   "K_total_net": 1657592.082703745,
+   "ICT_share_pct": 3.2663352559113763,
+   "IT_share_pct": 0.6768823323329697,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2016": {
+   "s_IT": 0.015595842616572986,
+   "s_CT_broad": 0.027255968604743216,
+   "FBKF_vol": 182659.0,
+   "I_IT": 2848.721016500605,
+   "I_CT_broad": 4978.547969373791,
+   "K_IT": 10534.385362231258,
+   "K_CT_broad": 42965.019451593835,
+   "K_total_net": 1755498.809636766,
+   "ICT_share_pct": 3.047532958731813,
+   "IT_share_pct": 0.600079322435482,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2017": {
+   "s_IT": 0.013906098662958374,
+   "s_CT_broad": 0.02914328692556179,
+   "FBKF_vol": 186092.00000000003,
+   "I_IT": 2587.8137123872502,
+   "I_CT_broad": 5423.332550551646,
+   "K_IT": 9803.867685515663,
+   "K_CT_broad": 43447.37476521219,
+   "K_total_net": 1844795.099728992,
+   "ICT_share_pct": 2.8865667769038783,
+   "IT_share_pct": 0.5314339617964018,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2018": {
+   "s_IT": 0.014192733279137563,
+   "s_CT_broad": 0.032227497967658586,
+   "FBKF_vol": 188191.0,
+   "I_IT": 2670.9446685341773,
+   "I_CT_broad": 6064.925070031637,
+   "K_IT": 9386.594033112407,
+   "K_CT_broad": 44515.85173724442,
+   "K_total_net": 1934480.041683801,
+   "ICT_share_pct": 2.7864048534426495,
+   "IT_share_pct": 0.48522568498262575,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2019": {
+   "s_IT": 0.017038669527480316,
+   "s_CT_broad": 0.036674401219405635,
+   "FBKF_vol": 193096.0,
+   "I_IT": 3290.098931078339,
+   "I_CT_broad": 7081.68017786235,
+   "K_IT": 9719.915843760338,
+   "K_CT_broad": 46478.20896532366,
+   "K_total_net": 2022563.794048374,
+   "ICT_share_pct": 2.7785588259046974,
+   "IT_share_pct": 0.4805740057427264,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2020": {
+   "s_IT": 0.02413242676804601,
+   "s_CT_broad": 0.04594360773992299,
+   "FBKF_vol": 147955.0,
+   "I_IT": 3570.5132024662475,
+   "I_CT_broad": 6797.586483160306,
+   "K_IT": 10228.65555544208,
+   "K_CT_broad": 47930.80141747175,
+   "K_total_net": 2110867.945339192,
+   "ICT_share_pct": 2.755239004947241,
+   "IT_share_pct": 0.4845710778841948,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2021": {
+   "s_IT": 0.023294334297466898,
+   "s_CT_broad": 0.04354113914549076,
+   "FBKF_vol": 172849.0,
+   "I_IT": 4026.402388982856,
+   "I_CT_broad": 7526.042360158932,
+   "K_IT": 11033.031444460681,
+   "K_CT_broad": 49944.80161462142,
+   "K_total_net": 2152762.966556907,
+   "ICT_share_pct": 2.8325381849451365,
+   "IT_share_pct": 0.5125056318720833,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2022": {
+   "s_IT": 0.02560426393422303,
+   "s_CT_broad": 0.04694872536462422,
+   "FBKF_vol": 193960.0,
+   "I_IT": 4966.2030326818995,
+   "I_CT_broad": 9106.174771722513,
+   "K_IT": 12523.829572137467,
+   "K_CT_broad": 53307.32420066247,
+   "K_total_net": 2215080.114917745,
+   "ICT_share_pct": 2.9719536250382768,
+   "IT_share_pct": 0.5653894632430723,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2023": {
+   "s_IT": 0.018300042829887474,
+   "s_CT_broad": 0.040562931813953894,
+   "FBKF_vol": 167889.0,
+   "I_IT": 3072.375890666978,
+   "I_CT_broad": 6810.070059312905,
+   "K_IT": 11651.199147581145,
+   "K_CT_broad": 53987.051976899194,
+   "K_total_net": 2291195.335522485,
+   "ICT_share_pct": 2.8648038037975563,
+   "IT_share_pct": 0.5085205511263927,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2024": {
+   "s_IT": 0.023923947370546567,
+   "s_CT_broad": 0.0371540033438603,
+   "FBKF_vol": 168883.0,
+   "I_IT": 4040.348003780016,
+   "I_CT_broad": 6274.679546721159,
+   "K_IT": 12021.4194198731,
+   "K_CT_broad": 54053.22054627694,
+   "K_total_net": 2338781.581990874,
+   "ICT_share_pct": 2.825173606417082,
+   "IT_share_pct": 0.5140035098805567,
+   "share_source": "W1_official",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "W5_official"
+  },
+  "2025": {
+   "s_IT": 0.023923947370546567,
+   "s_CT_broad": 0.0371540033438603,
+   "FBKF_vol": 172285.6110152379,
+   "I_IT": 4121.75189063101,
+   "I_CT_broad": 6401.100167759164,
+   "K_IT": 12356.424193244085,
+   "K_CT_broad": 54238.200351214255,
+   "K_total_net": 2404293.4993375097,
+   "ICT_share_pct": 2.7698209292171754,
+   "IT_share_pct": 0.5139316059644479,
+   "share_source": "ASSUMED_hold_2024",
+   "flow_source": "W3_official_4q",
+   "init": "PIM_recursion",
+   "K_total_source": "ASSUMED_nowcast_gK_2022_24"
+  },
+  "2026": {
+   "s_IT": 0.023923947370546567,
+   "s_CT_broad": 0.0371540033438603,
+   "FBKF_vol": 174158.16488716475,
+   "I_IT": 4166.550770911501,
+   "I_CT_broad": 6470.673040578293,
+   "K_IT": 12630.7013432837,
+   "K_CT_broad": 54471.48035140291,
+   "K_total_net": 2471640.479585051,
+   "ICT_share_pct": 2.714884395563549,
+   "IT_share_pct": 0.5110250235667039,
+   "share_source": "ASSUMED_hold_2024",
+   "flow_source": "NOWCAST_3q_annualized_x4/3",
+   "init": "PIM_recursion",
+   "K_total_source": "ASSUMED_nowcast_gK_2022_24"
+  }
+ },
+ "g_K_nowcast": 0.02801113103125652,
+ "monthly_interpolation": "within-year import-cumulative (ch84+85 thousand USD CIF, W4) for K_ICT between year-end PIM stocks; K_total linear m/12 between year-ends; 2026 import year annualized x4/3"
+}

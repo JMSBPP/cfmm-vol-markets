@@ -1,0 +1,68 @@
+{
+ "request": {
+  "path": "/global/world-bank/indicators-search/v1",
+  "body": {
+   "query": "patent",
+   "topic": "science_technology",
+   "per_page": 20
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-05T08:02:07.521Z",
+   "query": "patent",
+   "topic": "science_technology",
+   "total": 4,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 20,
+   "total_pages": 1,
+   "count": 4,
+   "results": [
+    {
+     "indicator_code": "BM.GSR.ROYL.CD",
+     "indicator": "Charges for the use of intellectual property, payments (BoP, current US$)",
+     "unit": "BoP, current US$",
+     "topics": [
+      "Economy & Growth",
+      "Science & Technology"
+     ],
+     "source_note": "Charges for the use of proprietary rights (such as patents, trademarks, copyrights, industrial processes and designs including trade secrets, franchises), and charges for licenses to reproduce or distribute (or both) intellectual property embodied in produced originals or prototypes (such as copyrights on books and manuscripts, computer software, cinematographic works, and sound recordings) and related rights (such as for live performances and television, cable, or satellite broadcast). This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+     "source_organization": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF)"
+    },
+    {
+     "indicator_code": "BX.GSR.ROYL.CD",
+     "indicator": "Charges for the use of intellectual property, receipts (BoP, current US$)",
+     "unit": "BoP, current US$",
+     "topics": [
+      "Economy & Growth",
+      "Science & Technology"
+     ],
+     "source_note": "Charges for the use of proprietary rights (such as patents, trademarks, copyrights, industrial processes and designs including trade secrets, franchises), and charges for licenses to reproduce or distribute (or both) intellectual property embodied in produced originals or prototypes (such as copyrights on books and manuscripts, computer software, cinematographic works, and sound recordings) and related rights (such as for live performances and television, cable, or satellite broadcast). This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+     "source_organization": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF)"
+    },
+    {
+     "indicator_code": "IP.PAT.NRES",
+     "indicator": "Patent applications, nonresidents",
+     "unit": null,
+     "topics": [
+      "Science & Technology"
+     ],
+     "source_note": "Patent applications are worldwide patent applications filed through the Patent Cooperation Treaty procedure or with a national patent office for exclusive rights for an invention--a product or process that provides a new way of doing something or offers a new technical solution to a problem. A patent provides protection for the invention to the owner of the patent for a limited period, generally 20 years.",
+     "source_organization": "WIPO Patent Report: Statistics on Worldwide Patent Activity, World Intellectual Property Organization (WIPO), note: The International Bureau of WIPO assumes no responsibility with respect to the transformation of these data."
+    },
+    {
+     "indicator_code": "IP.PAT.RESD",
+     "indicator": "Patent applications, residents",
+     "unit": null,
+     "topics": [
+      "Science & Technology"
+     ],
+     "source_note": "Patent applications are worldwide patent applications filed through the Patent Cooperation Treaty procedure or with a national patent office for exclusive rights for an invention--a product or process that provides a new way of doing something or offers a new technical solution to a problem. A patent provides protection for the invention to the owner of the patent for a limited period, generally 20 years.",
+     "source_organization": "WIPO Patent Report: Statistics on Worldwide Patent Activity, World Intellectual Property Organization (WIPO), note: The International Bureau of WIPO assumes no responsibility with respect to the transformation of these data."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,398 @@
+{
+ "2016-10": {
+  "sid": 427,
+  "fid": "13110",
+  "file": "Octubre.csv.zip"
+ },
+ "2016-11": {
+  "sid": 427,
+  "fid": "13111",
+  "file": "Noviembre.csv.zip"
+ },
+ "2016-12": {
+  "sid": 427,
+  "fid": "13112",
+  "file": "Diciembre.csv.zip"
+ },
+ "2017-01": {
+  "sid": 458,
+  "fid": "13294",
+  "file": "Enero.csv.zip"
+ },
+ "2017-02": {
+  "sid": 458,
+  "fid": "13295",
+  "file": "Febrero.csv.zip"
+ },
+ "2017-03": {
+  "sid": 458,
+  "fid": "13296",
+  "file": "Marzo.csv.zip"
+ },
+ "2017-04": {
+  "sid": 458,
+  "fid": "13297",
+  "file": "Abril.csv.zip"
+ },
+ "2017-05": {
+  "sid": 458,
+  "fid": "13298",
+  "file": "Mayo.csv.zip"
+ },
+ "2017-06": {
+  "sid": 458,
+  "fid": "13299",
+  "file": "Junio.csv.zip"
+ },
+ "2017-07": {
+  "sid": 458,
+  "fid": "13300",
+  "file": "Julio.csv.zip"
+ },
+ "2017-08": {
+  "sid": 458,
+  "fid": "13301",
+  "file": "Agosto.csv.zip"
+ },
+ "2017-09": {
+  "sid": 458,
+  "fid": "9035",
+  "file": "Septiembre.csv.zip"
+ },
+ "2017-10": {
+  "sid": 458,
+  "fid": "9038",
+  "file": "Octubre.csv.zip"
+ },
+ "2017-11": {
+  "sid": 458,
+  "fid": "9342",
+  "file": "Noviembre.csv.zip"
+ },
+ "2017-12": {
+  "sid": 458,
+  "fid": "9282",
+  "file": "Diciembre.csv.zip"
+ },
+ "2018-01": {
+  "sid": 547,
+  "fid": "12198",
+  "file": "Enero.csv.zip"
+ },
+ "2018-02": {
+  "sid": 547,
+  "fid": "12201",
+  "file": "Febrero.csv.zip"
+ },
+ "2018-03": {
+  "sid": 547,
+  "fid": "12204",
+  "file": "Marzo.csv.zip"
+ },
+ "2018-04": {
+  "sid": 547,
+  "fid": "12207",
+  "file": "Abril.csv.zip"
+ },
+ "2018-05": {
+  "sid": 547,
+  "fid": "12210",
+  "file": "Mayo.csv.zip"
+ },
+ "2018-06": {
+  "sid": 547,
+  "fid": "9909",
+  "file": "Junio.csv.zip"
+ },
+ "2018-07": {
+  "sid": 547,
+  "fid": "10017",
+  "file": "Julio.csv.zip"
+ },
+ "2018-08": {
+  "sid": 547,
+  "fid": "10102",
+  "file": "Agosto.csv.zip"
+ },
+ "2018-09": {
+  "sid": 547,
+  "fid": "10115",
+  "file": "Septiembre.csv.zip"
+ },
+ "2018-10": {
+  "sid": 547,
+  "fid": "10205",
+  "file": "Octubre.csv.zip"
+ },
+ "2018-11": {
+  "sid": 547,
+  "fid": "10341",
+  "file": "Noviembre.csv.zip"
+ },
+ "2018-12": {
+  "sid": 547,
+  "fid": "10443",
+  "file": "Diciembre.csv.zip"
+ },
+ "2019-01": {
+  "sid": 599,
+  "fid": "10719",
+  "file": "Enero.csv.zip"
+ },
+ "2019-02": {
+  "sid": 599,
+  "fid": "10964",
+  "file": "Febrero.csv.zip"
+ },
+ "2019-03": {
+  "sid": 599,
+  "fid": "11117",
+  "file": "Marzo.csv.zip"
+ },
+ "2019-04": {
+  "sid": 599,
+  "fid": "11184",
+  "file": "Abril.csv.zip"
+ },
+ "2019-05": {
+  "sid": 599,
+  "fid": "11300",
+  "file": "Mayo.csv.zip"
+ },
+ "2019-06": {
+  "sid": 599,
+  "fid": "12068",
+  "file": "Junio.csv.zip"
+ },
+ "2019-07": {
+  "sid": 599,
+  "fid": "12100",
+  "file": "Julio.csv.zip"
+ },
+ "2019-08": {
+  "sid": 599,
+  "fid": "12221",
+  "file": "Agosto.csv.zip"
+ },
+ "2019-09": {
+  "sid": 599,
+  "fid": "12275",
+  "file": "Septiembre.csv.zip"
+ },
+ "2019-10": {
+  "sid": 599,
+  "fid": "12365",
+  "file": "Octubre.csv.zip"
+ },
+ "2019-11": {
+  "sid": 599,
+  "fid": "12444",
+  "file": "Noviembre.csv.zip"
+ },
+ "2019-12": {
+  "sid": 599,
+  "fid": "12516",
+  "file": "Diciembre.csv.zip"
+ },
+ "2020-01": {
+  "sid": 780,
+  "fid": "22286",
+  "file": "1.Enero.zip"
+ },
+ "2020-02": {
+  "sid": 780,
+  "fid": "22287",
+  "file": "2.Febrero.zip"
+ },
+ "2020-03": {
+  "sid": 780,
+  "fid": "22288",
+  "file": "3.Marzo.zip"
+ },
+ "2020-04": {
+  "sid": 780,
+  "fid": "22289",
+  "file": "4.Abril.zip"
+ },
+ "2020-05": {
+  "sid": 780,
+  "fid": "22290",
+  "file": "5.Mayo.zip"
+ },
+ "2020-06": {
+  "sid": 780,
+  "fid": "22291",
+  "file": "6.Junio.zip"
+ },
+ "2020-07": {
+  "sid": 780,
+  "fid": "22292",
+  "file": "7.Julio.zip"
+ },
+ "2020-08": {
+  "sid": 780,
+  "fid": "22293",
+  "file": "8.Agosto.zip"
+ },
+ "2020-09": {
+  "sid": 780,
+  "fid": "22294",
+  "file": "9.Septiembre.zip"
+ },
+ "2020-10": {
+  "sid": 780,
+  "fid": "22295",
+  "file": "10.Octubre.zip"
+ },
+ "2020-11": {
+  "sid": 780,
+  "fid": "22296",
+  "file": "11.Noviembre.zip"
+ },
+ "2020-12": {
+  "sid": 780,
+  "fid": "22297",
+  "file": "12.Diciembre.zip"
+ },
+ "2021-01": {
+  "sid": 701,
+  "fid": "23451",
+  "file": "Enero.csv.zip"
+ },
+ "2021-02": {
+  "sid": 701,
+  "fid": "23454",
+  "file": "Febrero.csv.zip"
+ },
+ "2021-03": {
+  "sid": 701,
+  "fid": "23457",
+  "file": "Marzo.csv.zip"
+ },
+ "2021-04": {
+  "sid": 701,
+  "fid": "23460",
+  "file": "Abril.csv.zip"
+ },
+ "2021-05": {
+  "sid": 701,
+  "fid": "20528",
+  "file": "Mayo.csv.zip"
+ },
+ "2021-06": {
+  "sid": 701,
+  "fid": "20551",
+  "file": "Junio.csv.zip"
+ },
+ "2021-07": {
+  "sid": 701,
+  "fid": "20630",
+  "file": "Julio.csv.zip"
+ },
+ "2021-08": {
+  "sid": 701,
+  "fid": "20673",
+  "file": "Agosto.csv.zip"
+ },
+ "2021-09": {
+  "sid": 701,
+  "fid": "20772",
+  "file": "Septiembre.zip",
+  "replaces": {
+   "sid": 701,
+   "fid": "20676",
+   "file": "Septiembre.csv (2) (1).zip"
+  },
+  "reason": "fid 20676 \"Septiembre.csv (2) (1).zip\" is a malformed duplicate upload: space-mangled fixed-width-looking rows, quoted free-text inside Ocupados, data rows unaligned with 165-col header. Clean Stata upload fid 20772 used instead (live-fetched, same catalog 701)."
+ },
+ "2021-10": {
+  "sid": 701,
+  "fid": "20707",
+  "file": "Octubre.csv.zip"
+ },
+ "2021-11": {
+  "sid": 701,
+  "fid": "20833",
+  "file": "Noviembre.csv.zip"
+ },
+ "2021-12": {
+  "sid": 701,
+  "fid": "20902",
+  "file": "Diciembre.csv.zip"
+ },
+ "2022-01": {
+  "sid": 771,
+  "fid": "22688",
+  "file": "GEIH_Enero_2022_Marco_2018.zip"
+ },
+ "2022-02": {
+  "sid": 771,
+  "fid": "22689",
+  "file": "GEIH_Febrero_2022_Marco_2018.zip"
+ },
+ "2022-03": {
+  "sid": 771,
+  "fid": "22690",
+  "file": "GEIH_Marzo_2022_Marco_2018.zip"
+ },
+ "2022-04": {
+  "sid": 771,
+  "fid": "22894",
+  "file": "GEIH_Abril_2022_Marco_2018_Act.zip"
+ },
+ "2022-05": {
+  "sid": 771,
+  "fid": "22692",
+  "file": "GEIH_Mayo_2022_Marco_2018.zip"
+ },
+ "2022-06": {
+  "sid": 771,
+  "fid": "22693",
+  "file": "GEIH_Junio_2022_Marco_2018.zip"
+ },
+ "2022-07": {
+  "sid": 771,
+  "fid": "22694",
+  "file": "GEIH_Julio_2022_Marco_2018.zip"
+ },
+ "2022-08": {
+  "sid": 771,
+  "fid": "22695",
+  "file": "GEIH_Agosto_2022_Marco_2018.zip"
+ },
+ "2022-09": {
+  "sid": 771,
+  "fid": "22696",
+  "file": "GEIH_Septiembre_Marco_2018.zip"
+ },
+ "2022-10": {
+  "sid": 771,
+  "fid": "22697",
+  "file": "GEIH_Octubre_Marco_2018.zip"
+ },
+ "2022-11": {
+  "sid": 771,
+  "fid": "23016",
+  "file": "GEIH_Noviembre_2022_Marco_2018.act.zip"
+ },
+ "2022-12": {
+  "sid": 771,
+  "fid": "22699",
+  "file": "GEIH_Diciembre_2022_Marco_2018.zip"
+ },
+ "2023-01": {
+  "sid": 782,
+  "fid": "22349",
+  "file": "Enero.zip"
+ },
+ "2023-02": {
+  "sid": 782,
+  "fid": "22466",
+  "file": "Febrero.zip"
+ },
+ "2023-03": {
+  "sid": 782,
+  "fid": "22553",
+  "file": "Marzo.zip"
+ }
+}

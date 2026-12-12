@@ -1,0 +1,973 @@
+{
+ "title": "AEI 2-digit (Q13a): AIOE x GEIH fex shares, consistent ISCO-08 major groups",
+ "generated": "2026-12-10T19:04:32Z",
+ "status": "PROVISIONAL; 57 mo DERIVED, 63 mo ASSUMED (CNO-70 unmappable), 0 mo PENDING_GEIH_FETCH",
+ "tail_extension": {
+  "ruling": "USER Q16(a) 2026-12-10: DANE-direct FIRST",
+  "availability": "AVAILABLE \u2014 NADA catalogs 782 (2023), 819 (2024), 853 (2025), 900 (2026); 42 monthly ZIPs 2023-04..2026-09, OFICIO_C8 ISCO-08 4-digit, fex weights",
+  "provenance": "dane_direct (per-month rows)",
+  "evidence": "geih_tail_availability_probe.json",
+  "boundary_continuity": {
+   "boundary": "2023-03/2023-04",
+   "aei_head": -0.30473590281769775,
+   "aei_tail": -0.2936951403739331,
+   "rel_change": 0.036230592922192016,
+   "informational_only": true,
+   "note": "SAME source (DANE-direct), disjoint months -> NOT a cross-source seam; the <1% gate applies only to source overlaps (wage tail DANE-vs-Croma passed at 0.135%). AEI is naturally volatile MoM.",
+   "mom_context": {
+    "n": 56,
+    "median": 0.051983183503514045,
+    "max": 0.1580152845398194,
+    "boundary_rank_desc": 34,
+    "verdict": "boundary change BELOW median MoM -> normal composition variation, no discontinuity"
+   }
+  }
+ },
+ "ruling": "Q13a: 4-digit many-to-many STOP relaxed -> Pizzinelli simple-average crosswalk + 2-digit up-aggregation; nonstd 45/97/98 escalate, do not improvise; unresolvable => ASSUMED + flag.",
+ "method": {
+  "aioe_source": "Felten, Raj, Seamans (2021) AIOE_DataAppendix.xlsx Appendix A (SOC-2010)",
+  "crosswalk": "BLS ISCO-08<->2010 SOC, Aug 2012 (upd Jun 2015), 1123 pairs, many-to-many at 4-digit (283 ISCO multi-SOC, mean 2.576)",
+  "crosswalk_sha256": "0936c78c4ab2cb0b61d7cfe3dcf0f94d943a4e30b11dade1f11676307e2c0aae",
+  "crosswalk_live_url": "https://www.bls.gov/soc/isco_soc_crosswalk.xls",
+  "crosswalk_retrieved_via": "Wayback id_ 20261202200915 (live bls.gov HTTP 403 Akamai)",
+  "averaging": "simple mean of contributing SOC AIOE per ISCO unit group (Pizzinelli et al. 2023 IMF WP/23/216), then simple mean of unit-group means within each 2-digit major group",
+  "validation": "Spearman .818 [.78,.85] 4-digit / .843 2-digit vs ILO-native (Gmyrek et al. 2025 ILO WP140)",
+  "derived_csv": "isco08_aioe_4digit.csv (422 unit groups; Lombergine aioe-isco08-crosswalk MIT derivation, agrees with BLS original)",
+  "n_2digit_groups": 40,
+  "unit_groups_per_major": {
+   "11": 4,
+   "12": 7,
+   "13": 14,
+   "14": 5,
+   "21": 24,
+   "22": 15,
+   "23": 12,
+   "24": 11,
+   "25": 9,
+   "26": 20,
+   "31": 26,
+   "32": 17,
+   "33": 24,
+   "34": 10,
+   "35": 6,
+   "41": 4,
+   "42": 11,
+   "43": 6,
+   "44": 7,
+   "51": 16,
+   "52": 13,
+   "53": 5,
+   "54": 5,
+   "61": 9,
+   "62": 5,
+   "63": 4,
+   "71": 15,
+   "72": 13,
+   "73": 12,
+   "74": 5,
+   "75": 20,
+   "81": 24,
+   "82": 3,
+   "83": 11,
+   "91": 6,
+   "92": 6,
+   "93": 8,
+   "94": 2,
+   "95": 1,
+   "96": 7
+  },
+  "golden_2digit_check": "embedded 40-group table, max abs diff < 6e-4",
+  "formula": "AEI_t = sum_g AIOE_g * fex_share_g,t / mapped_share_t",
+  "tags": [
+   "aei_2digit_aggregated",
+   "aei_crosswalk_averaged"
+  ]
+ },
+ "aioe_2digit_table": {
+  "11": 1.0532973125,
+  "12": 1.1878925285714286,
+  "13": 0.8047390714285714,
+  "14": 0.54354597,
+  "21": 0.9862193127083333,
+  "22": 0.4623736626666667,
+  "23": 0.8980566592460318,
+  "24": 1.2578354734848485,
+  "25": 1.100905511111111,
+  "26": 0.8102609143749999,
+  "31": -0.04535646012820513,
+  "32": -0.08582664088235294,
+  "33": 0.8991681256448412,
+  "34": -0.18724705166666666,
+  "35": 0.5487837083333333,
+  "41": 0.81754825,
+  "42": 0.8950797757575757,
+  "43": 0.8462870611111112,
+  "44": 0.37988661714285715,
+  "51": -0.3561370973958333,
+  "52": 0.11641515641025639,
+  "53": -0.21909979833333332,
+  "54": -0.508848589047619,
+  "61": -0.8350407240740741,
+  "62": -0.9220055720000001,
+  "63": -1.368423625,
+  "71": -1.2039738744444444,
+  "72": -0.9608284346464646,
+  "73": -0.6323173923611111,
+  "74": -0.6494232542857142,
+  "75": -0.8374381304166667,
+  "81": -0.9945072465178572,
+  "82": -0.77071083,
+  "83": -0.6783535742424243,
+  "91": -1.5371656666666667,
+  "92": -1.3587563333333332,
+  "93": -1.2700423892857142,
+  "94": -1.14199235,
+  "95": 1.107101,
+  "96": -0.9961860914285714
+ },
+ "coding_eras": {
+  "2022+": "OFICIO_C8 = ISCO-08 4-digit -> [:2]; military 00/01/02/03 excluded (no civilian AIOE) + renormalized",
+  "2016-10..2021-12": "OFICIO = CNO SENA 1970 (NOT CIUO-88). DANE variable instructions (live-verified 2026-12): \"La codificacion ... se hace de acuerdo con la Clasificacion Nacional de Ocupaciones (CNO) del SENA 1970 la cual se toma de los subgrupos ocupacionales.\" URLs: catalog/427/variable/F56/V4328?name=OFICIO and catalog/701/variable/F28/V1759?name=OFICIO (microdatos.dane.gov.co)."
+ },
+ "escalation_45_97_98": {
+  "finding": "CNO codes 45/97/98 (plus full 00-99 CNO grid, 82 codes) have NO labels in NADA (427: 81 categories all empty; 701: no categories) and NO value labels in Stata microdata. 2022 files NOT dual-coded (OFICIO_C8 only) -> no empirical bridge. ILO corr08.xls = Cloudflare challenge (Wayback route exists but is ISCO-88->08, not CNO->ISCO). Prescribed route UNRESOLVABLE.",
+  "fex_share_45_97_98": {
+   "n_months": 63,
+   "min": 0.16797430866159457,
+   "max": 0.21779096112395327,
+   "mean": 0.18635687994054922
+  },
+  "action": "ESCALATED to coordinator per ruling; NOT improvised. Early-window AEI = ASSUMED (sim-only) + flag aei_cno_sena1970_unmappable_ASSUMED.",
+  "options_for_user": [
+   "(i) accept ASSUMED early window (standing ruling)",
+   "(ii) source an official CNO-SENA-1970 -> CIUO-08 bridge (DANE/SENA document; Q15 bounded hunt 2026-12-10 found the official CUOC-2026 <-> CIUO-08 <-> CNO-SENA-2020 Equivalencias (DANE Anexo 6, 1486 pairs) but CNO-2020 codes do NOT match GEIH CNO-70 grid (36/82 overlap; 45/97/98 absent) -> wrong vintage; DANE 2005 \"Correlativas CIUO-88 A.C. vs CNO-70 y SENA 2003\" referenced in CUOC manual but not locatable online)",
+   "(iii) shorten AEI history to 2022+ (Q3 short-history style)"
+  ],
+  "per_month": [
+   {
+    "month": "2016-10",
+    "share_45_97_98": 0.17401409118236677
+   },
+   {
+    "month": "2016-11",
+    "share_45_97_98": 0.17241384446805558
+   },
+   {
+    "month": "2016-12",
+    "share_45_97_98": 0.18047891974609406
+   },
+   {
+    "month": "2017-01",
+    "share_45_97_98": 0.18142684536468212
+   },
+   {
+    "month": "2017-02",
+    "share_45_97_98": 0.17934172907152324
+   },
+   {
+    "month": "2017-03",
+    "share_45_97_98": 0.17738083029855037
+   },
+   {
+    "month": "2017-04",
+    "share_45_97_98": 0.17968182883296524
+   },
+   {
+    "month": "2017-05",
+    "share_45_97_98": 0.17834643015504448
+   },
+   {
+    "month": "2017-06",
+    "share_45_97_98": 0.16984220905850106
+   },
+   {
+    "month": "2017-07",
+    "share_45_97_98": 0.17504971913518452
+   },
+   {
+    "month": "2017-08",
+    "share_45_97_98": 0.17007275671827563
+   },
+   {
+    "month": "2017-09",
+    "share_45_97_98": 0.17349783501910723
+   },
+   {
+    "month": "2017-10",
+    "share_45_97_98": 0.17599845729532063
+   },
+   {
+    "month": "2017-11",
+    "share_45_97_98": 0.16939540377047052
+   },
+   {
+    "month": "2017-12",
+    "share_45_97_98": 0.18612312633279451
+   },
+   {
+    "month": "2018-01",
+    "share_45_97_98": 0.18168117738266432
+   },
+   {
+    "month": "2018-02",
+    "share_45_97_98": 0.17032392170919405
+   },
+   {
+    "month": "2018-03",
+    "share_45_97_98": 0.17561820794050653
+   },
+   {
+    "month": "2018-04",
+    "share_45_97_98": 0.18589899863281154
+   },
+   {
+    "month": "2018-05",
+    "share_45_97_98": 0.18221209798604376
+   },
+   {
+    "month": "2018-06",
+    "share_45_97_98": 0.16797430866159457
+   },
+   {
+    "month": "2018-07",
+    "share_45_97_98": 0.1851474570628547
+   },
+   {
+    "month": "2018-08",
+    "share_45_97_98": 0.19197951286114734
+   },
+   {
+    "month": "2018-09",
+    "share_45_97_98": 0.19313404033292117
+   },
+   {
+    "month": "2018-10",
+    "share_45_97_98": 0.18405767841902618
+   },
+   {
+    "month": "2018-11",
+    "share_45_97_98": 0.1791195533845333
+   },
+   {
+    "month": "2018-12",
+    "share_45_97_98": 0.18278529167822619
+   },
+   {
+    "month": "2019-01",
+    "share_45_97_98": 0.19431110345121594
+   },
+   {
+    "month": "2019-02",
+    "share_45_97_98": 0.1878128369742877
+   },
+   {
+    "month": "2019-03",
+    "share_45_97_98": 0.1866960672431917
+   },
+   {
+    "month": "2019-04",
+    "share_45_97_98": 0.1952385197190134
+   },
+   {
+    "month": "2019-05",
+    "share_45_97_98": 0.20040767766169765
+   },
+   {
+    "month": "2019-06",
+    "share_45_97_98": 0.1803650886232739
+   },
+   {
+    "month": "2019-07",
+    "share_45_97_98": 0.19384539393823585
+   },
+   {
+    "month": "2019-08",
+    "share_45_97_98": 0.1762130281230778
+   },
+   {
+    "month": "2019-09",
+    "share_45_97_98": 0.18742176349730302
+   },
+   {
+    "month": "2019-10",
+    "share_45_97_98": 0.17968124763965404
+   },
+   {
+    "month": "2019-11",
+    "share_45_97_98": 0.1939635661950741
+   },
+   {
+    "month": "2019-12",
+    "share_45_97_98": 0.19351925474044035
+   },
+   {
+    "month": "2020-01",
+    "share_45_97_98": 0.18424712203159138
+   },
+   {
+    "month": "2020-02",
+    "share_45_97_98": 0.1880425911125076
+   },
+   {
+    "month": "2020-03",
+    "share_45_97_98": 0.18635550023382932
+   },
+   {
+    "month": "2020-04",
+    "share_45_97_98": 0.18351108673896221
+   },
+   {
+    "month": "2020-05",
+    "share_45_97_98": 0.19242729627315883
+   },
+   {
+    "month": "2020-06",
+    "share_45_97_98": 0.17844930165058023
+   },
+   {
+    "month": "2020-07",
+    "share_45_97_98": 0.18844474488698132
+   },
+   {
+    "month": "2020-08",
+    "share_45_97_98": 0.18129845390197902
+   },
+   {
+    "month": "2020-09",
+    "share_45_97_98": 0.18715949661851383
+   },
+   {
+    "month": "2020-10",
+    "share_45_97_98": 0.1902796614359445
+   },
+   {
+    "month": "2020-11",
+    "share_45_97_98": 0.19264298459040635
+   },
+   {
+    "month": "2020-12",
+    "share_45_97_98": 0.197957997416541
+   },
+   {
+    "month": "2021-01",
+    "share_45_97_98": 0.20930076047659715
+   },
+   {
+    "month": "2021-02",
+    "share_45_97_98": 0.20147380674383208
+   },
+   {
+    "month": "2021-03",
+    "share_45_97_98": 0.20988057415525374
+   },
+   {
+    "month": "2021-04",
+    "share_45_97_98": 0.2044461368522566
+   },
+   {
+    "month": "2021-05",
+    "share_45_97_98": 0.21779096112395327
+   },
+   {
+    "month": "2021-06",
+    "share_45_97_98": 0.1972130373318799
+   },
+   {
+    "month": "2021-07",
+    "share_45_97_98": 0.1920599364759567
+   },
+   {
+    "month": "2021-08",
+    "share_45_97_98": 0.18583776442517091
+   },
+   {
+    "month": "2021-09",
+    "share_45_97_98": 0.19864668832314242
+   },
+   {
+    "month": "2021-10",
+    "share_45_97_98": 0.19942865881615587
+   },
+   {
+    "month": "2021-11",
+    "share_45_97_98": 0.19248091550304172
+   },
+   {
+    "month": "2021-12",
+    "share_45_97_98": 0.1886361388294409
+   }
+  ]
+ },
+ "q15_hunt": {
+  "evidence": "cno_hunt_evidence.json",
+  "outcome": "NOT FOUND (authoritative CNO-70 -> CIUO/ISCO); official CNO-2020 bridge found but vintage-mismatched; Q15(b) fallback ASSUMED + flag stands",
+  "official_bridge_snapshot": "cuoc2026_equivalencias_dane.json (DANE CUOC 2026 Anexo 6 Equivalencias, 1486 pairs, CNO SENA 2020 vintage \u2014 NOT applicable to GEIH CNO-70)"
+ },
+ "military_exclusion": [
+  {
+   "month": "2022-01",
+   "excluded_share": 0.0037490148064353063,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-02",
+   "excluded_share": 0.0019347992238394345,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-03",
+   "excluded_share": 0.0007321948363160455,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-04",
+   "excluded_share": 0.0015954044473352688,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-05",
+   "excluded_share": 0.0012512628174944564,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-06",
+   "excluded_share": 0.00027530485972171594,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-07",
+   "excluded_share": 0.0008838257014124606,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-08",
+   "excluded_share": 0.0012267519836780295,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-09",
+   "excluded_share": 0.0009972209408782248,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-10",
+   "excluded_share": 0.0007469602880115975,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-11",
+   "excluded_share": 0.002417484087119539,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2022-12",
+   "excluded_share": 0.0007600600631184512,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-01",
+   "excluded_share": 0.0012435774818749367,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-02",
+   "excluded_share": 0.0009930324528368154,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-03",
+   "excluded_share": 0.001473236524836171,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-04",
+   "excluded_share": 0.0005491702563350801,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-05",
+   "excluded_share": 0.0007623336594080894,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-06",
+   "excluded_share": 0.0006849736261650549,
+   "excluded_groups": [
+    "00",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-07",
+   "excluded_share": 0.0004847834208186384,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-08",
+   "excluded_share": 0.0011097970426992296,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-09",
+   "excluded_share": 0.0009061137750907055,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-10",
+   "excluded_share": 0.0006515400367245568,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-11",
+   "excluded_share": 0.0009310223849108894,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2023-12",
+   "excluded_share": 0.001452790641249054,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-01",
+   "excluded_share": 0.000935439396683109,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-02",
+   "excluded_share": 0.000537739230626545,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-03",
+   "excluded_share": 0.0017983783553873222,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-04",
+   "excluded_share": 0.0014012439619808398,
+   "excluded_groups": [
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-05",
+   "excluded_share": 0.0010426127916698998,
+   "excluded_groups": [
+    "00",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-06",
+   "excluded_share": 0.001160533001923625,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-07",
+   "excluded_share": 0.0005262922829559788,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-08",
+   "excluded_share": 0.0008776564240449874,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-09",
+   "excluded_share": 0.0011191753066182527,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "56"
+   ]
+  },
+  {
+   "month": "2024-10",
+   "excluded_share": 0.0011551628508170528,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2024-11",
+   "excluded_share": 0.0008770850102593164,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "06"
+   ]
+  },
+  {
+   "month": "2024-12",
+   "excluded_share": 0.00044527716623977124,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-01",
+   "excluded_share": 0.001200338779239262,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-02",
+   "excluded_share": 0.0011690505426673538,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-03",
+   "excluded_share": 0.0010249411523204073,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-04",
+   "excluded_share": 0.0011839571213575562,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-05",
+   "excluded_share": 0.0009838211240381142,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-06",
+   "excluded_share": 0.0006339022725307287,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-07",
+   "excluded_share": 0.0006829124794852739,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-08",
+   "excluded_share": 0.0006851982125459341,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-09",
+   "excluded_share": 0.0006361856866012662,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-10",
+   "excluded_share": 0.0004874368566812038,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-11",
+   "excluded_share": 0.00060284095273471,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2025-12",
+   "excluded_share": 0.0007451272069056277,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-01",
+   "excluded_share": 0.0006652840294838075,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-02",
+   "excluded_share": 0.0009744174630824155,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-03",
+   "excluded_share": 0.0007067382724910033,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-04",
+   "excluded_share": 0.0008916490231714901,
+   "excluded_groups": [
+    "00",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-05",
+   "excluded_share": 0.0008232372780929114,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-06",
+   "excluded_share": 0.0006528645988837661,
+   "excluded_groups": [
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-07",
+   "excluded_share": 0.00172399049002554,
+   "excluded_groups": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-08",
+   "excluded_share": 0.00032113466894794954,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  },
+  {
+   "month": "2026-09",
+   "excluded_share": 0.0008665716234705716,
+   "excluded_groups": [
+    "00",
+    "01",
+    "02",
+    "03"
+   ]
+  }
+ ],
+ "caveats": [
+  "AIOE weights time-invariant (no within-occupation AI progress)",
+  "exposure != adoption (Garcia-Suaza complementarity; GEIH 2024: 27% high-exposure/high-complementarity)",
+  "generative-AI post-2022 regime shift -> sensitivity, not baseline",
+  "crosswalk simple-average loss: mean within-ISCO sd .345 (4-digit); 2-digit aggregation reduces transfer noise (rho .843)"
+ ],
+ "coverage": {
+  "DERIVED": 57,
+  "ASSUMED": 63,
+  "PENDING_GEIH_FETCH": 0
+ },
+ "aei_range_derived": [
+  -0.3313586006549679,
+  -0.2534737861147815
+ ],
+ "window": [
+  "2016-10",
+  "2026-09"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "request": {
+  "url": "https://www.datos.gov.co/api/catalog/v1?q=estados%20financieros%20supersociedades",
+  "method": "GET"
+ },
+ "status": 200,
+ "note": "Supersociedades SIREM financial statements on datos.gov.co (Socrata, free, no key). XBRL long format: nit x fecha_corte(year) x concepto -> valor. Resultado Integral prwj-nzxa: 8,091,357 rows, fecha_corte 2015-03-31..2025-12-31. Profit concepts: 'Ganancia (perdida) antes de impuestos', 'Ganancia (perdida) por actividades de operacion', 'Ganancia bruta', 'Ganancia (perdida) atribuible a propietarios'. Carátula 6hqw-m3dm: nit, punto_entrada (NIIF Plenas/Pymes, Individual/Consolidado/Separado), fecha_corte. CIIU via Supersociedades companies-search (Croma) or carátula. Encoding: latin1 mojibake in concepto. Fetched 2026-12-10.",
+ "datasets": {
+  "carátula": "6hqw-m3dm",
+  "situación_financiera": "pfdp-zks5",
+  "resultado_integral": "prwj-nzxa",
+  "flujo_efectivo": "ctcp-462n",
+  "otro_resultado_integral": "y3gh-x5g7"
+ },
+ "resultado_integral_rows": 8091357,
+ "year_range": [
+  "2015-03-31",
+  "2025-12-31"
+ ],
+ "soda_example": "https://www.datos.gov.co/resource/prwj-nzxa.json?$where=nit='900152104' AND concepto like '%Ganancia%25'&$order=fecha_corte"
+}

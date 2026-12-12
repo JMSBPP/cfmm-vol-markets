@@ -1,0 +1,693 @@
+{
+ "purpose": "union pooling of simulated s across the 22 FINAL runs (Q19a: A 12 VALID + B 10 AR2022) -> canonical c=p95, s*=median, grids",
+ "status": "PROVISIONAL Z CONSTANTS ONLY \u2014 colombia_committed ZERO-NETWORK wiring (Q14a employee wage FULL 120mo single-source DANE-direct, Q17 APPROVED; Q2a D1/PIB labour share; Q5 SECOP II I_ai/I; Q13a AEI with Q18 APPROVED exp transform, tag aei_exp_transform_ASSUMED retained). Constants are A-only pilot; USER GO FINAL (Q19a 2026-12-10): FINAL pool = 22 (12 A VALID + 10 B AR2022); 8 SECOP I_ai/I INVALID cells stay EXCLUDED as documented data findings (REASON.json kept; no flooring/clipping/proxy substitution). FINAL 12 re-run GATED on sha256 match of B2's frozen union_pooled_constants.json (mismatch = STOP).",
+ "generated_at": "2026-12-10T20:37:05Z",
+ "j_mode": "colombia_committed",
+ "constants_source": {
+  "firm_profit": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "worker_income": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)"
+ },
+ "clip_policy": "closed-form branch applies NO clip to s (s>0 by log-Euler construction); only x*=clip(s/c,0,1) inside Pi. Arrays are s as fed to Z.",
+ "array_spec": {
+  "key": "s",
+  "dtype": "float64",
+  "shape": [
+   1000,
+   121
+  ],
+  "note": "121 recorded levels / 120 increments"
+ },
+ "union_pooling_alignment": {
+  "convention": "RULING (coordinator 2026-12-10): union pooling EXCLUDES the deterministic t=0; pool stochastic levels t=1..120 only, across the 22 FINAL runs (Q19a: 12 A VALID + 10 B AR2022; 8 SECOP INVALID excluded).",
+  "A_closed_form": "UNCLIPPED s, (1000,121) LEVELS t=0..120; pooler slices [:, 1:] (120 levels). Z itself consumes every level incl. t=0.",
+  "B_ar": "POST-CLIP s (AR box clip applies to s itself), (1000,121) levels t=0..120 (B implemented ruling 2), pool [:, 1:]; keys=run_id, in z_convex_in_s/{firm_profit,worker_income}/tasks_automation_reinstatement/s_arrays.npz",
+  "cert_grid": "quantile-spaced 4001-point grid over the pooled s support (uniform REJECTED; B's quantile_grid recipe, endpoints +/-1%, log-spaced fallback if degenerate); convexity = diff of first divided differences >= -1e-10*max(1,mean|z|) (B's runner.convexity_cert; sign-equivalent to 2nd divided differences, spacing>0); every run's [p1,p99] resolved; min in-support spacing reported in certificates.json"
+ },
+ "entries": [
+  {
+   "run_id": 0,
+   "z": "firm_profit",
+   "u": "ces",
+   "j": "real_product_wage",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
+   "j_idx": 0,
+   "a_idx": 0,
+   "dir": "firm_profit/ces/j0a0_wage_kail_botz",
+   "s_path": "firm_profit/ces/j0a0_wage_kail_botz/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "d9b644c4d9e113a9ea3cda94389238b5bf7204b71875d3841001f8baab20e97d",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "gdp_deflator_quarterly_interp",
+      "q14a_employee_p6500",
+      "q17_dane_direct_tail_swap_APPROVED",
+      "excludes_self_employed_informal"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "botz_legacy_automation_not_genAI",
+      "geo_currency_mismatch"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 6,
+   "z": "firm_profit",
+   "u": "cobb_douglas",
+   "j": "real_product_wage",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
+   "j_idx": 0,
+   "a_idx": 0,
+   "dir": "firm_profit/cobb_douglas/j0a0_wage_kail_botz",
+   "s_path": "firm_profit/cobb_douglas/j0a0_wage_kail_botz/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "524316f98ffe414c9d636f9f74942c6553cf4c449e01ab81170fbccf4e068a94",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "gdp_deflator_quarterly_interp",
+      "q14a_employee_p6500",
+      "q17_dane_direct_tail_swap_APPROVED",
+      "excludes_self_employed_informal"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "botz_legacy_automation_not_genAI",
+      "geo_currency_mismatch"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 1,
+   "z": "firm_profit",
+   "u": "ces",
+   "j": "real_product_wage",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
+   "j_idx": 0,
+   "a_idx": 1,
+   "dir": "firm_profit/ces/j0a1_wage_kaik",
+   "s_path": "firm_profit/ces/j0a1_wage_kaik/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "62a29d1b0006e17fccc1777bd446cfa2e8997dcfa9181a6ec553d4db5354ab0a",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "gdp_deflator_quarterly_interp",
+      "q14a_employee_p6500",
+      "q17_dane_direct_tail_swap_APPROVED",
+      "excludes_self_employed_informal"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED-PARTIAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "m_AI_0.02_ASSUMED_anchored",
+      "DERIVED_PARTIAL_never_FITS",
+      "pim_v2_quarterly_annual_interp"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 7,
+   "z": "firm_profit",
+   "u": "cobb_douglas",
+   "j": "real_product_wage",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
+   "j_idx": 0,
+   "a_idx": 1,
+   "dir": "firm_profit/cobb_douglas/j0a1_wage_kaik",
+   "s_path": "firm_profit/cobb_douglas/j0a1_wage_kaik/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "249e38a686beb306de0e6b6d8305f9c8e04191a9300ef1158412f00674570a04",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "gdp_deflator_quarterly_interp",
+      "q14a_employee_p6500",
+      "q17_dane_direct_tail_swap_APPROVED",
+      "excludes_self_employed_informal"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED-PARTIAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "m_AI_0.02_ASSUMED_anchored",
+      "DERIVED_PARTIAL_never_FITS",
+      "pim_v2_quarterly_annual_interp"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 3,
+   "z": "firm_profit",
+   "u": "ces",
+   "j": "labour_share",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
+   "j_idx": 1,
+   "a_idx": 0,
+   "dir": "firm_profit/ces/j1a0_share_kail",
+   "s_path": "firm_profit/ces/j1a0_share_kail/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "9f198ab956f8a62aea7a2001fc23393f2b85db309d4c7587b7678e750c341b30",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 117,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "q2a_D1_over_PIB",
+      "quarterly_monthly_interp",
+      "nowcast_tail_hold_2026Q2_ASSUMED"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "botz_legacy_automation_not_genAI",
+      "geo_currency_mismatch"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 9,
+   "z": "firm_profit",
+   "u": "cobb_douglas",
+   "j": "labour_share",
+   "a": "K_ai/L (BOTZ proxy, CO-exposure normalized, committed)",
+   "j_idx": 1,
+   "a_idx": 0,
+   "dir": "firm_profit/cobb_douglas/j1a0_share_kail",
+   "s_path": "firm_profit/cobb_douglas/j1a0_share_kail/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "0f0932d885665e52f45bcfd3e64a89eb28951fc0a376b36bcfb45063a90e28a5",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 117,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "q2a_D1_over_PIB",
+      "quarterly_monthly_interp",
+      "nowcast_tail_hold_2026Q2_ASSUMED"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "botz_legacy_automation_not_genAI",
+      "geo_currency_mismatch"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 4,
+   "z": "firm_profit",
+   "u": "ces",
+   "j": "labour_share",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
+   "j_idx": 1,
+   "a_idx": 1,
+   "dir": "firm_profit/ces/j1a1_share_kaik",
+   "s_path": "firm_profit/ces/j1a1_share_kaik/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "9fa0455fdf61d2e8eb9fac428008bbd500c6cde80d812092cfb1ca03f85ee08a",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 117,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "q2a_D1_over_PIB",
+      "quarterly_monthly_interp",
+      "nowcast_tail_hold_2026Q2_ASSUMED"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED-PARTIAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "m_AI_0.02_ASSUMED_anchored",
+      "DERIVED_PARTIAL_never_FITS",
+      "pim_v2_quarterly_annual_interp"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 10,
+   "z": "firm_profit",
+   "u": "cobb_douglas",
+   "j": "labour_share",
+   "a": "K_ai/K (PIM v2 x m_AI=.02, committed DERIVED-PARTIAL)",
+   "j_idx": 1,
+   "a_idx": 1,
+   "dir": "firm_profit/cobb_douglas/j1a1_share_kaik",
+   "s_path": "firm_profit/cobb_douglas/j1a1_share_kaik/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "674d55452d897729a7ca9d1726edc2cc5f6ea6f831447866de2a3af34a736368",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 117,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "q2a_D1_over_PIB",
+      "quarterly_monthly_interp",
+      "nowcast_tail_hold_2026Q2_ASSUMED"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED-PARTIAL",
+     "n_months": 120,
+     "kappa_xi": "ASSUMED-scale-aware",
+     "flags": [
+      "m_AI_0.02_ASSUMED_anchored",
+      "DERIVED_PARTIAL_never_FITS",
+      "pim_v2_quarterly_annual_interp"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 18,
+   "z": "worker_income",
+   "u": "ces",
+   "j": "unemployment_rate",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
+   "j_idx": 0,
+   "a_idx": 0,
+   "dir": "worker_income/ces/j0a0_unemp_aei",
+   "s_path": "worker_income/ces/j0a0_unemp_aei/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "2909bd87830b08f9f8e26a9265fb22920165560e49616c2278b93c88998e91dc",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": []
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 57,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "aei_exp_transform_ASSUMED",
+      "q18_user_approved",
+      "aei_crosswalk_averaged",
+      "aei_cno_sena1970_unmappable_ASSUMED"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 24,
+   "z": "worker_income",
+   "u": "cobb_douglas",
+   "j": "unemployment_rate",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
+   "j_idx": 0,
+   "a_idx": 0,
+   "dir": "worker_income/cobb_douglas/j0a0_unemp_aei",
+   "s_path": "worker_income/cobb_douglas/j0a0_unemp_aei/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "cb3735039d28eeb6af7e829360947095acb27301b6e663dd819f47aa8949f85d",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": []
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 57,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "aei_exp_transform_ASSUMED",
+      "q18_user_approved",
+      "aei_crosswalk_averaged",
+      "aei_cno_sena1970_unmappable_ASSUMED"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 21,
+   "z": "worker_income",
+   "u": "ces",
+   "j": "real_consumption_wage",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
+   "j_idx": 1,
+   "a_idx": 0,
+   "dir": "worker_income/ces/j1a0_wage_aei",
+   "s_path": "worker_income/ces/j1a0_wage_aei/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "e434c149c7129c5c333dbfa7393498ce264cb5ee313c15e3d6b53810b313d7dc",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "q14a_employee_p6500",
+      "q17_dane_direct_tail_swap_APPROVED",
+      "excludes_self_employed_informal"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 57,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "aei_exp_transform_ASSUMED",
+      "q18_user_approved",
+      "aei_crosswalk_averaged",
+      "aei_cno_sena1970_unmappable_ASSUMED"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": 27,
+   "z": "worker_income",
+   "u": "cobb_douglas",
+   "j": "real_consumption_wage",
+   "a": "AEI(t) (AIOE x GEIH, committed; Q18 exp transform APPROVED)",
+   "j_idx": 1,
+   "a_idx": 0,
+   "dir": "worker_income/cobb_douglas/j1a0_wage_aei",
+   "s_path": "worker_income/cobb_douglas/j1a0_wage_aei/s_paths.npz",
+   "valid": true,
+   "sha256_s_npz": "ff66b902746df6331fa600998c8f4feb45032278a5d2baa02249009f86f4169f",
+   "array_checks": {
+    "dtype": "float64",
+    "shape": [
+     1000,
+     121
+    ],
+    "all_finite": true,
+    "strictly_positive": true,
+    "s0_equals_1": true,
+    "unclipped_levels_t0_t120": true
+   },
+   "provenance": {
+    "j": {
+     "source": "real-calibrated",
+     "status": "REAL",
+     "n_months": 120,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "q14a_employee_p6500",
+      "q17_dane_direct_tail_swap_APPROVED",
+      "excludes_self_employed_informal"
+     ]
+    },
+    "a": {
+     "source": "real-calibrated",
+     "status": "DERIVED",
+     "n_months": 57,
+     "kappa_xi": "real-calibrated",
+     "flags": [
+      "aei_exp_transform_ASSUMED",
+      "q18_user_approved",
+      "aei_crosswalk_averaged",
+      "aei_cno_sena1970_unmappable_ASSUMED"
+     ]
+    }
+   }
+  }
+ ],
+ "q19a_ruling": {
+  "approved_by_user": "2026-12-10",
+  "decision": "8 SECOP II I_ai/I INVALID cells stay EXCLUDED as documented data findings (REASON.json kept; no flooring/clipping/proxy substitution)",
+  "excluded_runs": [
+   {
+    "run_id": 2,
+    "z": "firm_profit",
+    "u": "ces",
+    "dir": "firm_profit/ces/j0a2_wage_iaii",
+    "failed_certificates": [
+     "rv_dispersion"
+    ]
+   },
+   {
+    "run_id": 8,
+    "z": "firm_profit",
+    "u": "cobb_douglas",
+    "dir": "firm_profit/cobb_douglas/j0a2_wage_iaii",
+    "failed_certificates": [
+     "rv_dispersion",
+     "cd_limit_check"
+    ]
+   },
+   {
+    "run_id": 5,
+    "z": "firm_profit",
+    "u": "ces",
+    "dir": "firm_profit/ces/j1a2_share_iaii_rd",
+    "failed_certificates": [
+     "rv_dispersion"
+    ]
+   },
+   {
+    "run_id": 11,
+    "z": "firm_profit",
+    "u": "cobb_douglas",
+    "dir": "firm_profit/cobb_douglas/j1a2_share_iaii_rd",
+    "failed_certificates": [
+     "rv_dispersion",
+     "cd_limit_check"
+    ]
+   },
+   {
+    "run_id": 19,
+    "z": "worker_income",
+    "u": "ces",
+    "dir": "worker_income/ces/j0a1_unemp_iaii_botz",
+    "failed_certificates": [
+     "rv_dispersion"
+    ]
+   },
+   {
+    "run_id": 25,
+    "z": "worker_income",
+    "u": "cobb_douglas",
+    "dir": "worker_income/cobb_douglas/j0a1_unemp_iaii_botz",
+    "failed_certificates": [
+     "rv_dispersion",
+     "cd_limit_check"
+    ]
+   },
+   {
+    "run_id": 22,
+    "z": "worker_income",
+    "u": "ces",
+    "dir": "worker_income/ces/j1a1_wage_iaii_rd",
+    "failed_certificates": [
+     "rv_dispersion"
+    ]
+   },
+   {
+    "run_id": 28,
+    "z": "worker_income",
+    "u": "cobb_douglas",
+    "dir": "worker_income/cobb_douglas/j1a1_wage_iaii_rd",
+    "failed_certificates": [
+     "rv_dispersion",
+     "cd_limit_check"
+    ]
+   }
+  ]
+ },
+ "final_pool_plan": {
+  "n_runs": 22,
+  "composition": "12 A VALID closed-form + 10 B AR2022",
+  "per_z": {
+   "firm_profit": "8A+6B=14",
+   "worker_income": "4A+4B=8"
+  },
+  "pooling": "t=1..120 via [:,1:], per-run s_t/s0 normalized",
+  "constants": "winsor p99.5 GRID-ONLY; c=p95(s), s*=median(s)",
+  "gate": "FINAL 12 re-run gated on sha256 match of B2's frozen union_pooled_constants.json (mismatch = STOP)"
+ }
+}

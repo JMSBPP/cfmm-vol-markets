@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html>
+
+<head>    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Colombia - Gran Encuesta Integrada de Hogares - GEIH - 2022</title>
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/bootstrap.min.css">
+    
+
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/style.css?v03212019">
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/custom.css?v03212019">
+
+    <script src="https://microdatos.dane.gov.co/javascript/jquery/jquery.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/popper.min.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/bootstrap.min.js"></script>
+
+<script src="https://microdatos.dane.gov.co/themes/nada/js/script.js"></script>
+<script type="text/javascript" src="https://microdatos.dane.gov.co/javascript/jquery.ba-bbq.js"></script>
+
+<script type="text/javascript">
+    var CI = {'base_url': 'https://microdatos.dane.gov.co/index.php'};
+
+    if (top.frames.length!=0) {
+        top.location=self.document.location;
+    }
+
+    $(document).ready(function()  {
+        /*global ajax error handler */
+        $( document ).ajaxError(function(event, jqxhr, settings, exception) {
+            if(jqxhr.status==401){
+                window.location=CI.base_url+'/auth/login/?destination=catalog/';
+            }
+            else if (jqxhr.status>=500){
+                alert(jqxhr.responseText);
+            }
+        });
+
+    }); //end-document-ready
+
+</script>
+
+
+</head>
+<body>
+
+<!-- site header -->
+<header id="header" class="header shadow-sm">
+      <div class="container-fluid">
+        <div class="row contenedor-header">
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-1">
+            <!-- <img src=https://microdatos.dane.gov.co/themes/nada/images/header/LogoAnda.svg alt="LogoANDA"
+              class="img-fluid logoANDA" /> -->
+              <img src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_colombia_potencia_de_vida.svg alt="">
+          </div>
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-2">
+            <div class="col-box">
+              <a href="#"><img class="log1" src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_anda.svg alt=""></a>
+              <a href="https://www.dane.gov.co/"><img class="log2" src="https://www.dane.gov.co/files/images/logos/logo-dane-blanco.svg" alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header><!-- page body -->
+<div class="container-fluid-n">    
+           
+                            <div class="body-content-wrap">
+                    
+                                        <!--breadcrumbs -->
+                    <div class="container">
+                                                                <ol class="breadcrumb wb-breadcrumb">
+                            	    <div class="breadcrumbs" xmlns:v="http://rdf.data-vocabulary.org/#">
+           <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/" rel="v:url" property="v:title">Página principal</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/catalog" rel="v:url" property="v:title">Catálogo Central de Datos</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos" rel="v:url" property="v:title">MERCLAB-MICRODATOS</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+        	         	         <a class="active" href="https://microdatos.dane.gov.co/index.php/catalog/771" rel="v:url" property="v:title">DANE-DIMPE-GEIH-2022</a>
+                        
+       </span>
+               </div>
+                        </ol>
+                                        </div>
+                    <!-- /breadcrumbs -->
+                                        
+<div class="page-body-full study-metadata-page">
+	<span 
+		id="dataset-metadata-info" 
+		data-repositoryid="MERCLAB-Microdatos"
+		data-id="771"
+		data-idno="DANE-DIMPE-GEIH-2022"
+	></span>
+
+<div class="container-fluid page-header">
+<div class="container">
+
+
+<div class="row">
+			<div class="col-md-2">
+	<div class="collection-thumb-container">
+		<a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos">
+		<img  src="https://microdatos.dane.gov.co/files/images/Mercado_laboral.png" class="mr-3 img-fluid img-thumbnail" alt="MERCLAB-Microdatos" title="Mercado Laboral."/>
+		</a>
+			</div>
+	</div>
+			
+	<div class="col-md-10">
+		<h1 class="mt-0 mb-1" id="dataset-title">Gran Encuesta Integrada de Hogares - GEIH - 2022</h1>
+		<h6 class="sub-title" id="dataset-sub-title"><span id="dataset-country">Colombia</span>, <span id="dataset-year">2022</span>
+		                    
+							<div class="collection badge badge-light"><a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos">Mercado Laboral.</a></div>
+			                    
+		
+		</h6>
+					
+
+		<div class="producers mb-3">
+					Dirección de Metodología y Producción Estadística - DIMPE				</div>
+	
+
+		<div class="dataset-footer-bar mt-2">					
+			
+			<span class="mr-3 link-col float-left">
+				<small>
+					Creado el 
+					<strong>March 08, 2024</strong>
+				</small>
+			</span>
+			
+			<span class="mr-3 link-col float-left">
+				<small>
+					Última modificación 
+					<strong>March 08, 2024</strong>
+				</small>
+			</span>
+			
+                        <span class="mr-3 link-col float-left">
+                <small>
+				<i class="fa fa-eye" aria-hidden="true"></i> 
+				Visitas a la página 
+				<strong>391.275</strong>
+			</small>
+            </span>
+			
+			            <span class="mr-3 link-col float-left">
+                <small>
+				<i class="fa fa-eye" aria-hidden="true"></i> 
+				Descargar 
+				<strong>137.402</strong>
+			</small>
+            </span>
+						
+										<span class="mr-3 link-col float-left">
+					<small><a href="https://microdatos.dane.gov.co/index.php/catalog/771/pdf-documentation" title="PDF" >
+					<i class="fa fa-file-pdf-o" aria-hidden="true"> </i> Documentación en PDF					</a> 
+					</small>
+				</span>            
+			
+					
+			
+			<span class="mr-3 link-col  float-left">
+				<small><i class="fa fa-download" aria-hidden="true"> </i> metadata</small>
+									<a href="https://microdatos.dane.gov.co/index.php/metadata/export/771/ddi" title="metadata_in_ddi_xml">
+						<span class="badge badge-primary"> DDI/XML</span>
+					</a>
+				
+				<a href="https://microdatos.dane.gov.co/index.php/metadata/export/771/json" title="metadata_in_json">
+					<span class="badge badge-info">JSON</span>
+				</a>
+			</span>			
+
+		</div>
+
+	</div>
+</div>
+
+
+
+
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs wb-nav-tab-space flex-wrap" role="tablist">
+								<li class="nav-item tab-study_description "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/771/study-description" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Descripción de la operación estadística</a>
+			</li>
+										<li class="nav-item tab-related_materials "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/771/related-materials" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Materiales Relacionados</a>
+			</li>
+										<li class="nav-item tab-data_dictionary "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/771/data-dictionary" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Diccionario de Datos</a>
+			</li>
+										<li class="nav-item nav-item-get-microdata tab-get_microdata" >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/771/get-microdata" class="nav-link wb-nav-link wb-text-link active" role="tab" data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">
+					<span class="get-microdata icon-da-direct"></span> Obtener Microdatos				</a>
+			</li>                            
+								
+	<!--review-->
+	</ul>
+<!-- end nav tabs -->
+</div>
+</div>
+
+
+
+<div class="container study-metadata-body-content " >
+
+
+<!-- tabs -->
+<div id="tabs" class="study-metadata ui-tabs ui-widget ui-widget-content ui-corner-all study-tabs" >	
+  
+  <div id="tabs-1" aria-labelledby="ui-id-1" class="ui-tabs-panel ui-widget-content ui-corner-bottom" role="tabpanel" >
+  	
+        <div class="tab-body-no-sidebar-x"><head>
+   <script src='https://www.google.com/recaptcha/api.js'></script>
+</head>
+<style>
+td.caption{
+	text-align:left;width:200px;
+}
+</style>
+<div style="padding-top:20px;overflow:hidden;">
+<h2>Archivos de datos</h2>
+<div class="resources data-files">
+    					
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22688">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Enero_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 73.42 MB]"  title="GEIH_Enero_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Enero_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22688 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22688" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Enero_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 73.42 MB]"  title="GEIH_Enero_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Enero_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22688 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22689">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Febrero_2022_Marco_2018.                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 74.9 MB]"  title="GEIH_Febrero_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Febrero_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22689 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22689" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Febrero_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 74.9 MB]"  title="GEIH_Febrero_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Febrero_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22689 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22690">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Marzo_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 75.44 MB]"  title="GEIH_Marzo_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Marzo_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22690 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22690" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Marzo_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 75.44 MB]"  title="GEIH_Marzo_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Marzo_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22690 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22692">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Mayo_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 46.45 MB]"  title="GEIH_Mayo_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Mayo_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22692 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22692" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Mayo_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 46.45 MB]"  title="GEIH_Mayo_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Mayo_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22692 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22693">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Junio_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 67.32 MB]"  title="GEIH_Junio_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Junio_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22693 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22693" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Junio_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 67.32 MB]"  title="GEIH_Junio_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Junio_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22693 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22694">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Julio_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 65.08 MB]"  title="GEIH_Julio_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Julio_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22694 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22694" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Julio_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 65.08 MB]"  title="GEIH_Julio_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Julio_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22694 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22695">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Agosto_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 67.39 MB]"  title="GEIH_Agosto_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Agosto_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22695 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22695" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Agosto_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 67.39 MB]"  title="GEIH_Agosto_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Agosto_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22695 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22696">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Septiembre_Marco_2018.                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 72.47 MB]"  title="GEIH_Septiembre_Marco_2018.zip" onclick="mostrarModal('GEIH_Septiembre_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22696 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22696" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Septiembre_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 72.47 MB]"  title="GEIH_Septiembre_Marco_2018.zip" onclick="mostrarModal('GEIH_Septiembre_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22696 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22697">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Octubre_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 68.32 MB]"  title="GEIH_Octubre_Marco_2018.zip" onclick="mostrarModal('GEIH_Octubre_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22697 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22697" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Octubre_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 68.32 MB]"  title="GEIH_Octubre_Marco_2018.zip" onclick="mostrarModal('GEIH_Octubre_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22697 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22699">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Diciembre_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 63.44 MB]"  title="GEIH_Diciembre_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Diciembre_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22699 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22699" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>06-28-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Diciembre_2022_Marco_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 63.44 MB]"  title="GEIH_Diciembre_2022_Marco_2018.zip" onclick="mostrarModal('GEIH_Diciembre_2022_Marco_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22699 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="22894">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Abril_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 74.45 MB]"  title="GEIH_Abril_2022_Marco_2018_Act.zip" onclick="mostrarModal('GEIH_Abril_2022_Marco_2018_Act.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22894 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_22894" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>08-24-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Abril_2022_Marco_2018_Act.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 74.45 MB]"  title="GEIH_Abril_2022_Marco_2018_Act.zip" onclick="mostrarModal('GEIH_Abril_2022_Marco_2018_Act.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/22894 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="23016">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					GEIH_Noviembre_2022_Marco_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 69.3 MB]"  title="GEIH_Noviembre_2022_Marco_2018.act.zip" onclick="mostrarModal('GEIH_Noviembre_2022_Marco_2018.act.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/23016 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_23016" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>11-14-2023</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>GEIH_Noviembre_2022_Marco_2018.act.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 69.3 MB]"  title="GEIH_Noviembre_2022_Marco_2018.act.zip" onclick="mostrarModal('GEIH_Noviembre_2022_Marco_2018.act.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/771/download/23016 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+				
+		<div id="modalRecaptcha" name="modalRecaptcha" style="position: fixed; width: Auto; height: Auto; top: 0; left: 0; font-family:Verdana, Arial, Helvetica, sans-serif; font-size: 12px; font-weight: normal; border: #333333 1px solid; background-color: #FAFAFA; color: #000000; display:none;">
+		         <div align="right">
+		         	<input type="button" onClick="ocultarModal()"  value="X" style="margin-top: 5px;margin-right:15px" ></input>
+		         </div>
+		         <br/>
+		       
+		         <div id="divBtn" disabled align="center">
+		             <output id="microDataSelected"></output>
+		             <output id="microDataUrl" style=" display:none;"></output>
+		         </div>
+		       
+		         <div id="recaptcha1" class="g-recaptcha" data-sitekey="6LclxiMeAAAAAJRs1lUTZzl2Kk3dTmnzp1CYh7q5" align="center" style="margin-right: 5px;margin-left:5px" >
+		         
+		         </div>
+		      
+		        <br/>
+		        <br/>	 
+		        
+		        <div align="center">     
+		        	<input id="btoDownload" name="btoDownload" type="button" onclick="download(document.getElementById('microDataUrl').value)" value="Descargar" >
+			    </div>  	
+			        
+			    <br/>
+			        
+			</div>
+
+</div>
+
+<script  >
+
+	    var resource;
+		function mostrarModal(a,b)
+		{
+		    var ventana = document.getElementById('modalRecaptcha');
+		    ventana.style.marginTop = "100px";
+		    ventana.style.left = ((document.body.clientWidth-350) / 2) +  "px";
+		    ventana.style.display = 'block';
+
+		    var microDataSelect=document.getElementById('microDataSelected');
+		    microDataSelect.value=a;
+
+		    var microDataUrl=document.getElementById('microDataUrl');
+
+
+		    microDataUrl.value=b;
+		  
+		   
+		}
+
+		function ocultarModal()
+		{
+		    var ventana = document.getElementById('modalRecaptcha');
+		    ventana.style.display = 'none';
+		    grecaptcha.reset();
+		}
+
+		
+      var verifyCallback = function(response) {
+        alert(response);
+      };
+
+      
+      var widgetId2;
+      var estadoBoton="true";
+      
+      var onloadCallback = function() {
+
+        widgetId2 = grecaptcha.render(document.getElementById('recaptcha1'), {'6LclxiMeAAAAAJRs1lUTZzl2Kk3dTmnzp1CYh7q5' : '6LclxiMeAAAAAKu3k8q4-h3_0uOI14vhVeXFXQgz'});
+
+        var btD = document.getElementById('btoDownload');
+        var response= grecaptcha.getResponse(widgetId2);
+
+        if(response.length == 0){
+        	document.formRecaptcha.btoDownload.disabled=false;
+           }
+
+        else{
+        	document.formRecaptcha.btoDownload.disabled=true;
+            }
+            
+      };
+
+
+      var download = function(resource) {
+      var response= grecaptcha.getResponse(widgetId2);
+      if(response.length == 0){
+    		  alert("No se ha validado el captcha");
+      }
+      else{
+    		grecaptcha.reset();
+    		
+    		window.open(resource,'_blank');
+			
+    		ocultarModal();
+    	   }
+     
+                    
+        };
+      
+    </script>
+
+</div></div>
+      </div>
+</div>
+<!-- end-tabs-->    
+   </div> 
+</div>
+
+
+<!--survey summary resources-->
+<script type="text/javascript">
+	function toggle_resource(element_id){
+		$("#"+element_id).parent(".resource").toggleClass("active");
+		$("#"+element_id).toggle();
+	}
+	
+	$(document).ready(function () { 
+		bind_behaviours();
+		
+		$(".show-datafiles").click(function(){
+			$(".data-files .hidden").removeClass("hidden");
+			$(".show-datafiles").hide();
+			return false;
+		});
+
+	});	
+	
+	function bind_behaviours() {
+		//show variable info by id
+		$(".resource-info").unbind('click');
+		$(".resource-info").click(function(){
+			if($(this).attr("id")!=''){
+				toggle_resource('info_'+$(this).attr("id"));
+			}
+			return false;
+		});			
+	}
+</script>                </div>
+                       
+
+</div>
+
+<!-- page footer -->
+ <!-- footer -->
+ <div id="footer">
+    <!-- contedores de footer se pueden incluir los que sean necesarios. de debe crear una clase de flexbox para el contenedor principal y a ese elementos los atribuitos que se deseen para su alineacion y posicionamiento la clase creada es content_footerinfo, que esta en custom.css. Esta nueva libreria de flexbox esta inlcuida dentro del header del archivo y puede ser mezclado con boostrap sin problemas-->
+    <div class="container-fluid bg-footer footer-enc content_footerinfo">
+       <div class="content-footer_dane container-fluid row" style="">
+
+          <div class="item-info_dane col-12 col-lg-3">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/call-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>CALL CENTER</h5>
+                <p><strong>Conmutador:</strong> (+57 601) 597 8300 ó (+57 601) 597 8398 / <strong> <br>Línea gratuita de
+                      atención:</strong> 01 8000
+                   912002 </p>
+             </div>
+          </div>
+
+          <!--espacio 2-->
+          <div class="col-12 col-lg-3 item-info_dane">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/clock-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>HORARIO DE ATENCIÓN</h5>
+                <p>Lunes a viernes 8:00 a 17:00</p>
+             </div>
+          </div>
+
+          <!--espacio 3-->
+          <div class="col-12 col-lg-3 item-info_dane" style="border: none;">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/location-icon.png>
+             </div>
+             <div class="text-info_dane">
+                <h5>DIRECCIÓN</h5>
+                <p>Carrera 59 No. 26-70 Interior I - CAN / <strong>Bogotá D.C. - Colombia </strong></p>
+                <p><strong></strong></p>
+             </div>
+          </div>
+
+          <div class="logo-gobierno col-12 col-lg-3">
+             <!-- <img class="pull-right img-fluid hidden-xs mx-auto"
+                src="https://www.dane.gov.co/files/images/nuevaImg/logo-gobierno.png" style="width: 70%; "> -->
+          </div>
+       </div>
+    </div>
+ </div></body>
+
+</html>
