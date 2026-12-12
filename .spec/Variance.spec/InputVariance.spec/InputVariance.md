@@ -47,9 +47,8 @@ We want to select \(\iota^{\star}\) such that:
 		1 < \iota^{\star} < \iota_{\texttt{full-range}} \, (\Delta_i) \\
 	\end{aligned}
 \] (DONE)
-3. \(\iota\) is assigned to the width of the leg.
-4.\(\ell\, (i_k (j), \iota \, (j)) \)  is assigned to the optionSize of the leg
-5. Consider \(\iota^{\star} = \frac{\iota_{\texttt{full-range}} \, (\Delta_i)}{4} \, \)  and
+3. \(\iota\) is assigned to the width of the leg. (DONE)
+4. Consider \(\iota^{\star} = \frac{\iota_{\texttt{full-range}} \, (\Delta_i)}{4} \, \)  and
 
 \[
 	\begin{aligned}
@@ -57,7 +56,11 @@ We want to select \(\iota^{\star}\) such that:
 	\end{aligned}
 \]
 
+5.\(\ell\, (i_k (j), \iota \, (j)) \)  is assigned to the optionRatio of the leg
+
 6. first two are puts, the other two are calls
 7. what bout risk partners
+
+
 
 

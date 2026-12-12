@@ -4,13 +4,23 @@ pragma solidity ^0.8.0;
 import "@cfmm-vol-markets/BaseTest.t.sol";
 import {TokenId, TokenIdLibrary} from "panoptic-types/TokenId.sol";
 import {IBandwidthHarness} from "./Bandwidth.t.sol";
+import {usableMin} from "@type-interfaces/cfmm_types/ITick.sol";
 
 interface IInstrumentHarness {
     function singleBandwidthInstrument(uint24) external returns(uint256);
+    function linearStrikeStripAllocationPolicy(uint24) external returns(uint256);
+
+    
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function lowerCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function upperCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function upperTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
+
+    function lowerTailInstrumentEnsembleAnchorSignal(uint256) external returns(int24);
+    function lowerCoreInstrumentEnsembleAnchorSignal(uint256) external returns(int24);
+    function upperCoreInstrumentEnsembleAnchorSignal(uint256) external returns(int24);
+    function upperTailInstrumentEnsembleAnchorSignal(uint256) external returns(int24);
+
 }
 
 contract InstrumentTest is BaseTest {
@@ -32,7 +42,7 @@ contract InstrumentTest is BaseTest {
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
 
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
-	uint256 panoticInstrument = IInstrumentHarness(panopticInstrumentHarness).singleBandwidthInstrument(resUniformBandwidth);
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).singleBandwidthInstrument(resUniformBandwidth);
 
 	do {
 	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
@@ -40,26 +50,26 @@ contract InstrumentTest is BaseTest {
 	    assertEq(panopticInstrumentRef.width(actuatorIdx), int24(resUniformBandwidth));
 	    
 	    if (actuatorIdx == 0) {
-		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleBandwidth(panoticInstrument)));
+		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleBandwidth(panopticInstrument)));
 	    }
 
 	    if (actuatorIdx == 1) {
-		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerCoreInstrumentEnsembleBandwidth(panoticInstrument)));
+		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerCoreInstrumentEnsembleBandwidth(panopticInstrument)));
 
 	    }
 
 	    if (actuatorIdx == 2) {
-	       assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperCoreInstrumentEnsembleBandwidth(panoticInstrument)));
+	       assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperCoreInstrumentEnsembleBandwidth(panopticInstrument)));
 
 	    }
 
 	    if (actuatorIdx == 3) {
-	      assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperTailInstrumentEnsembleBandwidth(panoticInstrument)));
+	      assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperTailInstrumentEnsembleBandwidth(panopticInstrument)));
 	    }
 	    
 	    actuatorIdx++;
 	} while(actuatorIdx<=3);
-	assertEq(TokenId.unwrap(panopticInstrumentRef),panoticInstrument);
+	assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
     }
 
     function test__fuzz__SingleBandwidthUniformInstrumentOnPanoptic(FuzzInputsCommon memory args) external {
@@ -69,5 +79,66 @@ contract InstrumentTest is BaseTest {
 	      this.SingleBandwidthUniformInstrumentOnPanoptic,
 	      ctx
 	 );
+    }
+
+    function LinearStrikeStripOverEnsembleActuatorsIndexWithSingleBandwidthUniformOnPanoptic(Context memory ctx) external FullContext(ctx) {
+	TokenId panopticInstrumentRef;
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
+	uint256 actuatorIdx = 0;
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).linearStrikeStripAllocationPolicy(resUniformBandwidth);
+	do {
+	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
+	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
+
+	    int24 strikeOnActuator = usableMin(int24(tickSpacing)) + int24(resUniformBandwidth)*int24(uint24(actuatorIdx + 1));
+	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
+	    assertEq(strikeOnActuator, panopticInstrumentRef.strike(actuatorIdx));
+	   if (actuatorIdx == 0) {
+		assertEq(panopticInstrumentRef.strike(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleAnchorSignal(panopticInstrument)));
+	    }
+
+	    if (actuatorIdx == 1) {
+		assertEq(panopticInstrumentRef.strike(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerCoreInstrumentEnsembleAnchorSignal(panopticInstrument)));
+
+	    }
+
+	    if (actuatorIdx == 2) {
+	       assertEq(panopticInstrumentRef.strike(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperCoreInstrumentEnsembleAnchorSignal(panopticInstrument)));
+
+	    }
+
+	    if (actuatorIdx == 3) {
+	      assertEq(panopticInstrumentRef.strike(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).upperTailInstrumentEnsembleAnchorSignal(panopticInstrument)));
+	    }
+
+	    actuatorIdx++;
+       } while(actuatorIdx<=3);
+	assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
+
+    }
+
+    
+
+    function DensityAsOptionRatioOnPanopticWithUniformBandwidth(Context memory ctx) external FullContext(ctx) {
+	TokenId panopticInstrumentRef;
+	uint256 actuatorIdx = 0;
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
+        uint256 panoticInstrument = IInstrumentHarness(panopticInstrumentHarness).singleBandwidthInstrument(resUniformBandwidth);
+
+
+    }
+
+    function test__fuzz__DensityAsOptionRatioOnPanopticWithUniformBandwidth(FuzzInputsCommon memory args) external {
+	 vm.skip(true);
+         Context memory ctx = globalContext;
+	 ctx = setMarket(args);
+	 test(
+	      this.DensityAsOptionRatioOnPanopticWithUniformBandwidth,
+	      ctx
+	 );
+
     }
 }
