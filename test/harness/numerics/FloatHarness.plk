@@ -1,14 +1,180 @@
+// Test harness exposing src/utils/numerics/Float.plk over the EVM ABI for
+// differential tests against cavalre FloatLib (test/typecheck/numerics/Float.t.sol).
+// Not part of the protocol surface. Generated; one selector per FloatLib function.
 use std::constructor::return_runtime;
-use std::membytes::{membytes, membytes_write, membytes_new};
-use custom_utils::numerics::Q64x96::fromFloatToQ64x96;
-
+use custom_utils::numerics::Float::{FloatToQ64x96, expWad, floatAbs, floatAlign, floatDivide, floatExp, floatFrom, floatFullMulDiv, floatIsEQ, floatIsGEQ, floatIsGT, floatIsLEQ, floatIsLT, floatIsZero, floatLog, floatMinus, floatNeg, floatNormalize, floatNormalizeME, floatPairA, floatPairB, floatParts, floatPlus, floatPow, floatPowInt, floatPowUint, floatRound, floatShift, floatSqrt, floatTimes, floatToFloat, floatToInt, floatToUInt, lnWad};
 
 init { return_runtime(); }
 
 run {
-    // single-entry harness: ignore selector, decode one int256 arg
-    let r = fromFloatToQ64x96(@evm_calldataload(4));
-    let buf: membytes = membytes_new(32);
-    membytes_write(buf, 0, r);
-    @evm_return(buf.ptr, buf.length);
+    let selector = @evm_shr(224, @evm_calldataload(0));
+    let a0 = @evm_calldataload(4);
+    let a1 = @evm_calldataload(36);
+    let a2 = @evm_calldataload(68);
+    let ret = @malloc_uninit(64);
+    // from(int256,int256)
+    if selector == 0x700d3555 {
+        @mstore32(ret, floatFrom(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // normalize(int256)
+    else if selector == 0x914f6b47 {
+        @mstore32(ret, floatNormalize(a0));
+        @evm_return(ret, 32);
+    }
+    // normalizeME(int256,int256)
+    else if selector == 0x57312cfd {
+        @mstore32(ret, floatNormalizeME(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // shift(int256,int256)
+    else if selector == 0xa64fbdc5 {
+        @mstore32(ret, floatShift(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // align(int256,int256)
+    else if selector == 0xe5caca2d {
+        let p = floatAlign(a0,a1);
+        @mstore32(ret, floatPairA(p));
+        @mstore32(ret +% 32, floatPairB(p));
+        @evm_return(ret, 64);
+    }
+    // isEQ(int256,int256)
+    else if selector == 0xacbcd470 {
+        @mstore32(ret, @bool_to_u256(floatIsEQ(a0,a1)));
+        @evm_return(ret, 32);
+    }
+    // isGT(int256,int256)
+    else if selector == 0xfe9b8780 {
+        @mstore32(ret, @bool_to_u256(floatIsGT(a0,a1)));
+        @evm_return(ret, 32);
+    }
+    // isGEQ(int256,int256)
+    else if selector == 0x704307e5 {
+        @mstore32(ret, @bool_to_u256(floatIsGEQ(a0,a1)));
+        @evm_return(ret, 32);
+    }
+    // isLT(int256,int256)
+    else if selector == 0x3665c010 {
+        @mstore32(ret, @bool_to_u256(floatIsLT(a0,a1)));
+        @evm_return(ret, 32);
+    }
+    // isLEQ(int256,int256)
+    else if selector == 0xb26fb799 {
+        @mstore32(ret, @bool_to_u256(floatIsLEQ(a0,a1)));
+        @evm_return(ret, 32);
+    }
+    // isZero(int256)
+    else if selector == 0xf29f98d8 {
+        @mstore32(ret, @bool_to_u256(floatIsZero(a0)));
+        @evm_return(ret, 32);
+    }
+    // abs(int256)
+    else if selector == 0x1b5ac4b5 {
+        @mstore32(ret, floatAbs(a0));
+        @evm_return(ret, 32);
+    }
+    // neg(int256)
+    else if selector == 0x54a53dc1 {
+        @mstore32(ret, floatNeg(a0));
+        @evm_return(ret, 32);
+    }
+    // plus(int256,int256)
+    else if selector == 0xccf65503 {
+        @mstore32(ret, floatPlus(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // minus(int256,int256)
+    else if selector == 0x1858c77d {
+        @mstore32(ret, floatMinus(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // times(int256,int256)
+    else if selector == 0xba643f27 {
+        @mstore32(ret, floatTimes(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // divide(int256,int256)
+    else if selector == 0xf5984236 {
+        @mstore32(ret, floatDivide(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // fullMulDiv(int256,int256,int256)
+    else if selector == 0xc54c8753 {
+        @mstore32(ret, floatFullMulDiv(a0,a1,a2));
+        @evm_return(ret, 32);
+    }
+    // toInt(int256,uint8)
+    else if selector == 0xabe06683 {
+        @mstore32(ret, floatToInt(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // toUInt(int256,uint8)
+    else if selector == 0x0c4d4fa1 {
+        @mstore32(ret, floatToUInt(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // toFloat(uint256,uint8)
+    else if selector == 0x0d470830 {
+        @mstore32(ret, floatToFloat(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // floatToQ64x96(int256)
+    else if selector == 0xc4d1ca13 {
+        @mstore32(ret, FloatToQ64x96(a0));
+        @evm_return(ret, 32);
+    }
+    // round(int256,uint256)
+    else if selector == 0x07c92d5b {
+        @mstore32(ret, floatRound(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // parts(int256)
+    else if selector == 0xfb6226f8 {
+        let p = floatParts(a0);
+        @mstore32(ret, floatPairA(p));
+        @mstore32(ret +% 32, floatPairB(p));
+        @evm_return(ret, 64);
+    }
+    // exp(int256)
+    else if selector == 0xe46751e3 {
+        @mstore32(ret, floatExp(a0));
+        @evm_return(ret, 32);
+    }
+    // log(int256)
+    else if selector == 0x2d5b6cb9 {
+        @mstore32(ret, floatLog(a0));
+        @evm_return(ret, 32);
+    }
+    // powUint(int256,uint256)
+    else if selector == 0xbe477cf3 {
+        @mstore32(ret, floatPowUint(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // powInt(int256,int256)
+    else if selector == 0x561a13b6 {
+        @mstore32(ret, floatPowInt(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // pow(int256,int256)
+    else if selector == 0x92b0c5b2 {
+        @mstore32(ret, floatPow(a0,a1));
+        @evm_return(ret, 32);
+    }
+    // sqrt(int256)
+    else if selector == 0x665df460 {
+        @mstore32(ret, floatSqrt(a0));
+        @evm_return(ret, 32);
+    }
+    // expWad(int256)
+    else if selector == 0x40816fae {
+        @mstore32(ret, expWad(a0));
+        @evm_return(ret, 32);
+    }
+    // lnWad(int256)
+    else if selector == 0x620ef2b4 {
+        @mstore32(ret, lnWad(a0));
+        @evm_return(ret, 32);
+    }
+    @evm_revert(ret, 0);
 }

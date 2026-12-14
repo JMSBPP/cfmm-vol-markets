@@ -1,17 +1,104 @@
-use custom_utils::math::revert_empty;
+use custom_utils::math::{revert_empty, fullMulDiv, log10};
 
 // =========================== Float ===========================================
-// Port of cavalre FloatLib's packed decimal float (MIT).
+// Full port of cavalre FloatLib's packed decimal float (MIT).
 // Reference: src/solidity/vendored/cavalre/FloatLib.sol
+// Equivalence: test/typecheck/numerics/Float.t.sol fuzzes every function here
+// against the Solidity reference (value parity + revert parity).
 //
 // Carrier: the raw int256 word, as a u256 (two's complement).
 //   bits [0, 72)   : mantissa m, signed int72
 //   bits [72, 256) : exponent e, signed (arithmetic shift)
 //   value = m * 10^e
 // Normalized mantissas carry 21 significant decimal digits.
+//
+// Solidity 0.8 checked arithmetic is reproduced with the s*/u* helpers below
+// (revert on int256/uint256 overflow, division by zero, MIN / -1, -MIN).
+// Revert *data* is not reproduced (Plank reverts empty); revert *occurrence* is.
 const Float = u256;
 
 const MANTISSA_BITS = 72;
+const MANTISSA_MASK = 0xffffffffffffffffff;
+const SIGNIFICANT_DIGITS = 21;
+const NORMALIZED_MANTISSA_MAX = 999999999999999999999;
+const NORMALIZED_MANTISSA_MIN = 100000000000000000000;
+const TEN_POW_21 = 1000000000000000000000;
+const LOG10_WAD = 2302585092994045684;
+const INT256_MIN = 0x8000000000000000000000000000000000000000000000000000000000000000;
+
+const FloatPair = struct { a: u256, b: u256 };
+
+const floatPair = fn (a: u256, b: u256) FloatPair {
+      @set_field(@set_field(@uninit(FloatPair), "a", a), "b", b)
+};
+const floatPairA = fn (p: FloatPair) u256 { @get_field(p, "a") };
+const floatPairB = fn (p: FloatPair) u256 { @get_field(p, "b") };
+
+// ------------------------- checked int256 / uint256 -------------------------
+
+const sAdd = fn (a: u256, b: u256) u256 {
+      let r = a +% b;
+      if @evm_slt(b, 0) {
+            if !@evm_slt(r, a) { revert_empty(); }
+      } else {
+            if @evm_slt(r, a) { revert_empty(); }
+      }
+      r
+};
+
+const sSub = fn (a: u256, b: u256) u256 {
+      let r = a -% b;
+      if @evm_slt(b, 0) {
+            if !@evm_sgt(r, a) { revert_empty(); }
+      } else {
+            if @evm_sgt(r, a) { revert_empty(); }
+      }
+      r
+};
+
+const sMul = fn (a: u256, b: u256) u256 {
+      if a == 0 { return 0; }
+      let r = a *% b;
+      if (a == @evm_not(0)) and (b == INT256_MIN) { revert_empty(); }
+      if @evm_sdiv(r, a) != b { revert_empty(); }
+      r
+};
+
+const sDiv = fn (a: u256, b: u256) u256 {
+      if b == 0 { revert_empty(); }
+      if (a == INT256_MIN) and (b == @evm_not(0)) { revert_empty(); }
+      @evm_sdiv(a, b)
+};
+
+const sMod = fn (a: u256, b: u256) u256 {
+      if b == 0 { revert_empty(); }
+      @evm_smod(a, b)
+};
+
+const sNeg = fn (a: u256) u256 {
+      if a == INT256_MIN { revert_empty(); }
+      0 -% a
+};
+
+const uMul = fn (a: u256, b: u256) u256 {
+      if a == 0 { return 0; }
+      let r = a *% b;
+      if @evm_div(r, a) != b { revert_empty(); }
+      r
+};
+
+/// @dev checked `10 ** n` (uint256): reverts for n > 77.
+const uPow10 = fn (n: u256) u256 {
+      if n > 77 { revert_empty(); }
+      @evm_exp(10, n)
+};
+
+// ------------------------------ helpers -------------------------------------
+
+/// @dev FloatLib.from: (e << 72) | (m & MASK)
+const floatFrom = fn (m: u256, e: u256) Float {
+      (e << MANTISSA_BITS) | (m & MANTISSA_MASK)
+};
 
 /// @dev Signed mantissa (int72 sign-extended to the full word).
 const floatMantissa = fn (x: Float) u256 {
@@ -23,29 +110,367 @@ const floatExponent = fn (x: Float) u256 {
       @evm_sar(MANTISSA_BITS, x)
 };
 
-/// @dev Float -> Q64x96 word: floor(m * 10^e * 2^96).
-/// Mirrors FloatLib.toQ64x96 bit-for-bit:
-///   - reverts if x < 0 (FloatNegativeValue)
-///   - 0 -> 0
-///   - |x| < 2^-96 floors to 0 silently
-///   - reverts if x >= 2^64 (FloatToQ64x96__Overflow): Q64.96 has 64 integer bits
-/// Returned as the raw u256 word; Q64x96.plk exposes it typed as Q64x96.
+const FLOAT_ZERO = 0;
+const floatOne = fn () Float { floatFrom(NORMALIZED_MANTISSA_MIN, 0 -% 20) };
+const floatTwo = fn () Float { floatFrom(2 * NORMALIZED_MANTISSA_MIN, 0 -% 20) };
+const floatLog10 = fn () Float { floatFrom(LOG10_WAD, 0 -% 18) };
+
+// ---------------------------- normalize / align ------------------------------
+
+/// @dev FloatLib.normalize(m, e). Loop-free: the reference's digit-at-a-time
+/// loops are collapsed into one 10^k step (k = digit surplus/deficit from
+/// floor(log10|m|)). Truncating division composes (trunc(trunc(m/10)/10) ==
+/// trunc(m/100)) and the checked e±1 steps overflow iff e±k does, so results
+/// and revert conditions are identical (fuzzed in Float.t.sol).
+const floatNormalizeME = fn (m: u256, e: u256) Float {
+      if m == 0 { return 0; }
+      let mag = if @evm_slt(m, 0) { sNeg(m) } else { m };
+      let d = log10(mag);
+      if d > 20 {
+            let k = d - 20;
+            return floatFrom(@evm_sdiv(m, @evm_exp(10, k)), sAdd(e, k));
+      }
+      if d < 20 {
+            let k = 20 - d;
+            return floatFrom(sMul(m, @evm_exp(10, k)), sSub(e, k));
+      }
+      floatFrom(m, e)
+};
+
+const floatNormalize = fn (a: Float) Float {
+      floatNormalizeME(floatMantissa(a), floatExponent(a))
+};
+
+const floatShift = fn (a: Float, i: u256) Float {
+      let m0 = floatMantissa(a);
+      if (i == 0) or (m0 == 0) { return a; }
+      let mut s = i;
+      let mut m = m0;
+      let e = sAdd(floatExponent(a), i);
+      if @evm_sgt(s, 0) {
+            while s >= 16 { m = @evm_sdiv(m, 10000000000000000); s = s - 16; }
+            if s >= 8 { m = @evm_sdiv(m, 100000000); s = s - 8; }
+            if s >= 4 { m = @evm_sdiv(m, 10000); s = s - 4; }
+            if s >= 2 { m = @evm_sdiv(m, 100); s = s - 2; }
+            if s >= 1 { m = @evm_sdiv(m, 10); s = s - 1; }
+      } else {
+            s = sNeg(s);
+            if @evm_sgt(s, SIGNIFICANT_DIGITS) { revert_empty(); }
+            while s >= 16 { m = sMul(m, 10000000000000000); s = s - 16; }
+            if s >= 8 { m = sMul(m, 100000000); s = s - 8; }
+            if s >= 4 { m = sMul(m, 10000); s = s - 4; }
+            if s >= 2 { m = sMul(m, 100); s = s - 2; }
+            if s >= 1 { m = sMul(m, 10); s = s - 1; }
+      }
+      floatFrom(m, e)
+};
+
+const floatAlign = fn (a: Float, b: Float) FloatPair {
+      let am = floatMantissa(a);
+      let ae = floatExponent(a);
+      let bm = floatMantissa(b);
+      let be = floatExponent(b);
+      if (am == 0) and (bm == 0) { return floatPair(0, 0); }
+      if am == 0 { return floatPair(floatFrom(0, be), floatFrom(bm, be)); }
+      if bm == 0 { return floatPair(floatFrom(am, ae), floatFrom(0, ae)); }
+
+      let na = floatNormalize(a);
+      let nb = floatNormalize(b);
+      let nae = floatExponent(na);
+      let nbe = floatExponent(nb);
+      let delta = sSub(nae, nbe);
+      if !@evm_slt(delta, 0) {
+            if @evm_sgt(delta, SIGNIFICANT_DIGITS) { return floatPair(na, floatFrom(0, nae)); }
+            return floatPair(na, floatShift(nb, delta));
+      }
+      let nd = sNeg(delta);
+      if @evm_sgt(nd, SIGNIFICANT_DIGITS) { return floatPair(floatFrom(0, nbe), nb); }
+      floatPair(floatShift(na, nd), nb)
+};
+
+// ------------------------------- comparisons ---------------------------------
+
+const floatIsEQ = fn (a: Float, b: Float) bool {
+      let p = floatAlign(a, b);
+      floatMantissa(floatPairA(p)) == floatMantissa(floatPairB(p))
+};
+const floatIsGT = fn (a: Float, b: Float) bool {
+      let p = floatAlign(a, b);
+      @evm_sgt(floatMantissa(floatPairA(p)), floatMantissa(floatPairB(p)))
+};
+const floatIsGEQ = fn (a: Float, b: Float) bool {
+      let p = floatAlign(a, b);
+      !@evm_slt(floatMantissa(floatPairA(p)), floatMantissa(floatPairB(p)))
+};
+const floatIsLT = fn (a: Float, b: Float) bool {
+      let p = floatAlign(a, b);
+      @evm_slt(floatMantissa(floatPairA(p)), floatMantissa(floatPairB(p)))
+};
+const floatIsLEQ = fn (a: Float, b: Float) bool {
+      let p = floatAlign(a, b);
+      !@evm_sgt(floatMantissa(floatPairA(p)), floatMantissa(floatPairB(p)))
+};
+const floatIsZero = fn (a: Float) bool { floatMantissa(a) == 0 };
+
+// ------------------------------- arithmetic ----------------------------------
+
+const floatAbs = fn (a: Float) Float {
+      let m = floatMantissa(a);
+      if !@evm_slt(m, 0) { return a; }
+      floatFrom(sNeg(m), floatExponent(a))
+};
+
+/// @dev FloatLib.minus(a) (unary negation)
+const floatNeg = fn (a: Float) Float {
+      floatFrom(sNeg(floatMantissa(a)), floatExponent(a))
+};
+
+const floatPlus = fn (a: Float, b: Float) Float {
+      let p = floatAlign(a, b);
+      let x = floatPairA(p);
+      floatNormalizeME(sAdd(floatMantissa(x), floatMantissa(floatPairB(p))), floatExponent(x))
+};
+
+const floatMinus = fn (a: Float, b: Float) Float {
+      let p = floatAlign(a, b);
+      let x = floatPairA(p);
+      floatNormalizeME(sSub(floatMantissa(x), floatMantissa(floatPairB(p))), floatExponent(x))
+};
+
+const floatTimes = fn (a: Float, b: Float) Float {
+      let na = floatNormalize(a);
+      let nb = floatNormalize(b);
+      let m = sDiv(sMul(floatMantissa(na), floatMantissa(nb)), TEN_POW_21);
+      let e = sAdd(sAdd(SIGNIFICANT_DIGITS, floatExponent(na)), floatExponent(nb));
+      floatNormalizeME(m, e)
+};
+
+const floatDivide = fn (a: Float, b: Float) Float {
+      let na = floatNormalize(a);
+      let nb = floatNormalize(b);
+      let m = sDiv(sMul(floatMantissa(na), TEN_POW_21), floatMantissa(nb));
+      let e = sSub(sSub(floatExponent(na), floatExponent(nb)), SIGNIFICANT_DIGITS);
+      floatNormalizeME(m, e)
+};
+
+const floatFullMulDiv = fn (a0: Float, b0: Float, c0: Float) Float {
+      let mut neg = false;
+      let mut a = a0;
+      let mut b = b0;
+      let mut c = c0;
+      if @evm_slt(floatMantissa(a), 0) { a = floatNeg(a); neg = !neg; }
+      if @evm_slt(floatMantissa(b), 0) { b = floatNeg(b); neg = !neg; }
+      if @evm_slt(floatMantissa(c), 0) { c = floatNeg(c); neg = !neg; }
+      let na = floatNormalize(a);
+      let nb = floatNormalize(b);
+      let nc = floatNormalize(c);
+      let r = fullMulDiv(floatMantissa(na), floatMantissa(nb), floatMantissa(nc));
+      let m = if neg { sNeg(r) } else { r };
+      let e = sSub(sAdd(floatExponent(na), floatExponent(nb)), floatExponent(nc));
+      floatNormalizeME(m, e)
+};
+
+// ------------------------------- conversions ---------------------------------
+
+const floatToInt = fn (a: Float, decimals: u256) u256 {
+      let m = floatMantissa(a);
+      let e = sAdd(floatExponent(a), decimals);
+      if !@evm_slt(e, 0) {
+            return sMul(m, uPow10(e));
+      }
+      sDiv(m, uPow10(sNeg(e)))
+};
+
+const floatToUInt = fn (a: Float, decimals: u256) u256 {
+      let m = floatMantissa(a);
+      if @evm_slt(m, 0) { revert_empty(); }
+      let e = sAdd(floatExponent(a), decimals);
+      if !@evm_slt(e, 0) {
+            return uMul(m, uPow10(e));
+      }
+      @evm_div(m, uPow10(sNeg(e)))
+};
+
+const floatToFloat = fn (a: u256, decimals: u256) Float {
+      floatNormalizeME(a, 0 -% decimals)
+};
+
+/// @dev Float -> Q64x96 word: floor(m * 10^e * 2^96). (FloatLib.toQ64x96)
+///   - reverts if x < 0; 0 -> 0; |x| < 2^-96 floors to 0; reverts if x >= 2^64
 const FloatToQ64x96 = fn (x: Float) u256 {
       let m = floatMantissa(x);
       let e = floatExponent(x);
       if @evm_slt(m, 0) { revert_empty(); }
       if m == 0 { return 0; }
       if !@evm_slt(e, 0) {
-            // m >= 1, so e > 19 already exceeds 2^64
             if @evm_sgt(e, 19) { revert_empty(); }
             let xi = m * @evm_exp(10, e);
             if (xi >> 64) > 0 { revert_empty(); }
             return xi << 96;
       }
       let d = 0 -% e;
-      // m < 2^72  =>  m * 2^96 < 2^168 < 10^51
       if d > 51 { return 0; }
       let q = (m << 96) </ @evm_exp(10, d);
       if (q >> 160) > 0 { revert_empty(); }
       q
+};
+
+// ---------------------------- special functions ------------------------------
+
+const floatRound = fn (a: Float, digits: u256) Float {
+      if floatMantissa(a) == 0 { return 0; }
+      if digits >= SIGNIFICANT_DIGITS { return floatNormalize(a); }
+      let norm = floatNormalize(a);
+      let factor = @evm_exp(10, SIGNIFICANT_DIGITS - digits);
+      let mant = floatMantissa(norm);
+      let mut scaled = sDiv(mant, factor);
+      let rem = sMod(mant, factor);
+      if !@evm_slt(sMul(rem, 2), factor) { scaled = sAdd(scaled, 1); }
+      if !@evm_sgt(sMul(rem, 2), sNeg(factor)) { scaled = sSub(scaled, 1); }
+      floatFrom(sMul(scaled, factor), floatExponent(norm))
+};
+
+const floatParts = fn (x: Float) FloatPair {
+      let norm = floatNormalize(x);
+      let m = floatMantissa(norm);
+      let e = floatExponent(norm);
+      if m == 0 { return floatPair(0, 0); }
+      if !@evm_slt(e, 0) { return floatPair(norm, 0); }
+      if @evm_slt(sAdd(SIGNIFICANT_DIGITS, e), 0) { return floatPair(0, norm); }
+      let div = uPow10(sNeg(e));
+      let ip = floatNormalizeME(sDiv(m, div), 0);
+      floatPair(ip, floatMinus(norm, ip))
+};
+
+// solady FixedPointMathLib.expWad (MIT), verbatim (unchecked block).
+const expWad = fn (x0: u256) u256 {
+      if !@evm_sgt(x0, 0 -% 41446531673892822313) { return 0; }
+      if !@evm_slt(x0, 135305999368893231589) { revert_empty(); }
+      let mut x = @evm_sdiv(x0 << 78, 3814697265625);
+      let k = @evm_sar(96, @evm_sdiv(x << 96, 54916777467707473351141471128) +% (1 << 95));
+      x = x -% (k *% 54916777467707473351141471128);
+
+      let mut y = x +% 1346386616545796478920950773328;
+      y = @evm_sar(96, y *% x) +% 57155421227552351082224309758442;
+      let mut p = y +% x -% 94201549194550492254356042504812;
+      p = @evm_sar(96, p *% y) +% 28719021644029726153956944680412240;
+      p = (p *% x) +% (4385272521454847904659076985693276 << 96);
+
+      let mut q = x -% 2855989394907223263936484059900;
+      q = @evm_sar(96, q *% x) +% 50020603652535783019961831881945;
+      q = @evm_sar(96, q *% x) -% 533845033583426703283633433725380;
+      q = @evm_sar(96, q *% x) +% 3604857256930695427073651918091429;
+      q = @evm_sar(96, q *% x) -% 14423608567350463180887372962807573;
+      q = @evm_sar(96, q *% x) +% 26449188498355588339934803723976023;
+
+      let r = @evm_sdiv(p, q);
+      (r *% 3822833074963236453042738258902158003155416615667) >> (195 -% k)
+};
+
+// solady FixedPointMathLib.lnWad (MIT), verbatim (assembly).
+const lnWad = fn (x0: u256) u256 {
+      let mut r = @bool_to_u256(0xffffffffffffffffffffffffffffffff < x0) << 7;
+      r = r | (@bool_to_u256(0xffffffffffffffff < (x0 >> r)) << 6);
+      r = r | (@bool_to_u256(0xffffffff < (x0 >> r)) << 5);
+      r = r | (@bool_to_u256(0xffff < (x0 >> r)) << 4);
+      r = r | (@bool_to_u256(0xff < (x0 >> r)) << 3);
+      if !@evm_sgt(x0, 0) { revert_empty(); }
+      r = r ^ @evm_byte(
+            0x1f & (0x8421084210842108cc6318c6db6d54be >> (x0 >> r)),
+            0xf8f9f9faf9fdfafbf9fdfcfdfafbfcfef9fafdfafcfcfbfefafafcfbffffffff);
+      let x = (x0 << r) >> 159;
+
+      let mut p = @evm_sar(96, (3273285459638523848632254066296 +% x) *% x);
+      p = @evm_sar(96, (24828157081833163892658089445524 +% p) *% x);
+      p = @evm_sar(96, (43456485725739037958740375743393 +% p) *% x) -% 11111509109440967052023855526967;
+      p = @evm_sar(96, p *% x) -% 45023709667254063763336534515857;
+      p = @evm_sar(96, p *% x) -% 14706773417378608786704636184526;
+      p = (p *% x) -% (795164235651350426258249787498 << 96);
+
+      let mut q = 5573035233440673466300451813936 +% x;
+      q = 71694874799317883764090561454958 +% @evm_sar(96, x *% q);
+      q = 283447036172924575727196451306956 +% @evm_sar(96, x *% q);
+      q = 401686690394027663651624208769553 +% @evm_sar(96, x *% q);
+      q = 204048457590392012362485061816622 +% @evm_sar(96, x *% q);
+      q = 31853899698501571402653359427138 +% @evm_sar(96, x *% q);
+      q = 909429971244387300277376558375 +% @evm_sar(96, x *% q);
+
+      p = @evm_sdiv(p, q);
+      p = 1677202110996718588342820967067443963516166 *% p;
+      p = (16597577552685614221487285958193947469193820559219878177908093499208371 *% (159 -% r)) +% p;
+      p = 600920179829731861736702779321621459595472258049074101567377883020018308 +% p;
+      @evm_sar(174, p)
+};
+
+const floatExp = fn (x: Float) Float {
+      let y = floatDivide(x, floatLog10());
+      let parts = floatParts(y);
+      let wad = floatToInt(floatTimes(floatPairB(parts), floatLog10()), 18);
+      let m = expWad(wad);
+      let e = sSub(floatToInt(floatPairA(parts), 0), 18);
+      floatNormalizeME(m, e)
+};
+
+const floatLog = fn (x0: Float) Float {
+      let x = floatNormalize(x0);
+      let m = floatMantissa(x);
+      let e = floatExponent(x);
+      if !@evm_sgt(m, 0) { revert_empty(); }
+      let l = sAdd(lnWad(sMul(m, 1000000000000000000)), sMul(e, LOG10_WAD));
+      floatNormalizeME(l, 0 -% 18)
+};
+
+/// @dev Square-and-multiply loop of FloatLib.powUint (acc starts at ONE).
+/// Loop state (acc, sq, ex) lives in memory, not in `let mut` locals, to work
+/// around a plankc (sona) miscompile: when a callee that itself reassigns
+/// locals (e.g. math.plk `log10`, any inner `while`) is inlined into a
+/// `while` body, the caller's mutable loop variables get corrupted
+/// (repro: x^n loop calling a `let mut` helper returns 2^2 = 16).
+const floatPowUintLoop = fn (powBase: Float, n: u256) Float {
+      let st = @malloc_uninit(96);
+      @mstore32(st, floatOne());
+      @mstore32(st +% 32, powBase);
+      @mstore32(st +% 64, n);
+      while @mload32(st +% 64) != 0 {
+            let ex = @mload32(st +% 64);
+            if (ex & 1) == 1 {
+                  @mstore32(st, floatTimes(@mload32(st), @mload32(st +% 32)));
+            }
+            let ex2 = ex >> 1;
+            @mstore32(st +% 64, ex2);
+            if ex2 != 0 {
+                  let sq = @mload32(st +% 32);
+                  @mstore32(st +% 32, floatTimes(sq, sq));
+            }
+      }
+      @mload32(st)
+};
+
+const floatPowUint = fn (base: Float, n: u256) Float {
+      if n == 0 { return floatOne(); }
+      let b = floatNormalize(base);
+      if n == 1 { return b; }
+      if floatMantissa(b) == 0 { return 0; }
+      if floatIsEQ(b, floatOne()) { return floatOne(); }
+      floatPowUintLoop(b, n)
+};
+
+const floatPowInt = fn (base: Float, n: u256) Float {
+      let b = floatNormalize(base);
+      if !@evm_slt(n, 0) { return floatPowUint(b, n); }
+      if floatMantissa(b) == 0 { revert_empty(); }
+      if n == INT256_MIN { revert_empty(); }
+      floatDivide(floatOne(), floatPowUint(b, 0 -% n))
+};
+
+const floatPow = fn (base: Float, e: Float) Float {
+      let b = floatNormalize(base);
+      if floatMantissa(e) == 0 { return floatOne(); }
+      if floatIsEQ(b, floatOne()) { return floatOne(); }
+      if !@evm_sgt(floatMantissa(b), 0) { revert_empty(); }
+      floatExp(floatTimes(floatLog(b), e))
+};
+
+const floatSqrt = fn (x: Float) Float {
+      floatExp(floatDivide(floatLog(x), floatTwo()))
 };
