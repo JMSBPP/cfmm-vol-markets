@@ -11,7 +11,7 @@ the same statistic inside each calibrated-Heston simulated path. 12 testable cel
 | 2 | `no_controls_v2/` | 460cde30 | dRho vs Z=s, VALID-only consts | firm dRho ≤ 0 (5/8 sig.) | null convexity premium |
 | 3 | `redesign_v3/` | 06be4e85 | H1 dRho>0, path-anchored kinks | 0 SUPPORT / 4 NULL / 8 CONTRA | statistic can't detect convexity (sim P>0 .10–.31) |
 | 4 | `jensen_gap_v4/` | 31f7110e | JG ~ RV slope + HE | 7 SUPPORT / 5 NULL / 0 CONTRA, AGREE 12/12 | firm HE .29–.70; worker HE < .2 |
-| 5 | `controls_v5/` | (see its summary) | v4 with controls | — | — |
+| 5 | `controls_v5/` | (this commit) | v4 + FWL controls v_t/a/j/joint, firm | 6/2/0 each, 7/1/0 joint, AGREE 8/8 | firm hedge survives controls; dR2 .22–.68 |
 
 Each sub-directory: `DESCRIPTION.md` (design + reading), `summary.md` (one-screen result),
 `run.py` (deterministic), `results.json`, `table.md`.

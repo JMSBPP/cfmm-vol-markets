@@ -18,3 +18,9 @@
 - [ ] controls on beta/HE: v_t, a_level, j_level, all_joint (firm first)
 - [ ] worker: kinked variance-claim payoff at s* (plain RV HE<0.2)
 - [ ] AR2022 re-pool (#205)
+
+## controls_v5 (user (a), 2026-12)
+- [x] FWL controls v_t (lagged RV), a_level, j_level, all_joint on 8 firm cells, same controls in sim
+      (re-simulated, s gate passed): SUPPORT 6/6/6/6/7, CONTRADICT 0, AGREE 8/8 in every set
+- [ ] literature-based control set (research_notes/LITERATURE_CONTROLS_*.md)
+- [ ] worker kinked claim; AR2022 re-pool (#205)
