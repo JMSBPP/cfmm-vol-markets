@@ -58,6 +58,10 @@ The instance starting at zero at position init \(W_1\) is
 	\sigma_{\texttt{rv}}\,\big(i, (t, W_1)\big) \;=\; \frac{1}{t - W_1}\sum_{s=W_1+1}^{t}\big(i(s)-i_\mu(s)\big)^{2},
 \
 
+## PROOF STATUS
+
+- **Pending proof (unverified LaTeX):** G1 half-open split additivity, G2 re-basing under-determination / CGL impossibility, G3 truncation bounds — see [FloatingLegProofRequest.md](FloatingLegProofRequest.md). Aristotle rejected Lean projects (run `0a6fc409`, Lean support suspended). Plank citations deferred until proved.
+
 ## BLOCKERS
 
 - Implementation of the SD59x18

@@ -33,6 +33,11 @@
 
 ### NEW
 
+- Implement FLoatLib and FLoatStrings on plank. This is inside src/utils/numerics/Float.plk both of them
+- Pending aristotle queries
+- Continue simplest case research
+
+
 - ImpliedVariance {
   - starting-point: "~/Downloads/cfmmt7.pdf"
 } -> [\(\sigma_{\texttt{IV}}\)]
