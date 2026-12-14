@@ -1,0 +1,14 @@
+use std::constructor::return_runtime;
+use std::membytes::{membytes, membytes_write, membytes_new};
+use custom_utils::numerics::Q64x96::fromFloatToQ64x96;
+
+
+init { return_runtime(); }
+
+run {
+    // single-entry harness: ignore selector, decode one int256 arg
+    let r = fromFloatToQ64x96(@evm_calldataload(4));
+    let buf: membytes = membytes_new(32);
+    membytes_write(buf, 0, r);
+    @evm_return(buf.ptr, buf.length);
+}

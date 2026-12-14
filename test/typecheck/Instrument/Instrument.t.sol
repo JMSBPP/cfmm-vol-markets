@@ -5,11 +5,14 @@ import "@cfmm-vol-markets/BaseTest.t.sol";
 import {TokenId, TokenIdLibrary} from "panoptic-types/TokenId.sol";
 import {IBandwidthHarness} from "./Bandwidth.t.sol";
 import {usableMin, normTickVal} from "@type-interfaces/cfmm_types/ITick.sol";
+import {Float, FloatLib} from "@cavalre/FloatLib.sol";
+import {LibUniformDistribution} from "@bunni-v2/ldf/LibUniformDistribution.sol";
+import {usableMax} from "@type-interfaces/cfmm_types/ITick.sol";
 
 interface IInstrumentHarness {
     function singleBandwidthInstrument(uint24) external returns(uint256);
     function linearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
-
+    function geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
     
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function lowerCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
@@ -23,14 +26,60 @@ interface IInstrumentHarness {
 
 }
 
+interface IGeometricLiquidityDensity {
+    function liquidityDensityX96(int24 roundedTick, int24 tickSpacing, int24 minTick, int24 length, uint256 alphaX96) external returns (uint256);
+}
+
+function UniformDensity (uint24 bandwidth) pure returns (Float){
+    return FloatLib.divide(FloatLib.ONE, FloatLib.toFloat(bandwidth,0));
+}
+/// @dev Float -> Q64x96 (floor). Reference impl lives in FloatLib.toQ64x96;
+/// Plank twin: src/utils/numerics/{Float,Q64x96}.plk.
+function FloatToQ64x96(Float x) pure returns (uint256) {
+    return FloatLib.toQ64x96(x);
+}
+
+/// @dev Exact Q64x96 uniform density: floor(2^96 / b). Bit-exact twin of bunni's
+/// LibUniformDistribution (Q96 / length). Use this where exact equality is required;
+/// UniformDensity (Float, 21-digit mantissa) is only accurate to ~1e-20 relative.
+function UniformDensityX96(uint24 bandwidth) pure returns (uint256) {
+    return (uint256(1) << 96) / uint256(bandwidth);
+}
+
+// TODO: This needs the same testing as above buyt for the corresponding geometric density bunniy lib
+// note taht we need a mapping from Xi FLoat to alphaX96
+function GeometricDensity(int24 strike,uint24 tickSpacing ,uint24 bandwidth) pure returns (Float) {
+    Float Xi;
+    Float base = FloatLib.toFloat(10001,3);
+    if (tickSpacing == 1) {
+	Xi = FloatLib.pow(base, FloatLib.HALF);
+    }
+
+    else if (tickSpacing > 1) {
+	Xi = FloatLib.powInt(FloatLib.toFloat(10001,3),- int256(int24(tickSpacing)/2));
+    }
+    Float num = FloatLib.powInt(Xi,int256(strike));
+    Float XiPowIota = FloatLib.powUint(Xi, uint256(bandwidth));
+    Float dem1 = FloatLib.minus(FloatLib.ONE, XiPowIota);
+    Float dem2 = FloatLib.minus(FloatLib.ONE,Xi); 	
+    Float dem = FloatLib.divide(dem1,dem2);
+    return FloatLib.divide(num,dem);
+}
+
 contract InstrumentTest is BaseTest {
     using TokenIdLibrary for TokenId;
     address bandwidthHarness = makeAddr("cfmm-vol-markets.bandwidthHarness");
     address panopticInstrumentHarness = makeAddr("cfmm-vol-markets.panopticInstrumentHarness");
+    address geometricDensityRef = makeAddr("cfmm_vol_markets.geometricDensityReference");
+
+    
     function setUp() public override{
 	super.setUp();
 	deployCodeTo(bandwidthHarness, compilePlank("test/harness/Instrument/BandwidthHarness.plk"));
 	deployCodeTo(panopticInstrumentHarness, compilePlank("test/harness/Instrument/InstrumentHarness.plk"));
+
+	/* deployCodeTo(geometricDensityRef, vm.parseBytes(vm.readFile(".bytecode/bunni-v2/GeometricLDF.bytecode"))); */
+	
     }
     
     function SingleBandwidthUniformInstrumentOnPanoptic(Context memory ctx)
@@ -92,11 +141,11 @@ contract InstrumentTest is BaseTest {
 	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
 
 	    int24 strikeOnActuator = normTickVal(usableMin(int24(tickSpacing)) + int24(resUniformBandwidth)*int24(tickSpacing)*int24(uint24(actuatorIdx + 1)), tickSpacing);
+
 	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
 	    assertEq(strikeOnActuator, panopticInstrumentRef.strike(actuatorIdx));
 	   if (actuatorIdx == 0) {
 	       int24 expectedActuatorStrike = panopticInstrumentRef.strike(actuatorIdx);
-	       console2.log("i_K:",expectedActuatorStrike);
 	       assertEq(expectedActuatorStrike,IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleAnchorSignal(panopticInstrument, tickSpacing));
 	    }
 
@@ -130,27 +179,95 @@ contract InstrumentTest is BaseTest {
 	 );
     }
 
-    
-
-    function DensityAsOptionRatioOnPanopticWithUniformBandwidth(Context memory ctx) external FullContext(ctx) {
+    function GeometricDensityAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy(Context memory ctx) external FullContext(ctx) {
 	TokenId panopticInstrumentRef;
-	uint256 actuatorIdx = 0;
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
-
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
-        uint256 panoticInstrument = IInstrumentHarness(panopticInstrumentHarness).singleBandwidthInstrument(resUniformBandwidth);
+	uint256 actuatorIdx = 0;
+	/* uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).geometricDensityWithLinearStrikeStripAllocationPolicy(resUniformBandwidth, tickSpacing); */
+	 do {
+	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
+	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
 
+	    int24 strikeOnActuator = normTickVal(
+						 usableMin(int24(tickSpacing))
+						 +
+						 int24(resUniformBandwidth)*
+						 int24(tickSpacing)*
+						 int24(uint24(actuatorIdx + 1)),
+						  tickSpacing
+	    );
+	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
 
+	    console2.log("iota: ", resUniformBandwidthOnRef);
+	    actuatorIdx++;
+
+	} while (actuatorIdx<=3);
+	 // assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
     }
 
-    function test__fuzz__DensityAsOptionRatioOnPanopticWithUniformBandwidth(FuzzInputsCommon memory args) external {
-	 vm.skip(true);
-         Context memory ctx = globalContext;
+    function test__fuzz__GeometricDensityAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy
+	(FuzzInputsCommon memory args) external {
+	 Context memory ctx = globalContext;
 	 ctx = setMarket(args);
 	 test(
-	      this.DensityAsOptionRatioOnPanopticWithUniformBandwidth,
+	      this.GeometricDensityAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy,
 	      ctx
 	 );
 
+    }
+
+ 
+ }
+
+
+/// @dev UniformDensity(b) mapped to Q64x96 must equal bunni-v2's uniform
+/// liquidityDensityX96 inside [tickLower, tickUpper) and bunni must return 0 outside.
+contract UniformDensityOnBunniTest is Test {
+    function _setup(uint24 tickSpacingSeed, uint24 bSeed, int24 tickSeed)
+        internal
+        pure
+        returns (int24 tickSpacing, uint24 b, int24 tickLower, int24 tickUpper, int24 roundedTick)
+    {
+        tickSpacing = int24(uint24(bound(tickSpacingSeed, 1, 32767)));
+        int24 minT = usableMin(tickSpacing);
+        int24 maxT = usableMax(tickSpacing);
+        uint256 maxB = uint256(int256(maxT - minT)) / uint256(int256(tickSpacing));
+        b = uint24(bound(bSeed, 1, maxB));
+        tickLower = minT;
+        tickUpper = tickLower + int24(b) * tickSpacing;
+        int24 t = int24(bound(int256(tickSeed), int256(minT), int256(maxT)));
+        roundedTick = normTickVal(t, uint24(tickSpacing));
+    }
+
+    function test__fuzz__UniformDensityToQ64x96MatchesBunni(uint24 tsSeed, uint24 bSeed, int24 tickSeed) external pure {
+        (int24 tickSpacing, uint24 b, int24 tickLower, int24 tickUpper, int24 roundedTick) =
+            _setup(tsSeed, bSeed, tickSeed);
+        uint256 ref = LibUniformDistribution.liquidityDensityX96(roundedTick, tickSpacing, tickLower, tickUpper);
+        if (roundedTick >= tickLower && roundedTick < tickUpper) {
+            assertEq(UniformDensityX96(b), ref, "inside range");
+        } else {
+            assertEq(ref, 0, "outside range");
+        }
+    }
+
+    /// @dev True iff b = 2^i * 5^j, i.e. 1/b has a finite decimal expansion
+    /// that fits the Float mantissa, so the Float path is exact.
+    function _onlyTwosAndFives(uint256 b) internal pure returns (bool) {
+        while (b % 2 == 0) b /= 2;
+        while (b % 5 == 0) b /= 5;
+        return b == 1;
+    }
+
+    /// @dev Float path (UniformDensity -> FloatToQ64x96) vs exact Q96 / b.
+    /// Float mantissa is 21 decimal digits => relative error < 1e-20
+    /// forge's assertApproxEqRel bottoms out at 1e-18, so bound absolutely:
+    /// |err| <= exact / 1e20 + 1 (the +1 absorbs the final floor). Exact for b = 2^i*5^j.
+    function test__fuzz__UniformDensityFloatToQ64x96ApproxExact(uint24 bSeed) external pure {
+        uint24 b = uint24(bound(bSeed, 1, uint256(int256(usableMax(1) - usableMin(1)))));
+        uint256 exact = UniformDensityX96(b);
+        uint256 viaFloat = FloatToQ64x96(UniformDensity(b));
+        assertApproxEqAbs(viaFloat, exact, exact / 1e20 + 1, "float path within 1e-20 rel");
+        if (_onlyTwosAndFives(b)) assertEq(viaFloat, exact, "float path exact for 2^i*5^j");
     }
 }

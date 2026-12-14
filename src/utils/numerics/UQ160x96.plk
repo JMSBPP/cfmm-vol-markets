@@ -1,0 +1,14 @@
+// =========================== UQ160x96 ========================================
+// STUB (type only, no implementation yet).
+//
+// Unsigned binary fixed point: 160 integer bits, 96 fractional bits, carried in
+// the full u256 word. This is the type bunni-v2 (2b303b8) actually returns from
+// LibUniformDistribution.{cumulativeAmount0,cumulativeAmount1} /
+// query().cumulativeAmount{0,1}DensityX96: token amounts per unit liquidity
+// scaled by 2^96. Near minTick getAmount0Delta exceeds 2^64, so these do NOT
+// fit Q64x96 (whose integer part is bounded at 2^64; see Q64x96.plk).
+//
+// Contrast: liquidityDensityX96 is in [0, 1] * 2^96 and IS Q64x96.
+//
+// TODO: conversions (from/to Q64x96, Float), mul/div helpers, overflow rules.
+const UQ160x96 = u256;

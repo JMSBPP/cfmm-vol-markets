@@ -29,6 +29,7 @@ fs_permissions = [
     { access = "read", path = "./.bytecode/panoptic" },
     { access = "read", path = "./.bytecode/reactive"},
     { access = "read", path = "./.bytecode/premia-labs"},
+    { access = "read", path = "./.bytecode/bunni-v2"},
     { access = "read-write", path = "./foundry-scripts/out/deploy" },
     { access = "read-write", path = "./foundry-scripts/out/protocol_interactions/Reactive" }
 ]
@@ -59,11 +60,13 @@ remappings = [
 	   #----------------------------------------------------------------------
 	   "@test/=test/",
 	   "@script/=foundry-scripts/",
-	   #-----------------------------------------------------------------------
+           #-----------------------------------------------------------------------
+           "@cavalre/=src/solidity/vendored/cavalre",
 	   "v4-core/=lib/v4-core/src/",
 	   "v4-periphery/=lib/v4-periphery/src/",
 	   "v4-core-test/=lib/v4-core/test/",
 	   "@uniswap/v4-core/=lib/v4-core/",
+	   "@bunni-v2/=lib/bunni-v2/src/",
 	   "solmate/=lib/v4-core/lib/solmate/",
 	   "panoptic-v2-core/=lib/panoptic-v2-core",
 	   "panoptic-types/=lib/panoptic-v2-core/contracts/types/",

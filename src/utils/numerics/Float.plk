@@ -1,0 +1,51 @@
+use custom_utils::math::revert_empty;
+
+// =========================== Float ===========================================
+// Port of cavalre FloatLib's packed decimal float (MIT).
+// Reference: src/solidity/vendored/cavalre/FloatLib.sol
+//
+// Carrier: the raw int256 word, as a u256 (two's complement).
+//   bits [0, 72)   : mantissa m, signed int72
+//   bits [72, 256) : exponent e, signed (arithmetic shift)
+//   value = m * 10^e
+// Normalized mantissas carry 21 significant decimal digits.
+const Float = u256;
+
+const MANTISSA_BITS = 72;
+
+/// @dev Signed mantissa (int72 sign-extended to the full word).
+const floatMantissa = fn (x: Float) u256 {
+      @evm_signextend(8, x)
+};
+
+/// @dev Signed exponent (arithmetic shift right by MANTISSA_BITS).
+const floatExponent = fn (x: Float) u256 {
+      @evm_sar(MANTISSA_BITS, x)
+};
+
+/// @dev Float -> Q64x96 word: floor(m * 10^e * 2^96).
+/// Mirrors FloatLib.toQ64x96 bit-for-bit:
+///   - reverts if x < 0 (FloatNegativeValue)
+///   - 0 -> 0
+///   - |x| < 2^-96 floors to 0 silently
+///   - reverts if x >= 2^64 (FloatToQ64x96__Overflow): Q64.96 has 64 integer bits
+/// Returned as the raw u256 word; Q64x96.plk exposes it typed as Q64x96.
+const FloatToQ64x96 = fn (x: Float) u256 {
+      let m = floatMantissa(x);
+      let e = floatExponent(x);
+      if @evm_slt(m, 0) { revert_empty(); }
+      if m == 0 { return 0; }
+      if !@evm_slt(e, 0) {
+            // m >= 1, so e > 19 already exceeds 2^64
+            if @evm_sgt(e, 19) { revert_empty(); }
+            let xi = m * @evm_exp(10, e);
+            if (xi >> 64) > 0 { revert_empty(); }
+            return xi << 96;
+      }
+      let d = 0 -% e;
+      // m < 2^72  =>  m * 2^96 < 2^168 < 10^51
+      if d > 51 { return 0; }
+      let q = (m << 96) </ @evm_exp(10, d);
+      if (q >> 160) > 0 { revert_empty(); }
+      q
+};

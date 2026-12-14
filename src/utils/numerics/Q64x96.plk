@@ -1,4 +1,5 @@
 use custom_utils::math::{fullMulDivN, revert_empty};
+use custom_utils::numerics::Float::{Float, FloatToQ64x96};
 
 const Q96 = 0x0000000000000000000000000000000000000001000000000000000000000000;
 
@@ -30,6 +31,14 @@ const Q64x96Word = fn (x: Q64x96) u256 {
 /// @dev Interpret a raw u256 word as Q64x96 (identity; total, no revert).
 const Q64x96FromWord = fn (w: u256) Q64x96 {
       w
+};
+
+/// @dev Float -> Q64x96 (floor). Implementation lives in Float.plk
+/// (`FloatToQ64x96`); reference: FloatLib.toQ64x96. Reverts on negative input
+/// and on x >= 2^64; values below 2^-96 floor to 0. This is the type of
+/// bunni-v2 liquidityDensityX96.
+const fromFloatToQ64x96 = fn (x: Float) Q64x96 {
+      FloatToQ64x96(x)
 };
 
 /// @dev Convert an unsigned integer to Q64x96 (`n << 96`); reverts if `n >= 2^64`
