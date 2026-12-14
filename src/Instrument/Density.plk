@@ -54,8 +54,7 @@ const DensityLinearAnchorSignal = fn (
     j: ActuatorsIdx
 ) Density {
     let minTickWord: u256 = TickWord(MinTickPerTickSpacing(ts));
-    let bandwidthInTicks: u256 = rawMul(BandwidthWord(l), tickSpacingWord(ts));
-    let offsetInTicks: u256 = rawMul(bandwidthInTicks, rawAdd(j, 1));
+    let offsetInTicks: u256 = rawMul(tickSpacingWord(ts), rawAdd(j, 1));
     let anchorWord: u256 = rawAdd(minTickWord, offsetInTicks);
 
     Density {

@@ -7,6 +7,8 @@ import {IBandwidthHarness} from "./Bandwidth.t.sol";
 import {usableMin, normTickVal} from "@type-interfaces/cfmm_types/ITick.sol";
 import {Float, FloatLib} from "@cavalre/FloatLib.sol";
 import {LibUniformDistribution} from "@bunni-v2/ldf/LibUniformDistribution.sol";
+import {LibGeometricDistribution} from "@bunni-v2/ldf/LibGeometricDistribution.sol";
+import {ExpMath} from "@bunni-v2/lib/ExpMath.sol";
 import {usableMax} from "@type-interfaces/cfmm_types/ITick.sol";
 
 interface IInstrumentHarness {
@@ -23,7 +25,12 @@ interface IInstrumentHarness {
     function lowerCoreInstrumentEnsembleAnchorSignal(uint256,uint24) external returns(int24);
     function upperCoreInstrumentEnsembleAnchorSignal(uint256,uint24) external returns(int24);
     function upperTailInstrumentEnsembleAnchorSignal(uint256,uint24) external returns(int24);
-
+    
+    function lowerTailInstrumentEnsembleExposureMultiplier(uint256,uint24) external returns(uint256);
+    function lowerCoreInstrumentEnsembleExposureMultiplier(uint256,uint24) external returns(uint256);
+    function upperCoreInstrumentEnsembleExposureMultiplier(uint256,uint24) external returns(uint256);
+    function upperTailInstrumentEnsembleExposureMultilplier(uint256,uint24) external returns(uint256);
+    
 }
 
 interface IGeometricLiquidityDensity {
@@ -46,24 +53,61 @@ function UniformDensityX96(uint24 bandwidth) pure returns (uint256) {
     return (uint256(1) << 96) / uint256(bandwidth);
 }
 
+
+function Xi(uint24 tickSpacing) pure returns (Float) {
+    Float base = FloatLib.toFloat(10001, 4);
+
+    Float inverseSqrtBase = FloatLib.divide(
+        FloatLib.ONE,
+        FloatLib.pow(base, FloatLib.HALF)
+    );
+
+    return FloatLib.powUint(
+        inverseSqrtBase,
+        uint256(tickSpacing)
+    );
+}
+
+function XiQ64x96(uint24 tickSpacing)
+    pure
+    returns (uint256)
+{
+    return FloatLib.toQ64x96(Xi(tickSpacing));
+}     
 // TODO: This needs the same testing as above buyt for the corresponding geometric density bunniy lib
 // note taht we need a mapping from Xi FLoat to alphaX96
-function GeometricDensity(int24 strike,uint24 tickSpacing ,uint24 bandwidth) pure returns (Float) {
-    Float Xi;
-    Float base = FloatLib.toFloat(10001,3);
-    if (tickSpacing == 1) {
-	Xi = FloatLib.pow(base, FloatLib.HALF);
-    }
+function GeometricDensity(
+    int24 strike,
+    uint24 tickSpacing,
+    uint24 bandwidth
+) pure returns (Float) {
+    int24 spacing = int24(tickSpacing);
+    int24 minTick = usableMin(spacing);
 
-    else if (tickSpacing > 1) {
-	Xi = FloatLib.powInt(FloatLib.toFloat(10001,3),- int256(int24(tickSpacing)/2));
-    }
-    Float num = FloatLib.powInt(Xi,int256(strike));
-    Float XiPowIota = FloatLib.powUint(Xi, uint256(bandwidth));
-    Float dem1 = FloatLib.minus(FloatLib.ONE, XiPowIota);
-    Float dem2 = FloatLib.minus(FloatLib.ONE,Xi); 	
-    Float dem = FloatLib.divide(dem1,dem2);
-    return FloatLib.divide(num,dem);
+    int256 x = (int256(strike) - int256(minTick))/ int256(spacing);
+
+    require(x >= 0 && x < int256(uint256(bandwidth)));
+
+    Float _Xi = Xi(tickSpacing);
+
+    Float num = FloatLib.powUint( _Xi, uint256(x));
+
+    Float XiPowIota = FloatLib.powUint(_Xi,uint256(bandwidth));
+
+    Float dem1 = FloatLib.minus(
+        FloatLib.ONE,
+        XiPowIota
+    );
+
+    Float dem2 = FloatLib.minus(
+        FloatLib.ONE,
+        _Xi
+    );
+
+    return FloatLib.divide(
+        num,
+        FloatLib.divide(dem1, dem2)
+    );
 }
 
 contract InstrumentTest is BaseTest {
@@ -140,7 +184,7 @@ contract InstrumentTest is BaseTest {
 	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
 	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
 
-	    int24 strikeOnActuator = normTickVal(usableMin(int24(tickSpacing)) + int24(resUniformBandwidth)*int24(tickSpacing)*int24(uint24(actuatorIdx + 1)), tickSpacing);
+	    int24 strikeOnActuator = normTickVal(usableMin(int24(tickSpacing)) + int24(int24(tickSpacing)*int24(uint24(actuatorIdx + 1))), tickSpacing);
 
 	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
 	    assertEq(strikeOnActuator, panopticInstrumentRef.strike(actuatorIdx));
@@ -179,12 +223,13 @@ contract InstrumentTest is BaseTest {
 	 );
     }
 
-    function GeometricDensityAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy(Context memory ctx) external FullContext(ctx) {
+    function GeometricDensityDerivedExposureMultiplierAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy(Context memory ctx) external FullContext(ctx) {
 	TokenId panopticInstrumentRef;
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
-	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
+	uint24 resUniformBandwidth =
+	    IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
 	uint256 actuatorIdx = 0;
-	/* uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).geometricDensityWithLinearStrikeStripAllocationPolicy(resUniformBandwidth, tickSpacing); */
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).geometricDensityWithLinearStrikeStripAllocationPolicy(resUniformBandwidth, tickSpacing);
 	 do {
 	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
 	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
@@ -192,26 +237,50 @@ contract InstrumentTest is BaseTest {
 	    int24 strikeOnActuator = normTickVal(
 						 usableMin(int24(tickSpacing))
 						 +
-						 int24(resUniformBandwidth)*
 						 int24(tickSpacing)*
 						 int24(uint24(actuatorIdx + 1)),
 						  tickSpacing
 	    );
-	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
 
-	    console2.log("iota: ", resUniformBandwidthOnRef);
+	    
+	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
+	    Float geomDensityFloat = GeometricDensity(strikeOnActuator, tickSpacing, resUniformBandwidth);
+	    Float uniformDensity = UniformDensity(uint24(resUniformBandwidthOnRef));
+	    Float rawActuatorExposureMultiplier = FloatLib.divide(geomDensityFloat,uniformDensity);
+	    uint256 actuatorExposureMultiplier = FloatLib.toUInt(rawActuatorExposureMultiplier,0);
+	    panopticInstrumentRef = panopticInstrumentRef.addOptionRatio(actuatorExposureMultiplier,actuatorIdx);
+	    uint256 expectedExposureMultiplier = panopticInstrumentRef.optionRatio(actuatorIdx);
+	    if (actuatorIdx == 0) {
+		uint256 resExposureMultiplier = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleExposureMultiplier(panopticInstrument,tickSpacing);
+		assertEq(expectedExposureMultiplier, resExposureMultiplier);
+	    }
+
+	    if (actuatorIdx == 1) {
+		uint256 resExposureMultiplier = IInstrumentHarness(panopticInstrumentHarness).lowerCoreInstrumentEnsembleExposureMultiplier(panopticInstrument,tickSpacing);
+		assertEq(resExposureMultiplier,expectedExposureMultiplier);
+	    }
+
+	    if (actuatorIdx == 2) {
+	        uint256 resExposureMultiplier = IInstrumentHarness(panopticInstrumentHarness).upperCoreInstrumentEnsembleExposureMultiplier(panopticInstrument,tickSpacing);
+		assertEq(resExposureMultiplier,expectedExposureMultiplier);
+	    }
+	    if (actuatorIdx == 3) {
+		uint256 resExposureMultiplier = IInstrumentHarness(panopticInstrumentHarness).upperTailInstrumentEnsembleExposureMultilplier(panopticInstrument,tickSpacing);
+		assertEq(resExposureMultiplier,expectedExposureMultiplier);
+	    }
+	    
 	    actuatorIdx++;
 
 	} while (actuatorIdx<=3);
-	 // assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
+	 assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
     }
 
-    function test__fuzz__GeometricDensityAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy
+    function test__fuzz__GeometricDensityDerivedExposureMultiplierAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy
 	(FuzzInputsCommon memory args) external {
 	 Context memory ctx = globalContext;
 	 ctx = setMarket(args);
 	 test(
-	      this.GeometricDensityAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy,
+	      this.GeometricDensityDerivedExposureMultiplierAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy,
 	      ctx
 	 );
 
@@ -270,4 +339,6 @@ contract UniformDensityOnBunniTest is Test {
         assertApproxEqAbs(viaFloat, exact, exact / 1e20 + 1, "float path within 1e-20 rel");
         if (_onlyTwosAndFives(b)) assertEq(viaFloat, exact, "float path exact for 2^i*5^j");
     }
+
+
 }
