@@ -371,3 +371,110 @@ added here:
   doi:10.1086/718327: AI-exposed establishments cut non-AI hiring, but aggregate effects are "too small to be detectable"
   (abstract). For us, these warn that aggregate j-series may carry little AI signal, so cross-sectional (occupation/sector)
   variation is needed for power.
+
+---
+
+## 3. Synthesis: controls and model specs for the next experiment
+
+Series named below are the loaders in `../runner/committed_data.py`: `unemployment`, `employed`,
+`pib_real_monthly`, `gdp_deflator_monthly`, `ipc_monthly`, `botz`, `wage_consumption`, `wage_product`,
+`labour_share`, `aei`, `kaik`, `iaii`. Anything else is **MISSING** and would need a new live fetch (user rule,
+2026-07-27). For each missing series, the source shown is where it would come from; its availability is **UNVERIFIED** unless a check is noted.
+
+### 3.1 Controls and design devices
+
+Priority: **P1** = cheap (built from committed series) and addresses a specific weakness of controls_v5;
+**P2** = needs one new fetch or more work; **P3** = sensitivity or long shot.
+
+| # | control / device | papers using it | how to build it from our Colombian monthly series | pri |
+|---|---|---|---|---|
+| C1 | **Uncertainty-RV**: RV on *forecast residuals* of Δlog s, not on raw Δlog s | JLN 2015 (p.2); DGK 2021 (rv vs iv) | AR(p) or factor-augmented forecast of Δlog s_t (factors = PCs of the Δlog of the 10 committed series, fit through t−1); RV_w = Σ residual² | **P1** |
+| C2 | **Innovations / pre-whitening** of JG and RV (regress innovation on innovation) | Davis–Willen 2000 (eq. 7, p.27; p.29); Lamont 2001 (eq. 5) | AR/MA(2) residuals of JG_w and RV_w, then FWL with X. This kills the "level–variance identity" mechanics flagged in v4/v5 (firm HE_levelvar ≈ 1) | **P1** |
+| C3 | **Regime / event dummy** × RV (pre-determined exposure × post-period) | root eq. 2 (D_t × Gap); ESZ (ChatGPT 2022-11-30, pp.16–18); Kelly–Pástor–Veronesi 2016 | D_t = 1{t ≥ 2022-12}; add D_w and D_w × RV_w. Placebo break dates in 2017–2021 (root Fig. 1 rolling-β analogue) | **P1** |
+| C4 | **Non-overlapping / short windows**, Hansen–Hodrick/Newey–West | BTZ (p.5, quarterly to avoid overlap); Hansen–Hodrick 1980; root Table A.4 col. 1 | L ∈ {3, 6, 12} with step = L (40/20/10 windows), and keep L=12 step 1 with HH-HAC (11 lags) as a check | **P1** |
+| C5 | **Macro block** Z_{t−1}: inflation, 12-m output growth | Lamont (p.12); BTZ (pp.3,7) | `ipc_monthly` → 12-m Δlog; `pib_real_monthly` → 12-m Δlog (note: quarterly interpolated, so it is smooth within quarters) | **P1** |
+| C6 | **Labour share as a conditioning state** (j1 × RV) and **Δ labour share** as a factor | Santos–Veronesi (eqs. 23–26, p.16); Lettau–Ludvigson–Ma 2019 | `labour_share` (117 DER + 3 ASSUMED months): level_w × RV_w and 12-m Δ; drop ASSUMED months in calibration as now | **P1** |
+| C7 | **Both a-indices jointly** (labour exposure vs product exposure) | ESZ (labour vs product, p.20) | AEI (labour) and BOTZ (product) as two regressors in the same window, instead of separate cells. AEI has 63 ASSUMED months: run on the 57 DERIVED + sensitivity | **P1** |
+| C8 | **Downside / jump split**: semivariance, bipower RV, \|Δ\| variant | root eq. 6 (\|r\| vs r², p.21); Barndorff-Nielsen–Shephard 2004; CGM 2005 (disaster shocks); Guvenen et al. 2021 (skew/kurtosis) | RV⁻ = Σ Δlog s² 1{Δ<0}; BV = (π/2) Σ \|Δ_t\|\|Δ_{t−1}\|; RA = Σ\|Δ\|. Only 12 obs per window, so treat as sensitivity | P2 |
+| C9 | **Unemployment news** (surprise) instead of the unemployment level; **expansion/contraction** dummy | Boyd–Hu–Jagannathan (eq. 1, p.10; p.11) | residual of ΔUNEMP on its own lag + output growth lags (`pib_real_monthly`). IP is **MISSING** (DANE EMMET/IPI monthly, UNVERIFIED); the policy-rate change is **MISSING** (Banrep); the contraction dummy can come from `pib_real_monthly` (2 negative quarters) | P2 |
+| C10 | **Global uncertainty index** | BBD 2016; root Table A.4 col. 8, A.5 col. 5 | **Colombia EPU (Perico, hosted at policyuncertainty.com) ends 2016-12** (checked 2026-12-14, `Colombia_Policy_Uncertainty_Data.xlsx` sha256 `445bdd8d…`, 1994-01..2016-12), so it does not cover the window. **Global EPU** (Davis 2016) monthly runs to 2026-11 (`Global_Policy_Uncertainty_Data.xlsx` sha256 `5c7e325b…`, cols GEPU_current/GEPU_ppp): feasible as a live fetch. World Uncertainty Index (quarterly, Colombia) is UNVERIFIED | P2 |
+| C11 | **Market factor and financial block** (FF5 analogue, term/default spreads, FX) | root eq. 4 (FF5); Lamont (p.12); BTZ (p.7) | **MISSING:** COLCAP returns (BVC), USD/COP TRM (Banrep), TES 10y − policy rate (Banrep), EMBI-Colombia spread, Brent. Without them we can't separate "AI/labour" variance from aggregate Colombian risk | P2 |
+| C12 | **Capital-embodied technology shock** (relative price of ICT capital) | Knesl 2023 (I-shock, Table 4 p.285) | from the PIM inputs: ICT GFCF deflator / total GFCF deflator (DANE SUT, annual) or HS84/85 import unit values (monthly interp). Partial; see `DATA_SOURCES_K_STOCK_WORKAROUNDS.md` | P2 |
+| C13 | **Composition-adjusted (hedonic) wage index** for j | Shiller–Schneider 1998 (repeated-measures hedonic); Davis–Willen first stage (p.26) | needs GEIH microdata (sex × age × education × sector cells). The 4.2 GB zips are re-fetchable via `runner/download_all.py`, not committed | P3 |
+| C14 | **Placebos**: linear Z (no convexity), pre-2022 windows, placebo country | root Tables 3 & A.5 cols. 3–4; Pierce–Schott (EU placebo) | Z = s exists (v2). Placebo country: same a, another country's j (e.g. Chile/Peru unemployment, MISSING) | P3 |
+| C15 | **Supply-shifter IV for a** | Babina et al. 2024 (AI-graduate supply IV); root 2SLS (Table A.4 col. 4) | Colombian AI/ICT graduates (SNIES) are MISSING and annual; a weak-IV risk with 120 obs | P3 |
+
+### 3.2 Models to run
+
+| # | model | papers | spec for us | what it answers |
+|---|---|---|---|---|
+| M1 | **Predictive regression** with persistent-regressor inference | Santos–Veronesi (eqs. 23–26; spurious-regression MC pp.19–20); BTZ; Stambaugh 1999 (doi:10.1016/S0304-405X(99)00041-0); Campbell–Yogo 2006 (doi:10.1016/j.jfineco.2005.05.008) | JG_{w+1} on RV_w (and on E_w[RV_{w+1}] from M4), with C5/C6 controls; inference by Monte Carlo under H0 / Stambaugh bias correction | does today's variance *predict* tomorrow's convexity loss (a hedge must be bought ex ante) |
+| M2 | **Local projections** | Jordà 2005 (doi:10.1257/0002828053828518); KPSS (horizons h, eq. 10) | JG_{t+h} − JG_{t−1} on RV shock_t + lags of (JG, RV, Δlog j, Δlog a), h = 1…12, HAC | horizon profile of the hedge; robust to VAR misspecification (abstract) |
+| M3 | **VAR / SVAR** | Bloom 2009; Ludvigson–Ma–Ng 2021 (inequality-constraint SVAR) | monthly VAR in (Δlog a, Δlog j, RV_s, JG) with Cholesky (a first) plus LMN-style sign/inequality bounds | is RV an *impulse* or an *endogenous response* to j/a level shocks? This addresses the "corr only via RV(s)" worry in ROOT.md |
+| M4 | **HAR-RV / GARCH / SV** for expected variance | Corsi 2009; ABDL 2003; DGK (iv vs rv) | HAR on monthly RV of s (1-, 3-, 12-month components); or fit the existing Heston kernel to the real path. Gives E_t[RV_{t+1}] for an **uncertainty** claim next to the realised claim | realised-variance claim vs uncertainty claim: DGK find they carry opposite-signed premia (pp.18–19) |
+| M5 | **Tracking / mimicking portfolio** | Lamont 2001 (eq. 5, p.6); DGK (eqs. 6–9, rolling OOS weights p.15); Knesl KML; ESZ AMH; BGL 1989 | y = JG_{w+1}, R = monthly returns on BOTZ, COLCAP, USD/COP, TES; Z = C5. Rolling weights estimated through t−1; report out-of-sample HE | can the hedge be *replicated with traded assets* (macro-markets question, Shiller) |
+| M6 | **Cell panel DiD** (root eq. 2 analogue) | root eq. 2 + Table 1; ESZ eq. 4 | stack the 8 firm (+4 worker) cells: JG_{c,w} = β RV_{c,w} + δ_c + δ_w + X′λ, or β (Exposure_c × D_w) with pre-determined exposure = AIOE weight of the cell's j fixed at 2016–2018 | uses cross-cell variation; window FE absorb the common macro shocks C5/C10/C11 that we lack data for |
+
+### 3.3 Recommended next run (ordered)
+1. **C2 + C1** (innovations; uncertainty-RV) on the current 8 firm cells, same FWL as controls_v5. This tests whether the
+   firm HE (.22–.68) survives once the mechanical level–variance link and the forecastable drift are removed.
+2. **C4** non-overlapping / short windows: report the 10-window L=12 result honestly, plus L=3 and L=6.
+3. **C3** post-ChatGPT regime × RV, with placebo break dates.
+4. **C5 + C6 + C7** as the "macro + state" control set (all from committed series).
+5. **M6** cell-panel with window FE. This is the root paper's design and absorbs the missing financial block.
+6. **M1/M4** predictive and expected-variance versions (is the claim worth buying *ex ante*?).
+7. Then the fetch-dependent items: C9/C10/C11 (one Banrep + BVC + Global EPU fetch) and M5 tracking portfolios.
+
+---
+
+## 4. Open questions and caveats
+
+1. **The root paper is a risk-premium paper, not a hedge-effectiveness paper.** Bianconi–Esposito–Sammon estimate
+   *average returns* on exposure sorts. Our JG~RV regression asks whether a claim *covaries* with a loss. What carries over is the design
+   (pre-determined exposure × uncertainty period, FE, placebos, factor/EPU controls, |r| robustness), not the
+   estimand. A premium test for us would need a priced claim (M5), which needs traded series we lack (C11).
+2. **The root paper's own critique applies to our regressor.** It prefers an ex-ante, directly observable exposure and
+   criticises realised variance as a proxy for expected variance because of look-ahead bias (fn.3, p.5; §5, p.28). RV_w is
+   realised and contemporaneous with JG_w, so the current test is a *same-window covariance*, not a hedge that could be bought
+   ex ante. M1/M4 address this.
+3. **SSRN id 4384328** is inferred to be the 2023 file/revision of abstract 3340700 (URL pattern + "last revised 11 Mar
+   2023"). This is UNVERIFIED because SSRN blocks direct access. Content was read from MPRA 111638 (Mar 2021), whose abstract
+   matches the SSRN/JIMF abstract word for word. JIMF page numbers are not mapped.
+4. **Power.** There are 120 monthly observations, 10 non-overlapping 12-month windows, and the aggregate j-series may carry
+   little AI signal (Acemoglu–Autor–Hazell–Restrepo 2022: aggregate effects "too small to be detectable", abstract). The
+   cross-cell panel (M6) is the main way to add power.
+5. **Colombian uncertainty and finance series are missing.** The Colombia EPU stops in 2016-12. Global EPU is available. COLCAP,
+   TRM, TES, policy rate, EMBI and Brent are not in `committed_data.py`, and their live-fetch availability is UNVERIFIED.
+6. **Generated and assumed regressors.** AEI has 63 ASSUMED + 57 DERIVED months and SECOP I_ai/I is excluded (Q19a), so
+   regressions using them inherit generated-regressor error that the bootstrap doesn't capture.
+7. **Abstract-only entries** (marked "Abstract" or "metadata only") support only what their abstract says. Their
+   controls and specifications are UNVERIFIED. The forward-citation list (§2A) was screened by title and metadata; most of
+   the 162 citing works are tariff-event studies with little bearing on our design.
+8. **Monthly RV is coarse.** Every RV-family paper read here (BTZ, ABDL, BNS, DGK) uses daily or intraday data. Twelve monthly
+   increments per window make bipower/semivariance estimates noisy (C8 = sensitivity only).
+
+## 5. Evidence inventory (fetched 2026-12-14; files not committed, re-fetchable)
+
+| source | URL | sha256 (prefix) |
+|---|---|---|
+| Root, MPRA 111638 (Mar 2021) | https://mpra.ub.uni-muenchen.de/111638/12/MPRA_paper_111638.pdf | `fbaf8fb0f8f3a7ef` |
+| Root, MPRA 99874 (Apr 2020) | https://mpra.ub.uni-muenchen.de/99874/1/MPRA_paper_99874.pdf | `6f4de5a30f4ca376` |
+| SSRN 3340700 landing page | web.archive.org/web/20261116023808/https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3340700 | — |
+| Davis–Willen w7905 | web.archive.org/web/20180602063714/http://www.nber.org/papers/w7905.pdf | `d53f39d8167be2f8` |
+| Santos–Veronesi w8309 | web.archive.org/web/20180602062413/http://www.nber.org/papers/w8309.pdf | `301943e0fd767c10` |
+| Boyd–Hu–Jagannathan w8092 | web.archive.org/web/20180602051549/http://www.nber.org/papers/w8092.pdf | `2d9fd6a057dc1d3a` |
+| Shiller–Schneider Cowles DP 1110 | web.archive.org/web/20220928023539/https://cowles.yale.edu/sites/default/files/files/pub/d11/d1110.pdf | `a1c09f4752bd2ae7` |
+| Dew-Becker–Giglio–Kelly w26323 | web.archive.org/web/20240829042410/https://www.nber.org/system/files/working_papers/w26323/w26323.pdf | `5776cbcbd67df818` |
+| Eisfeldt–Schubert–Zhang w31222 (rev. Jan 2026) | web.archive.org/web/20261115121005/https://www.nber.org/system/files/working_papers/w31222/w31222.pdf | `cd10979e556f202c` |
+| Kogan–Papanikolaou–Schmidt–Song w26964 | web.archive.org/web/20250421060626/https://www.nber.org/system/files/working_papers/w26964/w26964.pdf | `ee61a8bb5f845443` |
+| Lamont w7055 | web.archive.org/web/20250421140309/https://www.nber.org/system/files/working_papers/w7055/w7055.pdf | `ffabb506654125e2` |
+| Jurado–Ludvigson–Ng w19456 | web.archive.org/web/20260825124457/https://www.nber.org/system/files/working_papers/w19456/w19456.pdf | `ada510a0efb878c7` |
+| Bollerslev–Zhou FEDS 2007-11 | https://www.federalreserve.gov/pubs/feds/2007/200711/200711pap.pdf | `2cdb6e3ff5ea0f70` |
+| Knesl JFE 2023 (OA) | https://ora.ox.ac.uk/objects/uuid:1c19b22e-6681-41a2-9c4b-41edeb782f96/files/rht24wk12m | `7739672ad0bb7950` |
+| Felten–Raj–Seamans arXiv 2303.01157 | https://arxiv.org/pdf/2303.01157 | `8ecd70d65e875b81` |
+| Colombia EPU (Perico) | https://www.policyuncertainty.com/media/Colombia_Policy_Uncertainty_Data.xlsx | `445bdd8d9a672cb9` |
+| Global EPU | https://www.policyuncertainty.com/media/Global_Policy_Uncertainty_Data.xlsx | `5c7e325bc3883cae` |
+| Metadata | api.openalex.org (works, `cites:W3124165781`), api.crossref.org, api.semanticscholar.org | — |
+
+Not accessible: ScienceDirect JIMF full text (403), SSRN pages (403, Wayback used), nber.org direct (403, Wayback used),
+the Pástor–Veronesi 2012 Chicago MFI PDF (connection failed; abstract used).
