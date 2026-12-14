@@ -143,4 +143,231 @@ Table 1 notes (p.9) and text (pp.9–10):
 | 2SLS with Smoot–Hawley rate | IV for RV_w: lagged RV, or a global AI-uncertainty measure (BOTZ implied vol / VIX) as an instrument for CO RV of s |
 | Two-way clustering | HAC/Newey–West with ≥12 lags plus block bootstrap (already used), and a Hansen–Hodrick correction for 12-m overlap |
 
-(Sections 2–4 follow in the next commits.)
+---
+
+## 2. Similar papers
+
+How to read these entries. **Read** means the full text was read; the source is the PDF named, and page numbers refer to that
+PDF's printed pages. **Abstract** means only the paper's own abstract was read, taken from OpenAlex/Crossref
+metadata, so any design detail beyond the abstract is **UNVERIFIED**. Full texts came from MPRA, the Cowles/FEDS/ORA
+repositories, and NBER PDFs through Wayback snapshots, because `nber.org` returns 403 to direct fetches. The sha256 prefix of each
+fetched PDF is given so the fetch can be repeated (the files are not committed).
+
+### 2A. Forward citations of the root paper (OpenAlex `cites:W3124165781`, 162 citing works on 2026-12-14)
+
+Most of the 162 citing works are event studies of the 2018–19 and 2025 tariff episodes or China-firm TPU panels. These are
+the ones relevant to our controls and models:
+
+| paper | what it does (source) | relevance to JG~RV\|X |
+|---|---|---|
+| Handley & Limão, *Trade Policy Uncertainty*, Annu. Rev. Econ. 14 (2022) 363–395, doi:10.1146/annurev-economics-021622-020416 | Review of TPU sources, measures, a modelling framework, and estimation methods (abstract) | survey of the *exposure × uncertainty-period* design that the root paper uses; the detailed content is UNVERIFIED |
+| Alessandria, Khan & Khederlarian, *Taking stock of trade policy uncertainty: Evidence from China's pre-WTO accession*, JIE 150 (2024) 103938, doi:10.1016/j.jinteco.2024.103938 | Same natural experiment as the root (metadata only) | competing estimate of the same premium; design UNVERIFIED |
+| Huang, Lin, Liu & Tang, *Trade networks and firm value: Evidence from the U.S.–China trade war*, JIE 145 (2023) 103811, doi:10.1016/j.jinteco.2023.103811 | Stock returns around tariff-announcement dates fall more for firms more exposed to China via exports and imports, and the effect spills over through supply-chain links (abstract, via Semantic Scholar) | **exposure through input-output linkages**: a template for building an a-exposure for Colombian sectors from the input-output tables (sectors that buy software or ICT capital) |
+| Ma, Guo, Chevallier & Huang, *Macroeconomic attention, economic policy uncertainty, and stock volatility predictability*, IRFA 84 (2022) 102339, doi:10.1016/j.irfa.2022.102339 | Title/metadata only | the HAR-RV-X family (Corsi 2009 + EPU/attention regressors) is the obvious *model* for our RV_w; design UNVERIFIED |
+| Deschamps, Fei, Jiang & Liu, *Uncertainty and cross-sectional stock returns: Evidence from China*, JBF 171 (2024) 107374, doi:10.1016/j.jbankfin.2024.107374 | Title/metadata only | uncertainty-beta sorts for an emerging market; UNVERIFIED |
+
+### 2B. Key references of the root that set its controls and models
+
+| paper | regressed on what | controls / model | frequency | relevance |
+|---|---|---|---|---|
+| Pierce & Schott, AER 106(7) (2016) 1632–62, doi:10.1257/aer.20131578 | US manufacturing employment on the NTR gap × post-PNTR | DiD; "no similar reaction in the European Union" serves as a placebo (abstract) | annual | source of the NTR-gap design (root eq. 1) and of the **placebo-country** idea |
+| Pástor & Veronesi, JF 67(4) (2012) 1219–64, doi:10.1111/j.1540-6261.2012.01746.x | GE model: policy uncertainty → prices fall at announcement, "Policy changes should increase volatilities and correlations among stocks" (abstract) | theory | — | predicts that uncertainty raises **volatility and correlations**, so RV and the hedge are endogenous to the policy state. This argues for a regime control (pre/post ChatGPT) on top of lagged RV |
+| Kelly, Pástor & Veronesi, JF 71(5) (2016) 2417–80, doi:10.1111/jofi.12406 | Option prices around national elections and global summits | event windows; "protection is more valuable in a weaker economy" (abstract) | daily/event | a variance claim is priced **conditionally on the state of the economy**. Interact RV_w with a slack measure (unemployment gap) |
+| Baker, Bloom & Davis, QJE 131(4) (2016) 1593–1636, doi:10.1093/qje/qjw024 | Firm volatility, investment and employment on EPU | newspaper index; firm-level panels (abstract) | monthly | the EPU control used in root Table A.4 col. 8 and A.5 col. 5. **Colombia EPU (Perico) ends 2016-12** (see §3) |
+| Barrot, Loualiche & Sauvagnat, JF 74(5) (2019) 2391–2439, doi:10.1111/jofi.12780 | Returns on shipping-cost (globalization-exposure) sorts; "7% risk premium" (abstract) | portfolio sorts | monthly | the root's double-sort amplifier (Table 4); the analogue here is a "tradable vs non-tradable sector" split of j |
+| Fama & French, JFE 116 (2015) 1–22, doi:10.1016/j.jfineco.2014.10.010 | — | FF5 factors (root eq. 4) | monthly | Colombia has no FF5 library series; a **market factor** (COLCAP) is the feasible minimum, and it is missing from our raw data |
+| Petersen, RFS 22(1) (2009) 435–480 (cited in root p.12) | — | two-way clustering | — | our analogue is HAC + block bootstrap |
+| Carr & Wu, RFS 22(3) (2009) 1311–41, doi:10.1093/rfs/hhn038 | variance risk premium = realised variance − synthetic variance-swap rate (abstract) | options-implied swap rate | daily→monthly | the root's fn.3, p.5 criticises using **realised variance as a proxy for ex-ante variance** ("look-ahead bias"). That is our RV_w |
+
+### 2C. Hedging labour-income, automation and AI risk with traded assets
+
+**Davis & Willen (2000), *Occupation-Level Income Shocks and Asset Returns: Their Covariance and Implications for
+Portfolio Choice*, NBER w7905, doi:10.3386/w7905. Read** (Wayback PDF, sha256 `d53f39d8…`).
+- Two steps. (1) Per occupation, regress real CPS earnings on sex, 4 education dummies, a quartic in age × sex
+  and occupation-specific **year effects**, then fit an MA(2) to the *differenced* year effects,
+  `Δε_t = α + η_t + ψ₁η_{t−1} + ψ₂η_{t−2}` (eq. 7, pp.26–27). (2) Regress the innovations η_t on asset returns.
+  "the goodness of fit (R² value) … is the estimated fraction of occupation-level earnings risk that can be hedged by a
+  suitably structured asset portfolio" (p.29, §4.1).
+- Data: CPS March files 1967–1994, 10 occupations, **annual** (pp.24–26). Earnings deflated by the PCE deflator (fn.19, p.26).
+- Results: no significant link to the aggregate market for any occupation at 10% (p.29). SMB and industry portfolios give the
+  best fit. The best-fitting set "accounts for 20 percent or more of occupation-level income risk for several occupations"
+  (p.35).
+- **For us:** their R² is exactly our HE. Their method says the regressand should be an **innovation**
+  (residual from a time-series model), not a level, and the cross-sectional controls go in a
+  *first stage*. The analogue here is to pre-whiten JG_w (AR/MA residual) before regressing on RV_w innovations.
+
+**Shiller & Schneider (1998), *Labor income indices designed for use in contracts promoting income risk management*,
+Rev. Income Wealth 44(2), doi:10.1111/j.1475-4991.1998.tb00266.x (Cowles DP 1110, Aug 1995). Read** (Wayback, sha256
+`a1c09f47…`).
+- They build PSID labour-income indices for groups defined by job-transition clustering, education and skill, using a
+  **hedonic repeated-measures regression**, as settlement indices for income-risk contracts (abstract, p.1 of the DP).
+- **For us:** this is the macro-markets template for the *j* side. The settlement index should be a group-level, low-mobility,
+  hedonically adjusted wage index. Our GEIH P6500 employee wage (`committed_data.wage_consumption`) is not
+  composition-adjusted. **Control/measurement fix:** composition-adjust the wage (age, sex, education, sector cells) before forming s.
+
+**Athanasoulis & Shiller (2000), *The Significance of the Market Portfolio*, RFS 13(2) 301–329, doi:10.1093/rfs/13.2.301; (2001)
+*World Income Components*, AER 91(4) 1031–54, doi:10.1257/aer.91.4.1031. Abstract.** They argue for markets on world
+endowments and decompose income-change variance into eigen-components, using Penn World Table G-7 data for 1950–1992 (abstracts).
+- **For us:** a principal-components route to *which* combination of (j, a) series a single claim should settle on.
+
+**Kogan, Papanikolaou, Schmidt & Song (2020/2021), *Technological Innovation and Labor Income Risk*, NBER w26964,
+doi:10.3386/w26964. Read** (Wayback, sha256 `ee61a8bb…`).
+- Uses SSA administrative earnings × patent-value innovation measures. **Earnings-risk regression:**
+  `log v^{t:t+h}_{I,a,w} = β A_{I,t} + ρ log v^{t−5:t}_{I,a,w} + c Z + u` (eq. 10, p.13). This regresses the dispersion of
+  earnings growth on industry innovation, **controlling for its own lagged dispersion**, plus industry-age, age-income,
+  year-age and year-income FE. SEs are clustered by industry, age and past income (p.13).
+- Worker earnings-growth regression (eq. 12, p.14) with firm and worker controls (age, past earnings, recent growth).
+  Block-resampled SEs at the firm level (p.14).
+- **For us:** their eq. 10 has the same structure as our `v_t` control (lagged RV). It supports keeping lagged
+  volatility as a control, and adds **horizon h = 1…5 local-projection style** estimates (Fig. 2 in the paper,
+  UNVERIFIED detail).
+
+**Kogan, Papanikolaou & Stoffman (2020), *Left Behind*, JPE 128(3) 855–906, doi:10.1086/704619. Abstract.** GE model in which
+innovation gains accrue partly to non-shareholders, generating risk premia (abstract). This is the theory behind
+displacement risk as a priced factor.
+
+**Zhang (2019), *Labor-Technology Substitution: Implications for Asset Pricing*, JF 74(4) 1793–1839,
+doi:10.1111/jofi.12766. Abstract.** Firms with a higher routine-task labour share hold a replacement option that "hedges their
+value against unfavorable macroeconomic shocks and lowers their expected returns". The share is built from
+establishment-level occupational data (abstract).
+- **For us:** sign warning. Automation exposure can *hedge* downturns rather than amplify them, so the
+  expected sign of a × j-level interactions is ambiguous.
+
+**Knesl (2023), *Automation and the displacement of labor by capital*, JFE 147, 271–296,
+doi:10.1016/j.jfineco.2022.11.003. Read** (ORA open access, sha256 `7739672a…`).
+- Automation potential AP = ln(L_routine/K). Value-weighted quintile sorts rebalanced every June; **KML (Kapital-Minus-Labor)**
+  long-short portfolio (p.284).
+- Portfolio annual excess returns regressed on the **I-shock** (investment-specific technology shock), then adding
+  market, then SMB/HML; Newey–West SEs; 1970–2015. KML loading 1.83*** (R² 21.85%), 1.894*** with market,
+  1.516*** with SMB/HML (Table 4, p.285).
+- Fama–MacBeth of annual returns on β^KML (estimated from **rolling 60-month windows**) with controls β^market, BM,
+  leverage, cash flow, price-cost margin, size, profitability, turnover; β^KML ≈ −3.1 to −3.7 across all columns (Table 7,
+  p.289). Headline: about a 4% annual premium (abstract).
+- **For us:** (i) the **I-shock** (relative price of capital/ICT goods) is a natural *a*-side control. Colombia's analogue is
+  the ICT investment deflator or the import-price index of HS84/85 (our PIM inputs, `DATA_SOURCES_K_STOCK_WORKAROUNDS.md`).
+  (ii) KML is a factor-mimicking portfolio for automation shocks. Our BOTZ is a *product*-side analogue, not a
+  labour-displacement one.
+
+**Eisfeldt, Schubert & Zhang (2023, rev. Jan 2026), *Generative AI and Firm Values*, NBER w31222; JF 81 (2026) 3219–74,
+doi:10.1111/jofi.70089. Read** (NBER WP via Wayback, sha256 `cd10979e…`).
+- Firm workforce exposure to GenAI from occupation task exposure. Value-weighted quintile sorts; **AMH
+  (Artificial-Minus-Human)** long-short portfolio earns **0.45%/day** (t = 3.53) over the ChatGPT event window
+  30 Nov–14 Dec 2022, 0.44% CAPM-adjusted and **0.35%/day FF5-adjusted** (t = 3.85) (pp.17–18).
+- Event regression `CAR_i = β GenAI_Exp_i + γ Char_i + ε_i` (eq. 4, p.19), WLS weighted by market cap at 29 Nov 2022. Controls:
+  size, Tobin's Q, ROA, labour intensity, asset tangibility. A 1-SD exposure → +1.7 pp CAR (p.20). Robust to NAICS-3 FE (fn.31,
+  p.20). They separate **labour exposure from product exposure** to GenAI (§C, p.20). Pre-trend and no-reversal checks
+  (p.18).
+- **For us:** (i) **2022-11-30 is the regime break** for any AI-exposure series. Add a post-ChatGPT dummy and its
+  interaction with RV_w. (ii) Their labour vs product split maps directly onto our AEI (labour) vs BOTZ (product)
+  a-indices. Run the two a's jointly, as two regressors, rather than as separate cells.
+
+**Babina, Fedyk, He & Hodson (2024), *Artificial intelligence, firm growth, and product innovation*, JFE 151, 103745,
+doi:10.1016/j.jfineco.2023.103745. Abstract.** Firm AI investment is measured from employee resumes. AI-investing firms grow
+faster, and results are robust to instrumenting with university AI-graduate supply (abstract).
+- **For us:** a *supply-shifter IV* idea for the a side (Colombian AI-graduate supply, SNIES; this is not a data source we hold).
+
+### 2D. Labour-income risk and portfolio choice (theory that decides the sign and size of the hedge demand)
+
+| paper | key statement (source) | relevance |
+|---|---|---|
+| Viceira, JF 56(2) (2001) 433–470, doi:10.1111/0022-1082.00333 | "Positive correlation between labor income and stock returns … can actually reduce stockholdings below the level of retired investors" (abstract) | the hedge value of a claim depends on **corr(labour-income innovations, claim payoff)**, not on the level |
+| Cocco, Gomes & Maenhout, RFS 18(2) (2005) 491–533, doi:10.1093/rfs/hhi017 | ignoring labour income has large utility costs; "the cost of ignoring only its risk is an order of magnitude smaller, except when we allow for a disastrous labor income shock" (abstract) | the welfare case for an AI-income hedge rests on **tail/disaster** income shocks, so test JG against *downside* RV (semivariance) too |
+| Guvenen, Karahan, Ozkan & Song, Econometrica 89(5) (2021) 2303–39, doi:10.3982/ecta14603 | earnings changes show "negative skewness and very high kurtosis" (abstract) | Gaussian RV understates the risk; this supports bipower/semivariance variants |
+| Santos & Veronesi, RFS 19(1) (2006; online 2005) 1–44, doi:10.1093/rfs/hhj006 (NBER w8309 **read**, Wayback sha256 `301943e0…`) | **predictive regression** `r_{t,t+K} = α + β s^w_t + ε` with s^w = labour income/consumption, plus log D/P, linear and interacted (eqs. 23–26, p.16); NIPA quarterly 1946–1999; Newey–West t (p.16); R² 6.1% (1y) to 34.6% (4y); **spurious-regression Monte Carlo** (Richardson–Stock / Torous–Yan) because the regressors are near unit root (pp.19–20) | our **labour share j1** *is* an s^w-type state variable. Use it as a **conditioning variable** (j1 × RV_w), not only as a level control. Our near-unit-root regressors need the same Monte Carlo inference |
+| Lettau, Ludvigson & Ma, JF 74(4) (2019) 1753–92, doi:10.1111/jofi.12772 | "A single macroeconomic factor based on growth in the capital share" prices equity and non-equity portfolios (abstract) | **Δ labour share is a priced factor**, so control for Δj1 (growth), not just the j level |
+| Jagannathan & Wang, JF 51(1) (1996) 3–53, doi:10.1111/j.1540-6261.1996.tb05201.x | conditional CAPM with "the return on human capital" in aggregate wealth (abstract) | **labour-income growth** as a factor/control |
+| Boyd, Hu & Jagannathan, JF 60(2) (2005) 649–672, doi:10.1111/j.1540-6261.2005.00742.x (NBER w8092 **read**, Wayback sha256 `2d9fd6a0…`) | unemployment **news** = residual of `ΔUNEMP_t = b0 + b1..b3 IPGRATE lags + b4 ΔUNEMP_{t−1} + b5 ΔTB3 + b6 ΔBAA−AAA + e` (eq. 1, p.10); a **contraction dummy** and real-time vintages as variants (p.11); HAC Bartlett SEs (p.10); stocks respond differently in expansions vs contractions (pp.3–5) | build **unemployment news** (not the level) for j0 = unemployment, with a **regime dummy**. In Colombia: IP (DANE EMMET) + TES/policy-rate changes (missing from our raw data) |
+
+### 2E. Variance / volatility claims on macro indices and macro-uncertainty measures
+
+**Dew-Becker, Giglio & Kelly (2021), *Hedging macroeconomic and financial uncertainty and volatility*, JFE 142, 23–45,
+doi:10.1016/j.jfineco.2021.05.053 (NBER w26323, Sep 2019). Read** (Wayback, sha256 `5776cbcb…`).
+- 19 CME option markets, 1983–2015 (p.8). Straddle-based **rv** and **iv** portfolios:
+  `rv_{i,t} = (5/24)(r_{i,1,t} − r_{i,5,t}) ≈ (f_t/σ_{t−1})²`, `iv_{i,t} = (5/4)r_{i,5,t} − (1/4)r_{i,1,t} ≈ Δσ_t/σ_{t−1}` (eqs. 4–5,
+  p.13).
+- **Hedging portfolios for macro indices:** regress the JLN uncertainty index on market IVs (eq. 6), or the JLN *realised
+  volatility* on market RVs (eq. 8), and use the coefficients as portfolio weights (eqs. 7, 9, pp.14–15). Also **rolling,
+  out-of-sample** weights estimated with data up to t−1 (p.15).
+- Results: rv portfolios earn strongly negative premia (S&P 500 rv Sharpe −1.19; JLN rv hedges −1.18, −0.94, −0.96), while iv
+  (uncertainty) hedges earn zero or positive returns, so "good uncertainty" (abstract; pp.18–19).
+- **For us:** (i) separate **realised-variance** hedges from **uncertainty (expected-variance)** hedges. Our claim is the
+  former; the latter needs a forecast of next-window RV (HAR/GARCH), see §3. (ii) Their eq. 8 is a direct template:
+  regress the JG or RV of our s on *tradeable* RVs (BOTZ RV, COLCAP RV, USD/COP RV) to build a replicable hedge.
+  (iii) Use **out-of-sample rolling weights** (data to t−1) to avoid look-ahead in HE.
+
+**Jurado, Ludvigson & Ng (2015), *Measuring Uncertainty*, AER 105(3) 1177–1216, doi:10.1257/aer.20131193 (NBER w19456).
+Read** (Wayback, sha256 `ada510a0…`).
+- Uncertainty is the conditional volatility of the **purely unforecastable** component: "it is important to remove the entire
+  forecastable component", and almost all realised/implied volatility measures "do not take this into account" (p.2).
+  It uses factor-augmented forecasts with stochastic volatility on 132 monthly macro series (pp.2–4, §2).
+- **For us:** our RV_w is computed on raw Δlog s, so it includes the predictable drift. **Control/fix:** compute RV on
+  the residuals of an AR(p)/factor forecast of Δlog s (with factors from our 10 Colombian series). This is "uncertainty-RV"
+  à la JLN.
+
+**Ludvigson, Ma & Ng (2021), AEJ: Macro 13(4) 369–410, doi:10.1257/mac.20190171. Abstract.** SVAR identified by inequality
+constraints; macro uncertainty is "often an endogenous response to output shocks", while financial uncertainty is a likely
+source (abstract).
+- **For us:** RV of a labour/AI index can be an *endogenous response* to j/a level shocks. This is a reason to keep level
+  controls and to model dynamics (VAR/LP), not only contemporaneous FWL.
+
+**Bloom (2009), *The Impact of Uncertainty Shocks*, Econometrica 77(3) 623–685, doi:10.3982/ECTA6248. Abstract.** Uncertainty
+shock → "rapid drop and rebound in aggregate output and employment" (abstract). This is the VAR template for (RV, employment,
+output).
+
+**Bollerslev & Zhou (2006/2007), *Expected Stock Returns and Variance Risk Premia*, FEDS 2007-11; published Bollerslev,
+Tauchen & Zhou, RFS 22(11) (2009) 4463–92, doi:10.1093/rfs/hhp008. Read** (FEDS PDF, sha256 `2cdb6e3f…`).
+- VRP = model-free implied (VIX²) − realised variance from 5-min returns, monthly (p.5). Predictive regressions of
+  **quarterly** excess returns on lagged VRP; they "primarily focus on quarterly time series" to "avoid the dual problems
+  associated with overlapping data samples and missing observations" (p.5). Newey–West with 4 lags (p.7). Controls compared:
+  P/E, D/P, default spread, term spread, risk-free rate, CAY (p.3, pp.7–9). VRP R² 15.14%; VRP + P/E 26.37% (pp.7–9).
+- **For us:** (i) **non-overlapping windows** as the headline. Our 12-month rolling windows overlap 11/12, and the
+  bootstrap blocks only approximate this (controls_v5 caveat). (ii) The control set P/E, D/P, term, default and CAY is the
+  standard macro-finance block. The Colombian feasible subset is the term spread (TES 10y − policy rate), the default/EMBI
+  spread and COLCAP D/P, **all missing from our raw data**.
+
+**Ang, Hodrick, Xing & Zhang (2006), JF 61(1) 259–299, doi:10.1111/j.1540-6261.2006.00836.x. Abstract.** "stocks with high
+sensitivities to innovations in aggregate volatility have low average returns" (abstract). This is the factor-mimicking portfolio for
+**volatility innovations**.
+
+**Barndorff-Nielsen & Shephard (2004), JFEc 2(1) 1–37, doi:10.1093/jjfinec/nbh001. Abstract.** Realised **bipower variation** is
+robust to rare jumps; RV − BV estimates the jump component (abstract).
+- **For us:** this is the root's |r| robustness check done formally. Split RV_w into continuous and jump parts (2020 COVID and the
+  2022-11 jumps). Caveat: monthly sampling gives only 12 increments per window.
+
+**Andersen, Bollerslev, Diebold & Labys (2003), Econometrica 71(2) 579–625, doi:10.1111/1468-0262.00418; Corsi (2009), JFEc
+7(2) 174–196, doi:10.1093/jjfinec/nbp001. Abstracts.** RV allows standard time-series modelling. The HAR-RV model is an AR in
+RV over daily/weekly/monthly components (abstracts). This is the **forecasting model for E_t[RV_{t+1}]**, the uncertainty
+counterpart of our realised claim.
+
+### 2F. Tracking/mimicking portfolios (making the claim tradeable)
+
+**Lamont (2001), *Economic tracking portfolios*, J. Econometrics 105, 161–184, doi:10.1016/s0304-4076(01)00074-4 (NBER
+w7055). Read** (Wayback, sha256 `ffabb506…`).
+- `y_{t+k} = b R_{t−1,t} + c Z_{t−1} + ε` (eq. 5, p.6): regress future macro y on base-asset returns plus **lagged controls Z**.
+  The controls exist "to model expected returns" and to reduce residual variance (p.7). Monthly zero-cost base assets (p.7).
+- Z = T-bill return, long and 1-year term premia, BAA−AAA and CP−bill default premia, CRSP dividend yield, **12-month
+  production growth, CPI inflation**, and lagged excess stock returns (p.12).
+- **For us:** this is the cleanest route from "JG~RV" to a tradeable hedge. Set y = JG_{w+1} (or Δlog s), set R = monthly
+  returns on BOTZ, COLCAP, USD/COP and TES, and set Z = {IPC inflation, 12-m real PIB growth, lagged JG, lagged RV}. The partial R² is the
+  hedge effectiveness of a *traded* claim.
+
+**Breeden, Gibbons & Litzenberger (1989), JF 44(2) 231–262, doi:10.1111/j.1540-6261.1989.tb05056.x.** These are the original
+"maximum correlation portfolios" that Lamont builds on (Lamont p.1). Metadata only.
+
+### 2G. AI-exposure measures used as regressors
+
+These are documented with Colombian applicability in `LITERATURE_AI_LABOUR.md` (#11–#19). Only their *role as regressors* is
+added here:
+- **Felten, Raj & Seamans**: AIOE (SMJ 42 (2021) 2195–2217, doi:10.1002/smj.3286) and the language-model AIOE (arXiv
+  2303.01157, 18 Mar 2023, **read**, sha256 `8ecd70d6…`), which finds "a positive correlation between wages and exposure to AI language
+  modeling" (abstract, p.1). Our AEI is built from AIOE (Q13a), so the LM-AIOE is the **post-ChatGPT re-weighting**
+  of the same a-index. It is a sensitivity, not a new series.
+- **Eloundou et al.**, Science 384 (2024) 1306–08, doi:10.1126/science.adj0998: task-level GPT exposure (see the AI note #13).
+  ESZ (2C) use task exposure aggregated to firms.
+- **Webb (2019)**, SSRN 3482150: patent-text overlap (AI note #18). This is the *pre-determined*, ex-ante exposure that mirrors the
+  root's 1930 tariff, because it is fixed before the window.
+- **Acemoglu & Restrepo (2022)**, Econometrica 90(5) 1973–2016, doi:10.3982/ecta19815: wage change of a group on its **task
+  displacement**; 50–70% of US wage-structure change (abstract). **Acemoglu, Autor, Hazell & Restrepo (2022)**, JOLE 40(S1),
+  doi:10.1086/718327: AI-exposed establishments cut non-AI hiring, but aggregate effects are "too small to be detectable"
+  (abstract). For us, these warn that aggregate j-series may carry little AI signal, so cross-sectional (occupation/sector)
+  variation is needed for power.
