@@ -11,3 +11,10 @@
       CONTRADICT 8; sim also predicts dRho<0 (P(dRho>0) .10–.31) ⇒ statistic cannot detect convexity.
 - [ ] Jensen-gap-vs-RV test (statistic with positive sign under the model) — before controls.
 - [ ] AR2022 rewire + 10 PROV runs + re-pool (#205).
+
+## jensen_gap_v4 (user (a), 2026-12)
+- [x] Jensen-gap hedge test JG_w~RV_w, path-anchored kinks, sim validity check
+      (sim P(beta>0) 0.69–1.00): SUPPORT 7 / NULL 5 / CONTRADICT 0, AGREE 12/12
+- [ ] controls on beta/HE: v_t, a_level, j_level, all_joint (firm first)
+- [ ] worker: kinked variance-claim payoff at s* (plain RV HE<0.2)
+- [ ] AR2022 re-pool (#205)
