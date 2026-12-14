@@ -55,6 +55,12 @@ Suppose there exist tradable indexes/instruments for j and a. The agent then spe
 
 ## TODO:
 
+
+- AFTER WORK DONE ON ~/apps/vol-markets/.worktrees/research-perfect-world-impl/research/PERFECT_WORLD_SCENARIO_TASK_ONE/z_convex_in_s/summary_closed_form.md
+### ASSESMENT
+- The correlations seem to be low on all cases or at least not enough for justifying a hedge on uncertainity researhc since optmistically the greatest seeemed to have been 0.35 My read on those correlation values is that on expectation changles on the Z variable are only explained in <the correlation value here> by RV(s). However the next step is to introduce controls on all of them the structure is under a sub-directory z_convex_in_s_with_controls and sub-directories for each control applied
+
+
 - How well does statistical variance measures uncertainty ?
 - What is the simplest portafolio ?
   - What metrics can be derived from it ?
