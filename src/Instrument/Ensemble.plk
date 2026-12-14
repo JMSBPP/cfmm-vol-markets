@@ -61,6 +61,11 @@ const LinearDensityAnchorSignalEnsemble = fn (l : Bandwidth, ts: TickSpacing ) E
        }   
       resLinearDensityAnchorSignalEnsemble
 };
+
+const GeometricDensityEnsemble = fn (E: Ensemble) Ensemble {
+      @uninit(Ensemble)      
+};
+ 
 // \( \mathcal{E} \, (\sigma_K,  W_{\texttt{idx}})= \sum_{j=1}^{j^{\star}} d_j \, \texttt{put}(j)\,\ell_j^{\star} \Big ( \sigma_K , W_{\texttt{idx}} \Big ) + \sum_{j^{\star}}^{4} d_j\, \, \texttt{call}(j)\, \ell_j^{\star} \Big (\sigma_K , W_{\texttt{idx}} \Big )\)
 
 const tdb_ensemble= fn (var_S :InputVariance(Signal)) Ensemble {

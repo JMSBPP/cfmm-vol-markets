@@ -3,12 +3,14 @@ use std::constructor::return_runtime;
 
 use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord, SameBandwidthOnProtocolInstrumentId};
 use Instrument::Signal::{ReturnAnchorSignal, AnchorSignalOnProtocolInstrumentId};
-
-use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble, LinearDensityAnchorSignalEnsemble };
-use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument, LinearDensityAnchorSignalPanopticInstrument};
+use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble, LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble };
+use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument, LinearDensityAnchorSignalPanopticInstrument, EnsembleExposureMultipliersPanopticInstrument};
 
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingFromWord};
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
+
+use Exposure::ExposureMultiplier::{ReturnExposureMultiplier,ExposureMultiplierOnProtocolInstrumentId};
+
 // use Instrument::Instrument::ReturnInstrument;
 
 // TODO: This is not definite. This is decinidign on which selectors are only oif the harness and which ones are meant to be API's from Instrument
@@ -19,6 +21,10 @@ const SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR = 0xa66c30eb;
 
 // cast sig "linearStrikeStripAllocationPolicy(uint24,uint24)"
 const LINEAR_STRIKE_ALLOCATION_POLICY_SELECTOR = 0x94c07f5d;
+
+
+// cast sig "geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24)"
+const GEOMETRIC_DENSITY_WITH_LINEAR_STRIKE_STRIP_ALLOCATION_POLICY_SELECTOR =  0x3aeb8581;
 
 // cast sig "lowerTailInstrumentEnsembleBandwidth(uint256)"
 const LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR = 0x79e11706;
@@ -38,11 +44,22 @@ const UPPER_CORE_INSTRUMENT_ENSEMBLE_ANCHOR_SIGNAL_SELECTOR = 0xf9974e1b;
 // cast sig "upperTailInstrumentEnsembleAnchorSignal(uint256,uint24)"
 const UPPER_TAIL_INSTRUMENT_ENSEMBLE_ANCHOR_SIGNAL_SELECTOR = 0xadcae6bd; 
 
+// cast sig "lowerTailInstrumentEnsembleExposureMultiplier(uint256,uint24)"
+const LOWER_TAIL_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR = 0x5c74af39;
+// cast sig "lowerCoreInstrumentEnsembleExposureMultiplier(uint256,uint24)"
+const LOWER_CORE_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR = 0xddd24f4c;
+// cast sig "upperCoreInstrumentEnsembleExposureMultiplier(uint256,uint24)"
+const UPPER_CORE_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR = 0xda636189;
+// cast sig "upperTailInstrumentEnsembleExposureMultilplier(uint256,uint24)"
+const UPPER_TAIL_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR = 0x70409672;
+
+
 init {return_runtime();}
 
 
 run {
     let selector: u256 = @evm_shr(224,@evm_calldataload(0));
+    
     if selector == SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR {
        let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
        let singleBandwidthEnsemble: Ensemble = SingleBandwidthEnsemble(inputBandwidth);
@@ -56,7 +73,15 @@ run {
        	let linearDensityAnchorSignalEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(inputBandwidth, tickSpacing);
        	let mut panopticInstrument : InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(linearDensityAnchorSignalEnsemble);
         ReturnInstrument(panopticInstrument);
+    }
 
+    else if selector == GEOMETRIC_DENSITY_WITH_LINEAR_STRIKE_STRIP_ALLOCATION_POLICY_SELECTOR {
+    	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
+	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+	let mut geometricEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(inputBandwidth, tickSpacing);
+	geometricEnsemble = GeometricDensityEnsemble(geometricEnsemble);
+	let mut panopticInstrument : InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(geometricEnsemble);
+	ReturnInstrument(panopticInstrument);
     }
     // ================================ \(\iota^{\star}\) ==================================================
     else if selector == LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR {
@@ -94,9 +119,56 @@ run {
     	 let ts: TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
     	 ReturnAnchorSignal(AnchorSignalOnProtocolInstrumentId(panoptic, @evm_calldataload(4),ts,3));
     }
-  
 
-    @evm_return(@malloc_uninit(0),0);
+     //=========================== \(m_j\) ==================================================
+   else if selector == LOWER_TAIL_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR {
+    	let ts: TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+   	ReturnExposureMultiplier (
+		ExposureMultiplierOnProtocolInstrumentId (
+							panoptic,
+							@evm_calldataload(4),
+							ts,
+							0
+		)
+	);
+   }
+
+   else if selector == LOWER_CORE_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR {
+       	let ts: TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+      	ReturnExposureMultiplier (
+		ExposureMultiplierOnProtocolInstrumentId (
+							panoptic,
+							@evm_calldataload(4),
+							ts,
+							1
+		)
+	);
+   }
+
+   else if selector == UPPER_CORE_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR {
+       	let ts: TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+      	ReturnExposureMultiplier (
+		ExposureMultiplierOnProtocolInstrumentId (
+							panoptic,
+							@evm_calldataload(4),
+							ts,
+							2
+		)
+	);
+   }
+   else if selector == UPPER_TAIL_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR {
+       	let ts: TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+   	ReturnExposureMultiplier (
+		ExposureMultiplierOnProtocolInstrumentId (
+							panoptic,
+							@evm_calldataload(4),
+							ts,
+							3
+		)
+	);
+   }
+   
+   @evm_return(@malloc_uninit(0),0);
 }
 
 

@@ -161,6 +161,11 @@ const LinearDensityAnchorSignalPanopticInstrument = fn (E: Ensemble) InstrumentV
       resLinearDensityAnchorSignalPanopticInstrument
 };
 
+
+const EnsembleExposureMultipliersPanopticInstrument= fn (E: Ensemble) InstrumentV2(panoptic) {
+      @uninit(InstrumentV2(panoptic))
+};
+
 const instrumentWord = fn (ins: Instrument) u256 {ins}; 
 
 // TODO: In caps 

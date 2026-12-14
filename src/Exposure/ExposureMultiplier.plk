@@ -1,0 +1,20 @@
+use std::core::uint::u8;
+use Instrument::Instrument::InstrumentId;
+use Instrument::Ensemble::ActuatorsIdx;
+use custom_utils::cfmm_types::TickSpacing::TickSpacing;
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
+
+const ExposureMultiplier = struct {
+      multiplier: u8
+};
+
+// ========================================== OUTPUT ==============================================
+const ExposureMultiplierOnProtocolInstrumentId =
+      fn (protocol: type , I: InstrumentId, ts: TickSpacing, idx: ActuatorsIdx ) ExposureMultiplier {
+      	 @uninit(ExposureMultiplier)
+};
+
+// ========================================= INPUT ===============================================
+const ReturnExposureMultiplier = fn (m: ExposureMultiplier) never {
+      @evm_return(@malloc_uninit(32),32);    
+};

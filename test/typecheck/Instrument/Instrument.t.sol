@@ -283,7 +283,6 @@ contract InstrumentTest is BaseTest {
 	      this.GeometricDensityDerivedExposureMultiplierAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy,
 	      ctx
 	 );
-
     }
 
  
