@@ -147,6 +147,12 @@ const log_instrument = fn (self: Instrument, evt: type) void {
 
 // Instrument V2
 
+const InstrumentWithUnionInstrumentId = fn (I: InstrumentV2(panoptic), Id: InstrumentId) InstrumentV2(panoptic) {
+      let mut resInstrument: InstrumentV2(panoptic) = I;
+      resInstrument = @set_field(resInstrument, "id", @evm_or(InstrumentIdOnInstrument(I),Id));
+      resInstrument
+};
+
 const OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths = fn (E: Ensemble ) InstrumentV2(panoptic) {
       let mut resOrphanPanopticInstrument : InstrumentV2(panoptic) = @uninit(InstrumentV2(panoptic));
       resOrphanPanopticInstrument = @set_field(resOrphanPanopticInstrument,"id", EnsembleDensityBandwidthsToInstrumentId(panoptic,allActuators,E));

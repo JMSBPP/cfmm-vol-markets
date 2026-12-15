@@ -4,7 +4,8 @@ use std::constructor::return_runtime;
 use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord, SameBandwidthOnProtocolInstrumentId};
 use Instrument::Signal::{ReturnAnchorSignal, AnchorSignalOnProtocolInstrumentId};
 use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble, LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble };
-use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument, LinearDensityAnchorSignalPanopticInstrument, EnsembleExposureMultipliersPanopticInstrument};
+use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument, LinearDensityAnchorSignalPanopticInstrument, EnsembleExposureMultipliersPanopticInstrument,
+InstrumentWithUnionInstrumentId, InstrumentIdOnInstrument};
 
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingFromWord};
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
@@ -24,7 +25,7 @@ const LINEAR_STRIKE_ALLOCATION_POLICY_SELECTOR = 0x94c07f5d;
 
 
 // cast sig "geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24)"
-const GEOMETRIC_DENSITY_WITH_LINEAR_STRIKE_STRIP_ALLOCATION_POLICY_SELECTOR =  0x3aeb8581;
+const GEOMETRIC_DENSITY_WITH_LINEAR_STRIKE_STRIP_ALLOCATION_POLICY_SELECTOR = 0x3aeb8581;
 
 // cast sig "lowerTailInstrumentEnsembleBandwidth(uint256)"
 const LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR = 0x79e11706;
@@ -79,8 +80,10 @@ run {
     	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
 	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
 	let mut geometricEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(inputBandwidth, tickSpacing);
+	let midInstrument: InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(geometricEnsemble);
 	geometricEnsemble = GeometricDensityEnsemble(geometricEnsemble, tickSpacing);
 	let mut panopticInstrument : InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(geometricEnsemble);
+	panopticInstrument = InstrumentWithUnionInstrumentId(panopticInstrument,InstrumentIdOnInstrument(midInstrument));	
 	ReturnInstrument(panopticInstrument);
     }
     // ================================ \(\iota^{\star}\) ==================================================
