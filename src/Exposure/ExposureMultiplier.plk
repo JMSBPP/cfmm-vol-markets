@@ -64,7 +64,7 @@ const ExposureMultiplierFromDensity = fn (D: Density ) ExposureMultiplier {
 const ReturnExposureMultiplier = fn (m: ExposureMultiplier) never {
       let retExposureMultiplierMemBuff: membytes = membytes_new(32);
       membytes_write(retExposureMultiplierMemBuff,0,ExposureMultiplierValue(m));
-      @evm_return(@malloc_uninit(32),32);    
+      @evm_return(retExposureMultiplierMemBuff.ptr,retExposureMultiplierMemBuff.length);    
 };
 
 const ExposureMultiplierValue = fn (m: ExposureMultiplier) u8 { @get_field(m , "multiplier")};
