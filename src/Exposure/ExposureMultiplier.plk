@@ -49,9 +49,11 @@ const ExposureMultiplierFromDensity = fn (D: Density ) ExposureMultiplier {
        let floatExposureMultiplier: Float = floatDivide(refDensityValue, benchmarkDensityValue);
        if EqBandwidth(bandwidthDensity,MinBandwidth()) {
        	  resExposureMultiplier = @set_field(resExposureMultiplier, "multiplier", unwrap(try_cast_uint(1,u8)));
+       } else {
+       	 let uintExposureMultiplier :u256 = floatToUInt(floatExposureMultiplier,0);
+       	 resExposureMultiplier = ExposureMultiplierFromUint(uintExposureMultiplier);
        }
-       let uintExposureMultiplier :u256 = floatToUInt(floatExposureMultiplier,0);
-       resExposureMultiplier = ExposureMultiplierFromUint(uintExposureMultiplier);
+       
        resExposureMultiplier
 };
 

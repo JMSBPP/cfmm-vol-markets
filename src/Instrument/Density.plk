@@ -1,6 +1,6 @@
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, tickSpacingWord};
 use custom_utils::cfmm_types::Tick::{MinTickPerTickSpacing, TickWord, TickFromWordAndTickSpacing};
-use custom_utils::numerics::Float::{Float, floatFrom, floatDivide, floatPow, floatHalf, floatPowUint, floatMinus, floatOne};
+use custom_utils::numerics::Float::{Float, floatFrom, floatDivide, floatPow, floatHalf, floatPowUint, floatMinus, floatOne, floatToFloat};
 use custom_utils::math::{rawAdd, rawMul};
 
 
@@ -41,7 +41,7 @@ const UniformDensity = fn (l: Bandwidth) Density {
 
 const Xi = fn (ts: TickSpacing) Float {
       let mut resXi: Float = @uninit(Float);
-      let base: Float = floatFrom(10001,4);
+      let base: Float = floatToFloat(10001,4);
       let inverseSqrtBase: Float = floatDivide(floatOne(),floatPow(base, floatHalf()));
       resXi = floatPowUint(inverseSqrtBase, tickSpacingWord(ts));
       resXi

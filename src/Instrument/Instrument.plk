@@ -172,7 +172,7 @@ const LinearDensityAnchorSignalPanopticInstrument = fn (E: Ensemble) InstrumentV
 
 const EnsembleExposureMultipliersPanopticInstrument = fn (E: Ensemble) InstrumentV2(panoptic) {
       let mut resInstrument : InstrumentV2(panoptic) = @uninit(InstrumentV2(panoptic));
-      let mut resInstrumentId: InstrumentId = @uninit(InstrumentId);
+      let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
       // derive the exposure multipliers
       let mut actuatorsIdx: ActuatorsIdx = 0;
       while less_equals(actuatorsIdx, MaxEnsembleActuatorsIndex()) {
