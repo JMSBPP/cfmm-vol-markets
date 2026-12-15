@@ -30,7 +30,12 @@ const ActuatorWithOnlyBandwidth = fn (l: Bandwidth) Actuator {
 };
 
 
-
+const ActuatorWithDensity = fn (D: Density) Actuator {
+      let mut resActuator: Actuator = @uninit(Actuator);
+      resActuator = @set_field(resActuator, "node", (D, @uninit(Polarity(Density)),@uninit(PutOrCall)));
+      resActuator
+};
+ 
 const ActuatorWithLinearDensityAnchorSignal = fn(l: Bandwidth, ts: TickSpacing, j: ActuatorsIdx) Actuator {
       let mut resActuator: Actuator = @uninit(Actuator);
       resActuator = @set_field(resActuator, "node", (DensityLinearAnchorSignal(l,ts,j),@uninit(Polarity(Density)),@uninit(PutOrCall)));

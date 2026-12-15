@@ -7,9 +7,10 @@ use std::core::uint::try_cast_uint;
 use std::option::unwrap;
 
 use Instrument::Instrument::{ InstrumentId, UnassignedInstrumentId};
-use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator, ActuatorWithLinearDensityAnchorSignal, AnchorSignalOnActuator};
+use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator, ActuatorWithLinearDensityAnchorSignal, AnchorSignalOnActuator, ActuatorWithDensity};
 use Instrument::Bandwidth::{Bandwidth, BandwidthPanopticWord} ;
 use Instrument::Signal::{Signal, AnchorSignal};
+use Instrument::Density::{Density,GeometricDensity};
 use Variance::InputVariance::InputVariance;
 
 
@@ -62,8 +63,30 @@ const LinearDensityAnchorSignalEnsemble = fn (l : Bandwidth, ts: TickSpacing ) E
       resLinearDensityAnchorSignalEnsemble
 };
 
-const GeometricDensityEnsemble = fn (E: Ensemble) Ensemble {
-      @uninit(Ensemble)      
+const GeometricDensityEnsemble = fn (E: Ensemble, ts: TickSpacing) Ensemble {
+      let mut resEnsemble: Ensemble = E;
+      let mut actuatorIdx: ActuatorsIdx = 0;
+      while less_equals(actuatorIdx, MaxEnsembleActuatorsIndex()) {
+      	    let actuator : Actuator = ActuatorOnEnsembleIdx(E, actuatorIdx);
+	    let actuatorBandwidth: Bandwidth = BandwidthOnActuator(actuator);
+	    let actuatorAnchor: AnchorSignal = AnchorSignalOnActuator(actuator);
+	    let geomDensity: Density = GeometricDensity( actuatorAnchor, actuatorBandwidth, ts);
+	    if actuatorIdx == 0 {
+	       resEnsemble = @set_field(resEnsemble, "lowerTail", ActuatorWithDensity(geomDensity));	 	     }
+            if actuatorIdx == 1 {
+	       resEnsemble = @set_field(resEnsemble, "lowerCore", ActuatorWithDensity(geomDensity));
+	    }
+	    if actuatorIdx == 2 {
+	       resEnsemble = @set_field(resEnsemble, "upperCore", ActuatorWithDensity(geomDensity));
+	    }
+
+	    if actuatorIdx == 3 {
+	       resEnsemble = @set_field(resEnsemble, "upperTail", ActuatorWithDensity(geomDensity));
+	    }
+	    actuatorIdx = actuatorIdx+%1;
+      }
+      resEnsemble
+      
 };
  
 // \( \mathcal{E} \, (\sigma_K,  W_{\texttt{idx}})= \sum_{j=1}^{j^{\star}} d_j \, \texttt{put}(j)\,\ell_j^{\star} \Big ( \sigma_K , W_{\texttt{idx}} \Big ) + \sum_{j^{\star}}^{4} d_j\, \, \texttt{call}(j)\, \ell_j^{\star} \Big (\sigma_K , W_{\texttt{idx}} \Big )\)
@@ -139,6 +162,9 @@ const EnsembleDensityAnchorSignalsToInstrumentId = fn(protocol : type, actuators
       }
       resInstrumentId
 };
+
+
+
 
 const NumberOfActuatorsOnEmsemble = fn () u256 {@field_count(Ensemble) };
 const MaxEnsembleActuatorsIndex = fn () u256 {NumberOfActuatorsOnEmsemble()-%1};

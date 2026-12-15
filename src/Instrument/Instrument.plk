@@ -1,11 +1,7 @@
 use custom_utils::more_regions::storage;
 use custom_utils::cfmm_types::Tick::Tick;
-use custom_utils::cfmm_types::TickSpacing::{
-    tickSpacingOn, tickSpacingWord, notYetTickSpacing
-};
-use Exposure::Exposure::{
-    Range, tickRangeFromTickWords, Exposure
-};
+use custom_utils::cfmm_types::TickSpacing::{tickSpacingOn, tickSpacingWord, notYetTickSpacing};
+use Exposure::Exposure::{Range, tickRangeFromTickWords, Exposure};
 use Instrument::InstrumentMemory::InstrumentMemory;
 use std::slice::at;
 
@@ -22,9 +18,15 @@ use custom_utils::cfmm_types::Market::MarketId;
 use custom_utils::cfmm_types::TickSpacing::TickSpacing;
 use custom_utils::cfmm_types::Asset::Asset;
 use std::option::Option;
-use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId };
-use Variance::InputVariance::InputVariance;
+use std::core::ops::less_equals;
+use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId, MaxEnsembleActuatorsIndex, ActuatorsIdx , ActuatorOnEnsembleIdx};
 use Instrument::Signal::Signal;
+use Instrument::Actuator::DensityOnActuator;
+use Instrument::Density::Density;
+
+use Exposure::ExposureMultiplier::{ExposureMultiplier, ExposureMultiplierPanopticWord, ExposureMultiplierFromDensity};
+
+use Variance::InputVariance::InputVariance;
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 
 // \(\mathcal{I}_{(\, \texttt{protocol}, \, z\, , \, M(x)\, )} \, \Big (\mathcal{E} , \cdots\, \Big)\)
@@ -162,8 +164,24 @@ const LinearDensityAnchorSignalPanopticInstrument = fn (E: Ensemble) InstrumentV
 };
 
 
-const EnsembleExposureMultipliersPanopticInstrument= fn (E: Ensemble) InstrumentV2(panoptic) {
-      @uninit(InstrumentV2(panoptic))
+const EnsembleExposureMultipliersPanopticInstrument = fn (E: Ensemble) InstrumentV2(panoptic) {
+      let mut resInstrument : InstrumentV2(panoptic) = @uninit(InstrumentV2(panoptic));
+      let mut resInstrumentId: InstrumentId = @uninit(InstrumentId);
+      // derive the exposure multipliers
+      let mut actuatorsIdx: ActuatorsIdx = 0;
+      while less_equals(actuatorsIdx, MaxEnsembleActuatorsIndex()) {
+      	let refDensity: Density = DensityOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));
+      	let actuatorExposureMultiplier: ExposureMultiplier = ExposureMultiplierFromDensity(refDensity);		 resInstrumentId = resInstrumentId +% (
+	    @evm_shl(
+		64+%(actuatorsIdx*%48)+%1,
+		@evm_mod(ExposureMultiplierPanopticWord(actuatorExposureMultiplier),128)
+	    )	    
+	); 	
+	actuatorsIdx = actuatorsIdx+%1;	  
+      }
+      resInstrument = @set_field(resInstrument, "id", resInstrumentId);
+      resInstrument = @set_field(resInstrument, "ensemble", E);
+      resInstrument
 };
 
 const instrumentWord = fn (ins: Instrument) u256 {ins}; 

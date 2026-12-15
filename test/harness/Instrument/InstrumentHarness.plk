@@ -79,7 +79,7 @@ run {
     	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
 	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
 	let mut geometricEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(inputBandwidth, tickSpacing);
-	geometricEnsemble = GeometricDensityEnsemble(geometricEnsemble);
+	geometricEnsemble = GeometricDensityEnsemble(geometricEnsemble, tickSpacing);
 	let mut panopticInstrument : InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(geometricEnsemble);
 	ReturnInstrument(panopticInstrument);
     }

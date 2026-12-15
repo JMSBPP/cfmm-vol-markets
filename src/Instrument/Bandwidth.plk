@@ -6,13 +6,13 @@ use std::option::{unwrap,Option};
 use std::membytes::{membytes, membytes_write, membytes_new};
 
 use Instrument::Instrument::InstrumentId;
-use Instrument::Signal::Signal;
+use Instrument::Signal::{Signal, AnchorSignal};
 use Instrument::Actuator::Actuator;
 
 use Variance::InputVariance::InputVariance;
 
-use custom_utils::cfmm_types::TickSpacing::TickSpacing;
-use custom_utils::cfmm_types::Tick::{Tick, MinTickPerTickSpacing, MaxTickPerTickSpacing};
+use custom_utils::cfmm_types::TickSpacing::{TickSpacing, tickSpacingWord};
+use custom_utils::cfmm_types::Tick::{Tick, MinTickPerTickSpacing, MaxTickPerTickSpacing, TickWord};
 use custom_utils::cfmm_types::TickDistance::{TickDistance,AbsTickDistance};
 
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
@@ -20,7 +20,7 @@ use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 // \(\iota (\Delta_i) =  \lfloor \rfloor\)
 
 
-use custom_utils::math::rawDiv;
+use custom_utils::math::{rawDiv, rawSub};
 
 // cast sig "maxBandwidth(uint24)"
 const MAX_BANDWIDTH_SELECTOR = 0x0a828bbc;
@@ -37,6 +37,19 @@ const Bandwidth =  struct {
 const MinBandwidth = fn() Bandwidth {
       @set_field(@uninit(Bandwidth), "value", unwrap(try_cast_uint(1, u24)))      
 };
+
+const RelativeBandwidth = fn( s_K :AnchorSignal, ts: TickSpacing) Bandwidth {
+      let mut resBandwidth: Bandwidth = @uninit(Bandwidth);
+      resBandwidth = @set_field(
+				resBandwidth,
+				"value",
+				unwrap(
+					try_cast_uint(
+						rawDiv(rawSub(TickWord(s_K),TickWord(MinTickPerTickSpacing(ts))),tickSpacingWord(ts)),u24)
+		    ));
+      resBandwidth
+};
+
 
 const MaxBandwidth = fn ( V: $T) Bandwidth {
     let mut resMaxBandwidth : Bandwidth = @uninit(Bandwidth);
@@ -55,7 +68,10 @@ const MaxBandwidth = fn ( V: $T) Bandwidth {
 
 const UniformBandwidth = fn (N: u256, ts: TickSpacing) Bandwidth {
       let mut resBandwidth: Bandwidth = @uninit(Bandwidth);
-      resBandwidth = @set_field(resBandwidth,"value",unwrap(try_cast_uint(rawDiv(BandwidthWord (MaxBandwidth(ts)), N),u24)));            
+      resBandwidth = @set_field(resBandwidth,"value",
+      		   unwrap(
+			try_cast_uint(
+				rawDiv(BandwidthWord (MaxBandwidth(ts)), N),u24)));            
       resBandwidth
       // TODO: This is partial      
 };
@@ -118,3 +134,7 @@ const ReturnBandwidth = fn (self: Bandwidth) never {
 };
 
 
+
+const EqBandwidth = fn(b1: Bandwidth, b2: Bandwidth) bool {
+      BandwidthWord(b1) == BandwidthWord(b2)    
+};

@@ -248,6 +248,8 @@ contract InstrumentTest is BaseTest {
 	    Float uniformDensity = UniformDensity(uint24(resUniformBandwidthOnRef));
 	    Float rawActuatorExposureMultiplier = FloatLib.divide(geomDensityFloat,uniformDensity);
 	    uint256 actuatorExposureMultiplier = FloatLib.toUInt(rawActuatorExposureMultiplier,0);
+
+	    actuatorExposureMultiplier =  uint256(actuatorExposureMultiplier & 0x7F);
 	    panopticInstrumentRef = panopticInstrumentRef.addOptionRatio(actuatorExposureMultiplier,actuatorIdx);
 	    uint256 expectedExposureMultiplier = panopticInstrumentRef.optionRatio(actuatorIdx);
 	    if (actuatorIdx == 0) {

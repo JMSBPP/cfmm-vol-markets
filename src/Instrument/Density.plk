@@ -1,10 +1,12 @@
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, tickSpacingWord};
 use custom_utils::cfmm_types::Tick::{MinTickPerTickSpacing, TickWord, TickFromWordAndTickSpacing};
+use custom_utils::numerics::Float::{Float, floatFrom, floatDivide, floatPow, floatHalf, floatPowUint, floatMinus, floatOne};
 use custom_utils::math::{rawAdd, rawMul};
+
 
 use Instrument::Ensemble::ActuatorsIdx;
 use Instrument::Signal::AnchorSignal;
-use Instrument::Bandwidth::{Bandwidth, BandwidthWord};
+use Instrument::Bandwidth::{Bandwidth, BandwidthWord, RelativeBandwidth};
 use Variance::InputVariance::InputVariance;
 
 // (4) optionRatio       7bits     1bits      : number of contracts per leg
@@ -12,25 +14,55 @@ use Variance::InputVariance::InputVariance;
 // \(\ell\, (i_k , \iota \, (\Delta i))\) : [0,1]
 
 const Density = struct {
+      density: Float,
       anchor: AnchorSignal,
       bandwidth: Bandwidth
 };
-const geometric = struct {};
-const Xi = u256;
-const DensityParams = fn( D: type) type {
-      if D == geometric {
-      	 struct {
-	 	base: Xi
-	 }
-      }
 
-      else {
-      	   struct {}
-      }
+const DensityValueOnDensity = fn (self: Density) Float {
+      @get_field(self,"density")
 };
 
-// \(\ell \, (\xi, \iota) =  \frac{\xi}{1 - \xi}\)
-const GeometricDensity = fn (D: DensityParams(geometric)) Density {};
+const GeometricDensity = fn (s_K: AnchorSignal, l: Bandwidth, ts: TickSpacing ) Density {
+      let mut resGeometricDensity: Density = @uninit(Density);
+      resGeometricDensity = @set_field(resGeometricDensity, "anchor", s_K);
+      resGeometricDensity = @set_field(resGeometricDensity, "bandwidth", l);
+      resGeometricDensity = @set_field(resGeometricDensity, "density", GeometricDensityValue(s_K, l, ts));
+      resGeometricDensity
+};
+
+const UniformDensity = fn (l: Bandwidth) Density {
+      let mut resUniformDensity: Density = @uninit(Density);
+      resUniformDensity = @set_field(resUniformDensity, "bandwidth", l);
+      resUniformDensity = @set_field(resUniformDensity, "density", UniformDensityValue(l));
+      resUniformDensity
+};
+
+
+const Xi = fn (ts: TickSpacing) Float {
+      let mut resXi: Float = @uninit(Float);
+      let base: Float = floatFrom(10001,4);
+      let inverseSqrtBase: Float = floatDivide(floatOne(),floatPow(base, floatHalf()));
+      resXi = floatPowUint(inverseSqrtBase, tickSpacingWord(ts));
+      resXi
+};
+
+const GeometricDensityValue = fn (s_K: AnchorSignal, l: Bandwidth, ts: TickSpacing) Float {
+      let mut resGeometricDensityValue : Float = @uninit(Float);
+      let densityInnerBandwidth: Bandwidth = RelativeBandwidth(s_K, ts);
+      let _Xi: Float = Xi(ts);
+      let numerator: Float = floatPowUint(_Xi, BandwidthWord(densityInnerBandwidth));
+      let XiPowIota: Float = floatPowUint(_Xi, BandwidthWord(l));
+      let denominator: Float = floatDivide(floatMinus(floatOne(),XiPowIota),floatMinus(floatOne(),_Xi));
+      resGeometricDensityValue = floatDivide(numerator, denominator);
+      resGeometricDensityValue
+};
+
+const UniformDensityValue = fn (l: Bandwidth) Float {
+      let mut resDensityValue: Float = @uninit(Float);
+      resDensityValue = floatDivide(floatOne(), floatFrom(BandwidthWord(l),0));	  
+      resDensityValue
+};
 
 
 // ========================== INPUT ==========================================
@@ -58,6 +90,7 @@ const DensityLinearAnchorSignal = fn (
     let anchorWord: u256 = rawAdd(minTickWord, offsetInTicks);
 
     Density {
+    	density: @uninit(Float),    
         anchor: TickFromWordAndTickSpacing(@evm_signextend(2,anchorWord), ts),
         bandwidth: l
     }

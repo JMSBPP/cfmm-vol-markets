@@ -113,6 +113,7 @@ const floatExponent = fn (x: Float) u256 {
 const FLOAT_ZERO = 0;
 const floatOne = fn () Float { floatFrom(NORMALIZED_MANTISSA_MIN, 0 -% 20) };
 const floatTwo = fn () Float { floatFrom(2 * NORMALIZED_MANTISSA_MIN, 0 -% 20) };
+const floatHalf = fn () Float {floatFrom(5 * NORMALIZED_MANTISSA_MIN, 0 -% 21)};
 const floatLog10 = fn () Float { floatFrom(LOG10_WAD, 0 -% 18) };
 
 // ---------------------------- normalize / align ------------------------------

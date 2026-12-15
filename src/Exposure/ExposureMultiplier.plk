@@ -1,6 +1,15 @@
-use std::core::uint::u8;
+use std::core::uint::{u8, try_cast_uint};
+use std::option::unwrap;
+use std::membytes::{membytes, membytes_write, membytes_new};
+
 use Instrument::Instrument::InstrumentId;
 use Instrument::Ensemble::ActuatorsIdx;
+use Instrument::Density::{Density, DensityValueOnDensity, UniformDensity, BandwidthOnDensity};
+use Instrument::Bandwidth::{Bandwidth, EqBandwidth, MinBandwidth};
+
+
+use custom_utils::math::min;
+use custom_utils::numerics::Float::{Float, floatDivide, floatToUInt};
 use custom_utils::cfmm_types::TickSpacing::TickSpacing;
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 
@@ -11,10 +20,58 @@ const ExposureMultiplier = struct {
 // ========================================== OUTPUT ==============================================
 const ExposureMultiplierOnProtocolInstrumentId =
       fn (protocol: type , I: InstrumentId, ts: TickSpacing, idx: ActuatorsIdx ) ExposureMultiplier {
-      	 @uninit(ExposureMultiplier)
+      	 let mut resExposureMultiplier: ExposureMultiplier = @uninit(ExposureMultiplier);
+	 if protocol == panoptic {
+	    let actuatorExposureMultiplierWord: u256 = @evm_mod(
+	    	@evm_and(
+			@evm_shr(64+%(idx*%48)+%1,I),
+			0x7F
+		),
+		128
+	     );
+	     resExposureMultiplier = ExposureMultiplierFromWord(actuatorExposureMultiplierWord);
+	 }
+	 
+	 resExposureMultiplier
 };
 
+const ExposureMultiplierFromWord = fn(w: u256) ExposureMultiplier { ExposureMultiplierFromUint(w)};
+const ExposureMultiplierFromUint = fn(n: u256) ExposureMultiplier {
+      let mut resExposureMultiplier: ExposureMultiplier = @uninit(ExposureMultiplier);
+      resExposureMultiplier = @set_field(resExposureMultiplier, "multiplier", unwrap(try_cast_uint(min(n,127),u8)));
+      resExposureMultiplier
+};
+
+const ExposureMultiplierFromDensity = fn (D: Density ) ExposureMultiplier {
+       let mut resExposureMultiplier: ExposureMultiplier = @uninit(ExposureMultiplier);
+       let refDensityValue: Float = DensityValueOnDensity(D);
+       let bandwidthDensity: Bandwidth = BandwidthOnDensity(D);
+       let benchmarkDensityValue: Float = DensityValueOnDensity(UniformDensity(bandwidthDensity));
+       let floatExposureMultiplier: Float = floatDivide(refDensityValue, benchmarkDensityValue);
+       if EqBandwidth(bandwidthDensity,MinBandwidth()) {
+       	  resExposureMultiplier = @set_field(resExposureMultiplier, "multiplier", unwrap(try_cast_uint(1,u8)));
+       }
+       let uintExposureMultiplier :u256 = floatToUInt(floatExposureMultiplier,0);
+       resExposureMultiplier = ExposureMultiplierFromUint(uintExposureMultiplier);
+       resExposureMultiplier
+};
+
+
 // ========================================= INPUT ===============================================
+
+
 const ReturnExposureMultiplier = fn (m: ExposureMultiplier) never {
+      let retExposureMultiplierMemBuff: membytes = membytes_new(32);
+      membytes_write(retExposureMultiplierMemBuff,0,ExposureMultiplierValue(m));
       @evm_return(@malloc_uninit(32),32);    
 };
+
+const ExposureMultiplierValue = fn (m: ExposureMultiplier) u8 { @get_field(m , "multiplier")};
+const ExposureMultiplierWord = fn (m: ExposureMultiplier) u256 { unwrap(try_cast_uint(ExposureMultiplierValue(m),u256))};
+const ExposureMultiplierPanopticWord =  fn (m: ExposureMultiplier) u256 {
+      @evm_and(ExposureMultiplierWord(m),0x7F)      
+};
+
+
+
+
