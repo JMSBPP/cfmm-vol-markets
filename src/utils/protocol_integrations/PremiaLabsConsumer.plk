@@ -2,7 +2,7 @@ use std::constructor::return_runtime;
 use std::regions::{memory, embed_as};
 use std::membytes::{membytes, membytes_new, membytes_write};
 use std::abi::abi_encode;
-use custom_utils::numerics::UD60x18::{ UD60x18, fromUintToUD60x18 };
+use custom_utils::numerics::UD60x18::{ UD60x18, fromUintToUD60x18, divUD60x18 };
 
 use custom_utils::time::Window::{WindowV2, WindowLenOnWindow};
 use custom_utils::cfmm_types::SqrtPrice::sqrtPriceFromTick;
@@ -81,8 +81,13 @@ const TimeToMaturityOnInputPremiaLabsImpliedVariance = fn ( self: InputPremiaLab
       @get_field(self, "timeToMaturity")
 };
 
+// Premia's IVolatilityOracle.getVolatility takes timeToMaturity in YEARS
+// (v3-contracts IVolatilityOracle.sol:59; UnderwriterVault uses ONE_YEAR = 365 days).
+// \(\tau = \lfloor T_{s} \cdot 10^{18} / 31536000 \rfloor\) as a UD60x18 word.
+const PREMIA_LABS_ONE_YEAR_SECONDS = 31536000;
+
 const fromWindowToPremiaTimeToMaturity = fn (W: WindowV2) PremiaLabsTimeToMaturity {
-      fromUintToUD60x18 (WindowLenOnWindow(W))
+      divUD60x18(fromUintToUD60x18(WindowLenOnWindow(W)), fromUintToUD60x18(PREMIA_LABS_ONE_YEAR_SECONDS))
 };
 
 // const PremiaLabsInputImpliedVarianceFromInputVariance =

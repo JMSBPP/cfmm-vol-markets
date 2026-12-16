@@ -20,6 +20,8 @@ const Actuator = struct {
 const BandwidthOnActuator = fn (A: Actuator) Bandwidth { BandwidthOnDensity(DensityOnActuator(A))};
 const AnchorSignalOnActuator = fn (A: Actuator) AnchorSignal {AnchorSignalOnDensity(DensityOnActuator(A))}; 
 const DensityOnActuator = fn (A: Actuator) Density { @get_field(@get_field(A, "node"),0) };
+const PolarityOnActuator = fn (A: Actuator) Polarity(Density) { @get_field(@get_field(A, "node"),1) };
+const PutOrCallOnActuator = fn (A: Actuator) PutOrCall { @get_field(@get_field(A, "node"),2) };
 
 /// ====================== OUTPUT =================================
 const ActuatorWithOnlyBandwidth = fn (l: Bandwidth) Actuator {
@@ -40,4 +42,12 @@ const ActuatorWithLinearDensityAnchorSignal = fn(l: Bandwidth, ts: TickSpacing, 
       resActuator = @set_field(resActuator, "node", (DensityLinearAnchorSignal(l,ts,j),@uninit(Polarity(Density)),@uninit(PutOrCall)));
       resActuator
 
+};
+
+const ActuatorWithPolarity = fn (A: Actuator, d: Polarity(Density)) Actuator {
+      @set_field(A, "node", @set_field(@get_field(A, "node"), 1, d))
+};
+
+const ActuatorWithPutOrCall = fn (A: Actuator, p: PutOrCall) Actuator {
+      @set_field(A, "node", @set_field(@get_field(A, "node"), 2, p))
 };

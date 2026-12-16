@@ -47,7 +47,7 @@ const Market = struct {
 const MarketFromCalldata = fn (start_offset: u256 ) Market {
       let mut resMarket: Market = @uninit(Market);
       resMarket = @set_field(resMarket, "id", @evm_calldataload(start_offset));
-      resMarket = @set_field(esMarket, "asset", @evm_calldataload(start_offset+%32));
+      resMarket = @set_field(resMarket, "asset", @evm_calldataload(start_offset+%32));
       resMarket
 };
 const MarketId = u256;

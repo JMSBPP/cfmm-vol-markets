@@ -21,6 +21,7 @@ contract ImpliedVarianceToInputVarianceTest is BaseTest, PremiaLabsIntegrationBa
        FullContext(ctx)
        InitializedMarket(ctx)
        FixedWindow(ctx, ONE_DAY_WINDOW)
+       FixedImpliedVarianceParams(ctx, ImpliedVarianceParametersOnPremiumLabs())
     {
 	    ctx = genTickStrike(ctx);
 	    ctx = shock(ctx);

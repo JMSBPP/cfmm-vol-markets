@@ -7,7 +7,9 @@ use std::core::uint::try_cast_uint;
 use std::option::unwrap;
 
 use Instrument::Instrument::{ InstrumentId, UnassignedInstrumentId};
-use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator, ActuatorWithLinearDensityAnchorSignal, AnchorSignalOnActuator, ActuatorWithDensity};
+use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator, ActuatorWithLinearDensityAnchorSignal, AnchorSignalOnActuator, ActuatorWithDensity, ActuatorWithPutOrCall, PutOrCallOnActuator, ActuatorWithPolarity, PolarityOnActuator};
+use Instrument::PutOrCall::{PutOrCall, Put, Call, PutOrCallPanopticWord};
+use Instrument::Polarity::{Polarity, LongPolarity, PolarityPanopticWord};
 use Instrument::Bandwidth::{Bandwidth, BandwidthPanopticWord} ;
 use Instrument::Signal::{Signal, AnchorSignal};
 use Instrument::Density::{Density,GeometricDensity};
@@ -89,6 +91,30 @@ const GeometricDensityEnsemble = fn (E: Ensemble, ts: TickSpacing) Ensemble {
       
 };
  
+// (5) \(j < 2 \mapsto \texttt{put}, \; j \geq 2 \mapsto \texttt{call}\)
+const HalfPutsHalfCallsEnsemble = fn (E: Ensemble) Ensemble {
+      let mut resEnsemble: Ensemble = E;
+      let mut actuatorIdx: ActuatorsIdx = 0;
+      while less_equals(actuatorIdx, MaxEnsembleActuatorsIndex()) {
+      	    let mut putOrCall: PutOrCall = Call();
+	    if (actuatorIdx *% 2) < NumberOfActuatorsOnEmsemble() { putOrCall = Put(); }
+	    resEnsemble = EnsembleWithActuatorOnIdx(resEnsemble, actuatorIdx, ActuatorWithPutOrCall(ActuatorOnEnsembleIdx(E, actuatorIdx), putOrCall));
+	    actuatorIdx = actuatorIdx +% 1;
+      }
+      resEnsemble
+};
+
+// (6) \(\forall_j \, d_j = -1\)
+const AllLongsEnsemble = fn (E: Ensemble) Ensemble {
+      let mut resEnsemble: Ensemble = E;
+      let mut actuatorIdx: ActuatorsIdx = 0;
+      while less_equals(actuatorIdx, MaxEnsembleActuatorsIndex()) {
+	    resEnsemble = EnsembleWithActuatorOnIdx(resEnsemble, actuatorIdx, ActuatorWithPolarity(ActuatorOnEnsembleIdx(E, actuatorIdx), LongPolarity()));
+	    actuatorIdx = actuatorIdx +% 1;
+      }
+      resEnsemble
+};
+
 // \( \mathcal{E} \, (\sigma_K,  W_{\texttt{idx}})= \sum_{j=1}^{j^{\star}} d_j \, \texttt{put}(j)\,\ell_j^{\star} \Big ( \sigma_K , W_{\texttt{idx}} \Big ) + \sum_{j^{\star}}^{4} d_j\, \, \texttt{call}(j)\, \ell_j^{\star} \Big (\sigma_K , W_{\texttt{idx}} \Big )\)
 
 const tdb_ensemble= fn (var_S :InputVariance(Signal)) Ensemble {
@@ -117,6 +143,16 @@ const ActuatorOnEnsembleIdx = fn (E: Ensemble ,i: u256 ) Actuator {
       } 
 
       resActuator
+};
+
+
+const EnsembleWithActuatorOnIdx = fn (E: Ensemble, i: u256, A: Actuator) Ensemble {
+      let mut resEnsemble: Ensemble = E;
+      if i == 0 { resEnsemble = @set_field(resEnsemble, "lowerTail", A); }
+      if i == 1 { resEnsemble = @set_field(resEnsemble, "lowerCore", A); }
+      if i == 2 { resEnsemble = @set_field(resEnsemble, "upperCore", A); }
+      if i == 3 { resEnsemble = @set_field(resEnsemble, "upperTail", A); }
+      resEnsemble
 };
 
 
@@ -164,6 +200,37 @@ const EnsembleDensityAnchorSignalsToInstrumentId = fn(protocol : type, actuators
 };
 
 
+
+
+const EnsemblePutOrCallsToInstrumentId = fn (protocol: type, actuators: type, E: Ensemble) InstrumentId {
+      let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
+      if protocol == panoptic {
+	 if actuators == allActuators {
+	    let mut actuatorsIdx: ActuatorsIdx = 0;
+	    while less_equals(actuatorsIdx, MaxEnsembleActuatorsIndex()) {
+	    	  let putOrCall: PutOrCall = PutOrCallOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));
+		  resInstrumentId = resInstrumentId +% @evm_shl(64 +% (actuatorsIdx *% 48) +% 9, PutOrCallPanopticWord(putOrCall));
+		  actuatorsIdx = actuatorsIdx +% 1;
+	    }
+	 }
+      }
+      resInstrumentId
+};
+
+const EnsemblePolaritiesToInstrumentId = fn (protocol: type, actuators: type, E: Ensemble) InstrumentId {
+      let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
+      if protocol == panoptic {
+	 if actuators == allActuators {
+	    let mut actuatorsIdx: ActuatorsIdx = 0;
+	    while less_equals(actuatorsIdx, MaxEnsembleActuatorsIndex()) {
+	    	  let polarity: Polarity(Density) = PolarityOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));
+		  resInstrumentId = resInstrumentId +% @evm_shl(64 +% (actuatorsIdx *% 48) +% 8, PolarityPanopticWord(polarity));
+		  actuatorsIdx = actuatorsIdx +% 1;
+	    }
+	 }
+      }
+      resInstrumentId
+};
 
 
 const NumberOfActuatorsOnEmsemble = fn () u256 {@field_count(Ensemble) };

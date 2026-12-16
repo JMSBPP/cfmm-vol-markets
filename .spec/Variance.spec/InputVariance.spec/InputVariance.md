@@ -114,4 +114,26 @@ On the region:
 9. Track payoff over the path
 
 
+smart-contract-dev {
+   finish implementing Instrument.t.sol based on .spec/InputVariance.spec/InputVariance.md. ONLY 5  and
+6. For 5 tthere is alreayd an exixsting draft, howeever is not convincging as it does do code duplication
+	We have floatToQ64x96 but is there a Q64x96toFloat ?
+	We also need to evaluate mappings from all number representation in numereics. This is from 
+}
+
+
+
+
+researcher {
+    status-quo of research for z_Convex_in_S
+    parallel work on connecting to the elasticity work on S. Have we done log models for estimating elastcities
+	research on EVM prediction market protocols . See the EXAMPLES_AI_JOB_MARKET intentions taht operate ideally on the same chain than panoptic, ideally not centralized meaning free smaert contract interaction and ability to build on top (like panoptic) {
+		This work belongs to the research/ sub dir and is done on a diffferent worktree
+	}	
+
+   
+}
+
+
+
 

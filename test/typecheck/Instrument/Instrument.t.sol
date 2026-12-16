@@ -12,15 +12,12 @@ import {ExpMath} from "@bunni-v2/lib/ExpMath.sol";
 import {usableMax} from "@type-interfaces/cfmm_types/ITick.sol";
 
 interface IInstrumentHarness {
-    struct Market {
-	PoolId marketId;
-	address _asset;
-    }
     function singleBandwidthInstrument(uint24) external returns(uint256);
     function linearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
     function geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
 
-    function halfPutsHalfCallsGeometricLinearStrikeStrip(Market memory,uint24,uint24) external returns(uint256);
+    function halfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
+    function allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
     
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function lowerCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
@@ -37,10 +34,10 @@ interface IInstrumentHarness {
     function upperCoreInstrumentEnsembleExposureMultiplier(uint256,uint24) external returns(uint256);
     function upperTailInstrumentEnsembleExposureMultilplier(uint256,uint24) external returns(uint256);
 
-    function lowerTailInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
-    function lowerCoreInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
-    function upperCoreInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
-    function upperTailInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
+    /// @return isCall Plank `PutOrCall` (put = false, call = true)
+    function putOrCallOnInstrumentEnsembleActuator(uint256,uint256) external returns(bool isCall);
+    /// @return polarity Plank `Polarity(Density)` (+1 short / liquidity added, -1 long / liquidity removed)
+    function polarityOnInstrumentEnsembleActuator(uint256,uint256) external returns(int256 polarity);
     
 }
 
@@ -119,6 +116,62 @@ function GeometricDensity(
         num,
         FloatLib.divide(dem1, dem2)
     );
+}
+
+using TokenIdLibrary for TokenId;
+
+/// @dev Panoptic: call <=> tokenType == asset. The asset bit stays 0 (token0), so a put moves
+/// token1 and a call moves token0. If Market.asset is token1 the put/call labels flip
+/// (put on token0 == call on token1) but the tokenType bits are the same.
+uint256 constant PANOPTIC_PUT_TOKEN_TYPE = 1;
+uint256 constant PANOPTIC_CALL_TOKEN_TYPE = 0;
+/// @dev Panoptic isLong: 1 => liquidity removed (long), Plank polarity d = -1
+uint256 constant PANOPTIC_LONG = 1;
+int256 constant LONG_POLARITY = -1;
+
+/// @dev (5) the first half of the ensemble actuators (lowerTail, lowerCore) are puts
+function isPutActuator(uint256 actuatorIdx) pure returns (bool) {
+    return actuatorIdx * 2 < ENSEMBLER_NUMBER_ACTUATORS;
+}
+
+/// @dev Reference for steps 1-4: uniform width, linear strike strip, geometric-density option ratios.
+function geometricLinearStrikeStripRef(uint24 bandwidth, uint24 tickSpacing) pure returns (TokenId ref) {
+    int24 widthOnRef = int24(int16(int24(bandwidth)) & 0xfff);
+    for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
+	int24 strikeOnActuator = normTickVal(
+	    usableMin(int24(tickSpacing)) + int24(tickSpacing) * int24(uint24(actuatorIdx + 1)),
+	    tickSpacing
+	);
+	uint256 exposureMultiplier = FloatLib.toUInt(
+	    FloatLib.divide(
+		GeometricDensity(strikeOnActuator, tickSpacing, bandwidth),
+		UniformDensity(uint24(widthOnRef))
+	    ),
+	    0
+	) & 0x7F;
+	ref = ref.addWidth(widthOnRef, actuatorIdx)
+	    .addStrike(strikeOnActuator, actuatorIdx)
+	    .addOptionRatio(exposureMultiplier, actuatorIdx);
+    }
+}
+
+/// @dev Reference for step 5 on top of any instrument.
+function halfPutsHalfCallsRef(TokenId ref) pure returns (TokenId) {
+    for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
+	ref = ref.addTokenType(
+	    isPutActuator(actuatorIdx) ? PANOPTIC_PUT_TOKEN_TYPE : PANOPTIC_CALL_TOKEN_TYPE,
+	    actuatorIdx
+	);
+    }
+    return ref;
+}
+
+/// @dev Reference for step 6 on top of any instrument.
+function allLongsRef(TokenId ref) pure returns (TokenId) {
+    for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
+	ref = ref.addIsLong(PANOPTIC_LONG, actuatorIdx);
+    }
+    return ref;
 }
 
 contract InstrumentTest is BaseTest {
@@ -299,95 +352,55 @@ contract InstrumentTest is BaseTest {
 	 );
     }
 
-    function HalfPutsHalfCallsAsTokenTypesOnPanoticOnGeometricWeightedLinearStrip
+    function HalfPutsHalfCallsAsTokenTypesOnPanopticOnGeometricWeightedLinearStrip
 	(Context memory ctx) external FullContext(ctx) {
-	TokenId panopticInstrumentRef;
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
-	uint256 actuatorIdx = 0;
-        PoolKey memory market = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
-	address _asset = IEnv(ctx.io).asset();
+	TokenId panopticInstrumentRef = halfPutsHalfCallsRef(geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing));
 
-	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).halfPutsHalfCallsGeometricLinearStrikeStrip(IInstrumentHarness.Market(PoolIdLibrary.toId(market),_asset),resUniformBandwidth, tickSpacing);
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).halfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing);
 
-	do {
-	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
-	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
-
-	    int24 strikeOnActuator = normTickVal(
-						 usableMin(int24(tickSpacing))
-						 +
-						 int24(tickSpacing)*
-						 int24(uint24(actuatorIdx + 1)),
-						  tickSpacing
-	    );
-
-	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
-	    Float geomDensityFloat = GeometricDensity(strikeOnActuator, tickSpacing, resUniformBandwidth);
-	    Float uniformDensity = UniformDensity(uint24(resUniformBandwidthOnRef));
-	    Float rawActuatorExposureMultiplier = FloatLib.divide(geomDensityFloat,uniformDensity);
-	    uint256 actuatorExposureMultiplier = FloatLib.toUInt(rawActuatorExposureMultiplier,0);
-
-	    actuatorExposureMultiplier =  uint256(actuatorExposureMultiplier & 0x7F);
-	    panopticInstrumentRef = panopticInstrumentRef.addOptionRatio(actuatorExposureMultiplier,actuatorIdx);
-	    // here it needs to recognize between asset and numeraire
-	    // NOTE: The order matters ? Let's try as it does not
-	    uint256 CALL;
-	    uint256 PUT;
-	    if (isTokenOne(market, _asset)) {
-		// put/call: which token is moved when deployed (0 -> token0, 1 -> token1)
-		// If the asset is the token1, when the token1 is moved. This is a call
-		CALL = 1;
-		if (actuatorIdx == 0 || actuatorIdx == 1 ) {
-		    panopticInstrumentRef = panopticInstrumentRef.addTokenType(CALL, actuatorIdx);
-		    uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
-		    assertEq(expectedTokenType, CALL);
-		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
-		    assertEq(resPutOrCall,expectedTokenType);
-		}
-
-		else if (actuatorIdx == 2 || actuatorIdx == 3) {
-		    panopticInstrumentRef = panopticInstrumentRef.addTokenType(PUT, actuatorIdx);
-
-		    uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
-		    assertEq(expectedTokenType, PUT);
-		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
-		    assertEq(resPutOrCall,expectedTokenType);
-
-		}
-	    }
-	    if (isTokenZero(market, _asset)) {
-		PUT =1;
-		if (actuatorIdx == 0 || actuatorIdx == 1) {
-		   panopticInstrumentRef = panopticInstrumentRef.addTokenType(PUT, actuatorIdx);
-		   uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
-		    assertEq(expectedTokenType, PUT);
-		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
-		    assertEq(resPutOrCall,expectedTokenType);
-
-		}
-
-		if (actuatorIdx == 2 || actuatorIdx == 3) {
-		    panopticInstrumentRef = panopticInstrumentRef.addTokenType(CALL, actuatorIdx);
-		    uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
-		    assertEq(expectedTokenType, CALL);
-		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
-		    assertEq(resPutOrCall,expectedTokenType);
-		}
-		
-	    }
-	} while (actuatorIdx <=3);
+	for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
+	    bool resIsCall = IInstrumentHarness(panopticInstrumentHarness).putOrCallOnInstrumentEnsembleActuator(panopticInstrument, actuatorIdx);
+	    assertEq(resIsCall, !isPutActuator(actuatorIdx));
+	    assertEq(TokenId.wrap(panopticInstrument).tokenType(actuatorIdx), panopticInstrumentRef.tokenType(actuatorIdx));
+	}
 	assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
     }
 
-    function test__fuzz__HalfPutsHalfCallsAsTokenTypesOnPanoticOnGeometricWeightedLinearStrip
+    function test__fuzz__HalfPutsHalfCallsAsTokenTypesOnPanopticOnGeometricWeightedLinearStrip
 	(FuzzInputsCommon memory args) external {
 	 Context memory ctx = globalContext;
 	 ctx = setMarket(args);
 	 test(
-	      this.HalfPutsHalfCallsAsTokenTypesOnPanoticOnGeometricWeightedLinearStrip,
+	      this.HalfPutsHalfCallsAsTokenTypesOnPanopticOnGeometricWeightedLinearStrip,
+	      ctx
+	 );
+    }
+
+    function AllLongsOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip
+	(Context memory ctx) external FullContext(ctx) {
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
+	TokenId panopticInstrumentRef = allLongsRef(halfPutsHalfCallsRef(geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing)));
+
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing);
+
+	for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
+	    int256 resPolarity = IInstrumentHarness(panopticInstrumentHarness).polarityOnInstrumentEnsembleActuator(panopticInstrument, actuatorIdx);
+	    assertEq(resPolarity, LONG_POLARITY);
+	    assertEq(TokenId.wrap(panopticInstrument).isLong(actuatorIdx), PANOPTIC_LONG);
+	}
+	assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
+    }
+
+    function test__fuzz__AllLongsOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip
+	(FuzzInputsCommon memory args) external {
+	 Context memory ctx = globalContext;
+	 ctx = setMarket(args);
+	 test(
+	      this.AllLongsOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip,
 	      ctx
 	 );
     }
  }
-

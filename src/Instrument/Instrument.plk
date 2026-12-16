@@ -19,7 +19,9 @@ use custom_utils::cfmm_types::TickSpacing::TickSpacing;
 use custom_utils::cfmm_types::Asset::Asset;
 use std::option::Option;
 use std::core::ops::less_equals;
-use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId, MaxEnsembleActuatorsIndex, ActuatorsIdx , ActuatorOnEnsembleIdx};
+use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId, MaxEnsembleActuatorsIndex, ActuatorsIdx , ActuatorOnEnsembleIdx,
+LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble, HalfPutsHalfCallsEnsemble, AllLongsEnsemble, EnsemblePutOrCallsToInstrumentId, EnsemblePolaritiesToInstrumentId};
+use Instrument::Bandwidth::Bandwidth;
 use Instrument::Signal::Signal;
 use Instrument::Actuator::DensityOnActuator;
 use Instrument::Density::Density;
@@ -187,6 +189,32 @@ const EnsembleExposureMultipliersPanopticInstrument = fn (E: Ensemble) Instrumen
       }
       resInstrument = @set_field(resInstrument, "id", resInstrumentId);
       resInstrument = @set_field(resInstrument, "ensemble", E);
+      resInstrument
+};
+
+// \(i_k(\Delta_i, j; \iota^{\star})\) strikes, \(\iota^{\star}\) widths, \(\omega_j = \ell_{\mathcal{G}} / \ell_U\) option ratios
+const GeometricDensityLinearStrikeStripPanopticInstrument = fn (l: Bandwidth, ts: TickSpacing) InstrumentV2(panoptic) {
+      let linearEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(l, ts);
+      let linearStrikeStripInstrument: InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(linearEnsemble);
+      let geometricInstrument: InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(GeometricDensityEnsemble(linearEnsemble, ts));
+      InstrumentWithUnionInstrumentId(geometricInstrument, InstrumentIdOnInstrument(linearStrikeStripInstrument))
+};
+
+const EnsembleOnInstrument = fn (I: InstrumentV2(panoptic)) Ensemble { @get_field(I, "ensemble") };
+
+// (5) first two actuators are puts, the other two are calls
+const HalfPutsHalfCallsPanopticInstrument = fn (I: InstrumentV2(panoptic)) InstrumentV2(panoptic) {
+      let halfPutsHalfCallsEnsemble: Ensemble = HalfPutsHalfCallsEnsemble(EnsembleOnInstrument(I));
+      let mut resInstrument: InstrumentV2(panoptic) = InstrumentWithUnionInstrumentId(I, EnsemblePutOrCallsToInstrumentId(panoptic, allActuators, halfPutsHalfCallsEnsemble));
+      resInstrument = @set_field(resInstrument, "ensemble", halfPutsHalfCallsEnsemble);
+      resInstrument
+};
+
+// (6) all actuators are longs
+const AllLongsPanopticInstrument = fn (I: InstrumentV2(panoptic)) InstrumentV2(panoptic) {
+      let allLongsEnsemble: Ensemble = AllLongsEnsemble(EnsembleOnInstrument(I));
+      let mut resInstrument: InstrumentV2(panoptic) = InstrumentWithUnionInstrumentId(I, EnsemblePolaritiesToInstrumentId(panoptic, allActuators, allLongsEnsemble));
+      resInstrument = @set_field(resInstrument, "ensemble", allLongsEnsemble);
       resInstrument
 };
 

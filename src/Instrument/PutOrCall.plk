@@ -1,7 +1,38 @@
 // \(\texttt{put} \mid \texttt{call} \to Z = X | Y \) -- (panoptic) --> tokenType
 // (6) tokenType         1bit      9bits      : put/call: which token is moved when deployed (0 -> token0
 
+use std::membytes::{membytes, membytes_write, membytes_new};
+use Instrument::Instrument::InstrumentId;
+use Instrument::Ensemble::ActuatorsIdx;
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
+
 const PutOrCall = bool;
 
 const Put = fn () PutOrCall { false };
 const Call = fn() PutOrCall { true  };
+
+// ======================== OUTPUT =========================================
+
+// Panoptic: call \(\iff\) tokenType == asset. The asset bit is left at 0 (token0), so
+// a put moves token1 (tokenType = 1) and a call moves token0 (tokenType = 0).
+// Read against Market.asset == token1 the labels flip (put on token0 == call on token1),
+// the tokenType bits do not.
+const PutOrCallPanopticWord = fn (p: PutOrCall) u256 { @bool_to_u256(!p) };
+
+const PutOrCallFromPanopticWord = fn (w: u256) PutOrCall { w == 0 };
+
+const PutOrCallOnProtocolInstrumentId =
+      fn (protocol: type, I: InstrumentId, idx: ActuatorsIdx) PutOrCall {
+      	 let mut resPutOrCall: PutOrCall = @uninit(PutOrCall);
+	 if protocol == panoptic {
+	    resPutOrCall = PutOrCallFromPanopticWord(@evm_and(@evm_shr(64 +% (idx *% 48) +% 9, I), 1));
+	 }
+	 resPutOrCall
+};
+
+// ======================== INPUT ==========================================
+const ReturnPutOrCall = fn (p: PutOrCall) never {
+      let retPutOrCallMemBuff: membytes = membytes_new(32);
+      membytes_write(retPutOrCallMemBuff, 0, @bool_to_u256(p));
+      @evm_return(retPutOrCallMemBuff.ptr, retPutOrCallMemBuff.length);
+};

@@ -4,11 +4,12 @@ use std::constructor::return_runtime;
 use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord, SameBandwidthOnProtocolInstrumentId};
 use Instrument::Signal::{ReturnAnchorSignal, AnchorSignalOnProtocolInstrumentId};
 use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble, LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble };
-use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument, LinearDensityAnchorSignalPanopticInstrument, EnsembleExposureMultipliersPanopticInstrument,
-InstrumentWithUnionInstrumentId, InstrumentIdOnInstrument};
+use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument, LinearDensityAnchorSignalPanopticInstrument,
+GeometricDensityLinearStrikeStripPanopticInstrument, HalfPutsHalfCallsPanopticInstrument, AllLongsPanopticInstrument};
+use Instrument::PutOrCall::{ReturnPutOrCall, PutOrCallOnProtocolInstrumentId};
+use Instrument::Polarity::{ReturnPolarity, PolarityOnProtocolInstrumentId};
 
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingFromWord};
-use custom_utils::cfmm_types::Market::{Market,MarketFromCalldata};
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 
 use Exposure::ExposureMultiplier::{ReturnExposureMultiplier,ExposureMultiplierOnProtocolInstrumentId};
@@ -28,8 +29,17 @@ const LINEAR_STRIKE_ALLOCATION_POLICY_SELECTOR = 0x94c07f5d;
 const GEOMETRIC_DENSITY_WITH_LINEAR_STRIKE_STRIP_ALLOCATION_POLICY_SELECTOR = 0x3aeb8581;
 
 
-// cast sig "halfPutsHalfCallsGeometricLinearStrikeStrip((bytes32,address),uint24,uint24)"
-const HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIKE_SELECTOR = 0x11f2de6c;
+// cast sig "halfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24)"
+const HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIP_SELECTOR = 0x399e0082;
+
+// cast sig "allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24)"
+const ALL_LONGS_HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIP_SELECTOR = 0x1649722c;
+
+// cast sig "putOrCallOnInstrumentEnsembleActuator(uint256,uint256)"
+const PUT_OR_CALL_ON_INSTRUMENT_ENSEMBLE_ACTUATOR_SELECTOR = 0x1a3542f1;
+
+// cast sig "polarityOnInstrumentEnsembleActuator(uint256,uint256)"
+const POLARITY_ON_INSTRUMENT_ENSEMBLE_ACTUATOR_SELECTOR = 0x9a756968;
 
 
 // cast sig "lowerTailInstrumentEnsembleBandwidth(uint256)"
@@ -84,35 +94,30 @@ run {
     else if selector == GEOMETRIC_DENSITY_WITH_LINEAR_STRIKE_STRIP_ALLOCATION_POLICY_SELECTOR {
     	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
 	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
-	let mut geometricEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(inputBandwidth, tickSpacing);
-	let midInstrument: InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(geometricEnsemble);
-	geometricEnsemble = GeometricDensityEnsemble(geometricEnsemble, tickSpacing);
-	let mut panopticInstrument : InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(geometricEnsemble);
-	panopticInstrument = InstrumentWithUnionInstrumentId(panopticInstrument,InstrumentIdOnInstrument(midInstrument));	
-	ReturnInstrument(panopticInstrument);
+	ReturnInstrument(GeometricDensityLinearStrikeStripPanopticInstrument(inputBandwidth, tickSpacing));
     }
 
-    else if selector == HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIKE_SELECTOR {
-    	 let market: Market = MarketFromCalldata(4);
-    	 let halfPutHalfCallsEnsemble: Ensemble = HalfPutsHalfCallsEnsemble(market);
+    else if selector == HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIP_SELECTOR {
+    	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
+	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+	ReturnInstrument(HalfPutsHalfCallsPanopticInstrument(GeometricDensityLinearStrikeStripPanopticInstrument(inputBandwidth, tickSpacing)));
+    }
 
-	 // TODO: This si tmp as it has severe code duplication of the function above
-	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(68));
-	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(100));
-	let mut midInstrument: InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(geometricEnsemble);
-	geometricEnsemble = GeometricDensityEnsemble(geometricEnsemble, tickSpacing);
-	
-	let jointEnsemble : Ensemble = JoinEnsembles(geometricEnsemble, halfPutHalfCallsEnsemble);
-	let onlyHalfPutsAndCallsInstrument: InstrumentV2(panoptic) = HalfPutsHalfCallsPanopticInstrument(halfPutHalfCallsEnsemble);
-	
-	let mut panopticInstrument : InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(geometricEnsemble);
+    else if selector == ALL_LONGS_HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIP_SELECTOR {
+    	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
+	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+	ReturnInstrument(AllLongsPanopticInstrument(HalfPutsHalfCallsPanopticInstrument(GeometricDensityLinearStrikeStripPanopticInstrument(inputBandwidth, tickSpacing))));
+    }
 
-	panopticInstrument = InstrumentWithUnionInstrumentId(panopticInstrument,InstrumentIdOnInstrument(midInstrument));
+    // ============================= put | call ==========================================
+    else if selector == PUT_OR_CALL_ON_INSTRUMENT_ENSEMBLE_ACTUATOR_SELECTOR {
+    	 ReturnPutOrCall(PutOrCallOnProtocolInstrumentId(panoptic, @evm_calldataload(4), @evm_calldataload(36)));
+    }
 
-	panopticInstrument =  JointInstruments(panopticInstrument, onlyHalfPutsAndCallsInstrument);
-	ReturnInstrument(panopticInstrument);
-	
-    }    
+    // ============================= \(d_j\) ==========================================
+    else if selector == POLARITY_ON_INSTRUMENT_ENSEMBLE_ACTUATOR_SELECTOR {
+    	 ReturnPolarity(PolarityOnProtocolInstrumentId(panoptic, @evm_calldataload(4), @evm_calldataload(36)));
+    }
     // ================================ \(\iota^{\star}\) ==================================================
     else if selector == LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR {
     	 ReturnBandwidth(SameBandwidthOnProtocolInstrumentId(panoptic,@evm_calldataload(4)));

@@ -9,6 +9,8 @@ import {PremiaLabsIntegrationBase} from "@premia-labs-integration/base/PremiaLab
 import {NULL_IMPLIED_VARIANCE} from "@type-interfaces/Variance/IImpliedVariance.sol";
 import { UD60x18 ,ud, isZero} from "@prb/math/UD60x18.sol";
 
+uint256 constant PREMIA_LABS_ONE_YEAR_SECONDS = 365 days;
+
 contract impliedVarianceTest is BaseTest, PremiaLabsIntegrationBase {
 
    function setUp() public override {
@@ -35,7 +37,7 @@ contract impliedVarianceTest is BaseTest, PremiaLabsIntegrationBase {
 	ctx.args.tickStrike,
         expirationWindowData									               );
        int24 currentTick = IObserver(ctx.io).read_tick();
-       (bool matches,UD60x18 spotUDx6018, UD60x18 strikeUD60x18, UD60x18 expirationUD60x18) = fetchPremiaLabsLongTerm(ctx,impliedVarianceId, currentTick);
+       (UD60x18 spotUDx6018, UD60x18 strikeUD60x18, UD60x18 expirationUD60x18) = fetchPremiaLabsInputs(ctx,impliedVarianceId, currentTick);
        address asset = IEnv(ctx.io).asset();
        
        (IPremiaLabsImpliedVariance premiaLabsRef, address tmpCaller) = PremiaLabsRef();
@@ -94,18 +96,25 @@ contract impliedVarianceTest is BaseTest, PremiaLabsIntegrationBase {
 	);
   }
 
-   function fetchPremiaLabsLongTerm(Context memory ctx,bytes32 impliedVarianceId, int24 currentTick)
+   function fetchPremiaLabsInputs(Context memory ctx,bytes32 impliedVarianceId, int24 currentTick)
        internal
-       returns (bool matches,UD60x18 spotUDx6018, UD60x18 strikeUD60x18, UD60x18 expirationUD60x18) {
+       returns (UD60x18 spotUDx6018, UD60x18 strikeUD60x18, UD60x18 expirationUD60x18) {
        (int24 impliedVarianceStrike, uint256 impliedVarianceWindowLen) = IObserver(ctx.controlContext.observer).impliedVarianceArgs(impliedVarianceId);
        
        (spotUDx6018,strikeUD60x18,expirationUD60x18) = (toUDx6018FromTick(currentTick),toUDx6018FromTick(impliedVarianceStrike),toUDx6018FromWindowLen(impliedVarianceWindowLen));
-       (UD60x18 toCompareSpotUDx6018, UD60x18 toCompareStrikeUD60x18, UD60x18 toCompareExpirationUD60x18) = (ud(2800e18), ud(7000e18), ud(0.5e18));
-       matches = ((UD60x18.unwrap(spotUDx6018) == UD60x18.unwrap(toCompareSpotUDx6018)) && (UD60x18.unwrap(strikeUD60x18) == UD60x18.unwrap(toCompareStrikeUD60x18)) && (UD60x18.unwrap(expirationUD60x18) == UD60x18.unwrap(toCompareExpirationUD60x18)));
    }
 
+   // Plank reference for window length -> Premia time-to-maturity:
+   //   PremiaLabsConsumer.plk  fromWindowToPremiaTimeToMaturity(W)
+   //     = divUD60x18(fromUintToUD60x18(WindowLen(W)), fromUintToUD60x18(31536000))
+   //
+   // \(\tau = \lfloor T_{s} \cdot 10^{18} / 31536000 \rfloor\)  (years, UD60x18 word)
+   //
+   // Premia's getVolatility takes timeToMaturity in YEARS (IVolatilityOracle.sol:59);
+   // its own callers do ud((maturity - now) * WAD) / ud(ONE_YEAR * WAD), ONE_YEAR = 365 days.
+   // PRB `div` is mulDiv(x, 1e18, y), identical to Plank's divUD60x18.
    function toUDx6018FromWindowLen(uint256 T) internal pure returns(UD60x18){
-       return ud(T * UD60X18_BASE);
+       return ud(T * UD60X18_BASE).div(ud(PREMIA_LABS_ONE_YEAR_SECONDS * UD60X18_BASE));
    }
 
    // Plank reference for tick -> Price:
