@@ -1,0 +1,53 @@
+{
+ "note": "CO-specific AI occupation-exposure studies + LA-KLEMS coverage. AEI cross-section = Felten AIOE (github AIOE-Data/AIOE) applied to GEIH occupations (García-Suaza). Time variation from GEIH employment shares. Fetched 2026-12-10.",
+ "studies": [
+  {
+   "title": "Empleo e IA en Colombia: exposición, complementariedad y desigualdades ocupacionales",
+   "authors": "García-Suaza et al.",
+   "url": "https://www.labourosario.com/_files/ugd/c80f3a_f380e3f2f1f54a619955f62ebc8a1419.pdf",
+   "method": "GEIH 2024 + Felten AIOE (2021) + Pizzinelli complementarity (2023)",
+   "http": 200,
+   "pages": 19
+  },
+  {
+   "title": "Assessing the Unequal Impacts of AI on the Colombian Labor Market",
+   "authors": "Garcia-Suaza et al. 2024",
+   "url": "https://futureoflife.org/wp-content/uploads/2024/02/Garcia-Suaza-et-al.-2024.pdf",
+   "http": 200,
+   "pages": 26
+  },
+  {
+   "title": "OECD Job Creation and Local Economic Development 2024 - Country Notes: Colombia (AI and automation in regional labour markets)",
+   "url": "https://www.oecd.org/en/publications/job-creation-and-local-economic-development-2024-country-notes_ad2806c1-en"
+  },
+  {
+   "title": "OECD.AI Voces del cambio: IA generativa y transformación del trabajo en América Latina (2025)",
+   "url": "https://wp.oecd.ai/app/uploads/2025/07/Voces-del-cambio-la-IA-generativa-y-la-transformacion-del-trabajo-en-America-Latina.pdf"
+  },
+  {
+   "title": "Fedesarrollo: Seis de cada diez empleos en Colombia en riesgo de automatización",
+   "url": "https://www.fedesarrollo.org.co/publicaciones/comunicado-de-prensa-seis-de-cada-diez-empleos-en-colombia-estan"
+  }
+ ],
+ "aioe_data": {
+  "url": "https://github.com/AIOE-Data/AIOE",
+  "files": [
+   "AIOE_DataAppendix.xlsx",
+   "Language Modeling AIOE and AIIE.xlsx",
+   "Image Generation AIOE and AIIE.xlsx",
+   "Generative AI/"
+  ],
+  "http": 200
+ },
+ "w24196": {
+  "canonical": "https://www.nber.org/system/files/working_papers/w24196/w24196_appendix.pdf",
+  "status": "NBER under maintenance (302->maintenance.html) 2026-12-10; MIT/AEA mirrors 404. AIOE is the live empirical AEI substitute."
+ },
+ "laklems": {
+  "coverage": "8 LA economies incl Colombia; capital services by 8 assets incl ICT (computing equipment, software)",
+  "paper": "https://iariw.org/wp-content/uploads/2021/08/LAKLEMS_paper.pdf",
+  "idb_project": "https://www.iadb.org/en/project/RG-T2539",
+  "portal": "laklems.net DNS-dead (curl 000)",
+  "access": "IDB RG-T2539 / wiiw data.wiiw.ac.at / IARIW authors; no live direct download verified"
+ }
+}

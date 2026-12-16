@@ -1,0 +1,132 @@
+{
+ "estimand": "m_AI = K_AI/K_ICT (AI share of ICT capital) \u2014 headline anchor for Q11 sweep (NICE-TO-HAVE per user decision; constant m_AI cancels under s_t/s0)",
+ "verdict": "PARTIAL \u2014 global, hardware-FLOW not stock, excludes AI-software capitalization, DERIVED/modelled (Epoch ~2x uncertainty), NOT Colombia-specific",
+ "primary_source_epoch_ai": {
+  "org": "Epoch AI",
+  "dataset": "AI chip sales",
+  "page": "https://epoch.ai/data/ai-chip-sales",
+  "csv_timeline": {
+   "file": "epoch_chip_timeline.csv",
+   "source_url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv",
+   "http_status": 200,
+   "bytes": 48644,
+   "sha256": "4c48ae69a393301d5c37ce27e2acf27481190d776aa12fbd82d6588dc8512e34",
+   "retrieved": "2026-12-10"
+  },
+  "csv_chip_types": {
+   "file": "epoch_chip_types.csv",
+   "source_url": "https://epoch.ai/data/ai_chip_sales_chip_types.csv",
+   "http_status": 200,
+   "bytes": 7362,
+   "sha256": "b4ec36826b9a91350a1dba50cc70292be83f233457f06d9d9a6cfca2c9383aba",
+   "retrieved": "2026-12-10"
+  },
+  "csv_orgs": {
+   "file": "epoch_chip_orgs.csv",
+   "source_url": "https://epoch.ai/data/ai_chip_sales_organizations.csv",
+   "http_status": 200,
+   "bytes": 863,
+   "sha256": "72bca4ee4648e825485359c1c698db2cdb3cedaa96fd1e54b1149e6c8f4107ee",
+   "retrieved": "2026-12-10"
+  },
+  "methodology": "Chip costs = approximate average final-customer purchase price x units (not production cost); units 5th/95th percentiles ~ +/-20-25%; total-cost CI not implemented; estimates generated 2026-11-24; includes Chinese-market chips (Huawei Ascend etc.)",
+  "global_ai_chip_sales_usd_bn_by_year": {
+   "2022": {
+    "cost_usd_bn": 10.84,
+    "cost_lo_bn": 8.4,
+    "cost_hi_bn": 14.02,
+    "units": 937659,
+    "h100e": 303483,
+    "rows": 10,
+    "incomplete_rows": 3
+   },
+   "2023": {
+    "cost_usd_bn": 32.14,
+    "cost_lo_bn": 26.18,
+    "cost_hi_bn": 39.08,
+    "units": 2313832,
+    "h100e": 1291181,
+    "rows": 25,
+    "incomplete_rows": 0
+   },
+   "2024": {
+    "cost_usd_bn": 107.35,
+    "cost_lo_bn": 87.13,
+    "cost_hi_bn": 132.02,
+    "units": 7726664,
+    "h100e": 5097802,
+    "rows": 51,
+    "incomplete_rows": 0
+   },
+   "2025": {
+    "cost_usd_bn": 191.96,
+    "cost_lo_bn": 158.48,
+    "cost_hi_bn": 230.59,
+    "units": 9609807,
+    "h100e": 13605361,
+    "rows": 54,
+    "incomplete_rows": 0
+   },
+   "2026": {
+    "cost_usd_bn": 255.29,
+    "cost_lo_bn": 207.9,
+    "cost_hi_bn": 309.62,
+    "units": 8240431,
+    "h100e": 18901586,
+    "rows": 36,
+    "incomplete_rows": 6
+   }
+  },
+  "snapshot_csv": "kstock_epoch_ai_chip_timeline.csv"
+ },
+ "compute_spend_corroboration": {
+  "page": "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth",
+  "csv": {
+   "file": "epoch_spend.csv",
+   "source_url": "https://epoch.ai/data/charts/anthropic-openai-compute-spend-growth/anthropic_openai_compute_spend.csv",
+   "http_status": 200,
+   "bytes": 3202,
+   "sha256": "51c22df7368ceb10625bde125e7709a5fcedb8b7c518d41a61763735fa02110a",
+   "retrieved": "2026-12-10"
+  },
+  "headline": "Anthropic compute+infra spend $433M (2023) -> $9.86B Q3 2026 (~$39.5B annualized), 4x/yr; OpenAI ~3x/yr, $50B 2026 forecast (Reuters, Brockman testimony May 2026). Sources: Anthropic SEC Form S-1/A, Fortune, The Information, Reuters.",
+  "snapshot_csv": "kstock_epoch_compute_spend.csv"
+ },
+ "denominator_sia_wsts": {
+  "org": "Semiconductor Industry Association (SIA) / World Semiconductor Trade Statistics (WSTS)",
+  "press_release": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+  "release_date": "2026-12-04",
+  "html": {
+   "file": "sia_oct2026.html",
+   "source_url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+   "http_status": 200,
+   "bytes": 62103,
+   "sha256": "c761cd24fb92ed882db34c9cb6a7c91647adae52849173f167fd6b71ec04fefe",
+   "retrieved": "2026-12-10"
+  },
+  "figures": {
+   "oct2026_monthly_usd_bn": 182.7,
+   "sep2026_monthly_usd_bn": 172.6,
+   "oct2025_monthly_usd_bn": 73.1,
+   "yoy_oct2026_pct": 149.9,
+   "wsts_2026_annual_forecast_usd_tn": 1.8,
+   "wsts_2026_growth_pct": 126.6,
+   "wsts_2027_forecast_usd_tn": 2.6,
+   "note": "monthly = 3-month moving average; 2025 annual implied ~$794B from 126.6% growth to $1.8T"
+  }
+ },
+ "derived_share": {
+  "ai_chip_share_of_global_semis_2026_pct": 14.2,
+  "ai_chip_share_of_global_semis_2025_pct_implied": 24.2,
+  "interpretation": "AI chips ~14% of global semiconductor sales (2026). Semiconductors are a SUBSET of ICT capital goods (ICT also = software, telecom equip, assembled computers), so AI share of the full ICT bundle is lower. Colombia = AI-hardware IMPORTER, nascent adoption (ENTIC Empresas AI adoption ~8-10% of firms 2020, commerce 7.65->8.92%, industry 9.44->10.27%) -> m_AI plausibly LOW SINGLE DIGITS, consistent with Q11 sweep grid lower end {0.01,0.05,0.10}. Grid {0.01,0.05,0.10,0.25,0.50,1.00} brackets the plausible range; 1.00 = structural upper bound (AI=ALL ICT).",
+  "caveats": [
+   "global not Colombia",
+   "flow (chip sales) not stock (K_AI)",
+   "hardware only, excludes AI software capitalization",
+   "Epoch modelled ~2x uncertainty",
+   "WSTS 2026 is FORECAST not actual",
+   "AI chips subset of semis subset of ICT -> share is an upper bracket for hardware intensity"
+  ]
+ },
+ "colombia_pim_improvement": "NONE found \u2014 retry did not yield better Colombian asset splits/deflators/software capitalization; DANE SUT software-originals gap remains; Q10 hybrid PIM v2 unchanged DERIVED-PARTIAL. Improvement is the m_AI multiplier now EVIDENCE-ANCHORED (Epoch global) rather than pure assumption."
+}

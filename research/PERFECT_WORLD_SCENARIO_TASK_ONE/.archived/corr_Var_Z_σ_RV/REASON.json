@@ -1,0 +1,48 @@
+{
+  "experiment": "corr_Var_Z_σ_RV",
+  "archived_at": "2026-12-03T20:24:24Z",
+  "reason": {
+    "summary": "Measurement design is degenerate: the reported corr(Var(Z), sigma_RV) is an artifact of the simulation, not evidence about uncertainty in the AI/job-market relation. Archived as the historical record; economic claims deferred to the successor experiment z_convex_in_s.",
+    "defects": [
+      "s_ja never enters the simulated dynamics: Z is GBM with Heston stochastic volatility; sigma_local is only *labelled* sigma_local(s). No Z(s) link exists anywhere in the code.",
+      "sigma_rv[t] is the cross-path MEAN of sigma_local (M=1000), hence near-deterministic (e.g. kappa=2: range [0.0380, 0.0430] around bar=0.04, std/mean=2.6%). It is neither realized variance of s nor of Z.",
+      "corr(var_Z, sigma_rv) therefore correlates a smooth growth curve with a near-constant plus noise: the published +0.103 'claim holds for kappa>=2' is noise, not economics.",
+      "The kappa sweep confounds mean-reversion speed with sigma_local_bar (0.02/0.04/0.08) and vol-of-vol (0.1/0.3/0.6); regime labels are not clean.",
+      "Empirical series enter only as Z0 and drift mu; variance dynamics are hardcoded, never calibrated to s_ja = j/a.",
+      "Hendry fits regress Z_proxy = mean of 1000 simulated paths (near-deterministic drift curve) on the data ratio; the R2 table (incl. CommonFactor preference, mean R2=0.609) fits a simulation artifact, not real-world co-movement."
+    ],
+    "original_conclusion": "Hedging demand is real, positive but negligible when uncertainty mean-reverts at moderate/fast speed (kappa >= 2).",
+    "revised_interpretation": "No economic conclusion is supported. What survives: pipeline validation (168/168 outputs, parallel isolation, data fetchers) and a negative methodological result — cross-path averaging destroys the uncertainty being measured. Successor must make s a simulated state, Z an explicit Z(s), and RV the per-path realized variance of s.",
+    "relocated_infrastructure": {
+      "runner/fetch_data.py": "../../infra/data/fetch_data.py",
+      "SERIES_IDS.md": "../../infra/data/SERIES_IDS.md"
+    },
+    "note": "Archived runner/main.py still imports fetch_data from its old location; run it from infra/data or restore the import path if reproducing the archived outputs."
+  },
+  "model_metadata": {
+    "session_id": "01a23bc3-59bb-756b-88da-4c19e042200c",
+    "transcript": ".pi/agent/sessions/--home-jmsbpp-apps-vol-markets--/2026-12-03T11-56-27-964Z_01a23bc3-59bb-756b-88da-4c19e042200c.jsonl",
+    "started": "2026-12-03T11:56:27Z",
+    "completed": "2026-12-03T15:29:09Z",
+    "duration": "3h 32m",
+    "model": "claude-sonnet-4-6",
+    "provider": "Anthropic",
+    "reasoning_level": "medium",
+    "kernel": "Heston-type Euler-Maruyama: dZ = mu*Z dt + sqrt(sigma_local)*Z dW1; d_sigma_local = kappa*(bar - sigma_local) dt + vol_of_vol*sqrt(sigma_local) dW2; rho=-0.5",
+    "runs": 168,
+    "combinations": {
+      "Z": ["Profit", "WorkerLifetimeIncome"],
+      "a": ["BOTZ", "AIInvestmentShare"],
+      "hendry_models": ["Static", "DifferencedData", "LeadingIndicator", "CommonFactor", "FDL", "HECK", "GECK"],
+      "kappa_sweep": [1.0, 2.0, 4.0],
+      "source": ["Synthetic", "Empirical"]
+    },
+    "window_months": 120,
+    "dt": "1/12",
+    "paths_M": 1000,
+    "seed": "42 + task_index",
+    "issue": "https://github.com/JMSBPP/cfmm-vol-markets/issues/201",
+    "pr": "https://github.com/JMSBPP/cfmm-vol-markets/pull/202"
+  },
+  "successor": "../z_convex_in_s"
+}

@@ -1,0 +1,2034 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/query/v1",
+  "body": {
+   "survey": "geih",
+   "period": "2026-09",
+   "measure": "count",
+   "group_by": [
+    "OFICIO_C8"
+   ],
+   "per_page": 100
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-07T12:13:58.182Z",
+   "survey": "geih",
+   "period": "2026-09",
+   "period_to": null,
+   "months": 1,
+   "year": 2026,
+   "module": "employed",
+   "joined_modules": [],
+   "measure": "count",
+   "measure_variable": null,
+   "measure_label": null,
+   "weight": "weight",
+   "unit": "people",
+   "total": 24249268.60954797,
+   "cases": 29018,
+   "suppressed": 256,
+   "suppressed_cases": 2408,
+   "truncated": false,
+   "groups": [
+    {
+     "keys": {
+      "OFICIO_C8": "5223"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 1847,
+     "value": 1421497.0532629685,
+     "share": 0.0586202031966962,
+     "share_margin": 0.004498732140377686,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9111"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 1350,
+     "value": 976599.617452399,
+     "share": 0.040273363835306365,
+     "share_margin": 0.003633207650786529,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9313"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 951,
+     "value": 740246.436295011,
+     "share": 0.03052654693278231,
+     "share_margin": 0.003100769478828789,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9211"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 844,
+     "value": 1186268.6107929808,
+     "share": 0.048919768669884595,
+     "share_margin": 0.00421928181401725,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8321"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 749,
+     "value": 519747.83317158057,
+     "share": 0.021433546781981446,
+     "share_margin": 0.0024933390816692805,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9112"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 601,
+     "value": 426754.8914489897,
+     "share": 0.01759867063705823,
+     "share_margin": 0.002448172038989551,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5414"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 590,
+     "value": 485398.3841701699,
+     "share": 0.02001703193551363,
+     "share_margin": 0.002755572147022286,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1420"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 536,
+     "value": 377742.9477600102,
+     "share": 0.015577498597680456,
+     "share_margin": 0.00234375063227329,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3322"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 524,
+     "value": 424942.7063152303,
+     "share": 0.017523939099256473,
+     "share_margin": 0.0025521519338249513,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4110"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 505,
+     "value": 315347.5269107417,
+     "share": 0.013004413947007703,
+     "share_margin": 0.0021082462727375164,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5120"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 478,
+     "value": 394388.15638757986,
+     "share": 0.016263919656211507,
+     "share_margin": 0.0023655189468619756,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5131"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 476,
+     "value": 383654.8797283203,
+     "share": 0.015821296959746614,
+     "share_margin": 0.002510906955746067,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5212"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 451,
+     "value": 389304.84191486984,
+     "share": 0.01605429211838513,
+     "share_margin": 0.002399871772371033,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5221"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 431,
+     "value": 339434.31557541,
+     "share": 0.013997713541008006,
+     "share_margin": 0.002309180706340394,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8323"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 392,
+     "value": 306459.36475257005,
+     "share": 0.012637880741355802,
+     "share_margin": 0.0021027396221050547,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8332"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 382,
+     "value": 354519.31154191983,
+     "share": 0.01461979399256316,
+     "share_margin": 0.002397733705575251,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2330"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 377,
+     "value": 238620.99741201007,
+     "share": 0.009840337919225112,
+     "share_margin": 0.0019470356916942869,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2411"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 355,
+     "value": 288899.59983641,
+     "share": 0.011913744883944992,
+     "share_margin": 0.0023130959606523045,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4321"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 354,
+     "value": 343495.15325381974,
+     "share": 0.014165175815594334,
+     "share_margin": 0.002423461072164665,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7231"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 354,
+     "value": 288047.9571014801,
+     "share": 0.011878624536661834,
+     "share_margin": 0.002131834399720919,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2611"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 330,
+     "value": 239811.84027532008,
+     "share": 0.009889446322554073,
+     "share_margin": 0.002044878754532531,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3341"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 317,
+     "value": 262860.0731226599,
+     "share": 0.010839917580819765,
+     "share_margin": 0.0020241085593055864,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9412"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 311,
+     "value": 215006.87966963995,
+     "share": 0.008866530497541793,
+     "share_margin": 0.0018468325923563956,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5142"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 303,
+     "value": 245361.50853907006,
+     "share": 0.010118305524582328,
+     "share_margin": 0.002187231096360397,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "6112"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 303,
+     "value": 428493.47035376995,
+     "share": 0.017670366774899506,
+     "share_margin": 0.002576955079256991,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5141"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 293,
+     "value": 215860.58331173004,
+     "share": 0.008901735833250515,
+     "share_margin": 0.0016896195029875022,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9333"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 287,
+     "value": 261188.63015149994,
+     "share": 0.010770990018587978,
+     "share_margin": 0.001965023323266228,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7112"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 286,
+     "value": 207126.34146272016,
+     "share": 0.008541550048283341,
+     "share_margin": 0.0015805061313205072,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9520"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 269,
+     "value": 202662.60788136997,
+     "share": 0.008357473008549754,
+     "share_margin": 0.001715631210196658,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9621"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 263,
+     "value": 203293.8343215102,
+     "share": 0.008383503749942576,
+     "share_margin": 0.0015984898928144999,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5230"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 258,
+     "value": 197322.54148292998,
+     "share": 0.008137257443106375,
+     "share_margin": 0.0017856819713942566,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4311"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 236,
+     "value": 150834.32863757008,
+     "share": 0.0062201599176554215,
+     "share_margin": 0.0014715697146009264,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2341"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 231,
+     "value": 134626.89778555997,
+     "share": 0.00555179209539341,
+     "share_margin": 0.0012838221652568095,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5329"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 222,
+     "value": 122769.33325642002,
+     "share": 0.005062805614189968,
+     "share_margin": 0.0012578067017878674,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7212"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 206,
+     "value": 201557.26427915008,
+     "share": 0.008311890454287285,
+     "share_margin": 0.0019846198439322383,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8324"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 200,
+     "value": 124792.13334383997,
+     "share": 0.005146222566675846,
+     "share_margin": 0.001311332086981294,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3123"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 197,
+     "value": 124233.79783003003,
+     "share": 0.005123197727337389,
+     "share_margin": 0.001252643982082745,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2310"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 192,
+     "value": 123643.93358467998,
+     "share": 0.0050988726949066044,
+     "share_margin": 0.0013183794831402179,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "6121"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 190,
+     "value": 258325.05517613,
+     "share": 0.010652900890974355,
+     "share_margin": 0.0019572919605545702,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1311"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 188,
+     "value": 167223.57754810012,
+     "share": 0.0068960256179543935,
+     "share_margin": 0.0014500694589104344,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7531"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 183,
+     "value": 108823.88435913996,
+     "share": 0.004487718211686243,
+     "share_margin": 0.0010315229414777053,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9212"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 180,
+     "value": 241832.20429793998,
+     "share": 0.00997276281572964,
+     "share_margin": 0.0018776515467968892,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5412"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 178,
+     "value": 101479.08492652992,
+     "share": 0.004184830749351891,
+     "share_margin": 0.0011255571864310057,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "6111"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 173,
+     "value": 250004.9698156099,
+     "share": 0.010309794239203252,
+     "share_margin": 0.001975330493466636,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5311"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 172,
+     "value": 164931.78396119995,
+     "share": 0.006801515815460895,
+     "share_margin": 0.001543319405547212,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9411"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 171,
+     "value": 134329.03567523006,
+     "share": 0.005539508751300606,
+     "share_margin": 0.0013680515467150982,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1412"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 169,
+     "value": 143113.52083932995,
+     "share": 0.005901766488040801,
+     "share_margin": 0.0015115605338723898,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5321"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 161,
+     "value": 96447.88690318001,
+     "share": 0.00397735240827859,
+     "share_margin": 0.0011038865564415167,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8153"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 156,
+     "value": 179604.94473719996,
+     "share": 0.007406612860335171,
+     "share_margin": 0.0016376454661555055,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7411"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 155,
+     "value": 124160.98119054,
+     "share": 0.005120194888750275,
+     "share_margin": 0.0014371387539689035,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4222"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 153,
+     "value": 144701.02168789002,
+     "share": 0.0059672324150393165,
+     "share_margin": 0.0015201413156494842,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2512"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 152,
+     "value": 166356.66779449012,
+     "share": 0.006860275683902005,
+     "share_margin": 0.0018066460803102013,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5211"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 152,
+     "value": 84141.18246626,
+     "share": 0.003469844135139401,
+     "share_margin": 0.0008583877224726209,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4120"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 146,
+     "value": 100749.95312927997,
+     "share": 0.00415476255187385,
+     "share_margin": 0.0013267296526812246,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7512"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 146,
+     "value": 122867.79066690998,
+     "share": 0.005066865836049657,
+     "share_margin": 0.0014217535638712695,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8331"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 145,
+     "value": 154833.17423653003,
+     "share": 0.006385065740727769,
+     "share_margin": 0.001808173243228476,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2634"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 140,
+     "value": 89240.65950653,
+     "share": 0.003680138190699581,
+     "share_margin": 0.0011263580385148513,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2142"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 129,
+     "value": 71303.63441752002,
+     "share": 0.0029404447435352646,
+     "share_margin": 0.001037410502212669,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "6113"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 127,
+     "value": 139522.17323350997,
+     "share": 0.0057536652127550825,
+     "share_margin": 0.0015496455496966824,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2211"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 126,
+     "value": 83725.41845578002,
+     "share": 0.0034526987103773413,
+     "share_margin": 0.001044244781529761,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2431"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 125,
+     "value": 108255.83069722999,
+     "share": 0.004464292611885418,
+     "share_margin": 0.0013370786574999774,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5246"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 124,
+     "value": 81242.55940437998,
+     "share": 0.003350309682016196,
+     "share_margin": 0.0011502144250783958,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8111"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 124,
+     "value": 149866.90637887997,
+     "share": 0.006180265013018619,
+     "share_margin": 0.0014203889672640088,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1120"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 119,
+     "value": 127064.02895235,
+     "share": 0.0052399118092295565,
+     "share_margin": 0.0016009001057764305,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9321"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 119,
+     "value": 139577.45145847,
+     "share": 0.005755944795939635,
+     "share_margin": 0.0015413515677465096,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7412"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 118,
+     "value": 90159.37362679001,
+     "share": 0.00371802445172678,
+     "share_margin": 0.0012279922672105877,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1439"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 114,
+     "value": 90127.94680068,
+     "share": 0.0037167284610469774,
+     "share_margin": 0.0010818195762284158,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2342"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 102,
+     "value": 71281.53866685003,
+     "share": 0.0029395335510772253,
+     "share_margin": 0.0009860422910426142,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7522"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 102,
+     "value": 68954.26125488998,
+     "share": 0.0028435604539321963,
+     "share_margin": 0.0009134241531195779,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9612"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 102,
+     "value": 86027.81108687993,
+     "share": 0.0035476456000411954,
+     "share_margin": 0.001160673352698109,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9611"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 97,
+     "value": 60370.48029441999,
+     "share": 0.002489579428826549,
+     "share_margin": 0.0008855383177499178,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8160"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 96,
+     "value": 117660.70620818995,
+     "share": 0.004852134227333435,
+     "share_margin": 0.0015042345668042606,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5322"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 93,
+     "value": 57290.36977178,
+     "share": 0.0023625607309748857,
+     "share_margin": 0.0008945608491665724,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2359"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 91,
+     "value": 70647.39157643,
+     "share": 0.0029133823668649997,
+     "share_margin": 0.0011756167475052736,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7422"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 91,
+     "value": 60204.00305837,
+     "share": 0.002482714181105863,
+     "share_margin": 0.0009015678172360405,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2511"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 88,
+     "value": 67583.31238792998,
+     "share": 0.0027870247748964915,
+     "share_margin": 0.0010117861368766385,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7131"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 88,
+     "value": 70651.29472849,
+     "share": 0.002913543326443734,
+     "share_margin": 0.0012694754891595876,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9213"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 84,
+     "value": 96206.32673149003,
+     "share": 0.003967390863640708,
+     "share_margin": 0.001125611705544879,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3422"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 83,
+     "value": 52515.55774885999,
+     "share": 0.0021656553273603635,
+     "share_margin": 0.0007645525590207468,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3343"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 82,
+     "value": 34181.90520649,
+     "share": 0.00140960561561148,
+     "share_margin": 0.0006016632777833521,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9311"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 82,
+     "value": 107914.68989528005,
+     "share": 0.0044502245256497945,
+     "share_margin": 0.0012511320358291722,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7514"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 81,
+     "value": 70343.80661049004,
+     "share": 0.002900863021608523,
+     "share_margin": 0.0009625087300415189,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7544"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 80,
+     "value": 116681.19654525003,
+     "share": 0.004811740858002937,
+     "share_margin": 0.001419211139929152,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2635"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 78,
+     "value": 39791.159595350015,
+     "share": 0.0016409220515493214,
+     "share_margin": 0.0007181144985664318,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7511"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 77,
+     "value": 84869.8060947,
+     "share": 0.0034998913765705558,
+     "share_margin": 0.0013742532265505582,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1342"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 72,
+     "value": 45146.57194553003,
+     "share": 0.0018617704588316491,
+     "share_margin": 0.0007074030325901029,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9334"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 72,
+     "value": 67848.85985876,
+     "share": 0.0027979755163438213,
+     "share_margin": 0.0010432477213998094,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7115"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 71,
+     "value": 67089.18515195,
+     "share": 0.0027666477794523726,
+     "share_margin": 0.0010954751011108686,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7332"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 71,
+     "value": 74896.43864094996,
+     "share": 0.00308860608733824,
+     "share_margin": 0.0009424047880413213,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1345"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 70,
+     "value": 41388.402401620006,
+     "share": 0.0017067897208794013,
+     "share_margin": 0.0008231054135124129,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4415"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 70,
+     "value": 48940.40940240001,
+     "share": 0.0020182220829180015,
+     "share_margin": 0.0010153650214376005,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9121"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 69,
+     "value": 45157.73026918001,
+     "share": 0.0018622306097677308,
+     "share_margin": 0.0007196642912838487,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2263"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 65,
+     "value": 54985.43541371999,
+     "share": 0.002267509024666826,
+     "share_margin": 0.0009502180355429548,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4132"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 65,
+     "value": 25758.76827479999,
+     "share": 0.0010622492863416782,
+     "share_margin": 0.0004445349918246882,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7233"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 65,
+     "value": 86961.04673747999,
+     "share": 0.003586130705123194,
+     "share_margin": 0.001287262663338333,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2161"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 64,
+     "value": 51143.14749770001,
+     "share": 0.002109059383241059,
+     "share_margin": 0.0009147123051068577,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4224"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 64,
+     "value": 22813.349229100008,
+     "share": 0.0009407850437236453,
+     "share_margin": 0.0003917135659674857,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2221"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 62,
+     "value": 33748.65953158999,
+     "share": 0.001391739275728164,
+     "share_margin": 0.0005408051952303619,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5244"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 62,
+     "value": 74216.05166020003,
+     "share": 0.003060548046013149,
+     "share_margin": 0.0010752220399834612,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7132"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 62,
+     "value": 42111.921456120006,
+     "share": 0.001736626458067224,
+     "share_margin": 0.0007944034256316118,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2212"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 61,
+     "value": 51055.74140837999,
+     "share": 0.0021054548997109616,
+     "share_margin": 0.0009525221147854644,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2166"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 59,
+     "value": 36591.83392405999,
+     "share": 0.00150898711681771,
+     "share_margin": 0.000735489191451099,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2261"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 59,
+     "value": 39502.47885393,
+     "share": 0.0016290173320269211,
+     "share_margin": 0.0008664004779555288,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2421"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 59,
+     "value": 39677.85015144,
+     "share": 0.0016362493562307747,
+     "share_margin": 0.0007647728152083666,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7536"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 59,
+     "value": 41177.12902044,
+     "share": 0.0016980771537260639,
+     "share_margin": 0.0007013883251312344,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2264"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 58,
+     "value": 39101.68802041999,
+     "share": 0.001612489376484699,
+     "share_margin": 0.0007280953010848088,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2412"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 58,
+     "value": 66587.60040807998,
+     "share": 0.002745963248634295,
+     "share_margin": 0.0012005413722039127,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3334"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 58,
+     "value": 49486.661531330006,
+     "share": 0.0020407486233149728,
+     "share_margin": 0.0008118535917452381,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "6222"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 58,
+     "value": 51322.772870529996,
+     "share": 0.002116466838522381,
+     "share_margin": 0.0006696706060940234,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7126"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 58,
+     "value": 50127.11386247999,
+     "share": 0.002067159825296455,
+     "share_margin": 0.000814149435322342,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3257"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 57,
+     "value": 55904.90141779,
+     "share": 0.0023054262921471317,
+     "share_margin": 0.0010285810103325126,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5243"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 56,
+     "value": 38630.188194599985,
+     "share": 0.0015930454982625594,
+     "share_margin": 0.0006252930952079202,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9214"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 56,
+     "value": 67929.11842178999,
+     "share": 0.0028012852476318978,
+     "share_margin": 0.0010612405133739193,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1321"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 55,
+     "value": 50212.44963583001,
+     "share": 0.0020706789323971294,
+     "share_margin": 0.0009655004687759226,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "6122"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 55,
+     "value": 57105.259376699985,
+     "share": 0.002354927082386939,
+     "share_margin": 0.0008014154221364725,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9122"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 55,
+     "value": 62727.39062093,
+     "share": 0.002586774538685738,
+     "share_margin": 0.001193497949472093,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3122"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 54,
+     "value": 64937.340829979985,
+     "share": 0.0026779092547315588,
+     "share_margin": 0.0011805438456898678,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1221"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 51,
+     "value": 87791.56295339002,
+     "share": 0.0036203798294692792,
+     "share_margin": 0.001444799189973713,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5132"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 50,
+     "value": 27051.431622729997,
+     "share": 0.0011155565991824883,
+     "share_margin": 0.0004530161873346964,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4225"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 49,
+     "value": 36131.023806829995,
+     "share": 0.0014899840646164344,
+     "share_margin": 0.0006827753131927833,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5164"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 46,
+     "value": 40666.251955809996,
+     "share": 0.0016770094228655606,
+     "share_margin": 0.0007195938847914797,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7533"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 46,
+     "value": 36558.365066360006,
+     "share": 0.00150760691610985,
+     "share_margin": 0.0008838503855804819,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1212"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 45,
+     "value": 42998.573462689994,
+     "share": 0.0017731905301984912,
+     "share_margin": 0.0008530698932329411,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2320"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 45,
+     "value": 20597.90661568,
+     "share": 0.000849423829944699,
+     "share_margin": 0.0005007607485536092,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4214"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 45,
+     "value": 27030.346848849993,
+     "share": 0.0011146870977464035,
+     "share_margin": 0.0005738094361434297,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7221"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 45,
+     "value": 26553.468609319996,
+     "share": 0.0010950214225786902,
+     "share_margin": 0.0004931802388425292,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1324"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 44,
+     "value": 53105.14564225,
+     "share": 0.002189968963490315,
+     "share_margin": 0.001032703406248233,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2636"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 44,
+     "value": 41002.26558613,
+     "share": 0.0016908660729662447,
+     "share_margin": 0.0007511624539709136,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3321"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 44,
+     "value": 28584.20987643001,
+     "share": 0.0011787658562689676,
+     "share_margin": 0.000563400272128911,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4226"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 44,
+     "value": 43662.70926911,
+     "share": 0.0018005783997921542,
+     "share_margin": 0.001086210696069245,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "1211"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 43,
+     "value": 58550.13356186001,
+     "share": 0.0024145113200983856,
+     "share_margin": 0.001134714274811159,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3113"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 43,
+     "value": 27521.086366639993,
+     "share": 0.0011349243892578174,
+     "share_margin": 0.000579751764121981,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3213"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 43,
+     "value": 31153.98160403999,
+     "share": 0.0012847390206141452,
+     "share_margin": 0.0006226174597262505,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3312"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 42,
+     "value": 42309.85526377998,
+     "share": 0.0017447889231232644,
+     "share_margin": 0.0008736656772275189,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3359"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 42,
+     "value": 39464.959947740004,
+     "share": 0.0016274701139728795,
+     "share_margin": 0.0009709994619928509,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5245"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 42,
+     "value": 27241.37793650001,
+     "share": 0.0011233896731126117,
+     "share_margin": 0.00046681455934333995,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2143"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 41,
+     "value": 21877.370763509996,
+     "share": 0.0009021868294574437,
+     "share_margin": 0.0004900036830757914,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "4323"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 41,
+     "value": 40335.011973099994,
+     "share": 0.0016633496301500154,
+     "share_margin": 0.0008444160493208639,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7123"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 39,
+     "value": 24749.32088904,
+     "share": 0.001020621334504709,
+     "share_margin": 0.00045357254594615104,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7399"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 38,
+     "value": 40088.47195422,
+     "share": 0.001653182724795067,
+     "share_margin": 0.0008835520876955438,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8342"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 38,
+     "value": 30136.01886682,
+     "share": 0.0012427599096722516,
+     "share_margin": 0.0004917114591257895,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3313"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 37,
+     "value": 52448.92571723,
+     "share": 0.0021629075318411305,
+     "share_margin": 0.001031294171403025,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2141"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 36,
+     "value": 27542.505831810002,
+     "share": 0.0011358076928128606,
+     "share_margin": 0.0005461952977633563,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7127"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 36,
+     "value": 20666.020020489996,
+     "share": 0.000852232714860229,
+     "share_margin": 0.00041016378193777946,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2652"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 35,
+     "value": 29643.747905530006,
+     "share": 0.0012224594639468013,
+     "share_margin": 0.0007017916533505747,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9613"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 35,
+     "value": 28252.50005298,
+     "share": 0.0011650866880931737,
+     "share_margin": 0.0007054910818805791,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3115"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 33,
+     "value": 32696.067198400004,
+     "share": 0.0013483320971390523,
+     "share_margin": 0.000682480639267397,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "5312"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 33,
+     "value": 40329.34089530999,
+     "share": 0.00166311576421858,
+     "share_margin": 0.0007856775646723886,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3344"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 31,
+     "value": 20414.54846462,
+     "share": 0.0008418624410214963,
+     "share_margin": 0.00044707072965318996,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "8142"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 31,
+     "value": 46346.58046340001,
+     "share": 0.0019112568386970396,
+     "share_margin": 0.0009493776399672873,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "9629"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 31,
+     "value": 37675.58044486001,
+     "share": 0.0015536790429227846,
+     "share_margin": 0.0009603944021069436,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "3332"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 30,
+     "value": 17928.98545786,
+     "share": 0.0007393619059834486,
+     "share_margin": 0.00036644713721826377,
+     "value_margin": null
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "7111"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 30,
+     "value": 30326.65236421999,
+     "share": 0.0012506213219263486,
+     "share_margin": 0.0008030426191120515,
+     "value_margin": null
+    }
+   ],
+   "notes": [
+    "Counts only people with a row in module employed, not everyone surveyed.",
+    "256 groups with fewer than 30 survey rows are left out (2408 survey rows in all); `total` and `cases` still include them. A group left out has no known size: never rank it, call it small or zero, or compare it with the groups answered. Say it has no figure.",
+    "Estimates from a sample. `share_margin` is each figure's 95% margin either way, and a minimum: it treats survey rows as independent, while DANE's sample is drawn in clusters of neighbouring dwellings, so the true margin is wider. Give each figure with its margin. Where two figures' ranges (figure ± margin) overlap, the answer does not show they differ: do not rank them or call one higher.",
+    "The answer holds counts and amounts, not reasons: state what it shows and mark any explanation as your own reading."
+   ]
+  }
+ }
+}

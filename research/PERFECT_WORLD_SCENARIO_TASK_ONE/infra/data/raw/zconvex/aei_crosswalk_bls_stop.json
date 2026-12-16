@@ -1,0 +1,54 @@
+{
+ "artifact": "BLS ISCO-08 <-> 2010 SOC crosswalk (authoritative) + AEI Q7a STOP decision",
+ "retrieved_utc": "2026-12-10T16:29:35Z",
+ "agent": "subagent-A (closed-form CES + Cobb-Douglas branches)",
+ "primary_source": {
+  "publisher": "US Bureau of Labor Statistics, on behalf of the SOC Policy Committee (SOCPC)",
+  "file": "ISCO_SOC_Crosswalk.xls",
+  "edition": "August 2012 (Updated June 2015)",
+  "sheet_used": "ISCO-08 to 2010 SOC",
+  "live_url": "https://www.bls.gov/soc/isco_soc_crosswalk.xls",
+  "landing": "https://www.bls.gov/soc/soccrosswalks.htm",
+  "live_fetch": "HTTP 403 (Akamai bot wall from this host)",
+  "retrieved_via": "Wayback Machine id_ raw original",
+  "wayback_url": "http://web.archive.org/web/20261202200915id_/https://www.bls.gov/soc/isco_soc_crosswalk.xls",
+  "sha256_xls": "0936c78c4ab2cb0b61d7cfe3dcf0f94d943a4e30b11dade1f11676307e2c0aae",
+  "xls_bytes": 311296
+ },
+ "mapping_structure": {
+  "n_pairs": 1123,
+  "n_isco_unit_groups": 436,
+  "n_soc_codes": 838,
+  "isco_with_multiple_soc": 283,
+  "soc_with_multiple_isco": 154,
+  "mean_soc_per_isco": 2.576,
+  "max_soc_per_isco": 37,
+  "partial_pairs": 970,
+  "many_to_many_at_4digit": true
+ },
+ "corroborating_derivation": {
+  "repo": "https://github.com/Lombergine/aioe-isco08-crosswalk",
+  "reduced_csv": "data/ISCO_SOC_Crosswalk.csv (1123 pairs, agrees with BLS original)",
+  "aioe_by_isco": "out/isco08_aioe.csv (422 ISCO unit groups with aioe_mean)",
+  "validation": "Spearman 0.818 [0.78,0.85] vs ILO-native ISCO-08 index (Gmyrek et al. 2025, ILO WP140)",
+  "method": "mean of contributing SOC AIOE scores per ISCO unit group (Pizzinelli-style simple average)"
+ },
+ "pizzinelli_method": {
+  "reference": "Pizzinelli, Panton, Mendes Tavares, Cazzaniga, Li (2023), IMF WP/23/216",
+  "quote": "convert AIOE from US SOC 2010 to ISCO-08 using a crosswalk from the Bureau of Labor Statistics; when the mapping is not one-to-one, take simple averages of the individual scores",
+  "colombia": "GEIH 2022, 4-digit ISCO-08 (Table 1)",
+  "snapshot": "infra/data/raw/zconvex/lit_imf_pdf_extract.json"
+ },
+ "decision": {
+  "item": "AEI worker a-side (Q7a): AIOE x GEIH OFICIO_C8 employment shares",
+  "rule": "user Q7a + coordinator reaffirmation: 4-digit many-to-many crosswalk = STOP + report, do not guess",
+  "finding": "BLS SOC<->ISCO-08 crosswalk is MANY-TO-MANY at 4-digit (283 ISCO groups draw on >1 SOC; 154 SOC feed >1 ISCO; mean 2.576 SOC/ISCO)",
+  "outcome": "STOP \u2014 AEI stays ASSUMED sim-only (runs j0a0_unemp_aei, j1a0_wage_aei and CD counterparts). No crosswalk improvised.",
+  "user_decision_alternatives": [
+   "(a) adopt the documented Pizzinelli/Lombergine simple-average mapping (vetted, Spearman 0.818 vs ILO-native) \u2014 requires relaxing the Q7a many-to-many STOP rule",
+   "(b) substitute the Gmyrek et al. (2025) ILO-native ISCO-08 exposure index (no SOC crossing, but a DIFFERENT measure than Felten AIOE; gen-AI weight shift was shelved)"
+  ],
+  "note": "Both alternatives are user decisions (substitution/relaxation), not subagent guesses. Crosswalk evidence saved here so the decision is fully informed."
+ },
+ "license": "BLS public-domain US government work; free use with citation. Lombergine repo MIT (derivation)."
+}

@@ -1,0 +1,199 @@
+{
+ "j_side": {
+  "params": {
+   "mu": 0.0386942374300767,
+   "kappa": 12.0,
+   "theta": 0.02824449158794134,
+   "xi": 1.4425571800917882,
+   "v0": 0.02824449158794134,
+   "x0": 1.0,
+   "diagnostics": {
+    "n_increments": 119,
+    "acf1_var_proxy": 0.1230790259368944,
+    "kappa_unclamped": 25.139143711493922,
+    "xi_unclamped": 1.4425571800917882,
+    "clamped": true
+   },
+   "source": "real-calibrated"
+  },
+  "provenance": {
+   "source": "real-calibrated",
+   "series": "Q14a employee P6500 real consumption wage (IPC15000, dic/2018=100), FULL 120mo REAL",
+   "notes": [
+    "Q14a employee P6500 (P6430 in {1,2,3}, Cabecera+Resto, fex) real wage, deflator: IPC 15000 monthly (REAL)",
+    "FULL 120mo REAL SINGLE-SOURCE DANE-direct (Q17 APPROVED tail swap; seam max 0.135% < 1% gate)",
+    "CAVEAT: employee wage excludes ~55% self-employed/informal (Q14a ruling); INGLABO = sensitivity only (pandemic gap 2020-03..07 never interpolated)",
+    "DBL_MAX sentinel 2017-09..12 guarded (|v|>=1e30 -> missing)",
+    "real monthly (IPC monthly REAL) \u2014 kappa/xi data-calibrated"
+   ],
+   "months_used": 120,
+   "window": [
+    "2016-10",
+    "2026-09"
+   ],
+   "deflator": "ipc",
+   "coverage": {
+    "status": "REAL",
+    "n_months": 120,
+    "span": [
+     "2016-10",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [],
+    "kappa_xi": "real-calibrated",
+    "flags": [
+     "q14a_employee_p6500",
+     "q17_dane_direct_tail_swap_APPROVED",
+     "excludes_self_employed_informal"
+    ]
+   },
+   "estimand": "Colombia (committed snapshots), Q14a"
+  }
+ },
+ "a_side": {
+  "params": {
+   "mu": 0.006221229702797955,
+   "kappa": 12.0,
+   "theta": 0.004037458960855041,
+   "xi": 0.41793953905240017,
+   "v0": 0.004037458960855041,
+   "x0": 1.0,
+   "diagnostics": {
+    "n_increments": 56,
+    "acf1_var_proxy": 0.10283335605399933,
+    "kappa_unclamped": 27.29574604029984,
+    "xi_unclamped": 0.41793953905240017,
+    "clamped": true
+   },
+   "source": "real-calibrated"
+  },
+  "provenance": {
+   "source": "real-calibrated",
+   "series": "AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed, Q13a)",
+   "notes": [
+    "Q13a AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed)",
+    "57 DERIVED (2022-01..2026-09, DANE-direct head+Q16a tail); 63 ASSUMED CNO-70 early window EXCLUDED from calibration span",
+    "Q18 APPROVED (user) a_t = exp(AEI_t - AEI_0) on the 57 DERIVED months (2022-01..2026-09); log-increments = delta AEI exactly; tag aei_exp_transform_ASSUMED kept (level modeling assumption, user-sanctioned; no affine shift)",
+    "63 ASSUMED CNO-70 months 2016-10..2021-12 EXCLUDED from calibration span (Q15b hunt exhausted; never backfilled)"
+   ],
+   "vol_understatement": false,
+   "months_used": 57,
+   "n_observed_months": 57,
+   "window": [
+    "2022-01",
+    "2026-09"
+   ],
+   "coverage": {
+    "status": "DERIVED",
+    "n_months": 57,
+    "span": [
+     "2022-01",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [
+     "2016-10",
+     "2016-11",
+     "2016-12",
+     "2017-01",
+     "2017-02",
+     "2017-03",
+     "2017-04",
+     "2017-05",
+     "2017-06",
+     "2017-07",
+     "2017-08",
+     "2017-09",
+     "2017-10",
+     "2017-11",
+     "2017-12",
+     "2018-01",
+     "2018-02",
+     "2018-03",
+     "2018-04",
+     "2018-05",
+     "2018-06",
+     "2018-07",
+     "2018-08",
+     "2018-09",
+     "2018-10",
+     "2018-11",
+     "2018-12",
+     "2019-01",
+     "2019-02",
+     "2019-03",
+     "2019-04",
+     "2019-05",
+     "2019-06",
+     "2019-07",
+     "2019-08",
+     "2019-09",
+     "2019-10",
+     "2019-11",
+     "2019-12",
+     "2020-01",
+     "2020-02",
+     "2020-03",
+     "2020-04",
+     "2020-05",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2020-09",
+     "2020-10",
+     "2020-11",
+     "2020-12",
+     "2021-01",
+     "2021-02",
+     "2021-03",
+     "2021-04",
+     "2021-05",
+     "2021-06",
+     "2021-07",
+     "2021-08",
+     "2021-09",
+     "2021-10",
+     "2021-11",
+     "2021-12"
+    ],
+    "excluded_zero_months": [],
+    "kappa_xi": "real-calibrated",
+    "flags": [
+     "aei_exp_transform_ASSUMED",
+     "q18_user_approved",
+     "aei_crosswalk_averaged",
+     "aei_cno_sena1970_unmappable_ASSUMED"
+    ]
+   },
+   "raw_record": {
+    "provider": "Q13a AEI(t) = AIOE x GEIH fex 2-digit ISCO-08 shares (committed)",
+    "committed_snapshot": true
+   }
+  }
+ },
+ "estimand": "Colombia (committed snapshots, zero network)",
+ "rho_ja": {
+  "value": 0.5225303237287212,
+  "source": "real-calibrated",
+  "n_common_increments": 56
+ },
+ "rho_leverage": -0.5,
+ "rho_ces": null,
+ "rho_ces_note": null,
+ "z_constants": {
+  "c": 6.969420547954063,
+  "s_star": 0.09253862927678758,
+  "b": 0.8,
+  "winsorize_cap_p99_5": 173.40996561936387,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 960000
+ },
+ "s_normalization": "per-path s_t/s0 (user Q1 ruling 4, 2026-12-10); identity for closed-form (s0=1); RV/corr on as-consumed s",
+ "a_co_exposure": null,
+ "kernel": "joint Heston, log-Euler x / moment-matched CIR v",
+ "N": 1000,
+ "W": 120,
+ "dt": 0.08333333333333333,
+ "seed": 69
+}

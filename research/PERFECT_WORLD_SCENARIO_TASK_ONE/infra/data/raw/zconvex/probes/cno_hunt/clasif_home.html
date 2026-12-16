@@ -1,0 +1,218 @@
+ 
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta name="description" content="Sistemas de información SEN" />
+    <title>
+      Sistema de clasificaciones | Sistema de Gestión y consulta de
+      clasificaciones
+    </title>
+
+    <link
+      href="/static/libraries/animate/animate.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="/static/libraries/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="/static/libraries/bootstrapSelect/css/bootstrap-select.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="/static/libraries/bootstrapToggle/css/bootstrap-toggle.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="/static/libraries/hover/hover.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="/static/libraries/datepicker/tempusdominus.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <link
+      rel="shortcut icon"
+      href="https://www.dane.gov.co/templates/beez_20/favicon.ico"
+    />
+    <link rel="shortcut icon" href="/static/images/favicon.png" />
+
+    <!-- Styles Sass -->
+    <link
+      href="/static/stylesLayout/layout.css?v=3"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="/static/stylesLayout/layout.css?v=3"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- material Icon -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <script src="/static/js/jquery-3.4.1.min.js"></script>
+    <script src="/static/js/printThis.js"></script>
+
+    <!--Introjs -->
+    <script
+      type="text/javascript"
+      src="/static/libraries/introjs/intro.js"
+    ></script>
+    <link
+      href="/static/libraries/introjs/assets/css/demo.css"
+      rel="stylesheet"
+    />
+    <link
+      href="/static/libraries/introjs/introjs.css"
+      rel="stylesheet"
+    />
+
+    <!--library introjs -->
+    <script type="text/javascript">
+      var startButton = document.getElementById("startButton");
+      if (startButton) {
+        startButton.onclick = function () {
+          introJs()
+            .setOption("doneLabel", "Salir")
+            .start()
+            .oncomplete(function () {
+              window.location.href = "";
+            });
+        };
+      }
+    </script>
+    <script
+      src="https://kit.fontawesome.com/459cd70f3d.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body id="templateBase3">
+   <div class="row mt-5 mx-5 fixed-top align-items-center">
+      <div class="col-6 col-lg-4 d-flex justify-content-start">
+          <a href="/login/inicioSesion">
+              <img
+                  class="img-fluid"
+                  src="/static/images/logos/logo_dane_magenta_2025.png"
+                  alt="Logo DANE"
+                  style="width: 16rem;"
+              />
+          </a>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-6 d-flex justify-content-end align-items-center">
+          <img
+              class="img-fluid"
+              src="/static/images/logos/logo_sen.svg"
+              alt="Logo SEN"
+              style="width: 8rem;"
+          />
+      </div>
+  </div>
+    </div>
+    <div class="position-Content shadow-sm" style="background-color: #f5f5f5">
+      <div class="mx-5 row">
+        <div class="col-12 col-lg-6">
+          <img
+            class="img-fluid"
+            src="/static/images/ico-completo-clasificaciones.svg"
+            alt=""
+          />
+          <p class="versionEncabezado">v.1.0.1</p>
+
+        </div>
+        <div class="col-12 col-lg-6 border-left border-right px-2 px-lg-5">
+          <p class="mt-1 marginIntro_1">
+            A través de este aplicativo puede acceder al inventario de las
+            clasificaciones estadísticas existentes en el país, las cuales han
+            sido adaptadas junto a diversas entidades nacionales, para la
+            recolección o el acopio de datos y la difusión de estadísticas.
+          </p>
+          <div class="d-flex flex-row align-items-center marginIntro_2">
+            <span class="material-icons mr-3" style="color: #b6004c">
+              info
+            </span>
+            <p class="m-0 p-0">
+              Seleccione la clasificación estadística que desea consultar:
+            </p>
+          </div>
+          <div class="mt-4 marginIntro_3">
+            
+<div class="dropdown">
+   <a class="btn btn-primary dropdown-toggle btn-block" href="#" role="button" id="dropdownMenuLink"
+      data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      Clasificación estadística
+   </a>
+
+   <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+      <a href="/ciiu/ciiu_dispone" class="btn hvr-forward">
+         <div class="d-flex align-items-center"><i class="material-icons text-purple border rounded">folder</i>
+            <span class="ml-2 text-left">Clasificación Industrial Internacional Uniforme de todas las actividades económicas Revisión 5 Adaptada para Colombia - CIIU Rev. 5 A.C.</span>
+         </div>
+      </a>
+      <div class="dropdown-divider"></div>
+      <a href="/cuoc/cuoc_descripcion"
+         class="btn hvr-forward" target="_blank">
+         <div class="d-flex align-items-center"><i class="material-icons text-purple border rounded">folder</i>
+            <span class="ml-2">Clasificación Única de Ocupaciones para Colombia (CUOC 2026)</span>
+         </div>
+      </a>
+      <div class="dropdown-divider"></div>
+      <a href="/cpc/cpc_descripcion"
+         class="btn hvr-forward" target="_blank">
+         <div class="d-flex align-items-center"><i class="material-icons text-purple border rounded">folder</i>
+            <span class="ml-2 text-left">Clasificación Central de Productos Versión 2.1 
+               Adaptada 
+               para Colombia (CPC Ver. 2.1 A.C.)</span>
+         </div>
+      </a>
+   </div>
+</div>
+
+
+<!---- http://frmweb.dane.gov.co:8001/CPCV2-ViewController-context-root/faces/home.jspx?_afrLoop=1114186030597102&Adf-Window-Id=w0&_afrWindowMode=0&_adf.ctrl-state=ejyldpi21_3&_afrRedirect=1114186126268102"  -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="row mb-2 mx-5 fixed-bottom" style="z-index: -10">
+        <div class="col-12 col-lg-4 offset-lg-8 d-flex justify-content-end">
+          <img
+            class="img-fluid w-50"
+            src="/static/images/logos/logo_gobierno_2025.png"
+            alt="Logo Presidencia"
+          />
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script src="/static/libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/libraries/bootstrapSelect/js/bootstrap-select.min.js"></script>
+  <script src="/static/libraries/bootstrapToggle/js/bootstrap-toggle.min.js"></script>
+  <script src="/static/libraries/datepicker/moment.min.js"></script>
+  <script src="/static/libraries/datepicker/es.js"></script>
+  <script src="/static/libraries/datepicker/tempusdominus.min.js"></script>
+  <script src="/static/js/ocultar.js?v=3"></script>
+</html>

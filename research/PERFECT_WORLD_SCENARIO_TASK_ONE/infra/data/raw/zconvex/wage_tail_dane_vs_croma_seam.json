@@ -1,0 +1,303 @@
+{
+ "n_months": 42,
+ "max_rel_diff": 0.0013516792832601531,
+ "gate_1pct": true,
+ "mean_rel_diff": 0.0005143567364233202,
+ "per_month": [
+  {
+   "month": "2023-04",
+   "dane_direct_real": 1408477.6370116607,
+   "croma_real": 1406928.8194366985,
+   "rel_diff": 0.0011008499886884012,
+   "dane_direct_emp_cov": 0.9851101846337106
+  },
+  {
+   "month": "2023-05",
+   "dane_direct_real": 1513805.7121534294,
+   "croma_real": 1512848.9716412642,
+   "rel_diff": 0.000632409797738957,
+   "dane_direct_emp_cov": 0.9843770687144181
+  },
+  {
+   "month": "2023-06",
+   "dane_direct_real": 1441255.3345375056,
+   "croma_real": 1440702.0565344351,
+   "rel_diff": 0.00038403360400650555,
+   "dane_direct_emp_cov": 0.9820422073666274
+  },
+  {
+   "month": "2023-07",
+   "dane_direct_real": 1477006.8343855448,
+   "croma_real": 1475997.6954255244,
+   "rel_diff": 0.0006836995499030592,
+   "dane_direct_emp_cov": 0.9837328767123288
+  },
+  {
+   "month": "2023-08",
+   "dane_direct_real": 1450587.725263656,
+   "croma_real": 1449869.1801272721,
+   "rel_diff": 0.0004955930826260198,
+   "dane_direct_emp_cov": 0.9854043135466215
+  },
+  {
+   "month": "2023-09",
+   "dane_direct_real": 1433994.5306903475,
+   "croma_real": 1433289.0090094977,
+   "rel_diff": 0.0004922396504926816,
+   "dane_direct_emp_cov": 0.9827982404307005
+  },
+  {
+   "month": "2023-10",
+   "dane_direct_real": 1445276.8275190769,
+   "croma_real": 1444619.0677933707,
+   "rel_diff": 0.0004553170731097314,
+   "dane_direct_emp_cov": 0.9802099351474226
+  },
+  {
+   "month": "2023-11",
+   "dane_direct_real": 1487724.325916785,
+   "croma_real": 1486749.4752036731,
+   "rel_diff": 0.0006556926566114166,
+   "dane_direct_emp_cov": 0.9796395193591455
+  },
+  {
+   "month": "2023-12",
+   "dane_direct_real": 1495026.355882131,
+   "croma_real": 1494113.8290733069,
+   "rel_diff": 0.0006107478500417422,
+   "dane_direct_emp_cov": 0.9802816901408451
+  },
+  {
+   "month": "2024-01",
+   "dane_direct_real": 1503272.9338058543,
+   "croma_real": 1501243.7337518178,
+   "rel_diff": 0.0013516792832601531,
+   "dane_direct_emp_cov": 0.9796308954203691
+  },
+  {
+   "month": "2024-02",
+   "dane_direct_real": 1424732.6400788259,
+   "croma_real": 1423394.0073491635,
+   "rel_diff": 0.0009404512894889392,
+   "dane_direct_emp_cov": 0.9813582767933601
+  },
+  {
+   "month": "2024-03",
+   "dane_direct_real": 1455510.657223242,
+   "croma_real": 1453757.7573632502,
+   "rel_diff": 0.0012057716294984206,
+   "dane_direct_emp_cov": 0.9803712821877704
+  },
+  {
+   "month": "2024-04",
+   "dane_direct_real": 1459690.4546849076,
+   "croma_real": 1458851.895425612,
+   "rel_diff": 0.0005748076702815802,
+   "dane_direct_emp_cov": 0.9784768211920529
+  },
+  {
+   "month": "2024-05",
+   "dane_direct_real": 1445796.079780987,
+   "croma_real": 1444614.5675912201,
+   "rel_diff": 0.0008178736503653949,
+   "dane_direct_emp_cov": 0.977672573731687
+  },
+  {
+   "month": "2024-06",
+   "dane_direct_real": 1469804.4111956316,
+   "croma_real": 1469213.3621987472,
+   "rel_diff": 0.0004022894237769816,
+   "dane_direct_emp_cov": 0.9783132530120482
+  },
+  {
+   "month": "2024-07",
+   "dane_direct_real": 1467863.1487656415,
+   "croma_real": 1467379.5292685637,
+   "rel_diff": 0.0003295803760591096,
+   "dane_direct_emp_cov": 0.9764085667215815
+  },
+  {
+   "month": "2024-08",
+   "dane_direct_real": 1480003.1585540082,
+   "croma_real": 1479138.3103478472,
+   "rel_diff": 0.0005846973201293599,
+   "dane_direct_emp_cov": 0.9776765074962024
+  },
+  {
+   "month": "2024-09",
+   "dane_direct_real": 1425460.108893849,
+   "croma_real": 1425176.505755785,
+   "rel_diff": 0.00019899509774309448,
+   "dane_direct_emp_cov": 0.9723640324007896
+  },
+  {
+   "month": "2024-10",
+   "dane_direct_real": 1445810.6434741917,
+   "croma_real": 1444867.8888709384,
+   "rel_diff": 0.0006524849853157907,
+   "dane_direct_emp_cov": 0.9800295857988166
+  },
+  {
+   "month": "2024-11",
+   "dane_direct_real": 1534094.1215644286,
+   "croma_real": 1533789.1504800923,
+   "rel_diff": 0.00019883507732521472,
+   "dane_direct_emp_cov": 0.9888950583009439
+  },
+  {
+   "month": "2024-12",
+   "dane_direct_real": 1518022.9890622755,
+   "croma_real": 1517875.9711586938,
+   "rel_diff": 9.685765265095997e-05,
+   "dane_direct_emp_cov": 0.9867726779906035
+  },
+  {
+   "month": "2025-01",
+   "dane_direct_real": 1539757.6094025855,
+   "croma_real": 1538522.1319181158,
+   "rel_diff": 0.0008030287370188595,
+   "dane_direct_emp_cov": 0.9898613697496379
+  },
+  {
+   "month": "2025-02",
+   "dane_direct_real": 1391417.8864383108,
+   "croma_real": 1391199.251115268,
+   "rel_diff": 0.00015715600972864054,
+   "dane_direct_emp_cov": 0.9915190989890766
+  },
+  {
+   "month": "2025-03",
+   "dane_direct_real": 1428722.2696458276,
+   "croma_real": 1428552.3155010017,
+   "rel_diff": 0.00011896949308875828,
+   "dane_direct_emp_cov": 0.9937487259631719
+  },
+  {
+   "month": "2025-04",
+   "dane_direct_real": 1659793.360913334,
+   "croma_real": 1658940.7855686855,
+   "rel_diff": 0.0005139275325949515,
+   "dane_direct_emp_cov": 0.9961775751072961
+  },
+  {
+   "month": "2025-05",
+   "dane_direct_real": 1478865.2176936285,
+   "croma_real": 1478640.889682466,
+   "rel_diff": 0.00015171230061868023,
+   "dane_direct_emp_cov": 0.9954925096115604
+  },
+  {
+   "month": "2025-06",
+   "dane_direct_real": 1482081.100875459,
+   "croma_real": 1481903.8916334363,
+   "rel_diff": 0.00011958214228539914,
+   "dane_direct_emp_cov": 0.9964332892998679
+  },
+  {
+   "month": "2025-07",
+   "dane_direct_real": 1501700.3956913524,
+   "croma_real": 1501544.9446578189,
+   "rel_diff": 0.0001035273929605723,
+   "dane_direct_emp_cov": 0.9945555919973762
+  },
+  {
+   "month": "2025-08",
+   "dane_direct_real": 1471704.3238093138,
+   "croma_real": 1470848.7372744477,
+   "rel_diff": 0.000581695801331396,
+   "dane_direct_emp_cov": 0.9943842235862609
+  },
+  {
+   "month": "2025-09",
+   "dane_direct_real": 1473207.8954272373,
+   "croma_real": 1472304.0949076528,
+   "rel_diff": 0.0006138681015086997,
+   "dane_direct_emp_cov": 0.9950183534347142
+  },
+  {
+   "month": "2025-10",
+   "dane_direct_real": 1471992.416727012,
+   "croma_real": 1471188.2251707788,
+   "rel_diff": 0.0005466272380883567,
+   "dane_direct_emp_cov": 0.9957073170731707
+  },
+  {
+   "month": "2025-11",
+   "dane_direct_real": 1519511.461820509,
+   "croma_real": 1519490.51250424,
+   "rel_diff": 1.3787066188714462e-05,
+   "dane_direct_emp_cov": 0.9972419985889295
+  },
+  {
+   "month": "2025-12",
+   "dane_direct_real": 1568366.217188076,
+   "croma_real": 1567860.7679752198,
+   "rel_diff": 0.00032238144048282394,
+   "dane_direct_emp_cov": 0.996963696369637
+  },
+  {
+   "month": "2026-01",
+   "dane_direct_real": 1661729.6228463138,
+   "croma_real": 1660539.6351548193,
+   "rel_diff": 0.0007166270929651466,
+   "dane_direct_emp_cov": 0.9971938950106084
+  },
+  {
+   "month": "2026-02",
+   "dane_direct_real": 1737756.5807608506,
+   "croma_real": 1737191.9354482149,
+   "rel_diff": 0.00032503334900067267,
+   "dane_direct_emp_cov": 0.9962788875832355
+  },
+  {
+   "month": "2026-03",
+   "dane_direct_real": 1672925.3553903287,
+   "croma_real": 1672711.6000711701,
+   "rel_diff": 0.00012778970334721885,
+   "dane_direct_emp_cov": 0.9967880085653105
+  },
+  {
+   "month": "2026-04",
+   "dane_direct_real": 1628411.9902002073,
+   "croma_real": 1627766.9057724518,
+   "rel_diff": 0.00039630024757717755,
+   "dane_direct_emp_cov": 0.9959721951536412
+  },
+  {
+   "month": "2026-05",
+   "dane_direct_real": 1642083.2117917167,
+   "croma_real": 1640884.7119735647,
+   "rel_diff": 0.0007303985523215465,
+   "dane_direct_emp_cov": 0.9977315444941344
+  },
+  {
+   "month": "2026-06",
+   "dane_direct_real": 1685859.4594740479,
+   "croma_real": 1685415.697756464,
+   "rel_diff": 0.0002632951135881173,
+   "dane_direct_emp_cov": 0.998414166776794
+  },
+  {
+   "month": "2026-07",
+   "dane_direct_real": 1735491.0624080363,
+   "croma_real": 1734948.1315030742,
+   "rel_diff": 0.00031293783088013916,
+   "dane_direct_emp_cov": 0.997874601487779
+  },
+  {
+   "month": "2026-08",
+   "dane_direct_real": 1643570.5128907273,
+   "croma_real": 1642786.691691769,
+   "rel_diff": 0.00047712901676298154,
+   "dane_direct_emp_cov": 0.9968419607304683
+  },
+  {
+   "month": "2026-09",
+   "dane_direct_real": 1704951.5992208528,
+   "croma_real": 1702666.107000782,
+   "rel_diff": 0.0013423020583270835,
+   "dane_direct_emp_cov": 0.9975456053067994
+  }
+ ],
+ "note": "DANE-direct tail P6500 (fex-weighted employee mean) vs committed Croma tail; same IPC15000 deflator"
+}

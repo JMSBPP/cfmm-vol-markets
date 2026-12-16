@@ -1,0 +1,308 @@
+{
+ "title": "Q16(a) tail-source probe: GEIH 2023-04..2026-09 DANE-direct availability (metadata only)",
+ "generated": "2026-12-10",
+ "verdict": "AVAILABLE — all 42 tail months exist DANE-direct on NADA (microdatos.dane.gov.co), same source as the 78-month head. No Croma spend needed.",
+ "method": "GET /index.php/catalog/{sid}/get-microdata for catalogs 782/819/853/900; parse mostrarModal(filename, download/fid) links. Metadata only at probe time; bulk ZIP fetch authorized separately under USER Q16(a).",
+ "catalogs": {
+  "782": {
+   "year": 2023,
+   "page_url": "https://microdatos.dane.gov.co/index.php/catalog/782/get-microdata",
+   "page_bytes": 42790,
+   "page_sha256": "30cd3afaab6b41c1d4b1e941d2b7652295d0989bfb9b108f06b4eb472aa4cdb7",
+   "title": "Colombia - Gran Encuesta Integrada de Hogares - GEIH - 2023",
+   "n_month_zips": 12
+  },
+  "819": {
+   "year": 2024,
+   "page_url": "https://microdatos.dane.gov.co/index.php/catalog/819/get-microdata",
+   "page_bytes": 43037,
+   "page_sha256": "9762d54927952a77d1c9fcb736f6052bda99cdc38384d0a87cffba3b58376ad6",
+   "title": "Colombia - Gran Encuesta Integrada de Hogares - GEIH - 2024",
+   "n_month_zips": 12
+  },
+  "853": {
+   "year": 2025,
+   "page_url": "https://microdatos.dane.gov.co/index.php/catalog/853/get-microdata",
+   "page_bytes": 43145,
+   "page_sha256": "7009b53312b70a80bc646791405048ca1f539a0b8dec6dfc4ffa8ef0dea5ac92",
+   "title": "Colombia - Gran Encuesta Integrada de Hogares - GEIH - 2025",
+   "n_month_zips": 12
+  },
+  "900": {
+   "year": 2026,
+   "page_url": "https://microdatos.dane.gov.co/index.php/catalog/900/get-microdata",
+   "page_bytes": 36178,
+   "page_sha256": "2d778e4dbe7252cc0f7b764f316e852c0595ac64bb87ba6ff38f52ea7ffe0c28",
+   "title": "Colombia - Gran Encuesta Integrada de Hogares - GEIH - 2026",
+   "n_month_zips": 9
+  }
+ },
+ "file_layout": "Monthly ZIP (e.g. Abril.zip ~64-70 MB) -> Ocupados CSV (semicolon, decimal comma) with OFICIO_C8 (ISCO-08 4-digit) + FEX_C18 weights + P6430/P6500. Same Marco-2018 successor layout as 2022 head; parse_geih.py handles it unchanged (verified 2023-04: fmt=csv, occ_var=OFICIO_C8, 423 occ codes, emp_cov .985).",
+ "month_coverage": {
+  "n_months": 42,
+  "first": "2023-04",
+  "last": "2026-09",
+  "by_year": {
+   "2023": 9,
+   "2024": 12,
+   "2025": 12,
+   "2026": 9
+  }
+ },
+ "tail_plan": {
+  "2023-04": {
+   "sid": 782,
+   "fid": "22610",
+   "file": "Abril.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/22610"
+  },
+  "2023-05": {
+   "sid": 782,
+   "fid": "22819",
+   "file": "Mayo.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/22819"
+  },
+  "2023-06": {
+   "sid": 782,
+   "fid": "22888",
+   "file": "Junio.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/22888"
+  },
+  "2023-07": {
+   "sid": 782,
+   "fid": "22917",
+   "file": "Julio.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/22917"
+  },
+  "2023-08": {
+   "sid": 782,
+   "fid": "22946",
+   "file": "Agosto.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/22946"
+  },
+  "2023-09": {
+   "sid": 782,
+   "fid": "23017",
+   "file": "Septiembre.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/23017"
+  },
+  "2023-10": {
+   "sid": 782,
+   "fid": "23081",
+   "file": "Octubre.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/23081"
+  },
+  "2023-11": {
+   "sid": 782,
+   "fid": "23115",
+   "file": "Noviembre.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/23115"
+  },
+  "2023-12": {
+   "sid": 782,
+   "fid": "23243",
+   "file": "Diciembre.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/782/download/23243"
+  },
+  "2024-01": {
+   "sid": 819,
+   "fid": "23313",
+   "file": "Ene_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23313"
+  },
+  "2024-02": {
+   "sid": 819,
+   "fid": "23362",
+   "file": "Febrero_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23362"
+  },
+  "2024-04": {
+   "sid": 819,
+   "fid": "23496",
+   "file": "Abril 2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23496"
+  },
+  "2024-03": {
+   "sid": 819,
+   "fid": "23596",
+   "file": "Marzo 2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23596"
+  },
+  "2024-05": {
+   "sid": 819,
+   "fid": "23598",
+   "file": "Mayo_2024 1.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23598"
+  },
+  "2024-06": {
+   "sid": 819,
+   "fid": "23625",
+   "file": "Junio_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23625"
+  },
+  "2024-07": {
+   "sid": 819,
+   "fid": "23631",
+   "file": "Julio_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23631"
+  },
+  "2024-08": {
+   "sid": 819,
+   "fid": "23651",
+   "file": "Agosto_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23651"
+  },
+  "2024-09": {
+   "sid": 819,
+   "fid": "23671",
+   "file": "Septiembre_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23671"
+  },
+  "2024-10": {
+   "sid": 819,
+   "fid": "23677",
+   "file": "Octubre_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23677"
+  },
+  "2024-11": {
+   "sid": 819,
+   "fid": "23729",
+   "file": "Noviembre_ 2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23729"
+  },
+  "2024-12": {
+   "sid": 819,
+   "fid": "23794",
+   "file": "Diciembre_2024.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/819/download/23794"
+  },
+  "2025-01": {
+   "sid": 853,
+   "fid": "24263",
+   "file": "Enero 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24263"
+  },
+  "2025-02": {
+   "sid": 853,
+   "fid": "24264",
+   "file": "Febrero 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24264"
+  },
+  "2025-07": {
+   "sid": 853,
+   "fid": "24265",
+   "file": "Julio 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24265"
+  },
+  "2025-06": {
+   "sid": 853,
+   "fid": "24266",
+   "file": "Junio 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24266"
+  },
+  "2025-03": {
+   "sid": 853,
+   "fid": "24267",
+   "file": "Marzo 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24267"
+  },
+  "2025-05": {
+   "sid": 853,
+   "fid": "24268",
+   "file": "Mayo 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24268"
+  },
+  "2025-04": {
+   "sid": 853,
+   "fid": "24269",
+   "file": "Abril 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24269"
+  },
+  "2025-08": {
+   "sid": 853,
+   "fid": "24307",
+   "file": "Agosto 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24307"
+  },
+  "2025-09": {
+   "sid": 853,
+   "fid": "24324",
+   "file": "Septiembre 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24324"
+  },
+  "2025-10": {
+   "sid": 853,
+   "fid": "24382",
+   "file": "Octubre 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24382"
+  },
+  "2025-11": {
+   "sid": 853,
+   "fid": "24406",
+   "file": "Noviembre 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24406"
+  },
+  "2025-12": {
+   "sid": 853,
+   "fid": "24463",
+   "file": "Diciembre 2025.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/853/download/24463"
+  },
+  "2026-01": {
+   "sid": 900,
+   "fid": "24530",
+   "file": "Enero 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24530"
+  },
+  "2026-02": {
+   "sid": 900,
+   "fid": "24594",
+   "file": "Febrero 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24594"
+  },
+  "2026-03": {
+   "sid": 900,
+   "fid": "24674",
+   "file": "Marzo 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24674"
+  },
+  "2026-04": {
+   "sid": 900,
+   "fid": "24703",
+   "file": "Abril 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24703"
+  },
+  "2026-05": {
+   "sid": 900,
+   "fid": "24731",
+   "file": "Mayo 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24731"
+  },
+  "2026-06": {
+   "sid": 900,
+   "fid": "24760",
+   "file": "Junio 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24760"
+  },
+  "2026-07": {
+   "sid": 900,
+   "fid": "24791",
+   "file": "Julio 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24791"
+  },
+  "2026-08": {
+   "sid": 900,
+   "fid": "24811",
+   "file": "Agosto 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24811"
+  },
+  "2026-09": {
+   "sid": 900,
+   "fid": "24884",
+   "file": "Septiembre 2026.zip",
+   "url": "https://microdatos.dane.gov.co/index.php/catalog/900/download/24884"
+  }
+ },
+ "note": "2023-01..03 already in head (sid 782 fids 22349/22466/22553). 2026 catalog 900 has 9 months (Enero..Septiembre) = window end 2026-09. 2024 file names irregular (Ene_2024.zip, \"Mayo_2024 1.zip\", \"Noviembre_ 2024.zip\") — matched by month-name prefix; zip integrity tested on download.",
+ "ley79": "aggregates only; bulk ZIPs are transient scratch, never committed (sha256+bytes recorded in GEIH_MANIFEST.json per month)."
+}

@@ -1,0 +1,76 @@
+{
+ "title": "SECOP II AI procurement I_ai/I monthly (Q5), issue #201",
+ "generated": "2026-12-10T12:56:33",
+ "status": "REAL monthly AI flows + DERIVED ratio/deflation; PROVISIONAL",
+ "queries": {
+  "ai": "https://www.datos.gov.co/resource/jbjy-vk9h.json?%24select=date_trunc_ym%28fecha_de_firma%29+as+month%2C+count%28%2A%29+as+n%2C+sum%28valor_del_contrato%29+as+value&%24where=upper%28descripcion_del_proceso%29+like+%27%25INTELIGENCIA+ARTIFICIAL%25%27+AND+fecha_de_firma+%3E%3D+%272016-10-01T00%3A00%3A00%27+AND+fecha_de_firma+%3C+%272026-10-01T00%3A00%3A00%27&%24group=month&%24order=month&%24limit=200",
+  "total": "https://www.datos.gov.co/resource/jbjy-vk9h.json?%24select=date_trunc_ym%28fecha_de_firma%29+as+month%2C+count%28%2A%29+as+n%2C+sum%28valor_del_contrato%29+as+value&%24where=fecha_de_firma+%3E%3D+%272016-10-01T00%3A00%3A00%27+AND+fecha_de_firma+%3C+%272026-10-01T00%3A00%3A00%27&%24group=month&%24order=month&%24limit=200",
+  "banrep": {
+   "endpoint": "/co/banrep/series/v1",
+   "series": [
+    "15159 nominal",
+    "15160 real"
+   ],
+   "from": "2016-01-01",
+   "to": "2026-09-30",
+   "unit": "miles de millones COP, base 2015, SA"
+  }
+ },
+ "live_totals": {
+  "ai_contracts": 887,
+  "ai_active_months": 77,
+  "first": "2018-12",
+  "last": "2026-09",
+  "by_year": {
+   "2018": 1,
+   "2019": 2,
+   "2020": 24,
+   "2021": 61,
+   "2022": 50,
+   "2023": 63,
+   "2024": 142,
+   "2025": 298,
+   "2026": 246
+  },
+  "total_secop_contracts": 5536936
+ },
+ "snapshot_golden_check": {
+  "snapshot_n": 887,
+  "live_n": 887,
+  "identical": true,
+  "diffs": [],
+  "policy": "Socrata dataset is live-updated; diffs logged as revision, not STOP (STOP reserved for PIM sha mismatch)"
+ },
+ "construction": "I_ai/I = AI_nom_COP / (FBKF_nom_q/3) = AI_real_2015 / (FBKF_real_q/3); implicit FBKF deflator 15159/15160; quarterly->monthly flow /3 per SERIES_IDS policy",
+ "prehistory": {
+  "months": 26,
+  "range": [
+   "2016-10",
+   "2018-11"
+  ],
+  "flag": "secop_prehistory_zero",
+  "note": "genuine zeros \u2014 no AI-keyword contracts signed before 2018-12; NOT backfill"
+ },
+ "sensitivities": [
+  "counts index ai_n",
+  "counts_share ai_n/total_secop_n",
+  "value_share ai_value/total_secop_value (platform-composition caveat)"
+ ],
+ "caveats": [
+  "keyword recall bias (misses contracts not spelling inteligencia artificial)",
+  "SECOP II platform coverage/composition grows over time (adoption, not pure AI)",
+  "public procurement only \u2014 private AI investment absent",
+  "fecha_de_firma != execution date",
+  "AI values not seasonally adjusted (lumpy monthly)",
+  "tiny levels: public AI procurement is a lower-bound signal, not economy-wide I_ai"
+ ],
+ "I_ai_over_I_range": [
+  0.0,
+  0.0069415864395567265
+ ],
+ "window": {
+  "first": "2016-10",
+  "last": "2026-09",
+  "n": 120
+ }
+}

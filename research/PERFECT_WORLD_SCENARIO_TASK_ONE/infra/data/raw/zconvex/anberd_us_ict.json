@@ -1,0 +1,31 @@
+{
+ "source": "real",
+ "provider": "OECD ANBERDi4 USA (C26+J)/_T BERD share (XDC, V, MA)",
+ "substitution_note": "new dataflow DSD_ANBERD@DF_ANBERDi4,1.0; legacy B_C.TOTAL.TOTAL key 404s; csv format (JSON wd serializer truncates); extraction annual 2014-2023",
+ "periods": [
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023"
+ ],
+ "values": [
+  0.4363685989997887,
+  0.42592401010585007,
+  0.4328364790968425,
+  0.4299238276021513,
+  0.4382133261568733,
+  0.4387630390241673,
+  0.4562234471656642,
+  0.4458822100942502,
+  0.4483136186991178,
+  0.4545620691818581
+ ],
+ "freq": "A",
+ "fetched_at": "2026-12-10T12:11:32Z"
+}

@@ -1,0 +1,44 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/files/v1",
+  "body": {
+   "survey": "entic"
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-11-30T15:25:57.812Z",
+   "survey": "entic",
+   "year": null,
+   "total": 1,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 20,
+   "total_pages": 1,
+   "count": 1,
+   "has_more": false,
+   "results": [
+    {
+     "file_id": "24705",
+     "survey": "entic",
+     "study": "DANE-DIMPE-ENTIC-H-2024",
+     "title": "Encuesta de Tecnologías de la Información y las Comunicaciones en Hogares - ENTIC Hogares - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-ENTIC_H-2024.zip",
+     "modules": [
+      "household",
+      "members",
+      "ict_use",
+      "online_security"
+     ],
+     "rows": 440557,
+     "bytes": 35159705,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/909",
+     "loaded_at": "2026-11-30T15:25:57.788Z"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,904 @@
+{
+ "tags": [
+  "PROVISIONAL",
+  "real path = one aggregate Colombian path",
+  "firm cells only (8 VALID); SECOP/iaii 4 EXCLUDED (Q19a); worker + AR2022 (#205) not included"
+ ],
+ "experiment": "controls_v6/innovations \u2014 AR(p<=3,BIC) residuals of JG, RV (STEP 1)",
+ "window_increments": 12,
+ "pmax": 3,
+ "seed": 20261215,
+ "summary": {
+  "levels_same_sample": {
+   "SUPPORT": 6,
+   "NULL": 2,
+   "CONTRADICT": 0,
+   "sim_AGREE": 8,
+   "n_cells": 8
+  },
+  "innov_none": {
+   "SUPPORT": 8,
+   "NULL": 0,
+   "CONTRADICT": 0,
+   "sim_AGREE": 7,
+   "n_cells": 8
+  },
+  "innov_v5_all_joint": {
+   "SUPPORT": 7,
+   "NULL": 1,
+   "CONTRADICT": 0,
+   "sim_AGREE": 8,
+   "n_cells": 8
+  }
+ },
+ "cells": [
+  {
+   "cell": "ces/j0a2_wage_iaii",
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP iaii)"
+  },
+  {
+   "cell": "ces/j1a2_share_iaii_rd",
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP iaii)"
+  },
+  {
+   "cell": "cobb_douglas/j0a2_wage_iaii",
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP iaii)"
+  },
+  {
+   "cell": "cobb_douglas/j1a2_share_iaii_rd",
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP iaii)"
+  },
+  {
+   "cell": "ces/j0a0_wage_kail_botz",
+   "status": "OK",
+   "n_months": 120,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 2,
+    "RV": 1,
+    "VS": 3
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.003,
+    "2": 0.712,
+    "3": 0.285
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.3979484212409469,
+     "beta_p_boot_5_95": [
+      -0.027327325720024387,
+      0.5243441311355754
+     ],
+     "test_H1": "NULL",
+     "HE_p": 0.5366817119466954,
+     "HE_p_boot_5_95": [
+      0.00449194879499273,
+      0.7689518697519623
+     ],
+     "dR2": 0.5366817119466956,
+     "sim_beta_pos_share": 0.837,
+     "sim_beta_med": 0.05202271666665578,
+     "sim_HE_p_med": 0.11508650458800365,
+     "sim_HE_p_95": [
+      0.0002046530581842585,
+      0.6554982918924942
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.13801823925385964,
+     "beta_p_boot_5_95": [
+      0.03833374861224765,
+      0.2269654010852159
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.20811254615964603,
+     "HE_p_boot_5_95": [
+      0.048403066419780295,
+      0.324723084958744
+     ],
+     "dR2": 0.20811254615964603,
+     "sim_beta_pos_share": 0.959,
+     "sim_beta_med": 0.020944591325973386,
+     "sim_HE_p_med": 0.04259659804286871,
+     "sim_HE_p_95": [
+      0.000265204402071876,
+      0.20583784839417918
+     ],
+     "verdict_sim": "DISAGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 96,
+     "k_controls": 3,
+     "df_resid": 91,
+     "n_nonoverlap_equiv": 8.0,
+     "beta_p": 0.13141952251463412,
+     "beta_p_boot_5_95": [
+      0.03907720560721666,
+      0.24290525264195217
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.1736142977247337,
+     "HE_p_boot_5_95": [
+      0.043244345219667156,
+      0.2937430847844251
+     ],
+     "dR2": 0.16328821853787157,
+     "sim_beta_pos_share": 0.949,
+     "sim_beta_med": 0.023035811613303585,
+     "sim_HE_p_med": 0.04468022607184706,
+     "sim_HE_p_95": [
+      0.00040426615346843335,
+      0.24005226469654145
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.9692929511683926,
+    "R2_JG_VS_innov": 0.9046639315050826,
+    "sim_R2_JG_VS_levels_med": 0.9805491470837812,
+    "sim_R2_JG_VS_innov_med": 0.9458662295991596,
+    "R2_JG_RV_levels": 0.5402822508587204,
+    "R2_JG_RV_innov": 0.20811254615964603
+   }
+  },
+  {
+   "cell": "ces/j0a1_wage_kaik",
+   "status": "OK",
+   "n_months": 120,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 2,
+    "RV": 3,
+    "VS": 2
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.006,
+    "2": 0.772,
+    "3": 0.222
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.009913252781423925,
+     "beta_p_boot_5_95": [
+      0.006230274004860068,
+      0.01697742730854689
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.36373417337988107,
+     "HE_p_boot_5_95": [
+      0.16000537263770373,
+      0.6791273980058214
+     ],
+     "dR2": 0.3637341733798811,
+     "sim_beta_pos_share": 0.954,
+     "sim_beta_med": 0.035115895965630015,
+     "sim_HE_p_med": 0.3559716302634388,
+     "sim_HE_p_95": [
+      0.002543948519386718,
+      0.8061430687185431
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.0052209669849670294,
+     "beta_p_boot_5_95": [
+      0.002323926526678898,
+      0.009386371696237385
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.08702557922642232,
+     "HE_p_boot_5_95": [
+      0.023062892819851286,
+      0.19713426632877343
+     ],
+     "dR2": 0.0870255792264223,
+     "sim_beta_pos_share": 0.979,
+     "sim_beta_med": 0.011203048869031694,
+     "sim_HE_p_med": 0.07954964470495078,
+     "sim_HE_p_95": [
+      0.0010952929632043194,
+      0.3263370801850679
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 96,
+     "k_controls": 3,
+     "df_resid": 91,
+     "n_nonoverlap_equiv": 8.0,
+     "beta_p": 0.004683595552574591,
+     "beta_p_boot_5_95": [
+      0.0013993848745380262,
+      0.009016409424753988
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.07197938112040485,
+     "HE_p_boot_5_95": [
+      0.006822868652797454,
+      0.1893862872611552
+     ],
+     "dR2": 0.06865432071651711,
+     "sim_beta_pos_share": 0.968,
+     "sim_beta_med": 0.010139645412537007,
+     "sim_HE_p_med": 0.07555103667842411,
+     "sim_HE_p_95": [
+      0.0007896126372003876,
+      0.3214489528493551
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.995540932450411,
+    "R2_JG_VS_innov": 0.9989078220213807,
+    "sim_R2_JG_VS_levels_med": 0.9817284882207051,
+    "sim_R2_JG_VS_innov_med": 0.9593461442459017,
+    "R2_JG_RV_levels": 0.35838617327250394,
+    "R2_JG_RV_innov": 0.08702557922642236
+   }
+  },
+  {
+   "cell": "ces/j1a0_share_kail",
+   "status": "OK",
+   "n_months": 117,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 2,
+    "RV": 3,
+    "VS": 2
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.004,
+    "2": 0.704,
+    "3": 0.292
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.2099150723250062,
+     "beta_p_boot_5_95": [
+      0.04922543600271744,
+      0.3133378957916965
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.273472806375328,
+     "HE_p_boot_5_95": [
+      0.02190386617981207,
+      0.4834164416110574
+     ],
+     "dR2": 0.273472806375328,
+     "sim_beta_pos_share": 0.847,
+     "sim_beta_med": 0.05764138858316409,
+     "sim_HE_p_med": 0.14734582067180618,
+     "sim_HE_p_95": [
+      0.0003403402452236952,
+      0.668177378841087
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.059283319556792474,
+     "beta_p_boot_5_95": [
+      0.029389183165614865,
+      0.09116580139927458
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.0607680822018277,
+     "HE_p_boot_5_95": [
+      0.01658396896685792,
+      0.16275479399399503
+     ],
+     "dR2": 0.06076808220182771,
+     "sim_beta_pos_share": 0.968,
+     "sim_beta_med": 0.023777569670843796,
+     "sim_HE_p_med": 0.04643518966945656,
+     "sim_HE_p_95": [
+      0.0009402386191299763,
+      0.2480359135480836
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 93,
+     "k_controls": 3,
+     "df_resid": 88,
+     "n_nonoverlap_equiv": 7.8,
+     "beta_p": 0.06271267771750691,
+     "beta_p_boot_5_95": [
+      0.029258923794546244,
+      0.09743249005776429
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.06849399825573148,
+     "HE_p_boot_5_95": [
+      0.01609894349143716,
+      0.17007658138844894
+     ],
+     "dR2": 0.0666351017766468,
+     "sim_beta_pos_share": 0.96,
+     "sim_beta_med": 0.025763619862463075,
+     "sim_HE_p_med": 0.04865973636113646,
+     "sim_HE_p_95": [
+      0.00038410786435614104,
+      0.25603938363448997
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.9751556237444002,
+    "R2_JG_VS_innov": 0.947584122989325,
+    "sim_R2_JG_VS_levels_med": 0.9856224829560001,
+    "sim_R2_JG_VS_innov_med": 0.9567273600051434,
+    "R2_JG_RV_levels": 0.28515618958170547,
+    "R2_JG_RV_innov": 0.060768082201827715
+   }
+  },
+  {
+   "cell": "ces/j1a1_share_kaik",
+   "status": "OK",
+   "n_months": 117,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 3,
+    "RV": 2,
+    "VS": 3
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.001,
+    "2": 0.776,
+    "3": 0.223
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.031024374553872205,
+     "beta_p_boot_5_95": [
+      0.02070142228510042,
+      0.05326753375662972
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.5087974104711981,
+     "HE_p_boot_5_95": [
+      0.2026339460092428,
+      0.7573837704374525
+     ],
+     "dR2": 0.5087974104711981,
+     "sim_beta_pos_share": 0.986,
+     "sim_beta_med": 0.04537680108647388,
+     "sim_HE_p_med": 0.4338347194533515,
+     "sim_HE_p_95": [
+      0.0106743768138376,
+      0.8304216058042969
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.02155104574204921,
+     "beta_p_boot_5_95": [
+      0.005687462969259088,
+      0.036565296048637064
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.05870619039485564,
+     "HE_p_boot_5_95": [
+      0.004273344187419415,
+      0.16707562440433732
+     ],
+     "dR2": 0.05870619039485563,
+     "sim_beta_pos_share": 0.982,
+     "sim_beta_med": 0.013609064007883476,
+     "sim_HE_p_med": 0.08749090079551267,
+     "sim_HE_p_95": [
+      0.0025410020648541803,
+      0.3332471796942804
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 93,
+     "k_controls": 3,
+     "df_resid": 88,
+     "n_nonoverlap_equiv": 7.8,
+     "beta_p": 0.020945120114178775,
+     "beta_p_boot_5_95": [
+      0.0016280181411645928,
+      0.03555601762273688
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.05601757615336073,
+     "HE_p_boot_5_95": [
+      0.001738240963961987,
+      0.1601573497942605
+     ],
+     "dR2": 0.05539685275558879,
+     "sim_beta_pos_share": 0.967,
+     "sim_beta_med": 0.012894419068595344,
+     "sim_HE_p_med": 0.08375089426466419,
+     "sim_HE_p_95": [
+      0.0009945124595119761,
+      0.35837686477294095
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.9748399947351263,
+    "R2_JG_VS_innov": 0.9564909705966725,
+    "sim_R2_JG_VS_levels_med": 0.988444732513215,
+    "sim_R2_JG_VS_innov_med": 0.9738563731888381,
+    "R2_JG_RV_levels": 0.5226977991863201,
+    "R2_JG_RV_innov": 0.05870619039485564
+   }
+  },
+  {
+   "cell": "cobb_douglas/j0a0_wage_kail_botz",
+   "status": "OK",
+   "n_months": 120,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 2,
+    "RV": 1,
+    "VS": 2
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.001,
+    "2": 0.763,
+    "3": 0.236
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.20744299919786763,
+     "beta_p_boot_5_95": [
+      -0.015284547164159171,
+      0.27946213731126557
+     ],
+     "test_H1": "NULL",
+     "HE_p": 0.4516890514110895,
+     "HE_p_boot_5_95": [
+      0.0019233629902811779,
+      0.7503533603747107
+     ],
+     "dR2": 0.4516890514110895,
+     "sim_beta_pos_share": 0.931,
+     "sim_beta_med": 0.06037634679269614,
+     "sim_HE_p_med": 0.24026957175644637,
+     "sim_HE_p_95": [
+      0.0007007790987890456,
+      0.7315280581448367
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.07267027187791415,
+     "beta_p_boot_5_95": [
+      0.027702892343957165,
+      0.1114414440454355
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.20467278678541168,
+     "HE_p_boot_5_95": [
+      0.05634663568645398,
+      0.3091982997136947
+     ],
+     "dR2": 0.2046727867854117,
+     "sim_beta_pos_share": 0.975,
+     "sim_beta_med": 0.018464125479895704,
+     "sim_HE_p_med": 0.06792663838122881,
+     "sim_HE_p_95": [
+      0.0011245012738836887,
+      0.2751084137777797
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 96,
+     "k_controls": 3,
+     "df_resid": 91,
+     "n_nonoverlap_equiv": 8.0,
+     "beta_p": 0.07008907514275227,
+     "beta_p_boot_5_95": [
+      0.02572057786911196,
+      0.11864865481149973
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.17523624169070912,
+     "HE_p_boot_5_95": [
+      0.04609491228439503,
+      0.2868905044782224
+     ],
+     "dR2": 0.1659235550630304,
+     "sim_beta_pos_share": 0.964,
+     "sim_beta_med": 0.019518364076870638,
+     "sim_HE_p_med": 0.06843901889959567,
+     "sim_HE_p_95": [
+      0.000698783906316818,
+      0.2899792925100133
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.9833844298048009,
+    "R2_JG_VS_innov": 0.9667940931938744,
+    "sim_R2_JG_VS_levels_med": 0.9924966071085419,
+    "sim_R2_JG_VS_innov_med": 0.9820074263837433,
+    "R2_JG_RV_levels": 0.45188627087345673,
+    "R2_JG_RV_innov": 0.20467278678541168
+   }
+  },
+  {
+   "cell": "cobb_douglas/j0a1_wage_kaik",
+   "status": "OK",
+   "n_months": 120,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 2,
+    "RV": 3,
+    "VS": 2
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.001,
+    "2": 0.783,
+    "3": 0.216
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.01427062438163894,
+     "beta_p_boot_5_95": [
+      0.010127820749052325,
+      0.022731122533454353
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.42401469708691925,
+     "HE_p_boot_5_95": [
+      0.24580534701193632,
+      0.7339884197314582
+     ],
+     "dR2": 0.42401469708691936,
+     "sim_beta_pos_share": 0.994,
+     "sim_beta_med": 0.04977113219667132,
+     "sim_HE_p_med": 0.4413714433856029,
+     "sim_HE_p_95": [
+      0.018724846864125764,
+      0.8146914898208779
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 105,
+     "k_controls": 0,
+     "df_resid": 103,
+     "n_nonoverlap_equiv": 8.8,
+     "beta_p": 0.0075064189438065355,
+     "beta_p_boot_5_95": [
+      0.0039474191717529744,
+      0.012555244690574738
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.09501009450223072,
+     "HE_p_boot_5_95": [
+      0.025720025885879162,
+      0.2291781165496108
+     ],
+     "dR2": 0.09501009450223073,
+     "sim_beta_pos_share": 0.985,
+     "sim_beta_med": 0.015025830545534939,
+     "sim_HE_p_med": 0.09900163315694434,
+     "sim_HE_p_95": [
+      0.0025388144948766036,
+      0.3248371222347608
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 96,
+     "k_controls": 3,
+     "df_resid": 91,
+     "n_nonoverlap_equiv": 8.0,
+     "beta_p": 0.006784903225355904,
+     "beta_p_boot_5_95": [
+      0.002272216048637963,
+      0.012350278858871884
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.07834274492779818,
+     "HE_p_boot_5_95": [
+      0.007524222619145612,
+      0.22562843246370062
+     ],
+     "dR2": 0.0755983444437309,
+     "sim_beta_pos_share": 0.973,
+     "sim_beta_med": 0.014469806996545053,
+     "sim_HE_p_med": 0.09176613176691156,
+     "sim_HE_p_95": [
+      0.0008068298675182381,
+      0.3562440031912782
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.9972810708205777,
+    "R2_JG_VS_innov": 0.9993858758416015,
+    "sim_R2_JG_VS_levels_med": 0.9904556369508343,
+    "sim_R2_JG_VS_innov_med": 0.9793291037167025,
+    "R2_JG_RV_levels": 0.4229558744858112,
+    "R2_JG_RV_innov": 0.09501009450223072
+   }
+  },
+  {
+   "cell": "cobb_douglas/j1a0_share_kail",
+   "status": "OK",
+   "n_months": 117,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 2,
+    "RV": 3,
+    "VS": 2
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.001,
+    "2": 0.787,
+    "3": 0.212
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.1522519326488389,
+     "beta_p_boot_5_95": [
+      0.07593758028329677,
+      0.21147745091223674
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.37848202056388786,
+     "HE_p_boot_5_95": [
+      0.13851612543596772,
+      0.571375724951666
+     ],
+     "dR2": 0.37848202056388797,
+     "sim_beta_pos_share": 0.938,
+     "sim_beta_med": 0.06375946281278602,
+     "sim_HE_p_med": 0.24211988603989532,
+     "sim_HE_p_95": [
+      0.0006098184585371012,
+      0.7321899428851334
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.04373806722519691,
+     "beta_p_boot_5_95": [
+      0.02510095816924092,
+      0.06497152344606591
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.09109621432512836,
+     "HE_p_boot_5_95": [
+      0.03174515343592871,
+      0.20013381366776406
+     ],
+     "dR2": 0.09109621432512835,
+     "sim_beta_pos_share": 0.99,
+     "sim_beta_med": 0.02104235094657201,
+     "sim_HE_p_med": 0.07216922166758608,
+     "sim_HE_p_95": [
+      0.0021934757731726117,
+      0.2778592390893639
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 93,
+     "k_controls": 3,
+     "df_resid": 88,
+     "n_nonoverlap_equiv": 7.8,
+     "beta_p": 0.04518107471722861,
+     "beta_p_boot_5_95": [
+      0.023296970850239386,
+      0.06857338407282461
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.09714520642737297,
+     "HE_p_boot_5_95": [
+      0.028356871159577902,
+      0.2061207258708587
+     ],
+     "dR2": 0.09542840981485497,
+     "sim_beta_pos_share": 0.975,
+     "sim_beta_med": 0.02191663608662956,
+     "sim_HE_p_med": 0.07555392802625585,
+     "sim_HE_p_95": [
+      0.0008038289466178205,
+      0.2977258113869507
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.99345060507456,
+    "R2_JG_VS_innov": 0.9851010394504185,
+    "sim_R2_JG_VS_levels_med": 0.9931521676454604,
+    "sim_R2_JG_VS_innov_med": 0.9840699292616786,
+    "R2_JG_RV_levels": 0.37727865400409594,
+    "R2_JG_RV_innov": 0.09109621432512838
+   }
+  },
+  {
+   "cell": "cobb_douglas/j1a1_share_kaik",
+   "status": "OK",
+   "n_months": 117,
+   "sim_resim_rel_err": 0.0,
+   "n_sim": 1000,
+   "ar_p_real": {
+    "JG": 3,
+    "RV": 2,
+    "VS": 3
+   },
+   "ar_p_sim_JG_share": {
+    "0": 0.0,
+    "1": 0.001,
+    "2": 0.833,
+    "3": 0.166
+   },
+   "specs": {
+    "levels_same_sample": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.04681215803246948,
+     "beta_p_boot_5_95": [
+      0.040378770918331086,
+      0.06080761706898363
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.6913661414883382,
+     "HE_p_boot_5_95": [
+      0.40560718289646996,
+      0.8683729522114984
+     ],
+     "dR2": 0.6913661414883382,
+     "sim_beta_pos_share": 0.995,
+     "sim_beta_med": 0.054580763469768076,
+     "sim_HE_p_med": 0.47158433382614784,
+     "sim_HE_p_95": [
+      0.045014067172346524,
+      0.8295102460886546
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_none": {
+     "n": 102,
+     "k_controls": 0,
+     "df_resid": 100,
+     "n_nonoverlap_equiv": 8.5,
+     "beta_p": 0.0286573214012592,
+     "beta_p_boot_5_95": [
+      0.0020669495405519277,
+      0.051494482457497506
+     ],
+     "test_H1": "SUPPORT",
+     "HE_p": 0.06021242574400398,
+     "HE_p_boot_5_95": [
+      0.0016665404709951216,
+      0.1860301596264095
+     ],
+     "dR2": 0.06021242574400398,
+     "sim_beta_pos_share": 0.983,
+     "sim_beta_med": 0.017615768973032745,
+     "sim_HE_p_med": 0.10857457169117793,
+     "sim_HE_p_95": [
+      0.0037041851790906998,
+      0.3260660366057908
+     ],
+     "verdict_sim": "AGREE"
+    },
+    "innov_v5_all_joint": {
+     "n": 93,
+     "k_controls": 3,
+     "df_resid": 88,
+     "n_nonoverlap_equiv": 7.8,
+     "beta_p": 0.02774960774662013,
+     "beta_p_boot_5_95": [
+      -0.005143562385107589,
+      0.04834263484716161
+     ],
+     "test_H1": "NULL",
+     "HE_p": 0.0567106082270419,
+     "HE_p_boot_5_95": [
+      0.0011854051946737824,
+      0.17407225463401427
+     ],
+     "dR2": 0.05635930152120815,
+     "sim_beta_pos_share": 0.976,
+     "sim_beta_med": 0.01722930418820446,
+     "sim_HE_p_med": 0.10226677723865876,
+     "sim_HE_p_95": [
+      0.0007737969841786937,
+      0.33313505609263117
+     ],
+     "verdict_sim": "AGREE"
+    }
+   },
+   "mechanical": {
+    "R2_JG_VS_levels": 0.9840560420863018,
+    "R2_JG_VS_innov": 0.9766594246414184,
+    "sim_R2_JG_VS_levels_med": 0.9935408399575996,
+    "sim_R2_JG_VS_innov_med": 0.9858584331875898,
+    "R2_JG_RV_levels": 0.7004921017342003,
+    "R2_JG_RV_innov": 0.06021242574400398
+   }
+  }
+ ]
+}

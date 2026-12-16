@@ -1,0 +1,82 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/query/v1",
+  "body": {
+   "survey": "geih",
+   "period": "2026-09",
+   "measure": "mean",
+   "measure_variable": "INGLABO",
+   "group_by": [
+    "OFICIO_C8"
+   ],
+   "filters": {
+    "OFICIO_C8": [
+     "2512",
+     "2511",
+     "2513",
+     "2519",
+     "1330",
+     "2521"
+    ]
+   },
+   "per_page": 20
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-07T12:13:58.182Z",
+   "survey": "geih",
+   "period": "2026-09",
+   "period_to": null,
+   "months": 1,
+   "year": 2026,
+   "module": "employed",
+   "joined_modules": [],
+   "measure": "mean",
+   "measure_variable": "INGLABO",
+   "measure_label": "Ingresos laborales",
+   "weight": "weight",
+   "unit": "people",
+   "total": null,
+   "cases": 276,
+   "suppressed": 4,
+   "suppressed_cases": 36,
+   "truncated": false,
+   "groups": [
+    {
+     "keys": {
+      "OFICIO_C8": "2512"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 152,
+     "value": 6176820.673558695,
+     "share": null,
+     "share_margin": null,
+     "value_margin": 1255957.6883646513
+    },
+    {
+     "keys": {
+      "OFICIO_C8": "2511"
+     },
+     "labels": {
+      "OFICIO_C8": null
+     },
+     "cases": 88,
+     "value": 5367952.444835311,
+     "share": null,
+     "share_margin": null,
+     "value_margin": 1505499.219179289
+    }
+   ],
+   "notes": [
+    "Counts only people with a row in module employed, not everyone surveyed.",
+    "4 groups with fewer than 30 survey rows are left out (36 survey rows in all); `total` and `cases` still include them. A group left out has no known size: never rank it, call it small or zero, or compare it with the groups answered. Say it has no figure.",
+    "Estimates from a sample. `value_margin` is each figure's 95% margin either way, and a minimum: it treats survey rows as independent, while DANE's sample is drawn in clusters of neighbouring dwellings, so the true margin is wider. Give each figure with its margin. Where two figures' ranges (figure ± margin) overlap, the answer does not show they differ: do not rank them or call one higher.",
+    "The answer holds counts and amounts, not reasons: state what it shows and mark any explanation as your own reading."
+   ]
+  }
+ }
+}

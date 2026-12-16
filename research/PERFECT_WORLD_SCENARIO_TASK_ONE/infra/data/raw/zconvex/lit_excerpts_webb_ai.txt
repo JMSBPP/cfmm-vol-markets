@@ -1,0 +1,17 @@
+--- webb_ai.txt lines 15-30 ---
+                                                      Abstract
+
+           I develop a new method to predict the impacts of any technology on occupations. I use the
+        overlap between the text of job task descriptions and the text of patents to construct a measure of
+        the exposure of tasks to automation. I first apply the method to historical cases such as software
+        and industrial robots. I establish that occupations I measure as highly exposed to previous
+        automation technologies saw declines in employment and wages over the relevant periods. I
+        use the fitted parameters from the case studies to predict the impacts of artificial intelligence.
+        I find that, in contrast to software and robots, AI is directed at high-skilled tasks. Under the
+        assumption that historical patterns of long-run substitution will continue, I estimate that AI will
+        reduce 90:10 wage inequality, but will not affect the top 1%.
+
+
+        Keywords: artificial intelligence, robotics, technology, patents, occupations
+        JEL-codes: J23, J24, O33
+

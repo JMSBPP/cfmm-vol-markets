@@ -1,0 +1,79 @@
+{
+ "title": "GEIH 2017-Q4 DBL_MAX sentinel fix — diff evidence (post-milestone-2 correction)",
+ "generated": "2026-12-10",
+ "changed_months": {
+  "2017-09": {
+   "before": {
+    "wmean_inglabo_pos": Infinity,
+    "inglabo_missing_frac": 0.0,
+    "p6500_wmean_emp": Infinity,
+    "emp_coverage_frac": 1.0
+   },
+   "after": {
+    "wmean_inglabo_pos": 1019632.5239940216,
+    "inglabo_missing_frac": 0.14616761814680945,
+    "p6500_wmean_emp": 1216640.6949025183,
+    "emp_coverage_frac": 0.9071091467525657
+   },
+   "cause": "DANE CSV missing-value sentinel DBL_MAX=1.79769313486232e+308 in P6500 AND INGLABO counted as positive wage -> fex*x overflowed to inf; coverage_frac=1.0 bogus. Fixed in parse_geih.py (_num + pandas guards: |v|>=1e30 or non-finite -> missing).",
+   "hard_gates": "employed_total/n_employed/sum_fex_all/occ_shares unchanged (verified vs committed m2 values)"
+  },
+  "2017-10": {
+   "before": {
+    "wmean_inglabo_pos": Infinity,
+    "inglabo_missing_frac": 0.0,
+    "p6500_wmean_emp": Infinity,
+    "emp_coverage_frac": 1.0
+   },
+   "after": {
+    "wmean_inglabo_pos": 963770.0102707419,
+    "inglabo_missing_frac": 0.1598999802592617,
+    "p6500_wmean_emp": 1131092.5288024643,
+    "emp_coverage_frac": 0.8972851335656213
+   },
+   "cause": "DANE CSV missing-value sentinel DBL_MAX=1.79769313486232e+308 in P6500 AND INGLABO counted as positive wage -> fex*x overflowed to inf; coverage_frac=1.0 bogus. Fixed in parse_geih.py (_num + pandas guards: |v|>=1e30 or non-finite -> missing).",
+   "hard_gates": "employed_total/n_employed/sum_fex_all/occ_shares unchanged (verified vs committed m2 values)"
+  },
+  "2017-11": {
+   "before": {
+    "wmean_inglabo_pos": Infinity,
+    "inglabo_missing_frac": 0.0,
+    "p6500_wmean_emp": Infinity,
+    "emp_coverage_frac": 1.0
+   },
+   "after": {
+    "wmean_inglabo_pos": 1009999.9895829199,
+    "inglabo_missing_frac": 0.153596757852077,
+    "p6500_wmean_emp": 1180290.9430557042,
+    "emp_coverage_frac": 0.8964081207704321
+   },
+   "cause": "DANE CSV missing-value sentinel DBL_MAX=1.79769313486232e+308 in P6500 AND INGLABO counted as positive wage -> fex*x overflowed to inf; coverage_frac=1.0 bogus. Fixed in parse_geih.py (_num + pandas guards: |v|>=1e30 or non-finite -> missing).",
+   "hard_gates": "employed_total/n_employed/sum_fex_all/occ_shares unchanged (verified vs committed m2 values)"
+  },
+  "2017-12": {
+   "before": {
+    "wmean_inglabo_pos": Infinity,
+    "inglabo_missing_frac": 0.0,
+    "p6500_wmean_emp": Infinity,
+    "emp_coverage_frac": 1.0
+   },
+   "after": {
+    "wmean_inglabo_pos": 957568.7907382685,
+    "inglabo_missing_frac": 0.16834511820584244,
+    "p6500_wmean_emp": 1122526.2866857098,
+    "emp_coverage_frac": 0.8840464450453316
+   },
+   "cause": "DANE CSV missing-value sentinel DBL_MAX=1.79769313486232e+308 in P6500 AND INGLABO counted as positive wage -> fex*x overflowed to inf; coverage_frac=1.0 bogus. Fixed in parse_geih.py (_num + pandas guards: |v|>=1e30 or non-finite -> missing).",
+   "hard_gates": "employed_total/n_employed/sum_fex_all/occ_shares unchanged (verified vs committed m2 values)"
+  }
+ },
+ "unchanged": "all other 74 months byte-identical wage/coverage fields; hard gates unchanged for the 4 repaired months",
+ "rerun": "fix_2017q4.py: parse_zip on downloads/2017-{09,10,11,12}.zip, no Infinity/NaN in output, hard gates vs committed m2 within 1e-6 rel, occ_shares within 1e-9",
+ "coverage_after": {
+  "2017-09": 0.9071,
+  "2017-10": 0.8973,
+  "2017-11": 0.8964,
+  "2017-12": 0.884
+ },
+ "note": "milestone-2 gate logged wage-field changes but did not assert finiteness; rerun_emp.py now has a finite gate"
+}

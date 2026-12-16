@@ -1,0 +1,219 @@
+{
+ "request": {
+  "path": "/co/banrep/series/v1",
+  "body": {
+   "series_code": "15152",
+   "from_date": "2016-01-01",
+   "to_date": "2026-09-30"
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-10T01:37:17.431Z",
+   "found": true,
+   "series_code": "15152",
+   "from_date": "2016-01-01",
+   "to_date": "2026-09-30",
+   "series": {
+    "id": "15152",
+    "name": "Producto Interno Bruto (PIB) real, Trimestral, base: 2015, Ajuste estacional",
+    "description": "Trimestral, miles de millones COP, ajuste estacional, precios constantes, base: 2015",
+    "category": "Actividad económica, mercado laboral y cuentas financieras",
+    "subcategory": "Producto Interno Bruto",
+    "topic": "Producto Interno Bruto",
+    "frequency": "quarterly",
+    "unit": "Miles de millones COP, base 2015",
+    "unit_symbol": "Miles de millones COP",
+    "source": "Departamento Administrativo Nacional de Estadística (DANE)",
+    "produced_by_banrep": false,
+    "geography": "Nacional",
+    "seasonal_adjustment": "Ajuste estacional",
+    "base_period": "2015",
+    "prices": "Precios constantes",
+    "decimals": 2,
+    "definition": "El producto interno bruto (PIB) es el indicador más utilizado para caracterizar el estado de la economía en su conjunto y representa el resultado final de la actividad productiva dentro de un país. Esta medición es importante porque ofrece información sobre el tamaño de la economía y su desempeño, y sirve para hacer comparaciones frente a otros países. \n\n El PIB mide el valor de mercado de todos los bienes y servicios finales, es decir, los que adquiere el consumidor final, que son producidos dentro de las fronteras de un país en un período determinado (generalmente un trimestre o un año).",
+    "methodology_url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-trimestrales",
+    "first_date": "2005-03-31",
+    "last_date": "2026-09-30",
+    "last_load_date": "2026-11-19",
+    "next_load_date": "2027-02-19"
+   },
+   "count": 43,
+   "observations": [
+    {
+     "date": "2016-03-31",
+     "value": 204822.94
+    },
+    {
+     "date": "2016-06-30",
+     "value": 204603.7
+    },
+    {
+     "date": "2016-09-30",
+     "value": 205477.48
+    },
+    {
+     "date": "2016-12-31",
+     "value": 206584.88
+    },
+    {
+     "date": "2017-03-31",
+     "value": 206557.43
+    },
+    {
+     "date": "2017-06-30",
+     "value": 207946.31
+    },
+    {
+     "date": "2017-09-30",
+     "value": 208690.97
+    },
+    {
+     "date": "2017-12-31",
+     "value": 209461.29
+    },
+    {
+     "date": "2018-03-31",
+     "value": 211083.84
+    },
+    {
+     "date": "2018-06-30",
+     "value": 212776.87
+    },
+    {
+     "date": "2018-09-30",
+     "value": 214616.51
+    },
+    {
+     "date": "2018-12-31",
+     "value": 215530.77
+    },
+    {
+     "date": "2019-03-31",
+     "value": 217785.62
+    },
+    {
+     "date": "2019-06-30",
+     "value": 219998.19
+    },
+    {
+     "date": "2019-09-30",
+     "value": 221262.02
+    },
+    {
+     "date": "2019-12-31",
+     "value": 222178.17
+    },
+    {
+     "date": "2020-03-31",
+     "value": 218486.08
+    },
+    {
+     "date": "2020-06-30",
+     "value": 183169.35
+    },
+    {
+     "date": "2020-09-30",
+     "value": 201316.67
+    },
+    {
+     "date": "2020-12-31",
+     "value": 214927.91
+    },
+    {
+     "date": "2021-03-31",
+     "value": 222367.96
+    },
+    {
+     "date": "2021-06-30",
+     "value": 216618.81
+    },
+    {
+     "date": "2021-09-30",
+     "value": 228541.15
+    },
+    {
+     "date": "2021-12-31",
+     "value": 238715.09
+    },
+    {
+     "date": "2022-03-31",
+     "value": 239390.38
+    },
+    {
+     "date": "2022-06-30",
+     "value": 243762.85
+    },
+    {
+     "date": "2022-09-30",
+     "value": 245410.6
+    },
+    {
+     "date": "2022-12-31",
+     "value": 244091.17
+    },
+    {
+     "date": "2023-03-31",
+     "value": 245813.71
+    },
+    {
+     "date": "2023-06-30",
+     "value": 244763.12
+    },
+    {
+     "date": "2023-09-30",
+     "value": 244580.47
+    },
+    {
+     "date": "2023-12-31",
+     "value": 245685.69
+    },
+    {
+     "date": "2024-03-31",
+     "value": 247276.77
+    },
+    {
+     "date": "2024-06-30",
+     "value": 247534.41
+    },
+    {
+     "date": "2024-09-30",
+     "value": 248599.32
+    },
+    {
+     "date": "2024-12-31",
+     "value": 252079.5
+    },
+    {
+     "date": "2025-03-31",
+     "value": 252551.31
+    },
+    {
+     "date": "2025-06-30",
+     "value": 253029.41
+    },
+    {
+     "date": "2025-09-30",
+     "value": 258279.91
+    },
+    {
+     "date": "2025-12-31",
+     "value": 257212.29
+    },
+    {
+     "date": "2026-03-31",
+     "value": 258421.73
+    },
+    {
+     "date": "2026-06-30",
+     "value": 261591.23
+    },
+    {
+     "date": "2026-09-30",
+     "value": 259546.21
+    }
+   ]
+  }
+ }
+}

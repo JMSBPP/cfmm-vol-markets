@@ -1,0 +1,30 @@
+{
+ "filemap": {
+  "Enero.zip": "22349",
+  "Febrero.zip": "22466",
+  "Marzo.zip": "22553",
+  "Abril.zip": "22610",
+  "Mayo.zip": "22819",
+  "Junio.zip": "22888",
+  "Julio.zip": "22917",
+  "Agosto.zip": "22946",
+  "Septiembre.zip": "23017",
+  "Octubre.zip": "23081",
+  "Noviembre.zip": "23115",
+  "Diciembre.zip": "23243"
+ },
+ "sizes": {
+  "Enero.zip": 65.92,
+  "Febrero.zip": 68.63,
+  "Marzo.zip": 70.88,
+  "Abril.zip": 60.89,
+  "Mayo.zip": 64.83,
+  "Junio.zip": 65.04,
+  "Julio.zip": 64.2,
+  "Agosto.zip": 67.71,
+  "Septiembre.zip": 61.6,
+  "Octubre.zip": 58.56,
+  "Noviembre.zip": 66.74,
+  "Diciembre.zip": 67.21
+ }
+}
