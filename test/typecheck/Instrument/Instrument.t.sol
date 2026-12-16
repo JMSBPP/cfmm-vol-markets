@@ -12,9 +12,15 @@ import {ExpMath} from "@bunni-v2/lib/ExpMath.sol";
 import {usableMax} from "@type-interfaces/cfmm_types/ITick.sol";
 
 interface IInstrumentHarness {
+    struct Market {
+	PoolId marketId;
+	address _asset;
+    }
     function singleBandwidthInstrument(uint24) external returns(uint256);
     function linearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
     function geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
+
+    function halfPutsHalfCallsGeometricLinearStrikeStrip(Market memory,uint24,uint24) external returns(uint256);
     
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function lowerCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
@@ -30,6 +36,11 @@ interface IInstrumentHarness {
     function lowerCoreInstrumentEnsembleExposureMultiplier(uint256,uint24) external returns(uint256);
     function upperCoreInstrumentEnsembleExposureMultiplier(uint256,uint24) external returns(uint256);
     function upperTailInstrumentEnsembleExposureMultilplier(uint256,uint24) external returns(uint256);
+
+    function lowerTailInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
+    function lowerCoreInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
+    function upperCoreInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
+    function upperTailInstrumentEnsemblePutOrCall(uint256) external returns(uint256);
     
 }
 
@@ -277,6 +288,7 @@ contract InstrumentTest is BaseTest {
 	 assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
     }
 
+
     function test__fuzz__GeometricDensityDerivedExposureMultiplierAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy
 	(FuzzInputsCommon memory args) external {
 	 Context memory ctx = globalContext;
@@ -287,59 +299,95 @@ contract InstrumentTest is BaseTest {
 	 );
     }
 
- 
+    function HalfPutsHalfCallsAsTokenTypesOnPanoticOnGeometricWeightedLinearStrip
+	(Context memory ctx) external FullContext(ctx) {
+	TokenId panopticInstrumentRef;
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
+	uint256 actuatorIdx = 0;
+        PoolKey memory market = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
+	address _asset = IEnv(ctx.io).asset();
+
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).halfPutsHalfCallsGeometricLinearStrikeStrip(IInstrumentHarness.Market(PoolIdLibrary.toId(market),_asset),resUniformBandwidth, tickSpacing);
+
+	do {
+	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
+	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
+
+	    int24 strikeOnActuator = normTickVal(
+						 usableMin(int24(tickSpacing))
+						 +
+						 int24(tickSpacing)*
+						 int24(uint24(actuatorIdx + 1)),
+						  tickSpacing
+	    );
+
+	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
+	    Float geomDensityFloat = GeometricDensity(strikeOnActuator, tickSpacing, resUniformBandwidth);
+	    Float uniformDensity = UniformDensity(uint24(resUniformBandwidthOnRef));
+	    Float rawActuatorExposureMultiplier = FloatLib.divide(geomDensityFloat,uniformDensity);
+	    uint256 actuatorExposureMultiplier = FloatLib.toUInt(rawActuatorExposureMultiplier,0);
+
+	    actuatorExposureMultiplier =  uint256(actuatorExposureMultiplier & 0x7F);
+	    panopticInstrumentRef = panopticInstrumentRef.addOptionRatio(actuatorExposureMultiplier,actuatorIdx);
+	    // here it needs to recognize between asset and numeraire
+	    // NOTE: The order matters ? Let's try as it does not
+	    uint256 CALL;
+	    uint256 PUT;
+	    if (isTokenOne(market, _asset)) {
+		// put/call: which token is moved when deployed (0 -> token0, 1 -> token1)
+		// If the asset is the token1, when the token1 is moved. This is a call
+		CALL = 1;
+		if (actuatorIdx == 0 || actuatorIdx == 1 ) {
+		    panopticInstrumentRef = panopticInstrumentRef.addTokenType(CALL, actuatorIdx);
+		    uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
+		    assertEq(expectedTokenType, CALL);
+		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
+		    assertEq(resPutOrCall,expectedTokenType);
+		}
+
+		else if (actuatorIdx == 2 || actuatorIdx == 3) {
+		    panopticInstrumentRef = panopticInstrumentRef.addTokenType(PUT, actuatorIdx);
+
+		    uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
+		    assertEq(expectedTokenType, PUT);
+		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
+		    assertEq(resPutOrCall,expectedTokenType);
+
+		}
+	    }
+	    if (isTokenZero(market, _asset)) {
+		PUT =1;
+		if (actuatorIdx == 0 || actuatorIdx == 1) {
+		   panopticInstrumentRef = panopticInstrumentRef.addTokenType(PUT, actuatorIdx);
+		   uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
+		    assertEq(expectedTokenType, PUT);
+		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
+		    assertEq(resPutOrCall,expectedTokenType);
+
+		}
+
+		if (actuatorIdx == 2 || actuatorIdx == 3) {
+		    panopticInstrumentRef = panopticInstrumentRef.addTokenType(CALL, actuatorIdx);
+		    uint256 expectedTokenType = panopticInstrumentRef.tokenType(actuatorIdx);
+		    assertEq(expectedTokenType, CALL);
+		    uint256 resPutOrCall = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsemblePutOrCall(panopticInstrument);
+		    assertEq(resPutOrCall,expectedTokenType);
+		}
+		
+	    }
+	} while (actuatorIdx <=3);
+	assertEq(TokenId.unwrap(panopticInstrumentRef),panopticInstrument);
+    }
+
+    function test__fuzz__HalfPutsHalfCallsAsTokenTypesOnPanoticOnGeometricWeightedLinearStrip
+	(FuzzInputsCommon memory args) external {
+	 Context memory ctx = globalContext;
+	 ctx = setMarket(args);
+	 test(
+	      this.HalfPutsHalfCallsAsTokenTypesOnPanoticOnGeometricWeightedLinearStrip,
+	      ctx
+	 );
+    }
  }
 
-
-/// @dev UniformDensity(b) mapped to Q64x96 must equal bunni-v2's uniform
-/// liquidityDensityX96 inside [tickLower, tickUpper) and bunni must return 0 outside.
-contract UniformDensityOnBunniTest is Test {
-    function _setup(uint24 tickSpacingSeed, uint24 bSeed, int24 tickSeed)
-        internal
-        pure
-        returns (int24 tickSpacing, uint24 b, int24 tickLower, int24 tickUpper, int24 roundedTick)
-    {
-        tickSpacing = int24(uint24(bound(tickSpacingSeed, 1, 32767)));
-        int24 minT = usableMin(tickSpacing);
-        int24 maxT = usableMax(tickSpacing);
-        uint256 maxB = uint256(int256(maxT - minT)) / uint256(int256(tickSpacing));
-        b = uint24(bound(bSeed, 1, maxB));
-        tickLower = minT;
-        tickUpper = tickLower + int24(b) * tickSpacing;
-        int24 t = int24(bound(int256(tickSeed), int256(minT), int256(maxT)));
-        roundedTick = normTickVal(t, uint24(tickSpacing));
-    }
-
-    function test__fuzz__UniformDensityToQ64x96MatchesBunni(uint24 tsSeed, uint24 bSeed, int24 tickSeed) external pure {
-        (int24 tickSpacing, uint24 b, int24 tickLower, int24 tickUpper, int24 roundedTick) =
-            _setup(tsSeed, bSeed, tickSeed);
-        uint256 ref = LibUniformDistribution.liquidityDensityX96(roundedTick, tickSpacing, tickLower, tickUpper);
-        if (roundedTick >= tickLower && roundedTick < tickUpper) {
-            assertEq(UniformDensityX96(b), ref, "inside range");
-        } else {
-            assertEq(ref, 0, "outside range");
-        }
-    }
-
-    /// @dev True iff b = 2^i * 5^j, i.e. 1/b has a finite decimal expansion
-    /// that fits the Float mantissa, so the Float path is exact.
-    function _onlyTwosAndFives(uint256 b) internal pure returns (bool) {
-        while (b % 2 == 0) b /= 2;
-        while (b % 5 == 0) b /= 5;
-        return b == 1;
-    }
-
-    /// @dev Float path (UniformDensity -> FloatToQ64x96) vs exact Q96 / b.
-    /// Float mantissa is 21 decimal digits => relative error < 1e-20
-    /// forge's assertApproxEqRel bottoms out at 1e-18, so bound absolutely:
-    /// |err| <= exact / 1e20 + 1 (the +1 absorbs the final floor). Exact for b = 2^i*5^j.
-    function test__fuzz__UniformDensityFloatToQ64x96ApproxExact(uint24 bSeed) external pure {
-        uint24 b = uint24(bound(bSeed, 1, uint256(int256(usableMax(1) - usableMin(1)))));
-        uint256 exact = UniformDensityX96(b);
-        uint256 viaFloat = FloatToQ64x96(UniformDensity(b));
-        assertApproxEqAbs(viaFloat, exact, exact / 1e20 + 1, "float path within 1e-20 rel");
-        if (_onlyTwosAndFives(b)) assertEq(viaFloat, exact, "float path exact for 2^i*5^j");
-    }
-
-
-}

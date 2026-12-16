@@ -51,7 +51,7 @@ Now, let's start with a opinionated simple case. We have the full range
 	\end{aligned}
 \]   (DONE)
 
-4.\(\ell\, (i_k(\Delta_i\, , \, j), \iota \, (j)) \leftrightarrow \mathcal{r}_j\)   (HERE)
+4.\(\ell\, (i_k(\Delta_i\, , \, j), \iota \, (j)) \leftrightarrow \mathcal{r}_j\)   (DONE)
 
 
 \[
@@ -72,7 +72,7 @@ Use \(\xi_{\texttt{repl}} \, (\Delta_i) \, = \, 1.0001^{-\Delta_i/2} \), then:
 
 \[
 	\begin{aligned}
-		\forall_{j:: [0:3]}\quad \, \mathcal{r}_j :: [1:127] \quad L \, (i_k(\Delta_i\, , \, j), \iota \, (j)) \,  = \, \mathcal{r}_j \, \ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j)) \, N_{\sigma} \\
+		\forall_{j:: [0:3]}\quad \, \mathcal{\omega}_j :: [1:127] \quad L \, (i_k(\Delta_i\, , \, j), \iota \, (j)) \,  = \, \omega_j \, \ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j)) \, N_{\sigma} \\
 	\end{aligned}
 \]
 
@@ -95,34 +95,16 @@ On the region:
 		\\
 		\implies \\
 		\\
-	    \mathcal{r}_j \, \ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j)) \, N_{\sigma} = \ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi) \, N_\sigma \\
+	    \omega_j \, \ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j)) \, N_{\sigma} = \ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi) \, N_\sigma \\
 		\\
 		\implies \\
 		\\
-		\mathcal{r}_j = \frac{\ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi)}{\ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j))}
-	\end{aligned}
-\]
-
-Define: 
-\[
-	\begin{aligned}
-		\omega^{\mathcal{G}}_j = \frac{r_j \, \ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j))}{\sum_h \, r_h \, \ell_{U}\, (i_k(\Delta_i\, , \, h), \iota \, (h))}
-	\end{aligned}
-\]
-
-Then solve: 
-\[
-	\begin{aligned}
-		\inf_{\mathcal{r}} \, \sum_{j=0}^{3} \, \Big ( \, \ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi)\, -  \, \omega^{\mathcal{G}}_j \, \Big) \\
-		\text{s.t} \\ 
-    	\\ 	
-		\mathcal{r}_j :: [1:127]
+		\omega_j = \frac{\ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi)}{\ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j))}
 	\end{aligned}
 \]
 
 
-
-5. first two are puts, the other two are calls
+5. first two are puts, the other two are calls  (HERE)
 6. All are longs
 7. what about risk partners ?
    - represents a pointer to another leg ==> bounded(0,3)

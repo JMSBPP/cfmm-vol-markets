@@ -8,6 +8,7 @@ use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAll
 InstrumentWithUnionInstrumentId, InstrumentIdOnInstrument};
 
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingFromWord};
+use custom_utils::cfmm_types::Market::{Market,MarketFromCalldata};
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 
 use Exposure::ExposureMultiplier::{ReturnExposureMultiplier,ExposureMultiplierOnProtocolInstrumentId};
@@ -23,9 +24,13 @@ const SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR = 0xa66c30eb;
 // cast sig "linearStrikeStripAllocationPolicy(uint24,uint24)"
 const LINEAR_STRIKE_ALLOCATION_POLICY_SELECTOR = 0x94c07f5d;
 
-
 // cast sig "geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24)"
 const GEOMETRIC_DENSITY_WITH_LINEAR_STRIKE_STRIP_ALLOCATION_POLICY_SELECTOR = 0x3aeb8581;
+
+
+// cast sig "halfPutsHalfCallsGeometricLinearStrikeStrip((bytes32,address),uint24,uint24)"
+const HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIKE_SELECTOR = 0x11f2de6c;
+
 
 // cast sig "lowerTailInstrumentEnsembleBandwidth(uint256)"
 const LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR = 0x79e11706;
@@ -86,6 +91,28 @@ run {
 	panopticInstrument = InstrumentWithUnionInstrumentId(panopticInstrument,InstrumentIdOnInstrument(midInstrument));	
 	ReturnInstrument(panopticInstrument);
     }
+
+    else if selector == HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIKE_SELECTOR {
+    	 let market: Market = MarketFromCalldata(4);
+    	 let halfPutHalfCallsEnsemble: Ensemble = HalfPutsHalfCallsEnsemble(market);
+
+	 // TODO: This si tmp as it has severe code duplication of the function above
+	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(68));
+	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(100));
+	let mut midInstrument: InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(geometricEnsemble);
+	geometricEnsemble = GeometricDensityEnsemble(geometricEnsemble, tickSpacing);
+	
+	let jointEnsemble : Ensemble = JoinEnsembles(geometricEnsemble, halfPutHalfCallsEnsemble);
+	let onlyHalfPutsAndCallsInstrument: InstrumentV2(panoptic) = HalfPutsHalfCallsPanopticInstrument(halfPutHalfCallsEnsemble);
+	
+	let mut panopticInstrument : InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(geometricEnsemble);
+
+	panopticInstrument = InstrumentWithUnionInstrumentId(panopticInstrument,InstrumentIdOnInstrument(midInstrument));
+
+	panopticInstrument =  JointInstruments(panopticInstrument, onlyHalfPutsAndCallsInstrument);
+	ReturnInstrument(panopticInstrument);
+	
+    }    
     // ================================ \(\iota^{\star}\) ==================================================
     else if selector == LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR {
     	 ReturnBandwidth(SameBandwidthOnProtocolInstrumentId(panoptic,@evm_calldataload(4)));

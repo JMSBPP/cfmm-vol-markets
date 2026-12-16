@@ -62,6 +62,15 @@ function emptyMarketKeyPeriphery () pure returns (PoolKeyPeriphery memory market
 }
 
 
+function isTokenZero(PoolKey memory key, address _asset) pure returns(bool) {
+    Currency.unwrap(key.currency0) == _asset;
+}
+
+function isTokenOne(PoolKey memory key, address _asset) pure returns(bool) {
+    Currency.unwrap(key.currency1) == _asset;
+}
+
+
 uint8 constant ENSEMBLER_NUMBER_ACTUATORS  = uint8(4);
 
 UD60x18 constant LOW_IMPLIED_VARIANCE = UD60x18.wrap(825272784893893846); 
