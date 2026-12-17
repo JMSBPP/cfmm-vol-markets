@@ -1,10 +1,52 @@
 
 use Instrument::Ensemble::ActuatorsIdx;
+use Instrument::Instrument::InstrumentId;
+use std::membytes::{membytes,membytes_new, membytes_write};
+use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 
 const SolvencyAssociate = struct {
       associate_idx: u256
 };
 
-const SolvencyAssociateFromActuatorIdx = fn (idx: ActuatorsIdx ) SolvencyAssociate {
-      @set_field(@uninit(SolvencyAssociate), "associate_idx", idx);
+// ===============================INPUT ================================================
+
+const SolvencyAssociatePanopticWord = fn(self: SolvencyAssociate ) u256 {
+        @evm_and( SolvencyAssociateWord(self), 0x2)
 };
+
+const SolvencyAssociateWord = fn(self: SolvencyAssociate ) u256 {
+      @get_field(self, "associate_idx")
+};
+
+const SolvencyAssociateOnProtocolInstrumentId = fn (protocol: type, id : InstrumentId , idx: ActuatorsIdx )  SolvencyAssociate {
+      let mut resSolvencyAssociate : SolvencyAssociate = @uninit(SolvencyAssociate);
+
+      if protocol == panoptic {
+      	 let solvencyAssociateWord : u256 = @evm_mod(
+	     @evm_shr(64+%(idx*48)+%10, id),
+	     4
+	 );
+      	 resSolvencyAssociate = SolvencyAssociateFromWord(solvencyAssociateWord);
+      }
+
+      resSolvencyAssociate
+};
+
+const ReturnSolvencyAssociate = fn (self: SolvencyAssociate ) never {
+      let retSolvencyAssociateMemBuffer: membytes = membytes_new(32);
+      membytes_write(retSolvencyAssociateMemBuffer,0,SolvencyAssociateWord(self));
+      @evm_return(retSolvencyAssociateMemBuffer.ptr, retSolvencyAssociateMemBuffer.length);
+};
+
+
+
+// =========================== OUTPUT =============================================
+
+const SolvencyAssociateFromWord = fn (w: u256) SolvencyAssociate {
+      @set_field(@uninit(SolvencyAssociate), "associate_idx", w)
+};
+
+const SolvencyAssociateFromActuatorIdx = fn (idx: ActuatorsIdx ) SolvencyAssociate {
+      @set_field(@uninit(SolvencyAssociate), "associate_idx", idx)
+};
+

@@ -20,7 +20,9 @@ use custom_utils::cfmm_types::Asset::Asset;
 use std::option::Option;
 use std::core::ops::less_equals;
 use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId, MaxEnsembleActuatorsIndex, ActuatorsIdx , ActuatorOnEnsembleIdx,
-LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble, HalfPutsHalfCallsEnsemble, AllLongsEnsemble, EnsemblePutOrCallsToInstrumentId, EnsemblePolaritiesToInstrumentId, SolvencyIndependentEnsemble};
+LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble, HalfPutsHalfCallsEnsemble, AllLongsEnsemble, EnsemblePutOrCallsToInstrumentId, EnsemblePolaritiesToInstrumentId, SolvencyIndependentEnsemble,
+EnsembleSolvencyAssociatesToInstrumentId
+};
 
 use Instrument::Bandwidth::Bandwidth;
 use Instrument::Signal::Signal;

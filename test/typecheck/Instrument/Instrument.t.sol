@@ -19,7 +19,7 @@ interface IInstrumentHarness {
     function halfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
     function allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
 
-    function solvencyDependencyOnInstrumentEnsembleActuator(uint24,uint24) external returns(uint256);
+    function independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
     
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function lowerCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
@@ -416,7 +416,7 @@ contract InstrumentTest is BaseTest {
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
 
-	uint256 resInstrumentId = IInstrumentHarness(panopticInstrumentHarness).solvencyDependencyOnInstrumentEnsembleActuator(tickSpacing,resUniformBandwidth);
+	uint256 resInstrumentId = IInstrumentHarness(panopticInstrumentHarness).independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(tickSpacing,resUniformBandwidth);
 	
 	uint256 actuatorIdx = 0;
 	do {
@@ -444,7 +444,7 @@ contract InstrumentTest is BaseTest {
 	    }
 	    
 	    assertEq(refActuatorSolvencyAssociate ,resActuatorSolvencyAssociate);
-
+	    actuatorIdx++;
 	} while (actuatorIdx <= 3);
 	assertEq(TokenId.unwrap(panopticInstrumentRef),resInstrumentId);
     }

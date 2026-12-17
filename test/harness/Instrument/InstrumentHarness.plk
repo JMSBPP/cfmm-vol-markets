@@ -3,7 +3,7 @@ use std::constructor::return_runtime;
 
 use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord, SameBandwidthOnProtocolInstrumentId};
 use Instrument::Signal::{ReturnAnchorSignal, AnchorSignalOnProtocolInstrumentId};
-use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble, LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble };
+use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble, LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble};
 use Instrument::Instrument::{
     InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument,
     LinearDensityAnchorSignalPanopticInstrument, GeometricDensityLinearStrikeStripPanopticInstrument,
@@ -11,6 +11,7 @@ use Instrument::Instrument::{
 };
 use Instrument::PutOrCall::{ReturnPutOrCall, PutOrCallOnProtocolInstrumentId};
 use Instrument::Polarity::{ReturnPolarity, PolarityOnProtocolInstrumentId};
+use Instrument::SolvencyDependency::{ReturnSolvencyAssociate, SolvencyAssociateOnProtocolInstrumentId};
 
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingFromWord};
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
@@ -73,6 +74,15 @@ const LOWER_CORE_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR = 0xddd24f4c;
 const UPPER_CORE_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR = 0xda636189;
 // cast sig "upperTailInstrumentEnsembleExposureMultilplier(uint256,uint24)"
 const UPPER_TAIL_INSTRUMENT_ENSEMBLE_EXPOSURE_MULTIPLIER_SELECTOR = 0x70409672;
+
+// cast sig "lowerTailInstrumentEnsembleSolvencyAssociate(uint256,uint24)"
+const LOWER_TAIL_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR = 0xc2afcf83;
+// cast sig "lowerCoreInstrumentEnsembleSolvencyAssociate(uint256,uint24)"
+const LOWER_CORE_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR = 0x8a06aaba;
+// cast sig "upperCoreInstrumentEnsembleSolvencyAssociate(uint256,uint24)"
+const UPPER_CORE_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR = 0x2beb7bb5;
+// cast sig "upperTailInstrumentEnsembleSolvencyAssociate(uint256,uint24)"
+const UPPER_TAIL_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR = 0xc584bc2a;
 
 
 init {return_runtime();}
@@ -215,6 +225,49 @@ run {
 							ts,
 							3
 		)
+	);
+   }
+
+   //========================== \( \mathcal{A} \, (\mathcal{E})\) =================================
+   else if selector == LOWER_TAIL_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR {
+   	ReturnSolvencyAssociate (
+				SolvencyAssociateOnProtocolInstrumentId (
+					panoptic,
+					@evm_calldataload(4),
+					0
+				)
+	);
+   }
+
+   else if selector == LOWER_CORE_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR {
+   	ReturnSolvencyAssociate (
+				SolvencyAssociateOnProtocolInstrumentId (
+					panoptic,
+					@evm_calldataload(4),
+					1
+				)
+	);
+
+
+   }
+
+   else if selector == UPPER_CORE_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR {
+      	ReturnSolvencyAssociate (
+				SolvencyAssociateOnProtocolInstrumentId (
+					panoptic,
+					@evm_calldataload(4),
+					2
+				)
+	);
+   }
+
+   else if selector == UPPER_TAIL_INSTRUMENT_ENSEMBLE_SOLVENCY_ASSOCIATE_SELECTOR {
+      	ReturnSolvencyAssociate (
+				SolvencyAssociateOnProtocolInstrumentId (
+					panoptic,
+					@evm_calldataload(4),
+					3
+				)
 	);
    }
    

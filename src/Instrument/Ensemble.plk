@@ -7,13 +7,13 @@ use std::core::uint::try_cast_uint;
 use std::option::unwrap;
 
 use Instrument::Instrument::{ InstrumentId, UnassignedInstrumentId};
-use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator, ActuatorWithLinearDensityAnchorSignal, AnchorSignalOnActuator, ActuatorWithDensity, ActuatorWithPutOrCall, PutOrCallOnActuator, ActuatorWithPolarity, PolarityOnActuator, ActuatorWithSolvencyAssociate};
+use Instrument::Actuator::{Actuator, ActuatorWithOnlyBandwidth, BandwidthOnActuator, ActuatorWithLinearDensityAnchorSignal, AnchorSignalOnActuator, ActuatorWithDensity, ActuatorWithPutOrCall, PutOrCallOnActuator, ActuatorWithPolarity, PolarityOnActuator, ActuatorWithSolvencyAssociate, ActuatorSolvencyAssociate };
 use Instrument::PutOrCall::{PutOrCall, Put, Call, PutOrCallPanopticWord};
 use Instrument::Polarity::{Polarity, LongPolarity, PolarityPanopticWord};
 use Instrument::Bandwidth::{Bandwidth, BandwidthPanopticWord} ;
 use Instrument::Signal::{Signal, AnchorSignal};
 use Instrument::Density::{Density,GeometricDensity};
-use Instrument::SolvencyDependency::SolvencyAssociateFromActuatorIdx;
+use Instrument::SolvencyDependency::{SolvencyAssociate,SolvencyAssociateFromActuatorIdx, SolvencyAssociatePanopticWord};
 use Variance::InputVariance::InputVariance;
 
 
@@ -37,7 +37,7 @@ const SingleBandwidthEnsemble = fn ( l : Bandwidth) Ensemble {
       comptime let mut actuatorIdx = 0;
       inline while less_equals(actuatorIdx,MaxEnsembleActuatorsIndex()) {
       	     resSingleBandwidthEnsemble = @set_field(resSingleBandwidthEnsemble, @field_name(Ensemble, actuatorIdx), ActuatorWithOnlyBandwidth(l));      	           	     
-      	     actuatorIdx = actuatorIdx + 1;
+      	     actuatorIdx = actuatorIdx+%1;
       }
       resSingleBandwidthEnsemble
 };
@@ -119,12 +119,12 @@ const AllLongsEnsemble = fn (E: Ensemble) Ensemble {
 const SolvencyIndependentEnsemble  = fn (E: Ensemble) Ensemble {
       let mut resEnsemble: Ensemble = E;      
       let mut actuatorIdx : ActuatorsIdx= 0;
-      inline while less_equals(idx,MaxEnsembleActuatorsIndex()) {
+      while less_equals(actuatorIdx,MaxEnsembleActuatorsIndex()) {
 	resEnsemble = EnsembleWithActuatorOnIdx (
 						resEnsemble,
 						actuatorIdx,
 						ActuatorWithSolvencyAssociate (
-							ActuatorOnEnsembleIdx(
+							ActuatorOnEnsembleIdx (
 								resEnsemble,
 								actuatorIdx
 							)
@@ -132,7 +132,8 @@ const SolvencyIndependentEnsemble  = fn (E: Ensemble) Ensemble {
 							SolvencyAssociateFromActuatorIdx(actuatorIdx)
 						)
 	);
-	idx=idx+%1;
+
+	actuatorIdx = actuatorIdx + 1;
       }
       resEnsemble
 };
@@ -249,6 +250,25 @@ const EnsemblePolaritiesToInstrumentId = fn (protocol: type, actuators: type, E:
 	    	  let polarity: Polarity(Density) = PolarityOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));
 		  resInstrumentId = resInstrumentId +% @evm_shl(64 +% (actuatorsIdx *% 48) +% 8, PolarityPanopticWord(polarity));
 		  actuatorsIdx = actuatorsIdx +% 1;
+	    }
+	 }
+      }
+      resInstrumentId
+};
+
+const EnsembleSolvencyAssociatesToInstrumentId = fn (protocol: type, actuators: type, E: Ensemble ) InstrumentId {	
+      let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
+
+      if protocol == panoptic {
+      	 if actuators == allActuators {
+	    let mut actuatorsIdx : ActuatorsIdx = 0;
+	    while less_equals(actuatorsIdx, MaxEnsembleActuatorsIndex()) {
+	    	  let actuatorSolvencyAssociate : SolvencyAssociate = ActuatorSolvencyAssociate(ActuatorOnEnsembleIdx(E, actuatorsIdx));
+		   resInstrumentId = resInstrumentId+%(
+		   		   @evm_shl(
+					64+%(actuatorsIdx*48)+%10,
+				        @evm_mod(SolvencyAssociatePanopticWord(actuatorSolvencyAssociate),4)));
+		   actuatorsIdx = actuatorsIdx+%1;
 	    }
 	 }
       }
