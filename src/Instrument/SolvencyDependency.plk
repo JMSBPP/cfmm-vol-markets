@@ -11,7 +11,7 @@ const SolvencyAssociate = struct {
 // ===============================INPUT ================================================
 
 const SolvencyAssociatePanopticWord = fn(self: SolvencyAssociate ) u256 {
-        @evm_and( SolvencyAssociateWord(self), 0x2)
+        @evm_and( SolvencyAssociateWord(self), 0x3)
 };
 
 const SolvencyAssociateWord = fn(self: SolvencyAssociate ) u256 {

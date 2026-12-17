@@ -412,16 +412,27 @@ contract InstrumentTest is BaseTest {
 
     function IndependentSolvencyOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip
 	(Context memory ctx) external FullContext(ctx) {
-	TokenId panopticInstrumentRef;
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
-	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS, tickSpacing);
 
-	uint256 resInstrumentId = IInstrumentHarness(panopticInstrumentHarness).independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(tickSpacing,resUniformBandwidth);
-	
-	uint256 actuatorIdx = 0;
+	TokenId panopticInstrumentRef = allLongsRef(
+						    halfPutsHalfCallsRef(
+									 geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing)
+						    )
+	);
+
+	uint256 resInstrumentId = IInstrumentHarness(panopticInstrumentHarness).independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(
+        resUniformBandwidth,
+        tickSpacing
+    );
+
+       uint256 actuatorIdx = 0;	
 	do {
-	    uint256 actuatorSolvencyAssociate = uint256( actuatorIdx & 0x2);
-	    panopticInstrumentRef = panopticInstrumentRef.addRiskPartner(actuatorSolvencyAssociate ,actuatorIdx);
+	    uint256 actuatorSolvencyAssociate = actuatorIdx;
+	    panopticInstrumentRef = panopticInstrumentRef.addRiskPartner(
+									 actuatorSolvencyAssociate,
+									 actuatorIdx
+	    );
 	    uint256 refActuatorSolvencyAssociate = panopticInstrumentRef.riskPartner(actuatorIdx);
 	    uint256 expectedActuatorSolvencyAssociate = actuatorSolvencyAssociate;
 	    assertEq(refActuatorSolvencyAssociate, expectedActuatorSolvencyAssociate);
