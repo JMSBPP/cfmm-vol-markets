@@ -4,8 +4,11 @@ use std::constructor::return_runtime;
 use Instrument::Bandwidth::{Bandwidth,ReturnBandwidth,BandwidthFromWord, SameBandwidthOnProtocolInstrumentId};
 use Instrument::Signal::{ReturnAnchorSignal, AnchorSignalOnProtocolInstrumentId};
 use Instrument::Ensemble::{ Ensemble ,SingleBandwidthEnsemble, LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble };
-use Instrument::Instrument::{InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument, LinearDensityAnchorSignalPanopticInstrument,
-GeometricDensityLinearStrikeStripPanopticInstrument, HalfPutsHalfCallsPanopticInstrument, AllLongsPanopticInstrument};
+use Instrument::Instrument::{
+    InstrumentV2, OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths, ReturnInstrument,
+    LinearDensityAnchorSignalPanopticInstrument, GeometricDensityLinearStrikeStripPanopticInstrument,
+    HalfPutsHalfCallsPanopticInstrument, AllLongsPanopticInstrument, SolvencyIndependentPanopticInstrument
+};
 use Instrument::PutOrCall::{ReturnPutOrCall, PutOrCallOnProtocolInstrumentId};
 use Instrument::Polarity::{ReturnPolarity, PolarityOnProtocolInstrumentId};
 
@@ -41,6 +44,8 @@ const PUT_OR_CALL_ON_INSTRUMENT_ENSEMBLE_ACTUATOR_SELECTOR = 0x1a3542f1;
 // cast sig "polarityOnInstrumentEnsembleActuator(uint256,uint256)"
 const POLARITY_ON_INSTRUMENT_ENSEMBLE_ACTUATOR_SELECTOR = 0x9a756968;
 
+// cast sig "independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24)"
+const INDEPENDENT_SOLVENCY_ALL_LONGS_HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIP_SELECTOR = 0x6760d82e;
 
 // cast sig "lowerTailInstrumentEnsembleBandwidth(uint256)"
 const LOWER_TAIL_INSTRUMENT_ENSEMBLE_BANDWIDTH_SELECTOR = 0x79e11706;
@@ -107,6 +112,16 @@ run {
     	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
 	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
 	ReturnInstrument(AllLongsPanopticInstrument(HalfPutsHalfCallsPanopticInstrument(GeometricDensityLinearStrikeStripPanopticInstrument(inputBandwidth, tickSpacing))));
+    }
+
+    else if selector == INDEPENDENT_SOLVENCY_ALL_LONGS_HALF_PUTS_HALF_CALLS_GEOMETRIC_LINEAR_STRIKE_STRIP_SELECTOR {
+    	let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
+	let tickSpacing : TickSpacing = TickSpacingFromWord(@evm_calldataload(36));
+	ReturnInstrument (
+		SolvencyIndependentPanopticInstrument(
+			AllLongsPanopticInstrument(HalfPutsHalfCallsPanopticInstrument(GeometricDensityLinearStrikeStripPanopticInstrument(inputBandwidth, tickSpacing)))
+		)
+	);
     }
 
     // ============================= put | call ==========================================

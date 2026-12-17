@@ -1,0 +1,10 @@
+
+use Instrument::Ensemble::ActuatorsIdx;
+
+const SolvencyAssociate = struct {
+      associate_idx: u256
+};
+
+const SolvencyAssociateFromActuatorIdx = fn (idx: ActuatorsIdx ) SolvencyAssociate {
+      @set_field(@uninit(SolvencyAssociate), "associate_idx", idx);
+};

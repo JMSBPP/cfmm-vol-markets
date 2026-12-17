@@ -18,6 +18,8 @@ interface IInstrumentHarness {
 
     function halfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
     function allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
+
+    function solvencyDependencyOnInstrumentEnsembleActuator(uint24,uint24) external returns(uint256);
     
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function lowerCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
@@ -34,11 +36,15 @@ interface IInstrumentHarness {
     function upperCoreInstrumentEnsembleExposureMultiplier(uint256,uint24) external returns(uint256);
     function upperTailInstrumentEnsembleExposureMultilplier(uint256,uint24) external returns(uint256);
 
-    /// @return isCall Plank `PutOrCall` (put = false, call = true)
-    function putOrCallOnInstrumentEnsembleActuator(uint256,uint256) external returns(bool isCall);
-    /// @return polarity Plank `Polarity(Density)` (+1 short / liquidity added, -1 long / liquidity removed)
-    function polarityOnInstrumentEnsembleActuator(uint256,uint256) external returns(int256 polarity);
+
+    function lowerTailInstrumentEnsembleSolvencyAssociate(uint256,uint24) external returns(uint256);
+    function lowerCoreInstrumentEnsembleSolvencyAssociate(uint256,uint24) external returns(uint256);
+    function upperCoreInstrumentEnsembleSolvencyAssociate(uint256,uint24) external returns(uint256);
+    function upperTailInstrumentEnsembleSolvencyAssociate(uint256,uint24) external returns(uint256);
     
+    function putOrCallOnInstrumentEnsembleActuator(uint256,uint256) external returns(bool isCall);
+    function polarityOnInstrumentEnsembleActuator(uint256,uint256) external returns(int256 polarity);
+
 }
 
 interface IGeometricLiquidityDensity {
@@ -400,6 +406,55 @@ contract InstrumentTest is BaseTest {
 	 ctx = setMarket(args);
 	 test(
 	      this.AllLongsOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip,
+	      ctx
+	 );
+    }
+
+    function IndependentSolvencyOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip
+	(Context memory ctx) external FullContext(ctx) {
+	TokenId panopticInstrumentRef;
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
+
+	uint256 resInstrumentId = IInstrumentHarness(panopticInstrumentHarness).solvencyDependencyOnInstrumentEnsembleActuator(tickSpacing,resUniformBandwidth);
+	
+	uint256 actuatorIdx = 0;
+	do {
+	    uint256 actuatorSolvencyAssociate = uint256( actuatorIdx & 0x2);
+	    panopticInstrumentRef = panopticInstrumentRef.addRiskPartner(actuatorSolvencyAssociate ,actuatorIdx);
+	    uint256 refActuatorSolvencyAssociate = panopticInstrumentRef.riskPartner(actuatorIdx);
+	    uint256 expectedActuatorSolvencyAssociate = actuatorSolvencyAssociate;
+	    assertEq(refActuatorSolvencyAssociate, expectedActuatorSolvencyAssociate);
+	    uint256 resActuatorSolvencyAssociate;
+	    
+	    if (actuatorIdx == 0) {
+		resActuatorSolvencyAssociate = IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleSolvencyAssociate(resInstrumentId,tickSpacing);
+	    }
+
+	    if (actuatorIdx == 1) {
+		resActuatorSolvencyAssociate = IInstrumentHarness(panopticInstrumentHarness).lowerCoreInstrumentEnsembleSolvencyAssociate(resInstrumentId, tickSpacing);
+	    }
+
+	    if (actuatorIdx == 2) {
+		resActuatorSolvencyAssociate = IInstrumentHarness(panopticInstrumentHarness).upperCoreInstrumentEnsembleSolvencyAssociate(resInstrumentId, tickSpacing);
+	    }
+
+	    if (actuatorIdx == 3) {
+		resActuatorSolvencyAssociate = IInstrumentHarness(panopticInstrumentHarness).upperTailInstrumentEnsembleSolvencyAssociate(resInstrumentId, tickSpacing);
+	    }
+	    
+	    assertEq(refActuatorSolvencyAssociate ,resActuatorSolvencyAssociate);
+
+	} while (actuatorIdx <= 3);
+	assertEq(TokenId.unwrap(panopticInstrumentRef),resInstrumentId);
+    }
+
+    function test__fuzz__IndependentSolvencyOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip
+	(FuzzInputsCommon memory args) external {
+	 Context memory ctx = globalContext;
+	 ctx = setMarket(args);
+	 test(
+	      this.IndependentSolvencyOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip,
 	      ctx
 	 );
     }

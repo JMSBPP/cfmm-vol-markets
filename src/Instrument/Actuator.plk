@@ -9,11 +9,11 @@ use Instrument::PutOrCall::PutOrCall;
 use Instrument::Polarity::Polarity;
 use Instrument::Density::{Density, DensityFromBandwidthOnly, BandwidthOnDensity, DensityLinearAnchorSignal,AnchorSignalOnDensity};
 use Instrument::Bandwidth::Bandwidth;
-
+use Instrument::SolvencyDependency::{ SolvencyAssociate, SolvencyAssociateFromActuatorIdx };
 // \((d, \texttt{put} \mid \texttt{call}, \ell\, (i_k , \iota \, (\Delta i)))\)
 
 const Actuator = struct {
-      node: tuple {Density,Polarity(Density), PutOrCall}
+      node: tuple {Density,Polarity(Density), PutOrCall, SolvencyAssociate}
 };
 
 // ========================INPUT ===============================
@@ -22,27 +22,29 @@ const AnchorSignalOnActuator = fn (A: Actuator) AnchorSignal {AnchorSignalOnDens
 const DensityOnActuator = fn (A: Actuator) Density { @get_field(@get_field(A, "node"),0) };
 const PolarityOnActuator = fn (A: Actuator) Polarity(Density) { @get_field(@get_field(A, "node"),1) };
 const PutOrCallOnActuator = fn (A: Actuator) PutOrCall { @get_field(@get_field(A, "node"),2) };
+const ActuatorSolvencyAssociate = fn (A: Actuator) SolvencyAssociate {@get_field(@get_field(A, "node"),3)};
 
 /// ====================== OUTPUT =================================
 const ActuatorWithOnlyBandwidth = fn (l: Bandwidth) Actuator {
       let mut resActuator: Actuator = @uninit(Actuator);
-      resActuator = @set_field(resActuator, "node", (DensityFromBandwidthOnly(l),@uninit(Polarity(Density)),@uninit(PutOrCall)));
+      resActuator = @set_field(resActuator, "node", (DensityFromBandwidthOnly(l),@uninit(Polarity(Density)),@uninit(PutOrCall), @uninit(SolvencyAssociate)));
       resActuator
 };
 
 
 const ActuatorWithDensity = fn (D: Density) Actuator {
       let mut resActuator: Actuator = @uninit(Actuator);
-      resActuator = @set_field(resActuator, "node", (D, @uninit(Polarity(Density)),@uninit(PutOrCall)));
+      resActuator = @set_field(resActuator, "node", (D, @uninit(Polarity(Density)),@uninit(PutOrCall), @uninit(SolvencyAssociate)));
       resActuator
 };
  
 const ActuatorWithLinearDensityAnchorSignal = fn(l: Bandwidth, ts: TickSpacing, j: ActuatorsIdx) Actuator {
       let mut resActuator: Actuator = @uninit(Actuator);
-      resActuator = @set_field(resActuator, "node", (DensityLinearAnchorSignal(l,ts,j),@uninit(Polarity(Density)),@uninit(PutOrCall)));
+      resActuator = @set_field(resActuator, "node", (DensityLinearAnchorSignal(l,ts,j),@uninit(Polarity(Density)),@uninit(PutOrCall), @uninit(SolvencyAssociate)));
       resActuator
 
 };
+
 
 const ActuatorWithPolarity = fn (A: Actuator, d: Polarity(Density)) Actuator {
       @set_field(A, "node", @set_field(@get_field(A, "node"), 1, d))
@@ -50,4 +52,9 @@ const ActuatorWithPolarity = fn (A: Actuator, d: Polarity(Density)) Actuator {
 
 const ActuatorWithPutOrCall = fn (A: Actuator, p: PutOrCall) Actuator {
       @set_field(A, "node", @set_field(@get_field(A, "node"), 2, p))
+};
+
+
+const ActuatorWithSolvencyAssociate = fn (A: Actuator, S: SolvencyAssociate) Actuator {
+      @set_field(A, "node", @set_field(@get_field(A, "node"), 3, S))
 };

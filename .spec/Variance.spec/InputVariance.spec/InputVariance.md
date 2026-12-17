@@ -105,13 +105,40 @@ On the region:
 
 
 5. first two are puts, the other two are calls  (HERE)
-6. All are longs
-7. what about risk partners ?
+6. All are longs (DONE )
+7. what about risk partners ? (NEXT)
    - represents a pointer to another leg ==> bounded(0,3)
+   - One selection rule is setting the riskPartner on each actuator as it's own leg index. This is 
+   a property of independence relative to (funding) (This is, the collateral is fully additive) across legs. Over a ensemble \(\mathcal{E}\) define \(M (\mathcal{E}) \mapsto \, \texttt{CollateralAmount}\) which is fully defined by each leg each 'riskPartner'
+   
+	   \[
+		   \begin{aligned}
+			   M_{\texttt{ind}} (\mathcal{E}) = \sum_{j=1}^{4} M (j)
+		   \end{aligned}
+	   \]
+		
+	Now. What combinations are even allowed if we are builidng variance payoffs. width zero are discarded by construction (These are loans/credits) and it follows intuitively since variance is a dispersion from a reference tick. Thus if there is no dispoersion. THere is no variance
+	The log contract are long straddles
+	
+	Now, for two actuators: \((j,h)\) on the same ensemble. Let \(\mathcal{r} (j) = h\). Then \(\ell_j = \ell_h\) is a requirement and if all actuators polarity is long. Then the only riskPartner configurations are independent funding
+   BUt risk partner is a property of options. We need to name it for the effect it has on variance payoff. It seems like on the actuator it plays as some a mapping from "baseExposure -> collateralRequirement". Then. collateralRequirement is related to margin and also to leverage
+   
+   Let's call it SolvencyDependency, now. From the perspective of actuator. An actuator has a reference to other actuators on which he builds solvency dependency and can only be one. Thus the argument that goes in the actuator is SolvencyAssociate
+   
+   - (7) riskPartner 2bits     10bits 
    - aggregates, joins legs w.r.t  margin, solvency
-8. Compare this with an ATM Straddle
+   - let the riskEngine recognize supported combinations
+
+8. Compare this with an ATM Straddle {
+   8.1 Build regular panoptict straddle
+   8.2 Use cavalRe randomLib to generate a custom tick path 
+   8.3 Compare with instrument formed
+   8.4 see relation with realized variance
+}
 
 9. Track payoff over the path
+
+
 
 
 smart-contract-dev {

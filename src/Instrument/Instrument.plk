@@ -20,7 +20,8 @@ use custom_utils::cfmm_types::Asset::Asset;
 use std::option::Option;
 use std::core::ops::less_equals;
 use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId, MaxEnsembleActuatorsIndex, ActuatorsIdx , ActuatorOnEnsembleIdx,
-LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble, HalfPutsHalfCallsEnsemble, AllLongsEnsemble, EnsemblePutOrCallsToInstrumentId, EnsemblePolaritiesToInstrumentId};
+LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble, HalfPutsHalfCallsEnsemble, AllLongsEnsemble, EnsemblePutOrCallsToInstrumentId, EnsemblePolaritiesToInstrumentId, SolvencyIndependentEnsemble};
+
 use Instrument::Bandwidth::Bandwidth;
 use Instrument::Signal::Signal;
 use Instrument::Actuator::DensityOnActuator;
@@ -215,6 +216,13 @@ const AllLongsPanopticInstrument = fn (I: InstrumentV2(panoptic)) InstrumentV2(p
       let allLongsEnsemble: Ensemble = AllLongsEnsemble(EnsembleOnInstrument(I));
       let mut resInstrument: InstrumentV2(panoptic) = InstrumentWithUnionInstrumentId(I, EnsemblePolaritiesToInstrumentId(panoptic, allActuators, allLongsEnsemble));
       resInstrument = @set_field(resInstrument, "ensemble", allLongsEnsemble);
+      resInstrument
+};
+
+const SolvencyIndependentPanopticInstrument = fn (I: InstrumentV2(panoptic)) InstrumentV2(panoptic) {
+      let solvencyIndependentEnsemble: Ensemble = SolvencyIndependentEnsemble(EnsembleOnInstrument(I));
+      let mut resInstrument: InstrumentV2(panoptic) = InstrumentWithUnionInstrumentId(I, EnsembleSolvencyAssociatesToInstrumentId(panoptic, allActuators, solvencyIndependentEnsemble));
+      resInstrument = @set_field(resInstrument, "ensemble", solvencyIndependentEnsemble);
       resInstrument
 };
 
