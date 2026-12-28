@@ -12,6 +12,12 @@ import {ExpMath} from "@bunni-v2/lib/ExpMath.sol";
 import {usableMax} from "@type-interfaces/cfmm_types/ITick.sol";
 
 interface IInstrumentHarness {
+   struct PanopticInstrumentCfgRes {
+	address asset;
+	uint64 panopticPoolId;
+	uint24 tickSpacing;
+    }
+
     function singleBandwidthInstrument(uint24) external returns(uint256);
     function linearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
     function geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
@@ -20,7 +26,8 @@ interface IInstrumentHarness {
     function allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
 
     function independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
-    
+
+    function InstrumentCfgOnPanoptic() external returns(PanopticInstrumentCfgRes memory,uint256);    
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function lowerCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
     function upperCoreInstrumentEnsembleBandwidth(uint256) external returns(uint24);
@@ -194,6 +201,32 @@ contract InstrumentTest is BaseTest {
 
 	/* deployCodeTo(geometricDensityRef, vm.parseBytes(vm.readFile(".bytecode/bunni-v2/GeometricLDF.bytecode"))); */
 	
+    }
+    function InstrumentCfgOnPanoptic(Context memory ctx) external FullContext(ctx) {
+	TokenId panopticInstrumentRef;
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	address _asset = IEnv(ctx.io).asset();
+	PoolKey memory _poolKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
+	uint64 expectedPanopticPoolId = uint40(uint256(PoolId.unwrap(PoolIdLibrary.toId(_poolKey))))+ uint64(VEGOID_DEFAULT << 40) + uint64(tickSpacing) << 48;
+	panopticInstrumentRef = panopticInstrumentRef.addPoolId(expectedPanopticPoolId);
+	panopticInstrumentRef = panopticInstrumentRef.addTickSpacing(int24(tickSpacing));
+	(IInstrumentHarness.PanopticInstrumentCfgRes memory resInstrumentCfgOnPanoptic,uint256 InstrumentCfgdId) = IInstrumentHarness(panopticInstrumentHarness).InstrumentCfgOnPanoptic();
+	assertEq(int24(tickSpacing),_poolKey.tickSpacing);
+	assertEq(tickSpacing, resInstrumentCfgOnPanoptic.tickSpacing);
+	assertEq(_asset, resInstrumentCfgOnPanoptic.asset);
+	assertEq(expectedPanopticPoolId, resInstrumentCfgOnPanoptic.panopticPoolId);
+	assertEq(InstrumentCfgdId, TokenId.unwrap(panopticInstrumentRef));
+    }
+
+    function test__fuzz__InstrumentCfgOnPanoptic(FuzzInputsCommon memory args) external {
+	 Context memory ctx = globalContext;
+	 ctx = setMarket(args);
+	 test(
+	      this.InstrumentCfgOnPanoptic,
+	      ctx
+	 );
+
+
     }
     
     function SingleBandwidthUniformInstrumentOnPanoptic(Context memory ctx)

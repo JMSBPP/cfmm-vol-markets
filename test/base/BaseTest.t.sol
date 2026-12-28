@@ -45,14 +45,17 @@ import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {FullMath} from "v4-core/libraries/FullMath.sol";
 import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
 
-
+import {Float, FloatLib} from "@cavalre/FloatLib.sol";
+import {RandomLib} from "@cavalre/RandomLib.sol";
 
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {IEnv} from "@app/IEnv.sol";
 import {ISysExt} from "@type-interfaces/sys/ISysExt.sol";
 import {ISys} from "@type-interfaces/sys/ISys.sol";
 
+uint256 constant INIT_SEED = 42;
 uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
+uint8 constant VEGOID_DEFAULT = 2;
 
 function  emptyMarketKey() pure returns (PoolKey memory marketKey) {
     marketKey = PoolKey(Currency.wrap(address(0x00)),Currency.wrap(address(0x00)),uint24(0),int24(0),IHooks(address(0x00)));
@@ -146,6 +149,12 @@ struct ControlContext {
     address commander;
 }
 
+enum StochasticProcessType {
+    NONE,
+    GBM,
+    CEV
+}
+
 struct Context {
     address io;
     address poolManager;
@@ -156,8 +165,10 @@ struct Context {
     ControlContext controlContext;
     FuzzInputsCommon args;
     TickDisturbance shock;
+    StochasticProcessType processTag;
     PoolKey marketKey;
     PoolKeyPeriphery marketKeyPeriphery;
+    bytes additionalContext;
 }
 
 function emptyControlContext () pure returns (ControlContext memory controlCtx){
@@ -165,7 +176,7 @@ function emptyControlContext () pure returns (ControlContext memory controlCtx){
 }
 
 function empty () pure returns (Context memory ctx) {
-    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),emptyMarketKey(),emptyMarketKeyPeriphery ());
+    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),StochasticProcessType.NONE ,emptyMarketKey(),emptyMarketKeyPeriphery (), bytes(""));
 }
 
 
@@ -307,13 +318,33 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    return hookDeployed;
 	}
 
+
+       function getCavalReRandomNormalCalldata (Context memory ctx) internal returns(Float,Float) {
+	   // TODO: In practice these are coming from additionalContext bytes arg field. But from now is fixed at zero mean and a fixed std
+
+	   return (FloatLib.ZERO,);
+        }
+       function fromFloatToTick(Float _float) internal returns(int24) {
+
+       }
        function shock(Context memory ctx) internal returns(Context memory resCtx){
 	    resCtx = ctx;
-	    int256 tickSeed = vm.randomInt();
-	    int24 tickOnRun = SafeCastLib.toInt24(bound(int256(tickSeed),int256(MIN_TICK),int256(MAX_TICK)));
+	    // This is the case of constant variance
+	    int24 tickOnRun;
+	    if (ctx.processTag == StochasticProcessType.GBM) {
+		(Float rawRandomFloatValue,) = RandomLib.randomNormal(INIT_SEED, getCavalReRandomNormalCalldata(ctx));
+		tickOnRun = fromFloatToTick(rawRandomFloatValue);
+		
+	    }
+	    else {
+		int256 tickSeed = vm.randomInt();
+		tickOnRun = SafeCastLib.toInt24(bound(int256(tickSeed),int256(MIN_TICK),int256(MAX_TICK)));
+	    }
+
 	    int24 newTick = normTickVal(tickOnRun, ITickSpacing(ctx.io).read_tick_spacing());
 	    int24 prevTick =  ITick(ctx.io).read_tick();
 	    resCtx.shock = TickDisturbance(prevTick,newTick);
+	    
     }
 
     /* function beforeShock */

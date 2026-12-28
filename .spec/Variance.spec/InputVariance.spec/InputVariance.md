@@ -106,7 +106,7 @@ On the region:
 
 5. first two are puts, the other two are calls  (HERE)
 6. All are longs (DONE )
-7. what about risk partners ? (NEXT)
+7. what about risk partners ? (DONE)
    - represents a pointer to another leg ==> bounded(0,3)
    - One selection rule is setting the riskPartner on each actuator as it's own leg index. This is 
    a property of independence relative to (funding) (This is, the collateral is fully additive) across legs. Over a ensemble \(\mathcal{E}\) define \(M (\mathcal{E}) \mapsto \, \texttt{CollateralAmount}\) which is fully defined by each leg each 'riskPartner'
@@ -142,8 +142,8 @@ On the region:
 
 
 smart-contract-dev {
-   finish implementing Instrument.t.sol based on .spec/InputVariance.spec/InputVariance.md. ONLY 5  and
-6. For 5 tthere is alreayd an exixsting draft, howeever is not convincging as it does do code duplication
+    finish implementing Instrument.t.sol based on .spec/InputVariance.spec/InputVariance.md. ONLY 5  and
+    For 5 tthere is alreayd an exixsting draft, howeever is not convincging as it does do code duplication
 	We have floatToQ64x96 but is there a Q64x96toFloat ?
 	We also need to evaluate mappings from all number representation in numereics. This is from 
 }
