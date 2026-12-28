@@ -13,7 +13,10 @@ use Instrument::PutOrCall::{ReturnPutOrCall, PutOrCallOnProtocolInstrumentId};
 use Instrument::Polarity::{ReturnPolarity, PolarityOnProtocolInstrumentId};
 use Instrument::SolvencyDependency::{ReturnSolvencyAssociate, SolvencyAssociateOnProtocolInstrumentId};
 
+
+use sys::sys::{storeSysOn, SET_SYS_SELECTOR};
 use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingFromWord};
+use custom_utils::more_regions::storage;
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 
 use Exposure::ExposureMultiplier::{ReturnExposureMultiplier,ExposureMultiplierOnProtocolInstrumentId};
@@ -22,7 +25,11 @@ use Exposure::ExposureMultiplier::{ReturnExposureMultiplier,ExposureMultiplierOn
 
 // TODO: This is not definite. This is decinidign on which selectors are only oif the harness and which ones are meant to be API's from Instrument
 
+// cast sig "InstrumentCfgOnPanoptic()"
+const INSTRUMENT_CFG_ON_PANOPTIC_SELECTOR = 0x6f776053;
 
+// cast sig "postInstrument(uint256)"
+const POST_INSTRUMENT_SELECTOR =  0x7171744b;
 // cast sig "singleBandwidthInstrument(uint24)"
 const SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR = 0xa66c30eb;
 
@@ -90,8 +97,18 @@ init {return_runtime();}
 
 run {
     let selector: u256 = @evm_shr(224,@evm_calldataload(0));
-    
-    if selector == SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR {
+    if selector == INSTRUMENT_CFG_ON_PANOPTIC_SELECTOR {
+       @evm_return(@malloc_uninit(0),0);
+    }
+
+    else if selector == SET_SYS_SELECTOR {
+    	 storeSysOn(storage, @evm_calldataload(4));
+	 @evm_return(@malloc_uninit(0),0);
+    }
+    else if selector == POST_INSTRUMENT_SELECTOR {
+           @evm_return(@malloc_uninit(0),0);
+    }
+    else if selector == SINGLE_BANDWIDTH_INSTRUMENT_SELECTOR {
        let inputBandwidth : Bandwidth = BandwidthFromWord(@evm_calldataload(4));
        let singleBandwidthEnsemble: Ensemble = SingleBandwidthEnsemble(inputBandwidth);
        let panopticInstrument : InstrumentV2(panoptic) = OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths(singleBandwidthEnsemble);

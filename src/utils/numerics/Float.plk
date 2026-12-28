@@ -1,20 +1,5 @@
 use custom_utils::math::{revert_empty, fullMulDiv, log10};
 
-// =========================== Float ===========================================
-// Full port of cavalre FloatLib's packed decimal float (MIT).
-// Reference: src/solidity/vendored/cavalre/FloatLib.sol
-// Equivalence: test/typecheck/numerics/Float.t.sol fuzzes every function here
-// against the Solidity reference (value parity + revert parity).
-//
-// Carrier: the raw int256 word, as a u256 (two's complement).
-//   bits [0, 72)   : mantissa m, signed int72
-//   bits [72, 256) : exponent e, signed (arithmetic shift)
-//   value = m * 10^e
-// Normalized mantissas carry 21 significant decimal digits.
-//
-// Solidity 0.8 checked arithmetic is reproduced with the s*/u* helpers below
-// (revert on int256/uint256 overflow, division by zero, MIN / -1, -MIN).
-// Revert *data* is not reproduced (Plank reverts empty); revert *occurrence* is.
 const Float = u256;
 
 const MANTISSA_BITS = 72;

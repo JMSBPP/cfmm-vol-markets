@@ -1,0 +1,5 @@
+use custom_utils::numerics::Float::Float;
+
+
+// TODO: This represent percentage points
+const pct = Float;

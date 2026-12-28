@@ -22,7 +22,7 @@ import {ITickSpacing, MAX_TICK_SPACING} from "@type-interfaces/cfmm_types/ITickS
 import {IInputVariance} from "@type-interfaces/Variance/IInputVariance.sol";
 
 import {IWindow} from "@type-interfaces/time/IWindow.sol";
-
+import {IApp} from "@app/IApp.sol";
 import {IPoolManager} from "v4-core/interfaces/IPoolManager.sol";
 import {PoolKey} from "v4-core/types/PoolKey.sol";
 import {Currency} from "v4-core/types/Currency.sol";
@@ -76,6 +76,7 @@ function isTokenOne(PoolKey memory key, address _asset) pure returns(bool) {
 
 uint8 constant ENSEMBLER_NUMBER_ACTUATORS  = uint8(4);
 
+uint256 constant LOCKED_WINDOW_LEN = 5;
 UD60x18 constant LOW_IMPLIED_VARIANCE = UD60x18.wrap(825272784893893846); 
     uint256 constant ONE_DAY_WINDOW = 86400;
 
@@ -249,6 +250,13 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
             globalContext.marketKeyPeriphery = marketKeyPeriphery;
 	    _;
 	}
+
+	modifier GBM(Context memory ctx) {
+	    globalContext = ctx;
+	    globalContext.processTag = StochasticProcessType.GBM;
+	    _;
+	}
+	
 	modifier FixedImpliedVariance (Context memory ctx, UD60x18 inputVariance ,uint256 windowLen) {
 	    IWindow(ctx.io).set_window(windowLen);
 	    uint256 expirationWindowData = IObserver(ctx.controlContext.observer).windowDelta(IWindow.WindowDeltaType.Seconds);
@@ -322,20 +330,23 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
        function getCavalReRandomNormalCalldata (Context memory ctx) internal returns(Float,Float) {
 	   // TODO: In practice these are coming from additionalContext bytes arg field. But from now is fixed at zero mean and a fixed std
 
-	   return (FloatLib.ZERO,);
+	   return (FloatLib.ZERO, FloatLib.HALF);
         }
-       function fromFloatToTick(Float _float) internal returns(int24) {
-
+       function fromFloatToTick(Float _float) internal returns(int24 resTick) {
+	   int256 rawConversion = FloatLib.toInt(_float);
+	   resTick = SafeCastLib.toInt24(bound(int256(rawConversion),int256(MIN_TICK),int256(MAX_TICK)));
        }
+       
        function shock(Context memory ctx) internal returns(Context memory resCtx){
 	    resCtx = ctx;
 	    // This is the case of constant variance
 	    int24 tickOnRun;
 	    if (ctx.processTag == StochasticProcessType.GBM) {
-		(Float rawRandomFloatValue,) = RandomLib.randomNormal(INIT_SEED, getCavalReRandomNormalCalldata(ctx));
+		(Float rawRandomFloatValue,) = RandomLib.randomNormal(INIT_SEED, FloatLib.ZERO, FloatLib.HALF);
 		tickOnRun = fromFloatToTick(rawRandomFloatValue);
 		
 	    }
+	    // TODO: The case for CEV
 	    else {
 		int256 tickSeed = vm.randomInt();
 		tickOnRun = SafeCastLib.toInt24(bound(int256(tickSeed),int256(MIN_TICK),int256(MAX_TICK)));

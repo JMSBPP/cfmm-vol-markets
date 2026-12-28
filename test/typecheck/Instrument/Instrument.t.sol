@@ -144,7 +144,7 @@ int256 constant LONG_POLARITY = -1;
 
 /// @dev (5) the first half of the ensemble actuators (lowerTail, lowerCore) are puts
 function isPutActuator(uint256 actuatorIdx) pure returns (bool) {
-    return actuatorIdx * 2 < ENSEMBLER_NUMBER_ACTUATORS;
+    return actuatorIdx < 2;
 }
 
 /// @dev Reference for steps 1-4: uniform width, linear strike strip, geometric-density option ratios.
