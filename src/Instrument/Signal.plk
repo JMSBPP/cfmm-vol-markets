@@ -2,8 +2,8 @@ use std::option::Option;
 use std::membytes::{membytes, membytes_new, membytes_write};
 
 
-use custom_utils::cfmm_types::TickSpacing::TickSpacing;
-use custom_utils::cfmm_types::Tick::{Tick,ReturnTick, TickFromWordAndTickSpacing, TickWord};
+use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingWord};
+use custom_utils::cfmm_types::Tick::{Tick,ReturnTick, TickFromWordAndTickSpacing, TickSpacingOnTick, TickWord};
 use Variance::InputVariance::InputVariance;
 use custom_utils::numerics::constants::TWO;
 
@@ -53,6 +53,12 @@ const AnchorSignal = Signal;
 
 const AnchorSignalFromWordAndTickSpacing = fn (W: u256, ts: TickSpacing) AnchorSignal {
       TickFromWordAndTickSpacing(W,ts)
+};
+
+// strikes start one spacing above the origin: \(-1, 0, +1, +2\) spacings around the current tick
+const StripOriginOnCurrentTick = fn (currentTick: Tick) AnchorSignal {
+      let ts: TickSpacing = TickSpacingOnTick(currentTick);
+      AnchorSignalFromWordAndTickSpacing(TickWord(currentTick) -% (TWO *% TickSpacingWord(ts)), ts)
 };
 
 const AnchorSignalOnProtocolInstrumentId =

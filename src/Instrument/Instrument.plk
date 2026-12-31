@@ -24,8 +24,8 @@ LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble, HalfPutsHalfCallsEn
 EnsembleSolvencyAssociatesToInstrumentId
 };
 
-use Instrument::Bandwidth::Bandwidth;
-use Instrument::Signal::Signal;
+use Instrument::Bandwidth::{Bandwidth, PanopticBandwidth};
+use Instrument::Signal::{Signal, AnchorSignal};
 use Instrument::Actuator::DensityOnActuator;
 use Instrument::Density::Density;
 
@@ -196,10 +196,11 @@ const EnsembleExposureMultipliersPanopticInstrument = fn (E: Ensemble) Instrumen
 };
 
 // \(i_k(\Delta_i, j; \iota^{\star})\) strikes, \(\iota^{\star}\) widths, \(\omega_j = \ell_{\mathcal{G}} / \ell_U\) option ratios
-const GeometricDensityLinearStrikeStripPanopticInstrument = fn (l: Bandwidth, ts: TickSpacing) InstrumentV2(panoptic) {
-      let linearEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(l, ts);
+const GeometricDensityLinearStrikeStripPanopticInstrument = fn (l: Bandwidth, ts: TickSpacing, origin: AnchorSignal) InstrumentV2(panoptic) {
+      let panopticBandwidth: Bandwidth = PanopticBandwidth(l);
+      let linearEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(panopticBandwidth, ts, origin);
       let linearStrikeStripInstrument: InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(linearEnsemble);
-      let geometricInstrument: InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(GeometricDensityEnsemble(linearEnsemble, ts));
+      let geometricInstrument: InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(GeometricDensityEnsemble(linearEnsemble, ts, origin));
       InstrumentWithUnionInstrumentId(geometricInstrument, InstrumentIdOnInstrument(linearStrikeStripInstrument))
 };
 
@@ -291,10 +292,7 @@ const InstrumentOrientationValue = u256;
 
 const InstrumentOrientation = fn (self: Instrument) InstrumentOrientationValue {
       // this is the equivalent (from now) to tokenType on leg index 0
-      @evm_shr(
-	     self,
-	     @evm_mod(@evm_add(64,@evm_add(@evm_mul(initIdx(),48),9)),2)
-      )
+      @evm_mod(@evm_shr(64 +% (@evm_mul(initIdx(), 48) +% 9), self), 2)
 };
 const InstrumentOrientationMemory = fn (self: Instrument, on: membytes, where: u256) membytes {
       membytes_write(on, where, InstrumentOrientation(self));
@@ -303,10 +301,7 @@ const InstrumentOrientationMemory = fn (self: Instrument, on: membytes, where: u
 const InstrumentDirectionValue = u256;
 const InstrumentDirection = fn (self: Instrument) InstrumentDirectionValue {
       // this is the equivalent (from now) to isLong on leg index 0
-      @evm_shr(
-	     self,
-	     @evm_mod(@evm_add(64,@evm_add(@evm_mul(initIdx(),48),8)),2)
-      )
+      @evm_mod(@evm_shr(64 +% (@evm_mul(initIdx(), 48) +% 8), self), 2)
 };
 
 const InstrumentDirectionMemory = fn (self: Instrument, on: membytes, where: u256) membytes {

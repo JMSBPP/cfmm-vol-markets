@@ -43,37 +43,36 @@ const SingleBandwidthEnsemble = fn ( l : Bandwidth) Ensemble {
 };
 
 
-const LinearDensityAnchorSignalEnsemble = fn (l : Bandwidth, ts: TickSpacing ) Ensemble {
+const LinearDensityAnchorSignalEnsemble = fn (l : Bandwidth, ts: TickSpacing, origin: AnchorSignal) Ensemble {
       let mut resLinearDensityAnchorSignalEnsemble: Ensemble = SingleBandwidthEnsemble(l);
       let mut actuatorIdx = 0;
       while less_equals(actuatorIdx,MaxEnsembleActuatorsIndex()) {
-	    // TODO: Here it ties it to MinTick(ts), however the API does not mentions it and it should
 	    if actuatorIdx == 0 {
-	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "lowerTail", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "lowerTail", ActuatorWithLinearDensityAnchorSignal(l,ts, origin, actuatorIdx));
 	     }
 	    if actuatorIdx == 1 {
-	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "lowerCore", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "lowerCore", ActuatorWithLinearDensityAnchorSignal(l,ts, origin, actuatorIdx));
 	    }
 	    if actuatorIdx == 2 {
-	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "upperCore", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "upperCore", ActuatorWithLinearDensityAnchorSignal(l,ts, origin, actuatorIdx));
 	    }
 
 	    if actuatorIdx == 3 {
-	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "upperTail", ActuatorWithLinearDensityAnchorSignal(l,ts, actuatorIdx));
+	       resLinearDensityAnchorSignalEnsemble = @set_field(resLinearDensityAnchorSignalEnsemble, "upperTail", ActuatorWithLinearDensityAnchorSignal(l,ts, origin, actuatorIdx));
 	    }
 	    actuatorIdx = actuatorIdx+%1;
        }   
       resLinearDensityAnchorSignalEnsemble
 };
 
-const GeometricDensityEnsemble = fn (E: Ensemble, ts: TickSpacing) Ensemble {
+const GeometricDensityEnsemble = fn (E: Ensemble, ts: TickSpacing, origin: AnchorSignal) Ensemble {
       let mut resEnsemble: Ensemble = E;
       let mut actuatorIdx: ActuatorsIdx = 0;
       while less_equals(actuatorIdx, MaxEnsembleActuatorsIndex()) {
       	    let actuator : Actuator = ActuatorOnEnsembleIdx(E, actuatorIdx);
 	    let actuatorBandwidth: Bandwidth = BandwidthOnActuator(actuator);
 	    let actuatorAnchor: AnchorSignal = AnchorSignalOnActuator(actuator);
-	    let geomDensity: Density = GeometricDensity( actuatorAnchor, actuatorBandwidth, ts);
+	    let geomDensity: Density = GeometricDensity( actuatorAnchor, actuatorBandwidth, ts, origin);
 	    if actuatorIdx == 0 {
 	       resEnsemble = @set_field(resEnsemble, "lowerTail", ActuatorWithDensity(geomDensity));	 	     }
             if actuatorIdx == 1 {

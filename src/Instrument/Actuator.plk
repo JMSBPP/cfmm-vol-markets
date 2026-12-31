@@ -38,9 +38,9 @@ const ActuatorWithDensity = fn (D: Density) Actuator {
       resActuator
 };
  
-const ActuatorWithLinearDensityAnchorSignal = fn(l: Bandwidth, ts: TickSpacing, j: ActuatorsIdx) Actuator {
+const ActuatorWithLinearDensityAnchorSignal = fn(l: Bandwidth, ts: TickSpacing, origin: AnchorSignal, j: ActuatorsIdx) Actuator {
       let mut resActuator: Actuator = @uninit(Actuator);
-      resActuator = @set_field(resActuator, "node", (DensityLinearAnchorSignal(l,ts,j),@uninit(Polarity(Density)),@uninit(PutOrCall), @uninit(SolvencyAssociate)));
+      resActuator = @set_field(resActuator, "node", (DensityLinearAnchorSignal(l,ts,origin,j),@uninit(Polarity(Density)),@uninit(PutOrCall), @uninit(SolvencyAssociate)));
       resActuator
 
 };

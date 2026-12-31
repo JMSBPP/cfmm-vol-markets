@@ -29,7 +29,15 @@ const consumer = fn (protocol: type, on: type) u256 {
 // cast sig "setPositionManager(address)"
 const SET_POSITION_MANAGER_SELECTOR = 0x5760f2e3;
 
-const VEGOID_DEFAULT = 2;
+// cast sig "positionManager()"
+const POSITION_MANAGER_SELECTOR = 0x791b98bc;
+
+const VEGOID_DEFAULT = 8;
+
+// [tickSpacing @48][vegoid @40][low 40 bits of the V4 pool id @0]
+const PanopticPoolId = fn (marketId: u256, tickSpacing: u256) u256 {
+      @evm_and(marketId, 0xffffffffff) +% @evm_shl(40, VEGOID_DEFAULT) +% @evm_shl(48, tickSpacing)
+};
 
 const SFPM_POOL_MANAGER_IMMUTABLE_OFFSET = 2013;
 

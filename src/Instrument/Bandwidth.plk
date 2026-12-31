@@ -20,7 +20,7 @@ use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 // \(\iota (\Delta_i) =  \lfloor \rfloor\)
 
 
-use custom_utils::math::{rawDiv, rawSub};
+use custom_utils::math::{rawDiv, rawSub, min};
 
 // cast sig "maxBandwidth(uint24)"
 const MAX_BANDWIDTH_SELECTOR = 0x0a828bbc;
@@ -38,14 +38,14 @@ const MinBandwidth = fn() Bandwidth {
       @set_field(@uninit(Bandwidth), "value", unwrap(try_cast_uint(1, u24)))      
 };
 
-const RelativeBandwidth = fn( s_K :AnchorSignal, ts: TickSpacing) Bandwidth {
+const RelativeBandwidth = fn( s_K :AnchorSignal, ts: TickSpacing, origin: AnchorSignal) Bandwidth {
       let mut resBandwidth: Bandwidth = @uninit(Bandwidth);
       resBandwidth = @set_field(
 				resBandwidth,
 				"value",
 				unwrap(
 					try_cast_uint(
-						rawDiv(rawSub(TickWord(s_K),TickWord(MinTickPerTickSpacing(ts))),tickSpacingWord(ts)),u24)
+						rawDiv(rawSub(TickWord(s_K),TickWord(origin)),tickSpacingWord(ts)),u24)
 		    ));
       resBandwidth
 };
@@ -78,6 +78,13 @@ const UniformBandwidth = fn (N: u256, ts: TickSpacing) Bandwidth {
 
 const BandwidthFromWord = fn( W: u256) Bandwidth {
       @set_field(@uninit(Bandwidth), "value", unwrap(try_cast_uint(W, u24)))
+};
+
+// Panoptic width is 12 bits, and even: strikes are multiples of the tick spacing,
+// so an odd width would put both leg ticks half a spacing off
+const MAX_PANOPTIC_BANDWIDTH = 4094;
+const PanopticBandwidth = fn (l: Bandwidth) Bandwidth {
+      BandwidthFromWord(min(BandwidthWord(l) & 0xFFFFFE, MAX_PANOPTIC_BANDWIDTH))
 };
 
 
@@ -124,7 +131,7 @@ const TargetBandwidthWeight = fn( A: Actuator, params: type) BandwidthWeight(A) 
 
 const BandwidthValue = fn (self: Bandwidth) u24 { @get_field(self, "value") };
 const BandwidthWord = fn (self: Bandwidth) u256 { unwrap(try_cast_uint( BandwidthValue(self),u256))};
-const BandwidthPanopticWord = fn (self: Bandwidth) u256 { @evm_and(BandwidthWord(self), 0xFFF) };
+const BandwidthPanopticWord = fn (self: Bandwidth) u256 { BandwidthWord(PanopticBandwidth(self)) };
 
 
 const ReturnBandwidth = fn (self: Bandwidth) never {

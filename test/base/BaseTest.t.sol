@@ -46,7 +46,7 @@ import {FullMath} from "v4-core/libraries/FullMath.sol";
 import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
 
 import {Float, FloatLib} from "@cavalre/FloatLib.sol";
-import {RandomLib} from "@cavalre/RandomLib.sol";
+import {TickPath, GBMParams, newTickPath, nextGBM, tickOnPath, localVarianceFromGBM} from "@test/utils/RandomPathGenerator.sol";
 
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {IEnv} from "@app/IEnv.sol";
@@ -54,8 +54,10 @@ import {ISysExt} from "@type-interfaces/sys/ISysExt.sol";
 import {ISys} from "@type-interfaces/sys/ISys.sol";
 
 uint256 constant INIT_SEED = 42;
+/// @dev Default \(\sigma_{GBM}\) when the context does not set one: 0.5 of log-price per step
+Float constant GBM_VOLATILITY = FloatLib.HALF;
 uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
-uint8 constant VEGOID_DEFAULT = 2;
+uint8 constant VEGOID_DEFAULT = 8;
 
 function  emptyMarketKey() pure returns (PoolKey memory marketKey) {
     marketKey = PoolKey(Currency.wrap(address(0x00)),Currency.wrap(address(0x00)),uint24(0),int24(0),IHooks(address(0x00)));
@@ -167,6 +169,10 @@ struct Context {
     FuzzInputsCommon args;
     TickDisturbance shock;
     StochasticProcessType processTag;
+    // \(\sigma_{GBM}\) of the log-price per step
+    Float gbmVolatility;
+    // \(\sigma_{loc}^2\) in ticks^2 per step, indexed by StochasticProcessType
+    Float[3] localVariance;
     PoolKey marketKey;
     PoolKeyPeriphery marketKeyPeriphery;
     bytes additionalContext;
@@ -177,7 +183,7 @@ function emptyControlContext () pure returns (ControlContext memory controlCtx){
 }
 
 function empty () pure returns (Context memory ctx) {
-    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),StochasticProcessType.NONE ,emptyMarketKey(),emptyMarketKeyPeriphery (), bytes(""));
+    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),StochasticProcessType.NONE , FloatLib.ZERO, [FloatLib.ZERO, FloatLib.ZERO, FloatLib.ZERO], emptyMarketKey(),emptyMarketKeyPeriphery (), bytes(""));
 }
 
 
@@ -185,6 +191,14 @@ uint256 constant ANVIL_CHAIN_ID = 31337;
 address constant SYSTEM = 0x8888888888888888888888888888888888888888;
 // cast keccak "Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"
 uint256 constant SWAP_TOPIC = 0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f;
+
+error LocalVarianceNotImplemented(StochasticProcessType processTag);
+
+/// @dev \(\sigma_{loc}^2\) at the state before the disturbance. Constant for GBM; CEV will read `shock.prevTick`.
+function localVariance(Context memory ctx, TickDisturbance memory) pure returns (Float) {
+    if (ctx.processTag != StochasticProcessType.GBM) revert LocalVarianceNotImplemented(ctx.processTag);
+    return ctx.localVariance[uint8(ctx.processTag)];
+}
 
 contract BaseTest is PlankTestBase, Deployers, HookDeployer {
         address main = makeAddr("cfmm-vol-markets.main");
@@ -199,6 +213,7 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	
 	Context globalContext;
 	ControlContext controlContext;
+	TickPath tickPath;
 
 	function initControlContext () public returns(ControlContext memory _controlCtx) {
 	    deployCodeTo(system, compilePlank("src/sys/sys.plk"));
@@ -254,6 +269,10 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	modifier GBM(Context memory ctx) {
 	    globalContext = ctx;
 	    globalContext.processTag = StochasticProcessType.GBM;
+	    if (FloatLib.isZero(ctx.gbmVolatility)) globalContext.gbmVolatility = GBM_VOLATILITY;
+	    globalContext.localVariance[uint8(StochasticProcessType.GBM)] = localVarianceFromGBM(globalContext.gbmVolatility);
+	    // reproducible, but different for each fuzzed market
+	    tickPath = newTickPath(uint256(keccak256(abi.encode(INIT_SEED, ctx.args))), ITick(ctx.io).read_tick());
 	    _;
 	}
 	
@@ -327,24 +346,18 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	}
 
 
-       function getCavalReRandomNormalCalldata (Context memory ctx) internal returns(Float,Float) {
-	   // TODO: In practice these are coming from additionalContext bytes arg field. But from now is fixed at zero mean and a fixed std
-
-	   return (FloatLib.ZERO, FloatLib.HALF);
+       /// @dev Drift and volatility of the log-price for each step of the path
+       function GBMParamsOnContext (Context memory ctx) internal pure returns(GBMParams memory) {
+	   return GBMParams({drift: FloatLib.ZERO, volatility: ctx.gbmVolatility});
         }
-       function fromFloatToTick(Float _float) internal returns(int24 resTick) {
-	   int256 rawConversion = FloatLib.toInt(_float);
-	   resTick = SafeCastLib.toInt24(bound(int256(rawConversion),int256(MIN_TICK),int256(MAX_TICK)));
-       }
-       
+
        function shock(Context memory ctx) internal returns(Context memory resCtx){
 	    resCtx = ctx;
 	    // This is the case of constant variance
 	    int24 tickOnRun;
 	    if (ctx.processTag == StochasticProcessType.GBM) {
-		(Float rawRandomFloatValue,) = RandomLib.randomNormal(INIT_SEED, FloatLib.ZERO, FloatLib.HALF);
-		tickOnRun = fromFloatToTick(rawRandomFloatValue);
-		
+		tickPath = nextGBM(tickPath, GBMParamsOnContext(ctx));
+		tickOnRun = tickOnPath(tickPath);
 	    }
 	    // TODO: The case for CEV
 	    else {

@@ -16,6 +16,11 @@ use custom_utils::protocol_integrations::UniswapV4Consumer::{
     POOL_MANAGER_SELECTOR
 };
 
+use custom_utils::protocol_integrations::PanopticV2Consumer::{
+    SET_POSITION_MANAGER_SELECTOR, POSITION_MANAGER_SELECTOR,
+    storePositionManager, positionManagerOn
+};
+
 use custom_utils::protocol_integrations::ReactiveConsumer::*;
 
 use app::Main::IO_SLOT;
@@ -101,7 +106,7 @@ run {
       // sync the time with the stateObserver
       let syncStateObserverMemBuff: membytes = membytes_new(36);
       @mstore4(syncStateObserverMemBuff.ptr,SYNC_STATE_OBSERVER_WRT_SYS);
-      membytes_write(syncStateObserverMemBuff,4,@evm_calldataload(36));
+      membytes_write(syncStateObserverMemBuff,4,@evm_calldataload(100));
       @evm_call(@evm_gas(), @evm_sload(STATE_OBSERVER_SLOT), NO_VALUE, syncStateObserverMemBuff.ptr,36,0,0);
       
       @evm_return(@malloc_uninit(32),32);
@@ -144,6 +149,17 @@ run {
 
    else if selector == POOL_MANAGER_SELECTOR {
    	ReturnPoolManager(consumer(uniswap, storage));
+   }
+
+   else if selector == SET_POSITION_MANAGER_SELECTOR {
+      	 storePositionManager(@evm_calldataload(4));
+	 @evm_return(@malloc_zeroed(32), 32);
+   }
+
+   else if selector == POSITION_MANAGER_SELECTOR {
+   	 let positionManagerMemBuff: membytes = membytes_new(32);
+	 membytes_write(positionManagerMemBuff,0,positionManagerOn(storage));
+	 @evm_return(positionManagerMemBuff.ptr,positionManagerMemBuff.length);
    }
    // =====================\((A, N)\) ==============================
    else if selector == SET_PAIR_SELECTOR {

@@ -19,13 +19,13 @@ interface IInstrumentHarness {
     }
 
     function singleBandwidthInstrument(uint24) external returns(uint256);
-    function linearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
-    function geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24) external returns(uint256);
+    function linearStrikeStripAllocationPolicy(uint24,uint24,int24) external returns(uint256);
+    function geometricDensityWithLinearStrikeStripAllocationPolicy(uint24,uint24,int24) external returns(uint256);
 
-    function halfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
-    function allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
+    function halfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24,int24) external returns(uint256);
+    function allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24,int24) external returns(uint256);
 
-    function independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24) external returns(uint256);
+    function independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(uint24,uint24,int24) external returns(uint256);
 
     function InstrumentCfgOnPanoptic() external returns(PanopticInstrumentCfgRes memory,uint256);    
     function lowerTailInstrumentEnsembleBandwidth(uint256) external returns(uint24);
@@ -49,6 +49,8 @@ interface IInstrumentHarness {
     function upperCoreInstrumentEnsembleSolvencyAssociate(uint256,uint24) external returns(uint256);
     function upperTailInstrumentEnsembleSolvencyAssociate(uint256,uint24) external returns(uint256);
     
+    function instrumentOrientation(uint256) external returns(uint256);
+    function instrumentDirection(uint256) external returns(uint256);
     function putOrCallOnInstrumentEnsembleActuator(uint256,uint256) external returns(bool isCall);
     function polarityOnInstrumentEnsembleActuator(uint256,uint256) external returns(int256 polarity);
 
@@ -100,12 +102,12 @@ function XiQ64x96(uint24 tickSpacing)
 function GeometricDensity(
     int24 strike,
     uint24 tickSpacing,
-    uint24 bandwidth
+    uint24 bandwidth,
+    int24 origin
 ) pure returns (Float) {
     int24 spacing = int24(tickSpacing);
-    int24 minTick = usableMin(spacing);
 
-    int256 x = (int256(strike) - int256(minTick))/ int256(spacing);
+    int256 x = (int256(strike) - int256(origin))/ int256(spacing);
 
     require(x >= 0 && x < int256(uint256(bandwidth)));
 
@@ -147,18 +149,31 @@ function isPutActuator(uint256 actuatorIdx) pure returns (bool) {
     return actuatorIdx < 2;
 }
 
+/// @dev Panoptic width is 12 bits (cap, do not wrap) and even, so leg ticks stay on the tick spacing.
+uint24 constant MAX_PANOPTIC_BANDWIDTH = 4094;
+function panopticBandwidthRef(uint24 bandwidth) pure returns (uint24) {
+    return bandwidth > MAX_PANOPTIC_BANDWIDTH ? MAX_PANOPTIC_BANDWIDTH : bandwidth - bandwidth % 2;
+}
+
+/// @dev The strip and its density start two spacings below the current tick.
+function stripOriginRef(int24 currentTick, uint24 tickSpacing) pure returns (int24) {
+    return normTickVal(currentTick - 2 * int24(tickSpacing), tickSpacing);
+}
+
 /// @dev Reference for steps 1-4: uniform width, linear strike strip, geometric-density option ratios.
-function geometricLinearStrikeStripRef(uint24 bandwidth, uint24 tickSpacing) pure returns (TokenId ref) {
-    int24 widthOnRef = int24(int16(int24(bandwidth)) & 0xfff);
+function geometricLinearStrikeStripRef(uint24 bandwidth, uint24 tickSpacing, int24 currentTick) pure returns (TokenId ref) {
+    uint24 panopticBandwidth = panopticBandwidthRef(bandwidth);
+    int24 widthOnRef = int24(panopticBandwidth);
+    int24 origin = stripOriginRef(currentTick, tickSpacing);
     for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
 	int24 strikeOnActuator = normTickVal(
-	    usableMin(int24(tickSpacing)) + int24(tickSpacing) * int24(uint24(actuatorIdx + 1)),
+	    origin + int24(tickSpacing) * int24(uint24(actuatorIdx + 1)),
 	    tickSpacing
 	);
 	uint256 exposureMultiplier = FloatLib.toUInt(
 	    FloatLib.divide(
-		GeometricDensity(strikeOnActuator, tickSpacing, bandwidth),
-		UniformDensity(uint24(widthOnRef))
+		GeometricDensity(strikeOnActuator, tickSpacing, panopticBandwidth, origin),
+		UniformDensity(panopticBandwidth)
 	    ),
 	    0
 	) & 0x7F;
@@ -207,9 +222,11 @@ contract InstrumentTest is BaseTest {
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
 	address _asset = IEnv(ctx.io).asset();
 	PoolKey memory _poolKey = abi.decode(IEnv(ctx.io).getMarketKey(), (PoolKey));
-	uint64 expectedPanopticPoolId = uint40(uint256(PoolId.unwrap(PoolIdLibrary.toId(_poolKey))))+ uint64(VEGOID_DEFAULT << 40) + uint64(tickSpacing) << 48;
+	uint64 expectedPanopticPoolId = uint40(uint256(PoolId.unwrap(PoolIdLibrary.toId(_poolKey))))
+	    + (uint64(VEGOID_DEFAULT) << 40)
+	    + (uint64(tickSpacing) << 48);
 	panopticInstrumentRef = panopticInstrumentRef.addPoolId(expectedPanopticPoolId);
-	panopticInstrumentRef = panopticInstrumentRef.addTickSpacing(int24(tickSpacing));
+	IEnv(panopticInstrumentHarness).setIO(ctx.io);
 	(IInstrumentHarness.PanopticInstrumentCfgRes memory resInstrumentCfgOnPanoptic,uint256 InstrumentCfgdId) = IInstrumentHarness(panopticInstrumentHarness).InstrumentCfgOnPanoptic();
 	assertEq(int24(tickSpacing),_poolKey.tickSpacing);
 	assertEq(tickSpacing, resInstrumentCfgOnPanoptic.tickSpacing);
@@ -241,9 +258,9 @@ contract InstrumentTest is BaseTest {
 	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).singleBandwidthInstrument(resUniformBandwidth);
 
 	do {
-	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
-	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
-	    assertEq(panopticInstrumentRef.width(actuatorIdx), int24(resUniformBandwidth));
+	    int24 resUniformBandwidthOnRef = int24(panopticBandwidthRef(resUniformBandwidth));
+	    panopticInstrumentRef = panopticInstrumentRef.addWidth(resUniformBandwidthOnRef, actuatorIdx);
+	    assertEq(panopticInstrumentRef.width(actuatorIdx), resUniformBandwidthOnRef);
 	    
 	    if (actuatorIdx == 0) {
 		assertEq(panopticInstrumentRef.width(actuatorIdx), int24(IInstrumentHarness(panopticInstrumentHarness).lowerTailInstrumentEnsembleBandwidth(panopticInstrument)));
@@ -280,14 +297,15 @@ contract InstrumentTest is BaseTest {
     function LinearStrikeStripOverEnsembleActuatorsIndexWithSingleBandwidthUniformOnPanoptic(Context memory ctx) external FullContext(ctx) {
 	TokenId panopticInstrumentRef;
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	int24 currentTick = someCurrentTick();
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
 	uint256 actuatorIdx = 0;
-	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).linearStrikeStripAllocationPolicy(resUniformBandwidth, tickSpacing);
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).linearStrikeStripAllocationPolicy(resUniformBandwidth, tickSpacing, currentTick);
 	do {
-	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
+	    int24 resUniformBandwidthOnRef = int24(panopticBandwidthRef(resUniformBandwidth));
 	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
 
-	    int24 strikeOnActuator = normTickVal(usableMin(int24(tickSpacing)) + int24(int24(tickSpacing)*int24(uint24(actuatorIdx + 1))), tickSpacing);
+	    int24 strikeOnActuator = normTickVal(stripOriginRef(currentTick, tickSpacing) + int24(int24(tickSpacing)*int24(uint24(actuatorIdx + 1))), tickSpacing);
 
 	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
 	    assertEq(strikeOnActuator, panopticInstrumentRef.strike(actuatorIdx));
@@ -329,16 +347,17 @@ contract InstrumentTest is BaseTest {
     function GeometricDensityDerivedExposureMultiplierAsOptionRatioOnPanopticWithLinearStrikeStripAllocationPolicy(Context memory ctx) external FullContext(ctx) {
 	TokenId panopticInstrumentRef;
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	int24 currentTick = someCurrentTick();
 	uint24 resUniformBandwidth =
 	    IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
 	uint256 actuatorIdx = 0;
-	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).geometricDensityWithLinearStrikeStripAllocationPolicy(resUniformBandwidth, tickSpacing);
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).geometricDensityWithLinearStrikeStripAllocationPolicy(resUniformBandwidth, tickSpacing, currentTick);
 	 do {
-	    int24 resUniformBandwidthOnRef = int24(int16(int24(resUniformBandwidth)) & 0xfff);
+	    int24 resUniformBandwidthOnRef = int24(panopticBandwidthRef(resUniformBandwidth));
 	    panopticInstrumentRef = panopticInstrumentRef.addWidth(int24(resUniformBandwidthOnRef),actuatorIdx);
 
 	    int24 strikeOnActuator = normTickVal(
-						 usableMin(int24(tickSpacing))
+						 stripOriginRef(currentTick, tickSpacing)
 						 +
 						 int24(tickSpacing)*
 						 int24(uint24(actuatorIdx + 1)),
@@ -347,7 +366,7 @@ contract InstrumentTest is BaseTest {
 
 	    
 	    panopticInstrumentRef = panopticInstrumentRef.addStrike(strikeOnActuator,actuatorIdx);
-	    Float geomDensityFloat = GeometricDensity(strikeOnActuator, tickSpacing, resUniformBandwidth);
+	    Float geomDensityFloat = GeometricDensity(strikeOnActuator, tickSpacing, uint24(resUniformBandwidthOnRef), stripOriginRef(currentTick, tickSpacing));
 	    Float uniformDensity = UniformDensity(uint24(resUniformBandwidthOnRef));
 	    Float rawActuatorExposureMultiplier = FloatLib.divide(geomDensityFloat,uniformDensity);
 	    uint256 actuatorExposureMultiplier = FloatLib.toUInt(rawActuatorExposureMultiplier,0);
@@ -394,10 +413,11 @@ contract InstrumentTest is BaseTest {
     function HalfPutsHalfCallsAsTokenTypesOnPanopticOnGeometricWeightedLinearStrip
 	(Context memory ctx) external FullContext(ctx) {
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	int24 currentTick = someCurrentTick();
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
-	TokenId panopticInstrumentRef = halfPutsHalfCallsRef(geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing));
+	TokenId panopticInstrumentRef = halfPutsHalfCallsRef(geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing, currentTick));
 
-	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).halfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing);
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).halfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing, currentTick);
 
 	for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
 	    bool resIsCall = IInstrumentHarness(panopticInstrumentHarness).putOrCallOnInstrumentEnsembleActuator(panopticInstrument, actuatorIdx);
@@ -420,10 +440,11 @@ contract InstrumentTest is BaseTest {
     function AllLongsOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip
 	(Context memory ctx) external FullContext(ctx) {
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	int24 currentTick = someCurrentTick();
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS,tickSpacing);
-	TokenId panopticInstrumentRef = allLongsRef(halfPutsHalfCallsRef(geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing)));
+	TokenId panopticInstrumentRef = allLongsRef(halfPutsHalfCallsRef(geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing, currentTick)));
 
-	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing);
+	uint256 panopticInstrument = IInstrumentHarness(panopticInstrumentHarness).allLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing, currentTick);
 
 	for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
 	    int256 resPolarity = IInstrumentHarness(panopticInstrumentHarness).polarityOnInstrumentEnsembleActuator(panopticInstrument, actuatorIdx);
@@ -446,17 +467,18 @@ contract InstrumentTest is BaseTest {
     function IndependentSolvencyOnPanopticOnHalfPutsHalfCallsGeometricWeightedLinearStrip
 	(Context memory ctx) external FullContext(ctx) {
 	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	int24 currentTick = someCurrentTick();
 	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS, tickSpacing);
 
 	TokenId panopticInstrumentRef = allLongsRef(
 						    halfPutsHalfCallsRef(
-									 geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing)
+									 geometricLinearStrikeStripRef(resUniformBandwidth, tickSpacing, currentTick)
 						    )
 	);
 
 	uint256 resInstrumentId = IInstrumentHarness(panopticInstrumentHarness).independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(
         resUniformBandwidth,
-        tickSpacing
+        tickSpacing, currentTick
     );
 
        uint256 actuatorIdx = 0;	
@@ -502,4 +524,69 @@ contract InstrumentTest is BaseTest {
 	      ctx
 	 );
     }
- }
+ 
+    /// @dev Panoptic reverts on mint (InvalidTickBound) unless both leg ticks are multiples of the tick spacing.
+    function LegTicksOnTickSpacingOnPanoptic(Context memory ctx) external FullContext(ctx) {
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	int24 currentTick = someCurrentTick();
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS, tickSpacing);
+	TokenId panopticInstrument = TokenId.wrap(
+	    IInstrumentHarness(panopticInstrumentHarness).independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing, currentTick)
+	).addTickSpacing(int24(tickSpacing));
+
+	for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
+	    (int24 tickLower, int24 tickUpper) = panopticInstrument.asTicks(actuatorIdx);
+	    assertGt(tickUpper, tickLower);
+	    assertEq(tickLower % int24(tickSpacing), 0);
+	    assertEq(tickUpper % int24(tickSpacing), 0);
+	}
+    }
+
+    function test__fuzz__LegTicksOnTickSpacingOnPanoptic(FuzzInputsCommon memory args) external {
+	 Context memory ctx = globalContext;
+	 ctx = setMarket(args);
+	 test(
+	      this.LegTicksOnTickSpacingOnPanoptic,
+	      ctx
+	 );
+    }
+
+    /// @dev Any price from which the widest strip stays inside Panoptic's enforced ticks.
+    function someCurrentTick() internal returns (int24) {
+	return int24(bound(vm.randomInt(), -200_000, 200_000));
+    }
+
+    function StripAroundCurrentTickOnPanoptic(Context memory ctx) external FullContext(ctx) {
+	uint24 tickSpacing = ITickSpacing(ctx.io).read_tick_spacing();
+	int24 currentTick = someCurrentTick();
+	uint24 resUniformBandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS, tickSpacing);
+	TokenId panopticInstrument = TokenId.wrap(
+	    IInstrumentHarness(panopticInstrumentHarness).independentSolvencyAllLongsHalfPutsHalfCallsGeometricLinearStrikeStrip(resUniformBandwidth, tickSpacing, currentTick)
+	).addTickSpacing(int24(tickSpacing));
+
+	// puts at or below the current tick, calls above it
+	assertLe(panopticInstrument.strike(1), currentTick);
+	assertGt(panopticInstrument.strike(2), currentTick);
+	for (uint256 actuatorIdx = 0; actuatorIdx < ENSEMBLER_NUMBER_ACTUATORS; actuatorIdx++) {
+	    (int24 tickLower, int24 tickUpper) = panopticInstrument.asTicks(actuatorIdx);
+	    assertGe(tickLower, usableMin(int24(tickSpacing)));
+	    assertLe(tickUpper, usableMax(int24(tickSpacing)));
+	    assertGt(panopticInstrument.optionRatio(actuatorIdx), 0);
+	}
+    }
+
+    function test__fuzz__StripAroundCurrentTickOnPanoptic(FuzzInputsCommon memory args) external {
+	 Context memory ctx = globalContext;
+	 ctx = setMarket(args);
+	 test(
+	      this.StripAroundCurrentTickOnPanoptic,
+	      ctx
+	 );
+    }
+
+    function test__fuzz__LegZeroOrientationAndDirectionOnPanoptic(uint256 instrumentId) external {
+	TokenId panopticInstrumentRef = TokenId.wrap(instrumentId);
+	assertEq(IInstrumentHarness(panopticInstrumentHarness).instrumentOrientation(instrumentId), panopticInstrumentRef.tokenType(0));
+	assertEq(IInstrumentHarness(panopticInstrumentHarness).instrumentDirection(instrumentId), panopticInstrumentRef.isLong(0));
+    }
+}
