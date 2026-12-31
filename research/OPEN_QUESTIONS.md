@@ -23,7 +23,8 @@ These come from the tests on this branch (`test/behavior/measure/payoffs/Outcome
 ## Payoff
 - [ ] **P1. Where does the strike `σ_K` come from?** No options trade on these pools. Candidates: an auction, the strip's floating break-even adjusted for trading, or the variance of the final payout.
 - [ ] **P2. Which variance settles the claim?** Squared changes, or the spread around a rolling mean. On a trend against noise with equal squared changes, the second differs 11 times.
-- [ ] **P3. Does a hedged long earn `r²/4` less the premium on the contracts?** This is arithmetic so far. *Settles it:* a test that hedges each step and measures the result.
+- [x] **P3. Does a hedged long earn `r²/4` less the premium on the contracts?** Yes, on simulated paths, for the long and the short, before Panoptic's opening fee and interest (`HedgedStrip.t.sol`). The cost of an outside hedge is computed, since no such venue exists.
+- [ ] **P5. Can the strip pay for Panoptic's opening fee and interest?** Not at its present width: the opening fee is worth about 3,900 steps of the best 1%-fee long's gain, and one day of the short's interest is worth about 8,900 steps of its gain. *Settles it:* the same test on narrower strips.
 - [ ] **P4. Can a joint claim be built on Seer?** Unemployment conditional on GPU rental falling. The router code allows it; it has not been tried.
 
 ## Protocol

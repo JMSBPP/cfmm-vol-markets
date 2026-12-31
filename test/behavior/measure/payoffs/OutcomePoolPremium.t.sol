@@ -61,9 +61,8 @@ contract SettlementBridge {
     }
 }
 
-/// @notice What the premium says about a pool of two Seer outcome tokens: X, an AI index going up, and Y, US
-/// unemployment being high. Its price X / Y rises when the market expects more of AI than of unemployment.
-contract OutcomePoolPremiumTest is BaseTest {
+/// @dev Pools of Seer's outcome tokens, posted on the protocol with the strip minted on Panoptic
+abstract contract OutcomePoolSetup is BaseTest {
     address panopticInstrumentHarness = makeAddr("cfmm-vol-markets.panopticInstrumentHarness");
     address bandwidthHarness = makeAddr("cfmm-vol-markets.bandwidthHarness");
     address treasury = makeAddr("cfmm-vol-markets.treasury");
@@ -80,7 +79,7 @@ contract OutcomePoolPremiumTest is BaseTest {
     ISeerMarket aiIndex;
     ISeerMarket unemployment;
 
-    function setUp() public override {
+    function setUp() public virtual override {
 	super.setUp();
 	cash = new MockERC20("Savings xDAI (mock)", "sDAI", 18);
 	seer = SeerDeployer.deploy(vm, address(cash));
@@ -169,6 +168,21 @@ contract OutcomePoolPremiumTest is BaseTest {
 	return (uint256(-int256(int128(net[0]))), uint256(-int256(int128(net[0] >> 128))));
     }
 
+    /// @dev The same news for every kind of pool
+    function beliefPath(BeliefParams memory params, PoolKind kind, uint256 window)
+	external view returns (int24[] memory path, uint256 clamped)
+    {
+	BeliefTicks memory t = beliefTicks(
+	    uint256(keccak256(abi.encode(INIT_SEED, window))), params, STEPS, int24(OUTCOME_TICK_SPACING)
+	);
+	path = poolTicks(kind, kind == PoolKind.X_CASH ? t.x : kind == PoolKind.Y_CASH ? t.y : t.xy);
+	clamped = t.clamped;
+    }
+}
+
+/// @notice What the premium says about a pool of two Seer outcome tokens: X, an AI index going up, and Y, US
+/// unemployment being high. Its price X / Y rises when the market expects more of AI than of unemployment.
+contract OutcomePoolPremiumTest is OutcomePoolSetup {
     /// @dev Moves the pool along the path, and checks that every move is charged exactly.
     /// External, so that every path frees its memory.
     function runPath(Posted memory posted, int24[] memory path) external returns (uint256 premia, uint88 protocolVariance) {
@@ -196,17 +210,6 @@ contract OutcomePoolPremiumTest is BaseTest {
     }
 
     // ============================= Many windows ==========================================
-
-    /// @dev The same news for every kind of pool
-    function beliefPath(BeliefParams memory params, PoolKind kind, uint256 window)
-	external view returns (int24[] memory path, uint256 clamped)
-    {
-	BeliefTicks memory t = beliefTicks(
-	    uint256(keccak256(abi.encode(INIT_SEED, window))), params, STEPS, int24(OUTCOME_TICK_SPACING)
-	);
-	path = poolTicks(kind, kind == PoolKind.X_CASH ? t.x : kind == PoolKind.Y_CASH ? t.y : t.xy);
-	clamped = t.clamped;
-    }
 
     /// @dev Posts the pool where the beliefs start, and replays it from there for every window
     function runWindows(BeliefParams memory params, PoolKind kind) internal returns (Totals memory total, uint128 liquidity) {

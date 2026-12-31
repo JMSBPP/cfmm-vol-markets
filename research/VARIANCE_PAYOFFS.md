@@ -1,6 +1,6 @@
 # Variance payoffs: what each one claims, and who takes the other side
 
-_2026-12-31. On the pool `X/Y`: AI progress against US unemployment. The break-even numbers combine the measured premium with arithmetic; the convexity gain itself was not measured on the contracts._
+_2026-12-31. On the pool `X/Y`: AI progress against US unemployment. The break-even numbers combine the measured premium with arithmetic; the convexity gain was later measured on the contracts and matches, but Panoptic's opening fee and interest are not included here: see P3 and P5 in [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)._
 
 **What the coordinate is.** The price `X/Y` moves when people change their minds about AI relative to unemployment. Variance measures *how much minds are changed*, whichever way. So every payoff below is a claim about **the arrival of news**, not about AI or unemployment going up or down.
 
