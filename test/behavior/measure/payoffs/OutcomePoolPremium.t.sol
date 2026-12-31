@@ -2,6 +2,7 @@
 pragma solidity ^0.8.26;
 
 import "./PayoffMeasure.t.sol";
+import {realizedVarianceOnPath} from "@test/utils/VarianceMap.sol";
 import {BeliefParams, BeliefTicks, defaultBeliefs, scaled, beliefTicks, sumSquares} from "@test/utils/BeliefPathGenerator.sol";
 
 uint24 constant OUTCOME_TICK_SPACING = 60;
@@ -215,5 +216,64 @@ contract OutcomePoolPremiumTest is BaseTest {
 	assertEq(protocolVariance, 0);
 	(premia,) = this.runPath(posted, poolTicks(outAndBack));
 	assertGt(premia, 0);
+    }
+
+    // ============================= What the premium does not say ==========================================
+
+    /// @dev The variance that Algebra measures on a path alone
+    function varianceOf(int24[] memory path) internal pure returns (uint256) {
+	int256[] memory wide = new int256[](path.length);
+	for (uint256 i = 0; i < path.length; i++) wide[i] = path[i];
+	return realizedVarianceOnPath(wide);
+    }
+
+    /// @dev Moves of one size, up and down in turns
+    function backAndForth(uint256 moves, int24 size) internal pure returns (int24[] memory ticks) {
+	ticks = new int24[](moves + 1);
+	for (uint256 i = 0; i <= moves; i++) ticks[i] = i % 2 == 0 ? int24(2580) : 2580 + size;
+    }
+
+    function oneWay(uint256 moves, int24 size) internal pure returns (int24[] memory ticks) {
+	ticks = new int24[](moves + 1);
+	for (uint256 i = 0; i <= moves; i++) ticks[i] = 2580 + int24(int256(i)) * size;
+    }
+
+    /// @dev On a pool of its own: everything is undone afterwards
+    function premiaOf(int24[] memory ticks) internal returns (uint256 premia) {
+	uint256 unposted = vm.snapshotState();
+	int24[] memory path = poolTicks(ticks);
+	(premia,) = this.runPath(postOutcomePool(path[0]), path);
+	vm.revertToState(unposted);
+    }
+
+    function test__unit__PremiumDependsOnTradingFrequency() external {
+	// the same squared moves: 1 x 1200^2 = 4 x 600^2 = 16 x 300^2
+	uint256 once = premiaOf(backAndForth(1, 1200));
+	uint256 fourTimes = premiaOf(backAndForth(4, 600));
+	uint256 sixteenTimes = premiaOf(backAndForth(16, 300));
+	assertApproxEqRel(fourTimes, 2 * once, 0.01e18);
+	assertApproxEqRel(sixteenTimes, 4 * once, 0.01e18);
+    }
+
+    function test__unit__JumpsCostLessThanSteadyMoves() external {
+	// close to the same squared moves: 720^2 is 96% of 6 x 300^2
+	uint256 jump = premiaOf(backAndForth(1, 720));
+	uint256 steady = premiaOf(backAndForth(6, 300));
+	assertApproxEqRel(jump, steady * 40 / 100, 0.01e18);
+    }
+
+    function test__unit__TrendAndChopCostTheSame() external {
+	int24[] memory chop = poolTicks(backAndForth(6, 300));
+	int24[] memory trend = poolTicks(oneWay(6, 300));
+	Posted memory posted = postOutcomePool(chop[0]);
+	uint256 minted = vm.snapshotState();
+	(uint256 chopPremia, uint88 chopVariance) = this.runPath(posted, chop);
+	vm.revertToState(minted);
+	(uint256 trendPremia, uint88 trendVariance) = this.runPath(posted, trend);
+	emit log_named_uint("protocol variance, back and forth", chopVariance);
+	emit log_named_uint("protocol variance, one way       ", trendVariance);
+	assertApproxEqRel(trendPremia, chopPremia, PREMIA_TOLERANCE);
+	assertGt(trendVariance, 5 * uint256(chopVariance));
+	assertApproxEqRel(uint256(trendVariance) * 1e18 / chopVariance, varianceOf(trend) * 1e18 / varianceOf(chop), 0.05e18);
     }
 }
