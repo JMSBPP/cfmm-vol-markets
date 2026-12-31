@@ -46,3 +46,6 @@
 [submodule "lib/bunni-v2"]
 	path = lib/bunni-v2
 	url = https://github.com/Bunniapp/bunni-v2.git
+[submodule "lib/seer"]
+	path = lib/seer
+	url = https://github.com/seer-pm/demo

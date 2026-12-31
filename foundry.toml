@@ -30,6 +30,8 @@ fs_permissions = [
     { access = "read", path = "./.bytecode/reactive"},
     { access = "read", path = "./.bytecode/premia-labs"},
     { access = "read", path = "./.bytecode/bunni-v2"},
+    { access = "read", path = "./.bytecode/seer"},
+    { access = "read", path = "./lib/seer/contracts/deployments/gnosis"},
     { access = "read-write", path = "./foundry-scripts/out/deploy" },
     { access = "read-write", path = "./foundry-scripts/out/protocol_interactions/Reactive" }
 ]
@@ -50,6 +52,7 @@ remappings = [
            "@reactive-integration/=test/integrations/protocols/reactive/",
            # TODO: Is premia not premium
            "@premia-labs-integration/=test/integrations/protocols/premium-labs/",
+           "@seer-integration/=test/integrations/protocols/seer/",
 	   # --------------------------------------------------------------
 	   "solady/=lib/solady/src/",
 	   "@perfect-abstractions/compose/=node_modules/@perfect-abstractions/compose/",
