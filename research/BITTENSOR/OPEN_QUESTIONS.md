@@ -28,7 +28,7 @@ From Cochrane, *Financial Markets and the Real Economy*, section 5.1.
 - [ ] **B9. Who would buy or sell it?** Subnet owners and miners are candidates. Not studied.
 
 ## Data
-- [ ] **B10. Complete the daily price history.** The public archive node limits historical reads. Prices need three formulas: plain ratio, square-root price, then weighted ratio.
+- [ ] **B10. Complete the daily price history.** The public archive node limits historical reads. Pool balances are saved for 2026-03-06 to 2026-12-30, which overlaps the saved prices (2025-08-01 to 2026-05-19); the overlap has not been compared in full, and days before 2025-08 are missing. Prices need three formulas: plain ratio, square-root price, then weighted ratio.
 
 ## Order
 **B1, then B2.** If prices are not pushed back, a claim on a single subnet is not safe, whatever B4 shows.
