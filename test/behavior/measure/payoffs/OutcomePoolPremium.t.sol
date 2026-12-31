@@ -2,6 +2,11 @@
 pragma solidity ^0.8.26;
 
 import "./PayoffMeasure.t.sol";
+import {MockERC20} from "solmate/src/test/utils/mocks/MockERC20.sol";
+import {
+    Seer, SeerDeployer, ISeerMarket, IOutcomeToken, createAIIndexMarket, createUnemploymentMarket, outcomeToken,
+    splitInto, HIGH, QUESTIONS_OPEN, QUESTION_TIMEOUT, MIN_BOND
+} from "@seer-integration/base/SeerDeployer.sol";
 import {realizedVarianceOnPath} from "@test/utils/VarianceMap.sol";
 import {BeliefParams, BeliefTicks, defaultBeliefs, scaled, beliefTicks, sumSquares} from "@test/utils/BeliefPathGenerator.sol";
 
@@ -43,17 +48,47 @@ function volatilityOfPath(Totals memory t) pure returns (uint256) {
     return FixedPointMathLib.sqrt(t.squares * 1e18 / t.moves) * LN_TICK_BASE / 1e9;
 }
 
-/// @notice What the premium says about a pool of two outcome tokens: X, an AI index going up, and Y, unemployment
-/// being high. Its price X / Y rises when the market expects more of AI than of unemployment.
+/// @dev Settlement is outside the protocol (.spec/RefactorController.md): sys announces what it owes with
+/// `notifyDebt`, and the instrument harness funds itself with `mint`. Outcome tokens have neither, so both calls are
+/// answered here, in the context of the token, with tokens that the treasury split out of collateral. None is created.
+contract SettlementBridge {
+    address immutable treasury;
+    address immutable poolManager;
+    constructor(address _treasury, address _poolManager) { (treasury, poolManager) = (_treasury, _poolManager); }
+    function mint(address to, uint256 amount) external { IOutcomeToken(address(this)).transferFrom(treasury, to, amount); }
+    function notifyDebt(uint256 debt) external {
+	if (debt > 0) IOutcomeToken(address(this)).transferFrom(treasury, poolManager, debt);
+    }
+}
+
+/// @notice What the premium says about a pool of two Seer outcome tokens: X, an AI index going up, and Y, US
+/// unemployment being high. Its price X / Y rises when the market expects more of AI than of unemployment.
 contract OutcomePoolPremiumTest is BaseTest {
     address panopticInstrumentHarness = makeAddr("cfmm-vol-markets.panopticInstrumentHarness");
     address bandwidthHarness = makeAddr("cfmm-vol-markets.bandwidthHarness");
+    address treasury = makeAddr("cfmm-vol-markets.treasury");
+
+    /// @dev Outcome tokens that exist when the pool opens
+    uint256 constant SEED = 1000e18;
+    /// @dev The seller, and what the seller and the buyer get of each token (InstrumentHarness.plk)
+    address constant HARNESS_SELLER = 0x03360BfbB7228Cf39B90BF9aB8311ac9F82B4E0a;
+    uint256 constant HARNESS_FUNDING = 1e30;
+    uint256 constant HARNESS_COLLATERAL = 10 * HARNESS_FUNDING;
+
+    MockERC20 cash;
+    Seer seer;
+    ISeerMarket aiIndex;
+    ISeerMarket unemployment;
 
     function setUp() public override {
 	super.setUp();
-	bytes memory settledToken = address(new SettledToken(address(manager))).code;
-	vm.etch(underlying, settledToken);
-	vm.etch(numeraire, settledToken);
+	cash = new MockERC20("Savings xDAI (mock)", "sDAI", 18);
+	seer = SeerDeployer.deploy(vm, address(cash));
+	aiIndex = createAIIndexMarket(seer);
+	unemployment = createUnemploymentMarket(seer);
+	underlying = address(outcomeToken(aiIndex, HIGH));
+	numeraire = address(outcomeToken(unemployment, HIGH));
+	fundTreasury();
 	deployCodeTo(bandwidthHarness, compilePlank("test/harness/Instrument/BandwidthHarness.plk"));
 	deployCodeTo(panopticInstrumentHarness, compilePlank("test/harness/Instrument/InstrumentHarness.plk"));
 
@@ -61,22 +96,58 @@ contract OutcomePoolPremiumTest is BaseTest {
 	args.windowLen = LOCKED_WINDOW_LEN;
 	setMarketFixedTickSpacing(args, OUTCOME_TICK_SPACING);
 	IPremiumRateSetter(main).setPremiumRate(OUTCOME_PREMIUM_RATE);
-	IEnv(main).setPair(underlying, numeraire, true);
 	IEnv(main).setPoolManager(globalContext.poolManager);
 	IEnv(main).setPositionManager(globalContext.positionManager);
-	// The pool starts on the first `set_tick`, and its variance with it: each test chooses where.
+	// The pool starts on the first `set_tick`, and its variance with it: each test chooses the pair and where.
+    }
+
+    /// @dev One of each outcome, for each market, per unit. The treasury also keeps one unit of cash.
+    function splitForTreasury(uint256 amount) internal {
+	cash.mint(treasury, 3 * amount);
+	vm.startPrank(treasury);
+	cash.approve(address(seer.router), 2 * amount);
+	splitInto(seer, aiIndex, amount);
+	splitInto(seer, unemployment, amount);
+	vm.stopPrank();
+    }
+
+    /// @dev Lets each token pay what the protocol asks of it, out of the treasury
+    function fundTreasury() internal {
+	splitForTreasury(SEED);
+	address bridge = address(new SettlementBridge(treasury, address(manager)));
+	address[3] memory tokens = [underlying, numeraire, address(cash)];
+	for (uint256 i = 0; i < 3; i++) {
+	    vm.prank(treasury);
+	    IOutcomeToken(tokens[i]).approve(tokens[i], type(uint256).max);
+	    // only these two calls of the harness: Seer mints outcome tokens through the same function
+	    vm.mockFunction(tokens[i], bridge, abi.encodeCall(SettlementBridge.mint, (HARNESS_SELLER, HARNESS_FUNDING)));
+	    vm.mockFunction(tokens[i], bridge, abi.encodeCall(SettlementBridge.mint, (panopticInstrumentHarness, HARNESS_FUNDING)));
+	    vm.mockFunction(tokens[i], bridge, abi.encodeWithSelector(SettlementBridge.notifyDebt.selector));
+	}
     }
 
     // ============================= The pool on the protocol ==========================================
 
-    /// @dev Uniswap sorts tokens by address. X is `underlying`: when it sorts last, the pool quotes Y / X.
-    function poolTicks(int24[] memory ticks) internal view returns (int24[] memory signed) {
-	signed = new int24[](ticks.length);
-	for (uint256 i = 0; i < ticks.length; i++) signed[i] = numeraire < underlying ? -ticks[i] : ticks[i];
+    /// @dev The token that is priced, and the token that it is priced in
+    function pairOf(PoolKind kind) internal view returns (address base, address quote) {
+	base = kind == PoolKind.Y_CASH ? numeraire : underlying;
+	quote = kind == PoolKind.X_OVER_Y ? numeraire : address(cash);
     }
 
-    function postOutcomePool(int24 startTick) internal returns (Posted memory posted) {
+    /// @dev Uniswap sorts tokens by address: when the priced token sorts last, the pool quotes the inverse.
+    function poolTicks(PoolKind kind, int24[] memory ticks) internal view returns (int24[] memory signed) {
+	(address base, address quote) = pairOf(kind);
+	signed = new int24[](ticks.length);
+	for (uint256 i = 0; i < ticks.length; i++) signed[i] = quote < base ? -ticks[i] : ticks[i];
+    }
+
+    function postOutcomePool(PoolKind kind, int24 startTick) internal returns (Posted memory posted) {
+	(address base, address quote) = pairOf(kind);
+	IEnv(main).setPair(base, quote, true);
 	ITick(main).set_tick(startTick);
+	// After the pool opens: Panoptic bounds the strikes by the supply of the tokens at that time. The strip needs less
+	// than 3.8e28 units (38 billion tokens), far above any Seer market, but the harness asks for more than that.
+	splitForTreasury(HARNESS_COLLATERAL);
 	IEnv(panopticInstrumentHarness).setIO(main);
 	uint24 bandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS, OUTCOME_TICK_SPACING);
 	uint256 instrumentId = IInstrumentHarness(panopticInstrumentHarness)
@@ -132,14 +203,14 @@ contract OutcomePoolPremiumTest is BaseTest {
 	BeliefTicks memory t = beliefTicks(
 	    uint256(keccak256(abi.encode(INIT_SEED, window))), params, STEPS, int24(OUTCOME_TICK_SPACING)
 	);
-	path = poolTicks(kind == PoolKind.X_CASH ? t.x : kind == PoolKind.Y_CASH ? t.y : t.xy);
+	path = poolTicks(kind, kind == PoolKind.X_CASH ? t.x : kind == PoolKind.Y_CASH ? t.y : t.xy);
 	clamped = t.clamped;
     }
 
     /// @dev Posts the pool where the beliefs start, and replays it from there for every window
     function runWindows(BeliefParams memory params, PoolKind kind) internal returns (Totals memory total, uint128 liquidity) {
 	(int24[] memory first,) = this.beliefPath(params, kind, 0);
-	Posted memory posted = postOutcomePool(first[0]);
+	Posted memory posted = postOutcomePool(kind, first[0]);
 	liquidity = posted.liquidity;
 	uint256 minted = vm.snapshotState();
 	for (uint256 window = 0; window < WINDOWS; window++) {
@@ -152,6 +223,8 @@ contract OutcomePoolPremiumTest is BaseTest {
 	    total.clamped += clamped;
 	    vm.revertToState(minted);
 	}
+	// a price held at its bound would understate the volatility
+	assertEq(total.clamped, 0);
     }
 
     // ============================= What the premium says ==========================================
@@ -159,8 +232,8 @@ contract OutcomePoolPremiumTest is BaseTest {
     function test__unit__XRisingMovesThePoolTheRightWay() external {
 	int24[] memory ticks = new int24[](2);
 	(ticks[0], ticks[1]) = (2580, 2880);
-	int24[] memory path = poolTicks(ticks);
-	Posted memory posted = postOutcomePool(path[0]);
+	int24[] memory path = poolTicks(PoolKind.X_OVER_Y, ticks);
+	Posted memory posted = postOutcomePool(PoolKind.X_OVER_Y, path[0]);
 	(uint256 before0, uint256 before1) = owed(posted);
 	this.runPath(posted, path);
 	(uint256 after0, uint256 after1) = owed(posted);
@@ -177,7 +250,6 @@ contract OutcomePoolPremiumTest is BaseTest {
 	(Totals memory total,) = runWindows(defaultBeliefs(FloatLib.ZERO), PoolKind.X_OVER_Y);
 	assertEq(total.moves, WINDOWS * STEPS);
 	assertGt(total.premia, 0);
-	assertEq(total.clamped, 0);
     }
 
     function test__unit__PremiumReadsAsVolatilityPerStep() external noGasMetering {
@@ -210,12 +282,45 @@ contract OutcomePoolPremiumTest is BaseTest {
 	for (uint256 i = 0; i <= STEPS; i++) quiet[i] = 2580;
 	int24[] memory outAndBack = new int24[](3);
 	(outAndBack[0], outAndBack[1], outAndBack[2]) = (2580, 2880, 2580);
-	Posted memory posted = postOutcomePool(poolTicks(quiet)[0]);
-	(uint256 premia, uint88 protocolVariance) = this.runPath(posted, poolTicks(quiet));
+	Posted memory posted = postOutcomePool(PoolKind.X_OVER_Y, poolTicks(PoolKind.X_OVER_Y, quiet)[0]);
+	(uint256 premia, uint88 protocolVariance) = this.runPath(posted, poolTicks(PoolKind.X_OVER_Y, quiet));
 	assertEq(premia, 0);
 	assertEq(protocolVariance, 0);
-	(premia,) = this.runPath(posted, poolTicks(outAndBack));
+	(premia,) = this.runPath(posted, poolTicks(PoolKind.X_OVER_Y, outAndBack));
 	assertGt(premia, 0);
+    }
+
+    // ============================= The tokens are Seer's ==========================================
+
+    /// @dev Trading moves outcome tokens around: every one of them is still a claim on collateral
+    function test__unit__TradingCreatesNoOutcomeTokens() external {
+	int24[] memory path = poolTicks(PoolKind.X_OVER_Y, backAndForth(6, 300));
+	this.runPath(postOutcomePool(PoolKind.X_OVER_Y, path[0]), path);
+	assertGt(IOutcomeToken(underlying).balanceOf(address(manager)), 0);
+	assertGt(IOutcomeToken(numeraire).balanceOf(address(manager)), 0);
+	assertEq(IOutcomeToken(underlying).totalSupply(), SEED + HARNESS_COLLATERAL);
+	assertEq(IOutcomeToken(numeraire).totalSupply(), SEED + HARNESS_COLLATERAL);
+	assertEq(cash.balanceOf(seer.conditionalTokens), 2 * (SEED + HARNESS_COLLATERAL));
+    }
+
+    /// @dev After the pool has traded, the question is answered and X pays what the index says: 0.35 at 189.5 points
+    function test__unit__TokensRedeemAfterTrading() external {
+	int24[] memory path = poolTicks(PoolKind.X_OVER_Y, backAndForth(6, 300));
+	this.runPath(postOutcomePool(PoolKind.X_OVER_Y, path[0]), path);
+	vm.warp(QUESTIONS_OPEN);
+	seer.reality.submitAnswer{value: MIN_BOND}(aiIndex.questionsIds()[0], bytes32(uint256(189.5e18)), 0);
+	vm.warp(block.timestamp + QUESTION_TIMEOUT);
+	aiIndex.resolve();
+
+	uint256[] memory outcomes = new uint256[](1);
+	uint256[] memory amounts = new uint256[](1);
+	(outcomes[0], amounts[0]) = (HIGH, IOutcomeToken(underlying).balanceOf(treasury));
+	uint256 before = cash.balanceOf(treasury);
+	vm.startPrank(treasury);
+	IOutcomeToken(underlying).approve(address(seer.router), amounts[0]);
+	seer.router.redeemPositions(address(cash), address(aiIndex), outcomes, amounts);
+	vm.stopPrank();
+	assertApproxEqRel(cash.balanceOf(treasury) - before, amounts[0] * 35 / 100, 1);
     }
 
     // ============================= What the premium does not say ==========================================
@@ -241,8 +346,8 @@ contract OutcomePoolPremiumTest is BaseTest {
     /// @dev On a pool of its own: everything is undone afterwards
     function premiaOf(int24[] memory ticks) internal returns (uint256 premia) {
 	uint256 unposted = vm.snapshotState();
-	int24[] memory path = poolTicks(ticks);
-	(premia,) = this.runPath(postOutcomePool(path[0]), path);
+	int24[] memory path = poolTicks(PoolKind.X_OVER_Y, ticks);
+	(premia,) = this.runPath(postOutcomePool(PoolKind.X_OVER_Y, path[0]), path);
 	vm.revertToState(unposted);
     }
 
@@ -263,9 +368,9 @@ contract OutcomePoolPremiumTest is BaseTest {
     }
 
     function test__unit__TrendAndChopCostTheSame() external {
-	int24[] memory chop = poolTicks(backAndForth(6, 300));
-	int24[] memory trend = poolTicks(oneWay(6, 300));
-	Posted memory posted = postOutcomePool(chop[0]);
+	int24[] memory chop = poolTicks(PoolKind.X_OVER_Y, backAndForth(6, 300));
+	int24[] memory trend = poolTicks(PoolKind.X_OVER_Y, oneWay(6, 300));
+	Posted memory posted = postOutcomePool(PoolKind.X_OVER_Y, chop[0]);
 	uint256 minted = vm.snapshotState();
 	(uint256 chopPremia, uint88 chopVariance) = this.runPath(posted, chop);
 	vm.revertToState(minted);
@@ -314,5 +419,7 @@ contract OutcomePoolPremiumTest is BaseTest {
 	emit log_named_decimal_int("correlation of the paths   ", ofPaths, 18);
 	emit log_named_decimal_int("correlation from 3 premiums", fromPremia, 18);
 	assertApproxEqAbs(fromPremia, rho, uint256(CORRELATION_TOLERANCE));
+	// against the paths themselves there is no sampling noise, only the noise of reading |move| for move^2
+	assertApproxEqAbs(fromPremia, ofPaths, 0.05e18);
     }
 }
