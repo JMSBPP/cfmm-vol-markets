@@ -11,9 +11,9 @@ Let \(t_0\) be present calendar time.
   
   \[
 	  \begin{aligned}
-		\sigma_{\texttt{rv}}^{X} \, (T) \, \equiv \, \mathbb{E}^{\mathbb{A}} \Big [ (X_T \, -\, \mathbb{E}^{\mathbb{A}} (X_T \mid t = t_0) )^{2}\Big]; \quad \sigma_{X} \, (T ; t_0) = 0
+		\sigma_{\texttt{rv}}^{X} \, (T) \, \equiv \, \sum_{t_0 < t_i \leq T} \Big ( \ln X_{t_i} \, - \, \ln X_{t_{i-1}} \Big )^{2}, \quad X > 0; \quad \sigma_{\texttt{rv}}^{X} \, (t_0) = 0
 	  \end{aligned}
-  \] ; rv is realized variance
+  \] ; rv is realized variance. It is computed from the observed path, so a contract can settle on it; its expectation is \(\sigma_K^{X}\) below
   
   - Consider present time uncertainty expectation
   
@@ -65,25 +65,25 @@ Let \(t_0\) be present calendar time.
 ## EXAMPLE
 "*I am **uncertain** about the effects of **AI** on the **job-market** \( \sigma_K (\texttt{job market}/\texttt{ai})\)* and this uncertainty has a negative effect on decisions that affect negatively my expected future wealth"
 
-Consider the "labor-ai-capital elasticity" \(\eta_{L/K_{\text{AI}}}\)
+Consider the "labor/AI substitution rate" \(s_{L/K_{\text{AI}}} > 0\): the rate at which AI capital replaces labor at the margin (the MRS). It is **not** the elasticity \(\eta_{L/K_{\text{AI}}} = \Delta \ln L / \Delta \ln K_{\text{AI}}\), which can be negative and explodes when \(\Delta \ln K_{\text{AI}} \approx 0\)
  TODO:
 - Is it random ?
  - Is it mean reverting ?
 -  Is it exogenous ? to what ? 
-Let \(\mathcal{F}\) be the family of firms such that their normalized profit function \(\pi_{\mathcal{F}}\)is concave on \(\eta_{L/K_{\text{AI}}}\) with a convex cost on \(\eta_{L/K_{\text{AI}}}\) which cost is "equaled" to wages. This can be intuitevily reasoned as ai token usage can be thought as less expensive than labor
+Let \(\mathcal{F}\) be the family of firms that re-optimize their inputs \(x\) (labor against AI) when \(s_{L/K_{\text{AI}}}\) moves. Taking \(s_{L/K_{\text{AI}}}\) as given, their profit is a maximum of functions affine in it, hence **convex**. Separately, wages \(W\) are assumed convex. This can be intuitively reasoned as ai token usage can be thought as less expensive than labor
 
 \[
 	\begin{aligned}
-		\pi_{\mathcal{F}} \, (\, \eta_{L/K_{\text{AI}}} \, )\, &\equiv \, Y_{\mathcal{F}} \, - \, C_{\mathcal{F}}\, (\eta_{L/K_{\text{AI}}}); \quad D_{\mathbb{E}^{\mathbb{F}} \Big [ \pi_{\mathcal{F}} \, (\, \eta_{L/K_{\text{AI}}} \, )\Big]}^{2} \, (\eta_{L/K_{\text{AI}}}) \, < \, 0 \\
+		\pi_{\mathcal{F}} \, (\, s_{L/K_{\text{AI}}} \, )\, &\equiv \, \max_{x} \, \Big \{ A(x) \, + \, s_{L/K_{\text{AI}}} \, B(x) \Big \}; \quad D^{2} \, \pi_{\mathcal{F}} \, (s_{L/K_{\text{AI}}}) \, \geq \, 0 \\
 		\\
-		C_{\mathcal{F}}\, (\eta_{L/K_{\text{AI}}}) \, &= \, W \, (\eta_{L/K_{\text{AI}}}); \quad D_{\mathbb{E}^{\mathbb{A}} \Big [ W \, (\, \eta_{L/K_{\text{AI}}} \, )\Big]}^{2} \, (\eta_{L/K_{\text{AI}}}) \, > \, 0	
-	\end{aligned} 
+		W &= W \, (s_{L/K_{\text{AI}}}); \quad D^{2} \, W \, (s_{L/K_{\text{AI}}}) \, > \, 0
+	\end{aligned}
 \]
 
 > Convexity on wages follows intuitively on the region where labor productivity shocks grows less than unemployment due to ai diffusion. This would push nominal wages down via subsitution effect and then if prices are held constant real wage decreases. Thus making the wage share on income decrease 
-By the envelope theorem,\(\pi_{\mathcal{F}}\) gain from \(\sigma_{\texttt{rv}}^{(\eta_{L/K_{\text{AI}}})} \, (T)\) for all \(T\). This is \(D_{\mathbb{E}^{\mathbb{F}} \Big [ \pi_{\mathcal{F}} \, (\, \eta_{L/K_{\text{AI}}} \, )\Big]} \, \Big ( \sigma_{\texttt{rv}}^{(\eta_{L/K_{\text{AI}}})} \, (T) \, \Big) \, > \, 0 \)
+By the envelope theorem \(D \, \pi_{\mathcal{F}} (s) = B(x^{*}(s))\), and by Jensen's inequality \(\mathbb{E}[\pi_{\mathcal{F}}(s)] \geq \pi_{\mathcal{F}}(\mathbb{E}[s])\): these firms gain from variance in \(s_{L/K_{\text{AI}}}\), in the sense \(D_{\mathbb{E}^{\mathbb{F}} [ \pi_{\mathcal{F}} ]} \, \Big ( \sigma_{\texttt{rv}}^{(s_{L/K_{\text{AI}}})} \, (T) \, \Big) \, \geq \, 0 \). A firm that cannot adjust is neutral
 
-> workers are the most natural counterparty with a concave payoff
+> workers are the most natural counterparty with a concave payoff. Since \(W\) is convex, this needs enough risk aversion: \(\mathbb{E}[u(W)]\) must fall with variance. This is an untested assumption
  
 Then a linear contract (e.g a swap ) with :
 
@@ -93,17 +93,17 @@ Then a linear contract (e.g a swap ) with :
 
 \[
 	\begin{aligned}
-		\forall_{t :: [t_0: T]}\quad \sigma_K^{(\eta_{L/K_{\text{AI}}})} (T) \equiv \sigma_k \, \mathbb{I}_{t < T}
+		\forall_{t :: [t_0: T]}\quad \sigma_K^{(s_{L/K_{\text{AI}}})} (T) \equiv \sigma_k \, \mathbb{I}_{t < T}
 	\end{aligned}	
 \] 
 
-- floating realized variance leg \(\sigma_{\texttt{rv}}^{(\eta_{L/K_{\text{AI}}})} \, (T)\)
+- floating realized variance leg \(\sigma_{\texttt{rv}}^{(s_{L/K_{\text{AI}}})} \, (T)\)
 
 - Base nominal exposure/ vega exposure \(N_{\sigma}\)
 
 \[
 	\begin{aligned}
-		\pi_{\sigma} \, \bigg (\sigma_K, T; N_{\sigma} \bigg) \, &\equiv \, N_{\sigma} \, \cdot \Big (\sigma_{\texttt{rv}}^{(\eta_{L/K_{\text{AI}}})} \, (T) \, - \, \sigma_K^{(\eta_{L/K_{\text{AI}}})} (T)\Big )
+		\pi_{\sigma} \, \bigg (\sigma_K, T; N_{\sigma} \bigg) \, &\equiv \, N_{\sigma} \, \cdot \Big (\sigma_{\texttt{rv}}^{(s_{L/K_{\text{AI}}})} \, (T) \, - \, \sigma_K^{(s_{L/K_{\text{AI}}})} (T)\Big )
 	\end{aligned}
 \]
 
