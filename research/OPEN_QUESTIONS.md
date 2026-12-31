@@ -6,8 +6,8 @@ The mechanics work in tests. These questions are what is still unproven. Each sa
 
 ## What already holds
 - On a pool of two outcome tokens (AI index up / US unemployment high), every price move is charged correctly on Panoptic, to 0.001%.
-- The premium reads as volatility per step, within 1.4%, on simulated Gaussian paths with one move per step.
-- Three pools recover the correlation put into the path: −0.62, 0.00, +0.57 for −0.6, 0, +0.6.
+- The premium reads as volatility per step, within 1.5%, on simulated Gaussian paths with one move per step.
+- Three pools recover the correlation put into the path: −0.61, +0.01, +0.56 for −0.6, 0, +0.6.
 - The premium cannot tell a trend from noise, and it depends on trading frequency and jumps.
 - Seer's own outcome tokens trade in the pool, stay fully backed, and redeem after resolution.
 

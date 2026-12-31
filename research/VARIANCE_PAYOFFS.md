@@ -21,12 +21,12 @@ So the premium sets a **break-even variance**: four times the premium per step. 
 
 | | Volatility |
 |---|---|
-| Realized | 3.72% |
-| Break-even variance actually paid, as a volatility | 1.36% |
+| Realized | 4.04% |
+| Break-even variance actually paid, as a volatility | 1.42% |
 | Volatility at which gain equals premium, for one Gaussian move per step | 0.50% |
 | The same, if hedging each step also costs 0.3% | 0.98% |
 
-Realized variance was 7.5 times the break-even, or about 3.8 times after paying the same fee to hedge each step. That follows from the volatility and the 0.3% fee we assumed. It says nothing about real prices.
+Realized variance was 8.1 times the break-even, or about 4.2 times after paying the same fee to hedge each step. That follows from the volatility and the 0.3% fee we assumed. It says nothing about real prices.
 
 **This break-even floats.** It rises with every trade. A variance swap **fixes** `σ_K` at the start. It also needs no hedging, and its size does not depend on the price or on staying inside the strip's range.
 

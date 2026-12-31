@@ -80,11 +80,11 @@ contract SeerOutcomeTokensTest is Test {
 	assertEq(redeem(aiIndex, INVALID), 0);
     }
 
-    /// @dev 4%, on a range of 2.5% to 8%: High pays 1.5 / 5.5
+    /// @dev 4%, on a range of 2% to 15%: High pays 2 / 13
     function test__unit__UnemploymentPaysInProportion() external {
 	hold(unemployment);
 	answer(unemployment, 4e18);
-	assertApproxEqAbs(redeem(unemployment, HIGH), AMOUNT * 15 / 55, 1);
+	assertApproxEqAbs(redeem(unemployment, HIGH), AMOUNT * 2 / 13, 1);
     }
 
     /// @dev Unlike the markets listed on Seer today, whose questions are already open to answers

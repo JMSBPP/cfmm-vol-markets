@@ -28,7 +28,8 @@ package openzeppelin-contracts-1155-to-20 \
 # export <contract> <folder> <solc> <optimizer> <evm version>
 export_contract() {
     local dir="$tmp/$1"
-    mkdir -p "$dir/src" && cp -r "$src/$2/." "$dir/src/"
+    # relative paths only: solc hashes them into the metadata, and the output must not depend on the temporary folder
+    mkdir -p "$dir/src" && cp -r "$src/$2/." "$dir/src/" && cp -r "$tmp/npm" "$dir/npm"
     cat > "$dir/foundry.toml" <<EOF
 [profile.default]
 src = "src"
@@ -38,10 +39,9 @@ solc = "$3"
 optimizer = $4
 optimizer_runs = 200
 evm_version = "$5"
-allow_paths = ["$tmp/npm"]
 remappings = [
-    "openzeppelin-solidity-conditional-tokens/=$tmp/npm/openzeppelin-solidity-conditional-tokens/",
-    "openzeppelin-contracts-1155-to-20/=$tmp/npm/openzeppelin-contracts-1155-to-20/",
+    "openzeppelin-solidity-conditional-tokens/=npm/openzeppelin-solidity-conditional-tokens/",
+    "openzeppelin-contracts-1155-to-20/=npm/openzeppelin-contracts-1155-to-20/",
 ]
 EOF
     # no newline at the end: vm.parseBytes rejects it

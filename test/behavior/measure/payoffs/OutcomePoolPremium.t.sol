@@ -145,8 +145,9 @@ contract OutcomePoolPremiumTest is BaseTest {
 	(address base, address quote) = pairOf(kind);
 	IEnv(main).setPair(base, quote, true);
 	ITick(main).set_tick(startTick);
-	// After the pool opens: Panoptic bounds the strikes by the supply of the tokens at that time. The strip needs less
-	// than 3.8e28 units (38 billion tokens), far above any Seer market, but the harness asks for more than that.
+	// After the pool opens: Panoptic bounds the strikes by the supply of the tokens at that time. With these prices and
+	// this spacing, the tightest pool (Y / cash) needs a supply of cash below about 3.8e28 units, 38 billion tokens. The
+	// harness asks for more than that.
 	splitForTreasury(HARNESS_COLLATERAL);
 	IEnv(panopticInstrumentHarness).setIO(main);
 	uint24 bandwidth = IBandwidthHarness(bandwidthHarness).uniformBandwith(ENSEMBLER_NUMBER_ACTUATORS, OUTCOME_TICK_SPACING);
@@ -229,20 +230,44 @@ contract OutcomePoolPremiumTest is BaseTest {
 
     // ============================= What the premium says ==========================================
 
-    function test__unit__XRisingMovesThePoolTheRightWay() external {
-	int24[] memory ticks = new int24[](2);
-	(ticks[0], ticks[1]) = (2580, 2880);
-	int24[] memory path = poolTicks(PoolKind.X_OVER_Y, ticks);
-	Posted memory posted = postOutcomePool(PoolKind.X_OVER_Y, path[0]);
+    function test__unit__XRisingInYMovesThePoolTheRightWay() external { checkDirection(PoolKind.X_OVER_Y); }
+    function test__unit__XRisingInCashMovesThePoolTheRightWay() external { checkDirection(PoolKind.X_CASH); }
+    function test__unit__YRisingInCashMovesThePoolTheRightWay() external { checkDirection(PoolKind.Y_CASH); }
+
+    /// @dev Seer decides the addresses, and here every priced token sorts last. With X and Y exchanged, it sorts first.
+    function test__unit__DirectionHoldsWhenThePricedTokenSortsFirst() external {
+	(address base, address quote) = pairOf(PoolKind.X_OVER_Y);
+	assertGt(uint160(base), uint160(quote));
+	(underlying, numeraire) = (numeraire, underlying);
+	checkDirection(PoolKind.X_OVER_Y);
+    }
+
+    /// @dev Opens the pool where the beliefs start, reads the price back from Uniswap, and moves the priced token up.
+    function checkDirection(PoolKind kind) internal {
+	(int24[] memory start,) = this.beliefPath(defaultBeliefs(FloatLib.ZERO), kind, 0);
+	(address base, address quote) = pairOf(kind);
+	Posted memory posted = postOutcomePool(kind, start[0]);
+
+	// token1 per token0, turned into the price of `base` in `quote`: 0.35, 2 / 13, or their ratio
+	(uint160 sqrtPrice,,,) = IStateView(globalContext.poolManagerLens).getSlot0(poolId(base, quote));
+	uint256 price = FullMath.mulDiv(FullMath.mulDiv(sqrtPrice, sqrtPrice, Q96), 1e18, Q96);
+	if (quote < base) price = 1e36 / price;
+	uint256 expected = kind == PoolKind.X_CASH ? 0.35e18 : kind == PoolKind.Y_CASH ? uint256(2e18) / 13 : uint256(0.35e18) * 13 / 2;
+	assertApproxEqRel(price, expected, 0.01e18, "starting price");
+
+	int24[] memory path = new int24[](2);
+	(path[0], path[1]) = (start[0], quote < base ? start[0] - 300 : start[0] + 300);
 	(uint256 before0, uint256 before1) = owed(posted);
 	this.runPath(posted, path);
 	(uint256 after0, uint256 after1) = owed(posted);
-	// ln(X / Y) went up 300 ticks. The pool quotes token1 per token0, so X is the token whose price rose:
-	// buyers took X out and paid in the other token, which is where the premium is.
-	bool xIsToken0 = underlying < numeraire;
-	assertEq(ITick(main).read_tick() - path[0], xIsToken0 ? int24(300) : int24(-300));
-	assertEq(xIsToken0 ? after0 - before0 : after1 - before1, 0, "no premium in X");
-	assertGt(xIsToken0 ? after1 - before1 : after0 - before0, 0, "premium in Y");
+	// buyers took `base` out and paid in `quote`, which is where the premium is
+	assertEq(quote < base ? after1 - before1 : after0 - before0, 0, "no premium in the priced token");
+	assertGt(quote < base ? after0 - before0 : after1 - before1, 0, "premium in the other token");
+    }
+
+    function poolId(address base, address quote) internal pure returns (PoolId) {
+	(address token0, address token1) = base < quote ? (base, quote) : (quote, base);
+	return PoolId.wrap(keccak256(abi.encode(token0, token1, OUTCOME_PREMIUM_RATE, int24(OUTCOME_TICK_SPACING), address(0))));
     }
 
     /// @dev `runPath` checks each move. This also proves that there were moves to check.
@@ -295,9 +320,13 @@ contract OutcomePoolPremiumTest is BaseTest {
     /// @dev Trading moves outcome tokens around: every one of them is still a claim on collateral
     function test__unit__TradingCreatesNoOutcomeTokens() external {
 	int24[] memory path = poolTicks(PoolKind.X_OVER_Y, backAndForth(6, 300));
-	this.runPath(postOutcomePool(PoolKind.X_OVER_Y, path[0]), path);
-	assertGt(IOutcomeToken(underlying).balanceOf(address(manager)), 0);
-	assertGt(IOutcomeToken(numeraire).balanceOf(address(manager)), 0);
+	Posted memory posted = postOutcomePool(PoolKind.X_OVER_Y, path[0]);
+	address sys = globalContext.controlContext.sys;
+	uint256 beforeX = IOutcomeToken(underlying).balanceOf(sys);
+	uint256 beforeY = IOutcomeToken(numeraire).balanceOf(sys);
+	this.runPath(posted, path);
+	assertGt(IOutcomeToken(underlying).balanceOf(sys), beforeX, "X came out of the pool");
+	assertGt(IOutcomeToken(numeraire).balanceOf(sys), beforeY, "Y came out of the pool");
 	assertEq(IOutcomeToken(underlying).totalSupply(), SEED + HARNESS_COLLATERAL);
 	assertEq(IOutcomeToken(numeraire).totalSupply(), SEED + HARNESS_COLLATERAL);
 	assertEq(cash.balanceOf(seer.conditionalTokens), 2 * (SEED + HARNESS_COLLATERAL));
@@ -312,15 +341,22 @@ contract OutcomePoolPremiumTest is BaseTest {
 	vm.warp(block.timestamp + QUESTION_TIMEOUT);
 	aiIndex.resolve();
 
+	// tokens that never entered the pool, and tokens that the pool paid out
+	redeemsAt35Percent(treasury);
+	redeemsAt35Percent(globalContext.controlContext.sys);
+    }
+
+    function redeemsAt35Percent(address holder) internal {
 	uint256[] memory outcomes = new uint256[](1);
 	uint256[] memory amounts = new uint256[](1);
-	(outcomes[0], amounts[0]) = (HIGH, IOutcomeToken(underlying).balanceOf(treasury));
-	uint256 before = cash.balanceOf(treasury);
-	vm.startPrank(treasury);
+	(outcomes[0], amounts[0]) = (HIGH, IOutcomeToken(underlying).balanceOf(holder));
+	assertGt(amounts[0], 1e12);
+	uint256 before = cash.balanceOf(holder);
+	vm.startPrank(holder);
 	IOutcomeToken(underlying).approve(address(seer.router), amounts[0]);
 	seer.router.redeemPositions(address(cash), address(aiIndex), outcomes, amounts);
 	vm.stopPrank();
-	assertApproxEqRel(cash.balanceOf(treasury) - before, amounts[0] * 35 / 100, 1);
+	assertApproxEqAbs(cash.balanceOf(holder) - before, amounts[0] * 35 / 100, 1);
     }
 
     // ============================= What the premium does not say ==========================================

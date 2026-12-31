@@ -35,13 +35,13 @@ contract BeliefPathGeneratorTest is Test {
 	}
     }
 
-    /// @dev ln(0.35), ln(0.27) and ln(0.35 / 0.27), over ln(1.0001)
+    /// @dev ln(0.35), ln(2 / 13) and their difference, over ln(1.0001)
     function test__unit__StartTicks() public pure {
 	BeliefTicks memory t = beliefTicks(1, defaultBeliefs(FloatLib.ZERO), STEPS_PER_WINDOW, SPACING);
 	assertEq(t.x.length, STEPS_PER_WINDOW + 1);
 	assertApproxEqAbs(t.x[0], -10_499, 60);
-	assertApproxEqAbs(t.y[0], -13_094, 60);
-	assertApproxEqAbs(t.xy[0], 2_595, 60);
+	assertApproxEqAbs(t.y[0], -18_719, 60);
+	assertApproxEqAbs(t.xy[0], 8_220, 60);
     }
 
     function test__unit__RatioIsDifferenceOfLegs() public pure {
@@ -56,7 +56,7 @@ contract BeliefPathGeneratorTest is Test {
 	uint256 rmsX = FixedPointMathLib.sqrt(m.xx / m.moves);
 	uint256 rmsY = FixedPointMathLib.sqrt(m.yy / m.moves);
 	assertGe(rmsX, 230); assertLe(rmsX, 270);
-	assertGe(rmsY, 240); assertLe(rmsY, 290);
+	assertGe(rmsY, 280); assertLe(rmsY, 330);
 	assertEq(m.clamped, 0);
     }
 
@@ -81,6 +81,6 @@ contract BeliefPathGeneratorTest is Test {
     function test__unit__ScaledOnlyChangesVolatility() public pure {
 	BeliefTicks memory still = beliefTicks(3, scaled(defaultBeliefs(FloatLib.ZERO), FloatLib.ZERO), STEPS_PER_WINDOW, SPACING);
 	assertEq(sumSquares(still.x) + sumSquares(still.y) + sumSquares(still.xy), 0);
-	assertApproxEqAbs(still.xy[0], 2_595, 60);
+	assertApproxEqAbs(still.xy[0], 8_220, 60);
     }
 }

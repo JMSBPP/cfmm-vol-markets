@@ -137,7 +137,7 @@ function createAIIndexMarket(Seer memory seer) returns (ISeerMarket) {
 function createUnemploymentMarket(Seer memory seer) returns (ISeerMarket) {
     return createScalarMarket(
 	seer, "What will the US unemployment rate be in October 2027 according to BLS? [%]",
-	["UNEMP_LOW", "UNEMP_HIGH"], 2.5e18, 8e18
+	["UNEMP_LOW", "UNEMP_HIGH"], 2e18, 15e18
     );
 }
 

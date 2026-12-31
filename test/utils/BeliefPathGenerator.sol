@@ -34,11 +34,11 @@ struct Beliefs {
 }
 
 /// @dev X: Epoch AI index UP, quoted at 0.35 on Seer on 2026-12-31. Y: US unemployment High, illustrative: 4.0% on
-/// a range of 2.5% to 8%. The volatilities are illustrative too: about 2.5% of the price per step.
+/// the range of 2% to 15% of the market on Seer, which pays 2 / 13. The volatilities are illustrative too: about 2.5% of the price per step.
 function defaultBeliefs(Float rho) pure returns (BeliefParams memory) {
     return BeliefParams({
 	x0: FloatLib.toFloat(35, 2),
-	y0: FloatLib.toFloat(27, 2),
+	y0: FloatLib.TWO.divide(FloatLib.toFloat(13, 0)),
 	volX: FloatLib.toFloat(38, 3),
 	volY: FloatLib.toFloat(36, 3),
 	rho: rho
