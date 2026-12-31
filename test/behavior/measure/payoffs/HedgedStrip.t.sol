@@ -97,7 +97,8 @@ contract NextTransaction {
     }
 }
 
-contract HedgedStripTest is OutcomePoolSetup {
+/// @dev Opening, closing and measuring both sides of the strip. Shared with `StripWidth.t.sol`.
+abstract contract HedgedStripSetup is OutcomePoolSetup {
     bytes32 constant COMMISSION_PAID = keccak256("CommissionPaid(address,address,uint128,uint128)");
     address extraBuyer = makeAddr("cfmm-vol-markets.extraBuyer");
 
@@ -348,6 +349,9 @@ contract HedgedStripTest is OutcomePoolSetup {
     function loud() internal pure returns (Float) { return FloatLib.toFloat(668, 3); }
     function quiet() internal pure returns (Float) { return FloatLib.toFloat(2475, 4); }
 
+}
+
+contract HedgedStripTest is HedgedStripSetup {
     function test__unit__LoudOnePercentPool() external noGasMetering {
 	Sums[2] memory m = run(ONE_PERCENT, loud(), 0);
 	assertGt(net(m[0], true, OUTSIDE_HEDGE), 0, "E3 long");
