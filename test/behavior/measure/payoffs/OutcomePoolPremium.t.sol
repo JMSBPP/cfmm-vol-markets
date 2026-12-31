@@ -276,4 +276,43 @@ contract OutcomePoolPremiumTest is BaseTest {
 	assertGt(trendVariance, 5 * uint256(chopVariance));
 	assertApproxEqRel(uint256(trendVariance) * 1e18 / chopVariance, varianceOf(trend) * 1e18 / varianceOf(chop), 0.05e18);
     }
+
+    // ============================= Three pools together ==========================================
+
+    /// @dev 4 standard errors of 128 windows, from simulations of this estimate
+    int256 constant CORRELATION_TOLERANCE = 0.17e18;
+
+    function test__unit__CorrelationNegative() external noGasMetering { checkCorrelation(-0.6e18); }
+    function test__unit__CorrelationZero() external noGasMetering { checkCorrelation(0); }
+    function test__unit__CorrelationPositive() external noGasMetering { checkCorrelation(0.6e18); }
+
+    /// @dev \(\rho = (\sigma_X^2 + \sigma_Y^2 - \sigma_{X/Y}^2) / (2 \sigma_X \sigma_Y)\), with 18 decimals
+    function correlationFrom(uint256[3] memory volatility) internal pure returns (int256) {
+	uint256 x = volatility[uint8(PoolKind.X_CASH)];
+	uint256 y = volatility[uint8(PoolKind.Y_CASH)];
+	uint256 xy = volatility[uint8(PoolKind.X_OVER_Y)];
+	return (int256(x * x + y * y) - int256(xy * xy)) * 1e18 / int256(2 * x * y);
+    }
+
+    /// @dev Three pools on the same news, one after the other. Premiums are volatilities: they are squared here.
+    function correlations(BeliefParams memory params) internal returns (int256 fromPremia, int256 ofPaths) {
+	uint256[3] memory premium;
+	uint256[3] memory path;
+	uint256 unposted = vm.snapshotState();
+	for (uint8 kind = 0; kind < 3; kind++) {
+	    (Totals memory total, uint128 liquidity) = runWindows(params, PoolKind(kind));
+	    premium[kind] = volatilityFromPremium(total.premia / total.moves, liquidity, OUTCOME_PREMIUM_RATE);
+	    path[kind] = volatilityOfPath(total);
+	    vm.revertToState(unposted);
+	}
+	return (correlationFrom(premium), correlationFrom(path));
+    }
+
+    function checkCorrelation(int256 rho) internal {
+	(int256 fromPremia, int256 ofPaths) = correlations(defaultBeliefs(FloatLib.normalize(rho, -18)));
+	emit log_named_decimal_int("correlation put in         ", rho, 18);
+	emit log_named_decimal_int("correlation of the paths   ", ofPaths, 18);
+	emit log_named_decimal_int("correlation from 3 premiums", fromPremia, 18);
+	assertApproxEqAbs(fromPremia, rho, uint256(CORRELATION_TOLERANCE));
+    }
 }
