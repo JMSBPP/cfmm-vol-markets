@@ -60,7 +60,7 @@ Employment falls equally in all three, yet `s` rises or falls depending on the c
 \]
 
 - The portfolio covers all of `Δu`, including recessions (`ε`). That may suit workers, but it is an **unemployment hedge, not an AI hedge**.
-- To cover only the AI part, a claim must also depend on AI, for example "unemployment above 5% *and* AI cost down 30%". None was found.
+- To cover only the AI part, a claim must also depend on AI, for example "unemployment above 5% *and* AI cost down 30%". None is listed, but one could be built on Seer from its GPU-rental and unemployment markets: see [`SEER.md`](SEER.md).
 - `β_r` is not estimated. Our survey power check suggests it would be hard to detect.
 - National unemployment is not one worker's risk. An AI-exposed worker can lose a job while `u` is flat.
 - This hedges the *level* of unemployment, not its variance. Variance would need claims on the path.
