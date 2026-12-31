@@ -92,6 +92,145 @@ Actuator {
 > Note that (DiscountFactor(j), TickSpacing) -> Bandwidth. Since semantically we take DiscountFactor(j) to represent a subjective discount os a state \(p (t) \) and tickSpacing means semantically how much the protocol disperses/spaces log returns. The Iota is a hybrid domain term that is applied to a "leg" which represent a subjective discount factor "normalized" by the domain name we give to tickSpacing. Since Leg is already taken by "VarianceLeg" The original "legs" in panotptic which in our case form the Instrument are from now name "Nodes"
 
 
+Considering the above. It has been found that the simplest way to get volatility exposure is a combination of put and call spread;
+
+Let's create it and start connecting pieces
+
+ function test_success_MintBurnCallSpread() public {
+        swapperc = new SwapperC();
+        vm.startPrank(Swapper);
+        token0.mint(Swapper, type(uint128).max);
+        token1.mint(Swapper, type(uint128).max);
+        token0.approve(address(swapperc), type(uint128).max);
+        token1.approve(address(swapperc), type(uint128).max);
+        vm.startPrank(Seller);
+        {
+            poolId = uint40(uint256(PoolId.unwrap(poolKey.toId()))) + uint64(uint256(vegoid) << 40);
+            poolId += uint64(uint24(uniPool.tickSpacing())) << 48;
+        }
+        $posIdList.push(TokenId.wrap(0).addPoolId(poolId).addLeg(0, 1, 1, 0, 0, 0, 35, 1));
+        mintOptions(
+            pp,
+            $posIdList,
+            2_000_000,
+            0,
+            Constants.MAX_POOL_TICK,
+            Constants.MIN_POOL_TICK,
+            true
+        );
+        {
+            poolId = uint40(uint256(PoolId.unwrap(poolKey.toId()))) + uint64(uint256(vegoid) << 40);
+            poolId += uint64(uint24(uniPool.tickSpacing())) << 48;
+        }
+        // mint OTM position
+        $posIdList[0] = TokenId.wrap(0).addPoolId(poolId).addLeg(0, 1, 1, 0, 0, 1, 15, 1).addLeg(
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            35,
+            1
+        );
+        vm.startPrank(Bob);
+        mintOptions(
+            pp,
+            $posIdList,
+            1_000_000,
+            type(uint24).max,
+            Constants.MAX_POOL_TICK,
+            Constants.MIN_POOL_TICK,
+            true
+        );
+        burnOptions(
+            pp,
+            $posIdList[0],
+            new TokenId[](0),
+            Constants.MAX_POOL_TICK,
+            Constants.MIN_POOL_TICK,
+            true
+        );
+    }
+    function test_success_MintBurnPutSpread() public {
+        swapperc = new SwapperC();
+        vm.startPrank(Swapper);
+        token0.mint(Swapper, type(uint128).max);
+        token1.mint(Swapper, type(uint128).max);
+        token0.approve(address(swapperc), type(uint128).max);
+        token1.approve(address(swapperc), type(uint128).max);
+        vm.startPrank(Seller);
+        {
+            poolId = uint40(uint256(PoolId.unwrap(poolKey.toId()))) + uint64(uint256(vegoid) << 40);
+            poolId += uint64(uint24(uniPool.tickSpacing())) << 48;
+        }
+        $posIdList.push(TokenId.wrap(0).addPoolId(poolId).addLeg(0, 1, 1, 0, 1, 0, -35, 1));
+
+        mintOptions(
+            pp,
+            $posIdList,
+            2_000_000,
+            0,
+            Constants.MAX_POOL_TICK,
+            Constants.MIN_POOL_TICK,
+            true
+        );
+
+        // mint OTM position
+        $posIdList[0] = TokenId.wrap(0).addPoolId(poolId).addLeg(0, 1, 1, 0, 1, 1, -15, 1).addLeg(
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            -35,
+            1
+        );
+
+        vm.startPrank(Bob);
+
+        mintOptions(
+            pp,
+            $posIdList,
+            1_000_000,
+            type(uint24).max,
+            Constants.MAX_POOL_TICK,
+            Constants.MIN_POOL_TICK,
+            true
+        );
+
+        burnOptions(
+            pp,
+            $posIdList[0],
+            new TokenId[](0),
+            Constants.MAX_POOL_TICK,
+            Constants.MIN_POOL_TICK,
+            true
+        );
+    }
+
+
+$posIdList.push(TokenId.wrap(0).addPoolId(poolId).addLeg(0, 1, 1, 0, 0, 0, 35, 1));
+
+
+TokenId
+addLeg
+-->  uint256 legIndex,
+     uint256 _optionRatio,
+     uint256 _asset,
+     uint256 _isLong,
+     uint256 _tokenType,
+     uint256 _riskPartner,
+     int24 _strike,
+     int24 _width
+
+
+
+
+
+
+
 
 
 

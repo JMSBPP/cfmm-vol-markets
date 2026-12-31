@@ -1,0 +1,5 @@
+// cast sig "postInputVarianceClaimSelector(UD60x18,uint256,VarianceClaimsCatalog)"
+const POST_INPUT_VARIANCE_CLAIM_TERMS_SELECTOR =  0xe7309ef1;
+
+const LINEAR_SPREAD_FLAG = 0;
+

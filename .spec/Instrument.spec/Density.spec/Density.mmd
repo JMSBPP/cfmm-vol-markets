@@ -1,0 +1,48 @@
+flowchart
+    DensityArgs["$$(i_k(\Delta_i\, , \, j), \iota \, (j))$$"]
+    Distribution["$$\mathcal{G}$$"]
+    DensityParameters["$$\theta_{\mathcal{G}}$$"]
+    subgraph FloatLib
+	Density["$$\ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \theta_{\mathcal{G}})$$"]
+	UniformDistributionDensity["$$\ell_{U}\, (\iota \, (j)) = \frac{1}{\iota \, (j)}$$"]
+	DensityWeights["$$\omega^{\mathcal{G}}_j = \frac{r_j \, \ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j))}{\sum_h \, r_h \, \ell_{U}\, (i_k(\Delta_i\, , \, h), \iota \, (h))}$$"]
+
+    end
+    BaseExposure["$$N_{\sigma}$$"]
+    PanopticOptionRatio["$$\mathcal{r}_j :: [1:127]$$"]
+    PanopticLiquidityChunk["$$L \, (i_k(\Delta_i\, , \, j), \iota \, (j)) \,  = \, \mathcal{r}_j \, \ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j)) \, N_{\sigma}$$"]
+
+    TargetDensityLiquidity["$$L_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi) = \ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi) \, N_\sigma$$"]
+
+    LiquidityEqualityRegion(("$$L =  L_{\mathcal{G}}$$"))
+
+    DensityToPanopticOptionRatio["$$\mathcal{r}_j = \frac{\ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi)}{\ell_{U}\, (i_k(\Delta_i\, , \, j), \iota \, (j))}$$"]
+
+    EnsembleData["$$ \{r_h\, , \, (i_k(\Delta_i\, , \, h), \iota \, (h))\}_{h\neq j}^{3} $$"]
+z
+
+    OptimizationProblem["$$\inf_{\mathcal{r}} \, \sum_{j=0}^{3} \, \Big ( \, \ell_{\mathcal{G}}\, (i_k(\Delta_i\, , \, j), \iota \, (j) , \xi)\, -  \, \omega^{\mathcal{G}}_j \, \Big)$$"]
+    OptimalPanopticOptionRatio["$$r_j^{\star}$$"]
+    
+    Distribution --> DensityParameters
+    Distribution --> Density
+    DensityParameters --> Density
+    DensityArgs --> Density
+    UniformDistributionDensity --> PanopticLiquidityChunk
+    BaseExposure --> PanopticLiquidityChunk
+    PanopticOptionRatio --> PanopticLiquidityChunk
+    Density --> TargetDensityLiquidity
+    BaseExposure --> TargetDensityLiquidity
+    PanopticOptionRatio --> TargetDensityLiquidity
+    TargetDensityLiquidity --> LiquidityEqualityRegion
+    PanopticLiquidityChunk --> LiquidityEqualityRegion 
+    LiquidityEqualityRegion --> DensityToPanopticOptionRatio
+    EnsembleData --> DensityWeights
+    UniformDistributionDensity --> DensityWeights
+    PanopticOptionRatio --> DensityWeights
+    EnsembleData --> OptimizationProblem
+    DensityWeights --> OptimizationProblem
+    Density --> OptimizationProblem
+    OptimizationProblem --> OptimalPanopticOptionRatio
+    PanopticOptionRatio --> OptimalPanopticOptionRatio
+    DensityToPanopticOptionRatio --> OptimalPanopticOptionRatio

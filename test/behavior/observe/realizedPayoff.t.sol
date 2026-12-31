@@ -9,8 +9,7 @@ from "panoptic-v2-core/contracts/interfaces/ISemiFungiblePositionManager.sol";
 import {SwapMath} from "v4-core/libraries/SwapMath.sol";
 
 uint24 constant LOCKED_TICK_SPACING = 60;
-uint256 constant LOCKED_WINDOW_LEN = 5;
-uint8 constant DEFAULT_VEGOID = 2;
+uint8 constant DEFAULT_VEGOID = 8;
 uint256 constant CALL = 0;
 uint256 constant SHORT = 0;
 

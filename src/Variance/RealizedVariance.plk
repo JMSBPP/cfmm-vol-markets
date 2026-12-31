@@ -1,13 +1,10 @@
 use std::core::uint::{u88,try_cast_uint};
 use std::option::unwrap;
-use std::membytes::{
-    membytes_new, membytes, membytes_write
-};
+use std::membytes::{membytes_new, membytes, membytes_write, membytes_read_u256};
 use TickMoments::TickAverage::{TickAverage, prospectTickAverage};
 use std::constructor::return_runtime;
 
-use custom_utils::cfmm_types::Tick::{
-    AbsDiffTick, AccTick, AvgTickOn, Tick, TickOn, PrevTickOn, TickWord
+use custom_utils::cfmm_types::Tick::{AbsDiffTick, AccTick, AvgTickOn, Tick, TickOn, PrevTickOn, TickWord
 };
 use custom_utils::more_regions::storage;
 
@@ -38,8 +35,6 @@ const RealizedVariance = fn (comptime over: type) type {
 };
 
 
-
-
 // =========================== INPUT: TickRealizedVol =================================
 
 
@@ -56,16 +51,6 @@ const StoreTickRealizedVarianceOn = fn (self: RealizedVariance(Tick), on: type) 
 	}
 };
  
-const TickRealizedVarianceFromWord = fn( W: u256) RealizedVariance(Tick) {
-      RealizedVariance(Tick) { val: unwrap(try_cast_uint(W, TickVarianceValue))}   
-};
-
-const TickRealizedVarianceOn = fn (region: type) RealizedVariance(Tick) {
-      TickRealizedVarianceFromWord(@evm_sload(TICK_REALIZED_VARIANCE_SLOT))
-};
-
-
-
 const TickRealizedVolTickRealizedVarianceValue = fn(tickRealizedVol:RealizedVariance(Tick)) TickVarianceValue {
       @get_field(tickRealizedVol, "val")      
 };
@@ -75,6 +60,21 @@ const TickRealizedVolTickRealizedVarianceValue = fn(tickRealizedVol:RealizedVari
 // ============================ OUTPUT: TickRealizedVol =================================
 
 
+ 
+const TickRealizedVarianceFromWord = fn( W: u256) RealizedVariance(Tick) {
+      RealizedVariance(Tick) { val: unwrap(try_cast_uint(W, TickVarianceValue))}   
+};
+
+const TickRealizedVarianceOn = fn (region: type) RealizedVariance(Tick) {
+      TickRealizedVarianceFromWord(@evm_sload(TICK_REALIZED_VARIANCE_SLOT))
+};
+
+const TickRealizedVarianceOnExt = fn (src: u256) RealizedVariance(Tick) {
+      let retTickRealizedVarianceMemBuff: membytes = membytes_new(36);
+      @mstore4(retTickRealizedVarianceMemBuff.ptr, READ_TICK_REALIZED_VARIANCE_SELECTOR);
+      @evm_staticcall(@evm_gas(),src,retTickRealizedVarianceMemBuff.ptr,4,retTickRealizedVarianceMemBuff.ptr+%4,32);
+      TickRealizedVarianceFromWord(unwrap(membytes_read_u256(retTickRealizedVarianceMemBuff,4)))
+};
 
 
 

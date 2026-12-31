@@ -1,0 +1,12 @@
+use custom_utils::numerics::pct::pct;
+
+// TODO: This needs to be implemented as it was done the UD60x18
+const SD59x18 = u256;
+
+
+const fromSD59x18ToPct = fn( origin : SD59x18) pct {
+      let mut resPct: pct = @uninit(pct);
+      resPct
+};
+
+

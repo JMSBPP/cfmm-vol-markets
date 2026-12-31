@@ -1,21 +1,32 @@
+use std::constructor::return_runtime;
+init {return_runtime();}
 use custom_utils::cfmm_types::Tick::Tick;
-use custom_utils::numerics::bps::bps;
-use custom_utils::numerics::UD60x18::UD60x18;
+use custom_utils::numerics::bps::{bps,fromBpsToPct};
+use custom_utils::numerics::pct::pct;
+use custom_utils::numerics::UD60x18::{BASE, LN_10001_UD60x18};
+use custom_utils::numerics::SD59x18::{SD59x18, fromSD59x18ToPct};
+use custom_utils::math::mulDivRoundingUp;
 use custom_utils::economics::price::Price;
+
+use Variance::TickVariance::{TickVarianceValue, TickVarianceValueWord};
 
 const VariancePoints = fn (comptime over: type) type {
       if over == Tick {
       	 struct {
-	 	pts: bps
+	 	pts: SD59x18
 	 }
       }
-
       else if over == Price {
       	 struct {
 	 	pts: bps
 	 }
       }
 
+      else if over == pct {
+      	   struct {
+	   	  pts: pct
+	   }
+      }
       else {
       	   struct {}
       }
@@ -28,5 +39,25 @@ const VariancePointsPriceFromRaw = fn ( pts : bps) VariancePoints(Price) {
       resVariancePointsPriceFromRaw
 };
 
+const VariancePointsFromTickVarianceValue = fn (V_T: TickVarianceValue ) VariancePoints(Price) {
+     let mut resVariancePoints : VariancePoints(Price) = @uninit(VariancePoints(Price));
+     resVariancePoints = @set_field(resVariancePoints,"pts", mulDivRoundingUp(TickVarianceValueWord(V_T), LN_10001_UD60x18(), BASE));
+     resVariancePoints
+};
+
 const PriceVariancePointsValue = fn (self: VariancePoints(Price)) bps { @get_field(self, "pts")};
 const TickVariancePointsValue = fn (self: VariancePoints(Tick)) bps { @get_field(self, "pts")};
+
+
+
+const PercentVariancePoints = fn (comptime T: type, origin:VariancePoints(T)) VariancePoints(pct) {
+      let mut resPercentVariancePts: VariancePoints(pct)  = @uninit(VariancePoints(pct));
+      if T == Price {
+      	 let toConvertPts: bps = @get_field(origin, "pts");
+      	 resPercentVariancePts = @set_field(resPercentVariancePts , "pts" , fromBpsToPct(toConvertPts));
+      } else if T == Tick {
+      	let toConvertPts: SD59x18 = @get_field(origin, "pts");
+      	resPercentVariancePts = @set_field(resPercentVariancePts , "pts" , fromSD59x18ToPct(toConvertPts));
+      }
+      resPercentVariancePts
+};

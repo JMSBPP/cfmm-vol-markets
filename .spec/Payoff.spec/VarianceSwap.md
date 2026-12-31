@@ -10,6 +10,10 @@ From [\(\sigma_{\texttt{RV}}\)](.spec/Variance.spec/RealizedVariance.spec)
 		\pi^{\sigma} (W, N_{\sigma})\equiv N_{\sigma} \Big (\sigma_{\texttt{RV}} (W) - \sigma_K\Big ) :: \texttt{Payoff}
 	\end{aligned}
 \]
+8.1 Build regular panoptict straddle
+8.2 Use cavalRe randomLib to generate a custom tick path 
+8.3 Compare with instrument formed
+8.4 see relation with realized variance
 
 
 

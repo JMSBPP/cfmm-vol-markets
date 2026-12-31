@@ -1,4 +1,5 @@
 use custom_utils::numerics::UD60x18::{UD60x18,fromUintToUD60x18};
+use custom_utils::numerics::pct::pct;
 use std::option::unwrap;
 
 const bps = UD60x18;
@@ -6,3 +7,7 @@ const bps = UD60x18;
 
 const fromUintToBps = fn(n:u256) bps { fromUintToUD60x18(n)};
 
+const fromBpsToPct = fn( b : bps) pct {
+      let mut resPct: pct = @uninit(pct);
+      resPct
+};

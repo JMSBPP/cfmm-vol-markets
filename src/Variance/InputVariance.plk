@@ -1,3 +1,4 @@
+use custom_utils::economics::price::Price;
 use custom_utils::cfmm_types::Tick::{
     AbsDiffTick, AccTick, AvgTickOn, Tick, TickOn, PrevTickOn, TickWord
 };
@@ -8,14 +9,15 @@ use custom_utils::time::Window::{
 };
 
 
+use Variance::VariancePoints::VariancePoints;
 use Variance::TickVariance::{
     TickVarianceValue, ZeroTickVarianceValue, TickVarianceValueWord,
-    TickVarianceValueFromWord, NotImplementedTickVarianceValue
+    TickVarianceValueFromWord, NotImplementedTickVarianceValue, VarianceValueFromPriceVariancePoints
 };
 
-use std::membytes::{
-    membytes, membytes_write, membytes_new
-};
+
+
+use std::membytes::{ membytes, membytes_write, membytes_new};
 use std::constructor::return_runtime;
 use custom_utils::numerics::bps::bps;
 use custom_utils::more_regions::storage;
@@ -25,14 +27,8 @@ use custom_utils::unmerged_std::event::emit;
 // cast keccak vol-markets.TickMoments.tickInputVariance
 const TICK_INPUT_VARIANCE_SLOT = 0x6b827ad632ecf60331e85cc2c782328bb7e165faecae8cd25e09902e0888bebb;
 
-// inputVariance(UD60x18)
-const INPUT_VARIANCE_SELECTOR = 0x4bac9791;
-
-// \( \sigma \, (T - t) \equiv \int_{t}^{T} f (\cdot )\, d\tau\)
-// CLAIM: All variance types have a time reference
-
-// One can not simply say a  x % volatility/variance. It needs to land such value to a time span
-// That is the role of windows, Thus we must include window on the type
+// cast sig "inputVariance(UD60x18,uint256)"
+const INPUT_VARIANCE_SELECTOR = 0x973c7723;
 
 // \(\sigma_{K} \, (W) = \prod_{W_{\texttt{idx}} = W_0}^{W_{\texttt{len}}} \, \mathbb{I}_{W_{\texttt{len}} > W_{\texttt{idx}}} \, \sigma_K\)
 const InputVariance = fn (comptime over: type) type {
@@ -46,11 +42,29 @@ const InputVariance = fn (comptime over: type) type {
       	   @compile_error("over/src not supported for RealizedVariance");
       }
 };
-
-
+// TODO: This name is not semantically appropiate
 const TickInputVarianceValue = fn (self: InputVariance(Tick)) TickVarianceValue {
       @get_field(self, "val")
 };
+
+const InputExpirationWindow = fn (self: InputVariance(Tick)) WindowV2 {
+      @get_field(self, "span")
+};    	
+
+const InputVarianceFromVariancePointsAndExpiration = fn ( V_p : $T , W : WindowV2) InputVariance(Tick) {
+      let mut resInputVariance: InputVariance(Tick) = @uninit(InputVariance(Tick));
+      resInputVariance = @set_field(resInputVariance, "span", W);
+      if T == VariancePoints(Price) {
+      	   resInputVariance = @set_field(resInputVariance, "val", VarianceValueFromPriceVariancePoints(V_p));
+      }
+      resInputVariance
+};
+
+
+
+
+
+
 
 const NotImplementedTickInputVariance = fn () InputVariance(Tick) {
       InputVariance(Tick) {

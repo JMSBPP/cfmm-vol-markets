@@ -175,6 +175,40 @@ K=0\lor K\ge n(\bar{dt})\lor j\ge K
 \end{aligned}
 \]
 
+## Lamperti shock log-gain (forge schedule)
+
+The forge's per-step shock log-gain \(b_j\) is the Lamperti (variance-stabilising)
+schedule, deterministic and pre-scheduled — never re-fit from the realized shocks
+\(\varepsilon_j\). With \(\beta := \ln(1.0001)\) (the `LN_10001` constant, in RAY)
+and \(\mathrm{ratio}_j\) the per-step tick **volatility** before squaring
+(recall this type stores the variance \(\sigma_j = \mathrm{ratio}_j^2 \in \mathrm{u88}_{\mathrm{tick}^2}\)):
+
+\[
+\begin{aligned}
+b_j
+&= \beta\,\mathrm{ratio}_j\,\sqrt{\bar{dt}}
+\\[0.5em]
+\frac{b_j}{\beta\,\sqrt{\bar{dt}}}
+&= \mathrm{ratio}_j
+\qquad\text{(step volatility read off the Euler step is exactly }\mathrm{ratio}_j\text{)}
+\\[0.5em]
+\mathrm{tick}_j
+&= \mathrm{tick}_{j-1} + \frac{\texttt{lnGainA}}{\beta}
++ \mathrm{ratio}_j\,\sqrt{\bar{dt}}\;\varepsilon_j
+\end{aligned}
+\]
+
+so a unit shock moves \(\ln x = \beta\,\mathrm{tick}\) by \(b_j\,\varepsilon_j\) with
+constant coefficient over the step. Rationale: the Lamperti transform
+\(\Lambda(i) = e^{\beta i - \alpha}/\beta\) satisfies \(\Lambda'(i)\,\sigma(i) = 1\),
+i.e. in this coordinate the noise enters with a constant coefficient; \(\Lambda\)
+is \(g(i)=e^{\beta i}\) up to affine normalisation. \(\texttt{lnGainA}\) and the
+closed-form gains \(A, B_j\) are stated in
+[MAIN](../../../REALIZED_VOLATILITY.md).
+
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickGSpaceControl.lean — `gGain` (L137, gGain β σ d̄t = β·σ·√d̄t; Lean's `sig` is the volatility σ(i), i.e. ratio_j in this doc's convention, NOT the squared u88 value σ_j), `stepVol_of_gGain` (L261, b_j/(β√d̄t)=σ), `iPath_euler_step` (L249), `iPath_succ` (L238). Lamperti rationale: RequestProject/TickDualMapping.lean — `lamperti_stabilises_variance` (L304), `lamperti_eq_tickMap` (L311). Sorry-free, axiom-clean. -->
+<!-- TODO(plank, post-proof): cite these proved laws from src/types/CEVLocalTickVolatility.plk only AFTER the pending Aristotle run requested in .spec/Variance.spec/FloatingLeg.spec/FloatingLegProofRequest.md completes; no .plk refactor before then. -->
+
 ## SIDE_EFFECTS
 
 \[

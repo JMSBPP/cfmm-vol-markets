@@ -40,3 +40,9 @@
 	path = lib/prb-math
 	url = https://github.com/PaulRBerg/prb-math
 	branch = v3
+[submodule "lib/cavalre-contracts"]
+	path = lib/cavalre-contracts
+	url = https://github.com/CavalRe/cavalre-contracts
+[submodule "lib/bunni-v2"]
+	path = lib/bunni-v2
+	url = https://github.com/Bunniapp/bunni-v2.git

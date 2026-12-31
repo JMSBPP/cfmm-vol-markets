@@ -29,6 +29,9 @@ const TickSpacingCalldata = tuple { TickSpacing };
 const TickSpacingFromCalldataToMemory = Slice(memory, u24, Some(1));
 
 // =========================== INPUT: TickSpacing =================================
+// TODO: To replace the one below 
+const TickSpacingWord = fn( ts : TickSpacing ) u256 { tickSpacingWord (ts) };
+
 const tickSpacingWord = fn(tickSpacing:$TS) u256 {
       unwrap(try_cast_uint(tickSpacing,u256))
 };
@@ -85,6 +88,8 @@ const tickSpacingRevertEVMDueTo = fn (reason: type) void {
 
 // ============================ OUTPUT: TickSpacing =================================
 
+
+const TickSpacingFromWord = fn(word: $W) TickSpacing { tickSpacingVal (word) };
 const tickSpacingVal = fn(word: $W) TickSpacing {
      unwrap(try_cast_uint(word,TickSpacing))
 };

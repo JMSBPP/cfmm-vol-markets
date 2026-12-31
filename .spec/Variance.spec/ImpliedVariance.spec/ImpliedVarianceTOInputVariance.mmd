@@ -1,0 +1,24 @@
+flowchart TD
+    ImpliedVarianceArgs["$$(i_K, \bar{W})$$"]
+    ImpliedVariance["$$\sigma_{\texttt{iv}} \, (i_K, \bar{W})$$"]
+    InputVariance["$$\sigma_{K} \, (\bar{W})$$"]
+    FixedLeg["$$\texttt{FixedLeg} \, (\sigma_{K} \, (\bar{W}))$$"]
+
+    ToBeRealizedVariance["$$\sigma_{\texttt{rv}}^{\text{to-be}} \, (\bar{W})$$"]
+    FloatingLeg["$$\texttt{FloatingLeg} \, (\sigma_{\texttt{rv}}^{\text{to-be}} \, (\bar{W}))$$"]
+    VarianceLegPair["$$\texttt{VarianceLegPair}$$"]
+    ImpliedVarianceArgsWindowLen["$$\bar{W}$$"]
+
+    PayoffForm["$$\texttt{Linear} \mid \texttt{Spread}$$"]
+    LinearVarianceSpread["$$\texttt{LinearVarianceSpread}$$"]
+   ImpliedVarianceArgs -->  ImpliedVariance
+   ImpliedVariance --> InputVariance
+   InputVariance --> FixedLeg
+   ImpliedVarianceArgs --> ImpliedVarianceArgsWindowLen
+   ImpliedVarianceArgsWindowLen --> ToBeRealizedVariance
+
+   ToBeRealizedVariance --> FloatingLeg
+   FloatingLeg --> VarianceLegPair
+   FixedLeg --> VarianceLegPair
+   PayoffForm --> LinearVarianceSpread
+   VarianceLegPair --> LinearVarianceSpread

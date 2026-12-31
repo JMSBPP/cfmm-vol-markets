@@ -12,6 +12,9 @@ import {SfpmBytecodeDeployer} from "@panoptic-integration/base/SfpmBytecodeDeplo
 import {NoFeeVarianceClaimBuilderPermissions} from "@uniswap-v4-integration/Permissions.sol";
 import {HookDeployer} from "@uniswap-v4-integration/base/HookDeployer.sol";
 
+import {IObserver} from "@type-interfaces/sys/IObserver.sol";
+import {ICommander} from "@type-interfaces/sys/ICommander.sol";
+
 
 import {ITick, MIN_TICK, MAX_TICK, normTickVal, usableMin, usableMax} from "@type-interfaces/cfmm_types/ITick.sol";
 import {ITickSpacing, MAX_TICK_SPACING} from "@type-interfaces/cfmm_types/ITickSpacing.sol";
@@ -19,7 +22,7 @@ import {ITickSpacing, MAX_TICK_SPACING} from "@type-interfaces/cfmm_types/ITickS
 import {IInputVariance} from "@type-interfaces/Variance/IInputVariance.sol";
 
 import {IWindow} from "@type-interfaces/time/IWindow.sol";
-
+import {IApp} from "@app/IApp.sol";
 import {IPoolManager} from "v4-core/interfaces/IPoolManager.sol";
 import {PoolKey} from "v4-core/types/PoolKey.sol";
 import {Currency} from "v4-core/types/Currency.sol";
@@ -37,17 +40,24 @@ import {Currency as CurrencyPeriphery} from "v4-periphery/PositionDescriptor.sol
 import {IHooks as IHooksPeriphery} from "v4-periphery/libraries/PathKey.sol";
 import {PoolIdLibrary} from "v4-periphery/lens/ReservesLens.sol";
 import {TickMath} from "v4-core/libraries/TickMath.sol";
+import {FixedPointMathLib} from "solady/utils/FixedPointMathLib.sol";
+import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {FullMath} from "v4-core/libraries/FullMath.sol";
 import { UD60x18 ,ud } from "@prb/math/UD60x18.sol";
 
-
+import {Float, FloatLib} from "@cavalre/FloatLib.sol";
+import {TickPath, GBMParams, newTickPath, nextGBM, tickOnPath, localVarianceFromGBM} from "@test/utils/RandomPathGenerator.sol";
 
 import {SafeCastLib} from "solady/utils/SafeCastLib.sol";
 import {IEnv} from "@app/IEnv.sol";
 import {ISysExt} from "@type-interfaces/sys/ISysExt.sol";
 import {ISys} from "@type-interfaces/sys/ISys.sol";
 
+uint256 constant INIT_SEED = 42;
+/// @dev Default \(\sigma_{GBM}\) when the context does not set one: 0.5 of log-price per step
+Float constant GBM_VOLATILITY = FloatLib.HALF;
 uint160 constant DEFAULT_INIT_PRICE = Constants.SQRT_PRICE_1_1;
+uint8 constant VEGOID_DEFAULT = 8;
 
 function  emptyMarketKey() pure returns (PoolKey memory marketKey) {
     marketKey = PoolKey(Currency.wrap(address(0x00)),Currency.wrap(address(0x00)),uint24(0),int24(0),IHooks(address(0x00)));
@@ -56,6 +66,42 @@ function emptyMarketKeyPeriphery () pure returns (PoolKeyPeriphery memory market
     marketKeyPeriphery = PoolKeyPeriphery(CurrencyPeriphery.wrap(address(0x00)),CurrencyPeriphery.wrap(address(0x00)),uint24(0),int24(0),IHooksPeriphery(address(0x00)));
 }
 
+
+function isTokenZero(PoolKey memory key, address _asset) pure returns(bool) {
+    return Currency.unwrap(key.currency0) == _asset;
+}
+
+function isTokenOne(PoolKey memory key, address _asset) pure returns(bool) {
+    return Currency.unwrap(key.currency1) == _asset;
+}
+
+
+uint8 constant ENSEMBLER_NUMBER_ACTUATORS  = uint8(4);
+
+uint256 constant LOCKED_WINDOW_LEN = 5;
+UD60x18 constant LOW_IMPLIED_VARIANCE = UD60x18.wrap(825272784893893846); 
+    uint256 constant ONE_DAY_WINDOW = 86400;
+
+   
+    uint256 constant Q96 = 1 << 96;
+    uint256 constant UD60X18_BASE = 1e18;
+
+    // Plank `LN_10001_UD60x18()` (src/utils/numerics/UD60x18.plk).
+    // Single power, NOT squared: Premia `getVolatility` returns an annualized
+    // VOLATILITY (`(w / timeToMaturity).sqrt()`), which is linear in the
+    // log-return gamma = delta_i * ln(1.0001). The squared factor belongs to a
+    // VARIANCE (the realized u88 leg).
+    uint256 constant LN_10001 = 99_995_000_333_302;
+    // Smallest tick whose price is still representable as a NON-ZERO UD60x18 word.
+    //   floor(1.0001^t * 1e18) >= 1  <=>  t >= -ln(1e18)/ln(1.0001) = -414486.04
+    // Verified empirically against the Premia reference: -414487 -> word 0,
+    // -414486 -> word 1. Below this, Premia reverts VolatilityOracle__StrikeIsZero
+    // and the observer surfaces FailedToQueryImpliedVarianceOnPremia. Both Plank
+    // and the Solidity helper agree on the underflow; it is a genuine UD60x18
+    // representability limit, not a conversion bug.
+ 
+   int24 constant MIN_PRICE_REPRESENTABLE_TICK = -414486;
+ 
 interface IMarketBuilder {
     function setPair(address,address,bool) external;
 }
@@ -106,6 +152,12 @@ struct ControlContext {
     address commander;
 }
 
+enum StochasticProcessType {
+    NONE,
+    GBM,
+    CEV
+}
+
 struct Context {
     address io;
     address poolManager;
@@ -116,8 +168,14 @@ struct Context {
     ControlContext controlContext;
     FuzzInputsCommon args;
     TickDisturbance shock;
+    StochasticProcessType processTag;
+    // \(\sigma_{GBM}\) of the log-price per step
+    Float gbmVolatility;
+    // \(\sigma_{loc}^2\) in ticks^2 per step, indexed by StochasticProcessType
+    Float[3] localVariance;
     PoolKey marketKey;
     PoolKeyPeriphery marketKeyPeriphery;
+    bytes additionalContext;
 }
 
 function emptyControlContext () pure returns (ControlContext memory controlCtx){
@@ -125,7 +183,7 @@ function emptyControlContext () pure returns (ControlContext memory controlCtx){
 }
 
 function empty () pure returns (Context memory ctx) {
-    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),emptyMarketKey(),emptyMarketKeyPeriphery ());
+    ctx = Context(address(0x00),address(0x00),address(0x00),address(0x00),address(0x00),false,emptyControlContext(),emptyArgs(),emptyTickDisturbance(),StochasticProcessType.NONE , FloatLib.ZERO, [FloatLib.ZERO, FloatLib.ZERO, FloatLib.ZERO], emptyMarketKey(),emptyMarketKeyPeriphery (), bytes(""));
 }
 
 
@@ -133,6 +191,14 @@ uint256 constant ANVIL_CHAIN_ID = 31337;
 address constant SYSTEM = 0x8888888888888888888888888888888888888888;
 // cast keccak "Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)"
 uint256 constant SWAP_TOPIC = 0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f;
+
+error LocalVarianceNotImplemented(StochasticProcessType processTag);
+
+/// @dev \(\sigma_{loc}^2\) at the state before the disturbance. Constant for GBM; CEV will read `shock.prevTick`.
+function localVariance(Context memory ctx, TickDisturbance memory) pure returns (Float) {
+    if (ctx.processTag != StochasticProcessType.GBM) revert LocalVarianceNotImplemented(ctx.processTag);
+    return ctx.localVariance[uint8(ctx.processTag)];
+}
 
 contract BaseTest is PlankTestBase, Deployers, HookDeployer {
         address main = makeAddr("cfmm-vol-markets.main");
@@ -147,6 +213,7 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	
 	Context globalContext;
 	ControlContext controlContext;
+	TickPath tickPath;
 
 	function initControlContext () public returns(ControlContext memory _controlCtx) {
 	    deployCodeTo(system, compilePlank("src/sys/sys.plk"));
@@ -199,9 +266,32 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    _;
 	}
 
+	modifier GBM(Context memory ctx) {
+	    globalContext = ctx;
+	    globalContext.processTag = StochasticProcessType.GBM;
+	    if (FloatLib.isZero(ctx.gbmVolatility)) globalContext.gbmVolatility = GBM_VOLATILITY;
+	    globalContext.localVariance[uint8(StochasticProcessType.GBM)] = localVarianceFromGBM(globalContext.gbmVolatility);
+	    // reproducible, but different for each fuzzed market
+	    tickPath = newTickPath(uint256(keccak256(abi.encode(INIT_SEED, ctx.args))), ITick(ctx.io).read_tick());
+	    _;
+	}
+	
+	modifier FixedImpliedVariance (Context memory ctx, UD60x18 inputVariance ,uint256 windowLen) {
+	    IWindow(ctx.io).set_window(windowLen);
+	    uint256 expirationWindowData = IObserver(ctx.controlContext.observer).windowDelta(IWindow.WindowDeltaType.Seconds);
+	    ICommander(ctx.controlContext.commander).inputVariance(inputVariance, expirationWindowData);
+
+
+	    _;
+	}
 	modifier FixedWindow(Context memory ctx, uint256 windowLen) {
 	    IWindow(ctx.io).set_window(windowLen);
 	    _;
+	}
+	function setWindow (FuzzInputsCommon memory args) internal returns (Context memory ctx) {
+	    	    ctx = globalContext;
+	            ctx.args.windowLen = bound(args.windowLen, 1, 5);
+		    IWindow(ctx.io).set_window(ctx.args.windowLen);
 	}
 
         function setMarket (FuzzInputsCommon memory args) internal returns (Context memory ctx){
@@ -255,13 +345,30 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 	    return hookDeployed;
 	}
 
+
+       /// @dev Drift and volatility of the log-price for each step of the path
+       function GBMParamsOnContext (Context memory ctx) internal pure returns(GBMParams memory) {
+	   return GBMParams({drift: FloatLib.ZERO, volatility: ctx.gbmVolatility});
+        }
+
        function shock(Context memory ctx) internal returns(Context memory resCtx){
 	    resCtx = ctx;
-	    int256 tickSeed = vm.randomInt();
-	    int24 tickOnRun = SafeCastLib.toInt24(bound(int256(tickSeed),int256(MIN_TICK),int256(MAX_TICK)));
+	    // This is the case of constant variance
+	    int24 tickOnRun;
+	    if (ctx.processTag == StochasticProcessType.GBM) {
+		tickPath = nextGBM(tickPath, GBMParamsOnContext(ctx));
+		tickOnRun = tickOnPath(tickPath);
+	    }
+	    // TODO: The case for CEV
+	    else {
+		int256 tickSeed = vm.randomInt();
+		tickOnRun = SafeCastLib.toInt24(bound(int256(tickSeed),int256(MIN_TICK),int256(MAX_TICK)));
+	    }
+
 	    int24 newTick = normTickVal(tickOnRun, ITickSpacing(ctx.io).read_tick_spacing());
 	    int24 prevTick =  ITick(ctx.io).read_tick();
 	    resCtx.shock = TickDisturbance(prevTick,newTick);
+	    
     }
 
     /* function beforeShock */
@@ -277,7 +384,14 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
 
     function genTickStrike (Context memory ctx) internal returns(Context memory){ 
 	Context memory resCtx = ctx;
-	resCtx.args.tickStrike = int24(bound(vm.randomInt(), int256(usableMin(int24(resCtx.args.tickSpacing))), int256(usableMax(int24(resCtx.args.tickSpacing)))));
+		   // Restrict to strikes the UD60x18 -> Premia pipeline can represent. Kept
+       // local to this test: `genTickStrike` spans the full usable tick range,
+       // which is wider than a non-zero UD60x18 price.
+       int24 lo = usableMin(int24(ctx.args.tickSpacing));
+       if (lo < MIN_PRICE_REPRESENTABLE_TICK) {
+	   lo = MIN_PRICE_REPRESENTABLE_TICK;
+       }
+	resCtx.args.tickStrike = int24(bound(vm.randomInt(), int256(lo), int256(usableMax(int24(resCtx.args.tickSpacing)))));
 	return resCtx;
     }
 
@@ -322,6 +436,13 @@ contract BaseTest is PlankTestBase, Deployers, HookDeployer {
             assertPass(reason);
         }
     }
+
+    // additional helpers
+    function assertBetween(uint256 actual, uint256 min, uint256 max) internal pure {
+	assertGe(actual, min, "Value below lower bound");
+	assertLe(actual, max, "Value above upper bound");
+    }
+
        
 }
 

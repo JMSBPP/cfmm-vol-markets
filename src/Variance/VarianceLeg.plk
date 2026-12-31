@@ -3,8 +3,15 @@ use std::constructor::return_runtime;
 init {return_runtime();}
 
 use custom_utils::cfmm_types::Tick::Tick;
+use custom_utils::numerics::bps::bps;
+
+use custom_utils::time::Window::{WindowLen, WindowLenOnWindow, WindowV2};
 use Variance::RealizedVariance::RealizedVariance;
-use Variance::InputVariance::InputVariance;
+use Variance::InputVariance::{InputVariance, TickInputVarianceValue, InputExpirationWindow};
+use Variance::VariancePoints::{VariancePoints,TickVariancePointsValue, VariancePointsFromTickVarianceValue, PriceVariancePointsValue};
+use Variance::TickVariance::TickVarianceValue;
+
+use custom_utils::unmerged_std::event::emit;
 
 const fixedLegIdx = fn () u256 {0};
 const variableLegIdx = fn () u256 {1};
@@ -14,6 +21,14 @@ const variable = struct{};
 // \((\sigma_K (W) , \sigma_{\texttt{RV}} (W))\)
 const VarianceLegPair = struct {
       pair: tuple {VarianceLeg(InputVariance(Tick)), VarianceLeg(RealizedVariance(Tick))}
+};
+
+const VarianceLegPairFromRaw =
+      fn ( vl_i: VarianceLeg(InputVariance(Tick)) , vl_r : VarianceLeg(RealizedVariance(Tick)))
+      	 VarianceLegPair {
+      let mut resVarianceLegPairFromRaw: VarianceLegPair = @uninit(VarianceLegPair);
+      resVarianceLegPairFromRaw = @set_field(resVarianceLegPairFromRaw, "pair", (vl_i,vl_r));
+      resVarianceLegPairFromRaw
 };
 
 // \(\sigma_K (W) \mid \sigma_{\texttt{RV}} \, (W)\)
@@ -34,6 +49,58 @@ const VarianceLeg = fn (comptime Vl: type) type {
       else {
       	   @compile_error("VarianceLeg constructor type not supported");
       }
+};
+
+const UnderlyingFixedVarianceLegInputVariance = fn (VLP: VarianceLeg(InputVariance(Tick))) InputVariance(Tick) {
+      @get_field(VLP, "underlying")
+}; 
+
+const FixedLegVariance = struct {
+      varianceStrike : bps,
+      expiration     : WindowLen
+};
+
+const FloatingVarianceLeg = struct {
+     expiration     : WindowLen
+};
+const FixedLegVarianceLogData = fn (VLP: VarianceLeg(InputVariance(Tick))) FixedLegVariance {
+      let mut resFixedLegVariance: FixedLegVariance = @uninit(FixedLegVariance);
+      let undInputVariance: InputVariance(Tick) = UnderlyingFixedVarianceLegInputVariance(VLP);
+      // TODO: This reads wrong by calling Price not tick, this is because the VariancePonts (...) bps need to be passed from UD60x18 to SD59x18 once SD59x18 is implemented 
+      resFixedLegVariance = @set_field(resFixedLegVariance,"varianceStrike",PriceVariancePointsValue(VariancePointsFromTickVarianceValue(TickInputVarianceValue(undInputVariance))));
+      resFixedLegVariance = @set_field(resFixedLegVariance,"expiration", WindowLenOnWindow(InputExpirationWindow(undInputVariance)));
+      resFixedLegVariance
+};
+
+// 0xbbd3791abf1cd8653dc8f204e4846b644c774b9f6cc7582fc09812e2ce5019b7
+
+const LogFixedVarianceLeg = fn ( VLP: VarianceLeg(InputVariance(Tick))) void {
+      emit(FixedLegVarianceLogData(VLP));
+};
+
+
+const FloatingVarianceLegLogData = fn (expirationData : WindowV2) FloatingVarianceLeg {
+      let mut resFloatingLegVariance: FloatingVarianceLeg = @uninit(FloatingVarianceLeg);
+      resFloatingLegVariance = @set_field(resFloatingLegVariance, "expiration",WindowLenOnWindow(expirationData));            
+      resFloatingLegVariance
+};
+
+const LogFloatingVarianceLeg = fn ( expirationData : WindowV2 ) void {
+      emit(FloatingVarianceLegLogData(expirationData));
+};
+
+const FixedLegFromInputVariance = fn ( I_V : InputVariance(Tick)) VarianceLeg(InputVariance(Tick)) {
+      let mut resFixedLegFromInputVariance : VarianceLeg(InputVariance(Tick)) = @uninit(VarianceLeg(InputVariance(Tick)));
+      resFixedLegFromInputVariance = @set_field(resFixedLegFromInputVariance, "underlying", I_V);           resFixedLegFromInputVariance
+};
+
+const FloatingLegFromRealizedVariance = fn (VL_R: RealizedVariance(Tick)) VarianceLeg(RealizedVariance(Tick)) {
+      let mut resFloatingLegFromRealizedVariance: VarianceLeg(RealizedVariance(Tick)) = @uninit(VarianceLeg(RealizedVariance(Tick)));
+      resFloatingLegFromRealizedVariance = @set_field(resFloatingLegFromRealizedVariance, "underlying",
+      					 VL_R
+      );
+      resFloatingLegFromRealizedVariance
+
 };
 
 

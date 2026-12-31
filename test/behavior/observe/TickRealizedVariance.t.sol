@@ -69,10 +69,12 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 													  uint32(vm.getBlockTimestamp()),
 													  0));
 	      ctx.controlContext.observer.call(
-									 abi.encodeWithSelector(IObserver.syncStateObserverWrtSys.selector, vm.getBlockTimestamp()));
+									 abi.encodeWithSelector(IObserver.syncStateObserverWrtSys.selector, INIT_TIMESTAMP));
 
 					// TODO: This is to be replaced, since the only "syncer" is sys
 
+		// the observer also records one second when the market is initialized
+		VolatilityOracleTest(algebraIntegralVarianceRef).update(VolatilityOracleTest.UpdateParams(1, 0));
 	        uint256 windowIdx = 0;
 	        do {
 		    ctx = shock(ctx);
@@ -102,8 +104,7 @@ contract TickRealizedVarianceTest is BaseTest, ReactiveEnv {
 		     uint88 observedTickRealizedVariance  = uint88(ITickRealizedVariance(ctx.controlContext.observer).readTickRealizedVariance());
 		     // assertGt(expectedTickRealizedVariance, 0);
 		     // assertGt(observedTickRealizedVariance,0);
-		     // TODO: This assertion is failing but due to stale expectedRealizedVariance ref. The tested module is indeed producing non-zero volatility. Although this assertion is desired
-		     // assertEq(observedTickRealizedVariance,expectedTickRealizedVariance);
+		     assertEq(observedTickRealizedVariance,expectedTickRealizedVariance);
 		     console2.log("observedTickRealizedVariance:",observedTickRealizedVariance);
 		     vm.warp(vm.getBlockTimestamp()+TEN_SECONDS_TIME_DELTA);
 		    windowIdx++;

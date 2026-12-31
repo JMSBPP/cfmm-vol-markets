@@ -1,17 +1,11 @@
 use custom_utils::more_regions::storage;
 use custom_utils::cfmm_types::Tick::Tick;
-use custom_utils::cfmm_types::TickSpacing::{
-    tickSpacingOn, tickSpacingWord, notYetTickSpacing
-};
-use Exposure::Exposure::{
-    Range, tickRangeFromTickWords, Exposure
-};
+use custom_utils::cfmm_types::TickSpacing::{tickSpacingOn, tickSpacingWord, notYetTickSpacing};
+use Exposure::Exposure::{Range, tickRangeFromTickWords, Exposure};
 use Instrument::InstrumentMemory::InstrumentMemory;
 use std::slice::at;
 
-use std::membytes:: {
-    membytes, membytes_write
-};
+use std::membytes::{membytes, membytes_write, membytes_new};
 
 use std::constructor::return_runtime;
 
@@ -24,14 +18,31 @@ use custom_utils::cfmm_types::Market::MarketId;
 use custom_utils::cfmm_types::TickSpacing::TickSpacing;
 use custom_utils::cfmm_types::Asset::Asset;
 use std::option::Option;
-use Instrument::Ensemble::Ensemble;
+use std::core::ops::less_equals;
+use Instrument::Ensemble::{Ensemble, allActuators, EnsembleDensityBandwidthsToInstrumentId, EnsembleDensityAnchorSignalsToInstrumentId, MaxEnsembleActuatorsIndex, ActuatorsIdx , ActuatorOnEnsembleIdx,
+LinearDensityAnchorSignalEnsemble, GeometricDensityEnsemble, HalfPutsHalfCallsEnsemble, AllLongsEnsemble, EnsemblePutOrCallsToInstrumentId, EnsemblePolaritiesToInstrumentId, SolvencyIndependentEnsemble,
+EnsembleSolvencyAssociatesToInstrumentId
+};
+
+use Instrument::Bandwidth::{Bandwidth, PanopticBandwidth};
+use Instrument::Signal::{Signal, AnchorSignal};
+use Instrument::Actuator::DensityOnActuator;
+use Instrument::Density::Density;
+
+use Exposure::ExposureMultiplier::{ExposureMultiplier, ExposureMultiplierPanopticWord, ExposureMultiplierFromDensity};
+
 use Variance::InputVariance::InputVariance;
-use Instrument::Signal::Signal;
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 
 // \(\mathcal{I}_{(\, \texttt{protocol}, \, z\, , \, M(x)\, )} \, \Big (\mathcal{E} , \cdots\, \Big)\)
-const InstrumentV2 = fn (protocol: type ,asset :Asset, marketId : MarketId) type {
+
+const InstrumentId = u256;
+const UnassignedInstrumentId = fn() u256 {0};
+
+
+const InstrumentV2 = fn (protocol: type) type {
       struct (protocol) {
+      	     id: InstrumentId,
       	     asset: Asset,
 	     market: MarketId,
 	     ensemble: Ensemble,
@@ -82,6 +93,20 @@ const notYetInstrument = fn () Instrument {0};
 
 // ===================== INPUT: Instrument ==================================
 
+// InstrumentV2
+
+// TODO: This is tmp as it does not read as it wants to only return the id
+
+const InstrumentIdOnInstrument = fn (I: InstrumentV2(panoptic)) InstrumentId {
+      @get_field(I, "id")
+};
+
+const ReturnInstrument = fn (I :InstrumentV2(panoptic)) never {
+      let retInstrumentMemBuff: membytes = membytes_new(32);
+      membytes_write(retInstrumentMemBuff,0,InstrumentIdOnInstrument(I));
+      @evm_return(retInstrumentMemBuff.ptr,retInstrumentMemBuff.length);      
+};
+
 const store_instrument = fn(instrument :Instrument, on: type) void {
       if on == storage {
       	 @evm_sstore(INSTRUMENT_SLOT, instrument);
@@ -123,6 +148,87 @@ const log_instrument = fn (self: Instrument, evt: type) void {
 
 
 // ===================== OUTPUT : Instrument ===============================
+
+
+// Instrument V2
+
+const InstrumentWithUnionInstrumentId = fn (I: InstrumentV2(panoptic), Id: InstrumentId) InstrumentV2(panoptic) {
+      let mut resInstrument: InstrumentV2(panoptic) = I;
+      resInstrument = @set_field(resInstrument, "id", @evm_or(InstrumentIdOnInstrument(I),Id));
+      resInstrument
+};
+
+const OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths = fn (E: Ensemble ) InstrumentV2(panoptic) {
+      let mut resOrphanPanopticInstrument : InstrumentV2(panoptic) = @uninit(InstrumentV2(panoptic));
+      resOrphanPanopticInstrument = @set_field(resOrphanPanopticInstrument,"id", EnsembleDensityBandwidthsToInstrumentId(panoptic,allActuators,E));
+      resOrphanPanopticInstrument = @set_field(resOrphanPanopticInstrument,"ensemble", E);
+      resOrphanPanopticInstrument
+};
+
+
+const LinearDensityAnchorSignalPanopticInstrument = fn (E: Ensemble) InstrumentV2(panoptic) {
+      let mut resLinearDensityAnchorSignalPanopticInstrument: InstrumentV2(panoptic) = OnlyEnsemblePanopticInstrumentWithAllDensityBandwidths(E);
+      let instrumentIdWithOnlyAnchorSignals: InstrumentId = EnsembleDensityAnchorSignalsToInstrumentId(panoptic,allActuators,E);
+      resLinearDensityAnchorSignalPanopticInstrument = @set_field(resLinearDensityAnchorSignalPanopticInstrument,"id", @evm_or(InstrumentIdOnInstrument(resLinearDensityAnchorSignalPanopticInstrument), instrumentIdWithOnlyAnchorSignals));      
+      resLinearDensityAnchorSignalPanopticInstrument= @set_field(resLinearDensityAnchorSignalPanopticInstrument,"ensemble", E);
+      resLinearDensityAnchorSignalPanopticInstrument
+};
+
+
+const EnsembleExposureMultipliersPanopticInstrument = fn (E: Ensemble) InstrumentV2(panoptic) {
+      let mut resInstrument : InstrumentV2(panoptic) = @uninit(InstrumentV2(panoptic));
+      let mut resInstrumentId: InstrumentId = UnassignedInstrumentId();
+      // derive the exposure multipliers
+      let mut actuatorsIdx: ActuatorsIdx = 0;
+      while less_equals(actuatorsIdx, MaxEnsembleActuatorsIndex()) {
+      	let refDensity: Density = DensityOnActuator(ActuatorOnEnsembleIdx(E, actuatorsIdx));
+      	let actuatorExposureMultiplier: ExposureMultiplier = ExposureMultiplierFromDensity(refDensity);		 resInstrumentId = resInstrumentId +% (
+	    @evm_shl(
+		64+%(actuatorsIdx*%48)+%1,
+		@evm_mod(ExposureMultiplierPanopticWord(actuatorExposureMultiplier),128)
+	    )	    
+	); 	
+	actuatorsIdx = actuatorsIdx+%1;	  
+      }
+      resInstrument = @set_field(resInstrument, "id", resInstrumentId);
+      resInstrument = @set_field(resInstrument, "ensemble", E);
+      resInstrument
+};
+
+// \(i_k(\Delta_i, j; \iota^{\star})\) strikes, \(\iota^{\star}\) widths, \(\omega_j = \ell_{\mathcal{G}} / \ell_U\) option ratios
+const GeometricDensityLinearStrikeStripPanopticInstrument = fn (l: Bandwidth, ts: TickSpacing, origin: AnchorSignal) InstrumentV2(panoptic) {
+      let panopticBandwidth: Bandwidth = PanopticBandwidth(l);
+      let linearEnsemble: Ensemble = LinearDensityAnchorSignalEnsemble(panopticBandwidth, ts, origin);
+      let linearStrikeStripInstrument: InstrumentV2(panoptic) = LinearDensityAnchorSignalPanopticInstrument(linearEnsemble);
+      let geometricInstrument: InstrumentV2(panoptic) = EnsembleExposureMultipliersPanopticInstrument(GeometricDensityEnsemble(linearEnsemble, ts, origin));
+      InstrumentWithUnionInstrumentId(geometricInstrument, InstrumentIdOnInstrument(linearStrikeStripInstrument))
+};
+
+const EnsembleOnInstrument = fn (I: InstrumentV2(panoptic)) Ensemble { @get_field(I, "ensemble") };
+
+// (5) first two actuators are puts, the other two are calls
+const HalfPutsHalfCallsPanopticInstrument = fn (I: InstrumentV2(panoptic)) InstrumentV2(panoptic) {
+      let halfPutsHalfCallsEnsemble: Ensemble = HalfPutsHalfCallsEnsemble(EnsembleOnInstrument(I));
+      let mut resInstrument: InstrumentV2(panoptic) = InstrumentWithUnionInstrumentId(I, EnsemblePutOrCallsToInstrumentId(panoptic, allActuators, halfPutsHalfCallsEnsemble));
+      resInstrument = @set_field(resInstrument, "ensemble", halfPutsHalfCallsEnsemble);
+      resInstrument
+};
+
+// (6) all actuators are longs
+const AllLongsPanopticInstrument = fn (I: InstrumentV2(panoptic)) InstrumentV2(panoptic) {
+      let allLongsEnsemble: Ensemble = AllLongsEnsemble(EnsembleOnInstrument(I));
+      let mut resInstrument: InstrumentV2(panoptic) = InstrumentWithUnionInstrumentId(I, EnsemblePolaritiesToInstrumentId(panoptic, allActuators, allLongsEnsemble));
+      resInstrument = @set_field(resInstrument, "ensemble", allLongsEnsemble);
+      resInstrument
+};
+
+const SolvencyIndependentPanopticInstrument = fn (I: InstrumentV2(panoptic)) InstrumentV2(panoptic) {
+      let solvencyIndependentEnsemble: Ensemble = SolvencyIndependentEnsemble(EnsembleOnInstrument(I));
+      let mut resInstrument: InstrumentV2(panoptic) = InstrumentWithUnionInstrumentId(I, EnsembleSolvencyAssociatesToInstrumentId(panoptic, allActuators, solvencyIndependentEnsemble));
+      resInstrument = @set_field(resInstrument, "ensemble", solvencyIndependentEnsemble);
+      resInstrument
+};
+
 const instrumentWord = fn (ins: Instrument) u256 {ins}; 
 
 // TODO: In caps 
@@ -134,6 +240,8 @@ const InstrumentOn = fn (on: type) Instrument {
       resInstrument
 };
 
+
+// const ReturnInstrument = fn
 const instrumentReturnEVM = fn () never {
       let ret: u256 = @malloc_uninit(32);
       @mstore32(ret, InstrumentOn(storage));
@@ -184,10 +292,7 @@ const InstrumentOrientationValue = u256;
 
 const InstrumentOrientation = fn (self: Instrument) InstrumentOrientationValue {
       // this is the equivalent (from now) to tokenType on leg index 0
-      @evm_shr(
-	     self,
-	     @evm_mod(@evm_add(64,@evm_add(@evm_mul(initIdx(),48),9)),2)
-      )
+      @evm_mod(@evm_shr(64 +% (@evm_mul(initIdx(), 48) +% 9), self), 2)
 };
 const InstrumentOrientationMemory = fn (self: Instrument, on: membytes, where: u256) membytes {
       membytes_write(on, where, InstrumentOrientation(self));
@@ -196,10 +301,7 @@ const InstrumentOrientationMemory = fn (self: Instrument, on: membytes, where: u
 const InstrumentDirectionValue = u256;
 const InstrumentDirection = fn (self: Instrument) InstrumentDirectionValue {
       // this is the equivalent (from now) to isLong on leg index 0
-      @evm_shr(
-	     self,
-	     @evm_mod(@evm_add(64,@evm_add(@evm_mul(initIdx(),48),8)),2)
-      )
+      @evm_mod(@evm_shr(64 +% (@evm_mul(initIdx(), 48) +% 8), self), 2)
 };
 
 const InstrumentDirectionMemory = fn (self: Instrument, on: membytes, where: u256) membytes {

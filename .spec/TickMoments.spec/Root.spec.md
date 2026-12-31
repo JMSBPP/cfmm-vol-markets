@@ -14,7 +14,7 @@ In general for some \(j \, \in [1:W]\); one can define:
 	     \Sigma^{g} &::\, j \times g(x_1), \cdots, g(x_W)  \, \mapsto  \sum_{i=1}^{j} \, g(x_i)\\
 		\delta_\Sigma^{g}&:: j \, \times \, \Sigma^{g} (j-1) \, \mapsto \, \Sigma^{g} (j) \\
 		\\
-		\delta_\Sigma^{g} \, \Big(\, j, \, \Sigma^{g} (j-1) \, \Big) &= g(x_j)\, +\, \Sigma^{g} (j) 
+		\delta_\Sigma^{g} \, \Big(\, j, \, \Sigma^{g} (j-1) \, \Big) &= g(x_j)\, +\, \Sigma^{g} (j-1) 
 	\end{aligned}
 \]
 

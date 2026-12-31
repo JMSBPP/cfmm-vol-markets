@@ -52,6 +52,9 @@ uint32 internal constant WINDOW = 1 days;
 	\end{aligned}
 \]
 
+<!-- Lean: .spec/REALIZED_VOLATILITY.lean/d9917276-397c-415e-bc84-ed728ad72ce5_aristotle/RequestProject/TickGSpaceControl.lean — `GParams` (L72): the forge consumes exactly this grid, `N = Window / d̄t ≥ 1` (L81) and fixed `d̄t > 0` (L83); `exampleParams` (L362) witnesses β>0, d̄t>0, σ̄>0, N≥1 jointly satisfiable (no statement vacuous). The integer encodings here (Window = 86400 from VolatilityOracle.sol `WINDOW = 1 days`, dt ∈ u8 with 1 ≤ dt ≤ 10, n_t ∈ u24, t₀ ∈ u32) are spec/oracle facts; Lean assumes only d̄t > 0 and N ≥ 1 over ℝ/ℕ, so the encodings refine the Lean hypotheses, not vice versa. Sorry-free, axiom-clean. -->
+<!-- TODO(plank, post-proof): Window-on-type refactor (src/Variance/RealizedVariance.plk:27 TODO) and Plank citation of these time laws happen only AFTER the pending proofs requested in .spec/Variance.spec/FloatingLeg.spec/FloatingLegProofRequest.md; do not refactor .plk now. -->
+
 \[
 	\begin{aligned}
 		\textrm{TimeSequence} \leftarrow T(\bar{dt}) := \{\{t_j\}_{j=0}^{N = \frac{\mathrm{Window}}{\bar{dt}}} \,  \mid \, \textrm{Window} = \sum_{i=0}^{N} \bar t_i\}

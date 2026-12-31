@@ -89,8 +89,8 @@ const SET_STATE_OBSERVER_SELECTOR  = 0x689eb85e;
 // cast sig "stateObserver()"
 const STATE_OBSERVER_SELECTOR = 0x7802a03c;
 
-// cast sig "syncStateObserverWrtSys()"
-const SYNC_STATE_OBSERVER_WRT_SYS = 0xc9c8270a;
+// cast sig "syncStateObserverWrtSys(uint256)"
+const SYNC_STATE_OBSERVER_WRT_SYS = 0xaddc6ff3;
 
 ///////////////////////////////////////////
 // // cast sig "updateTick(int24,int24)" //
@@ -268,7 +268,6 @@ const InitializeTickRealizedVolatilityObserver = fn(protocol: type, tickShock : 
       membytes_write(initializeTickRealizedVolatilityObserverMemBuff,36,TickWord(AfterTick(tickShock)));
       if !@evm_delegatecall(@evm_gas(), algebraRef, initializeTickRealizedVolatilityObserverMemBuff.ptr, initializeTickRealizedVolatilityObserverMemBuff.length,0,0) {
       // TODO: This is tmp since the oracle does need to fail when the initialization is already done
-      	 UpdateTickRealizedVolatilityObserver(algebra, tickShock, storage);
       	 // cast sig "FailedOnInitializingTickRealizedVolatilityObserver()"
     	 // @mstore4(initializeTickRealizedVolatilityObserverMemBuff.ptr, 0x8d81035f);
 	 // @evm_revert(initializeTickRealizedVolatilityObserverMemBuff.ptr,4);

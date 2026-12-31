@@ -1,0 +1,32 @@
+use std::constructor::return_runtime;
+use Instrument::Bandwidth::{
+    MAX_BANDWIDTH_SELECTOR, MIN_BANDWIDTH_SELECTOR, ReturnBandwidth,
+    MinBandwidth, MaxBandwidth, UniformBandwidth
+};
+
+use Instrument::Ensemble::NumberOfActuatorsOnEmsemble;
+use custom_utils::cfmm_types::TickSpacing::{TickSpacing, TickSpacingFromWord};
+
+// cast sig "uniformBandwith(uint8,uint24)"
+const UNIFORM_BANDWIDTH_SELECTOR = 0xe6ddc3cb;
+init { return_runtime();}
+
+
+run {
+    let selector: u256 = @evm_shr(224,@evm_calldataload(0));
+    if selector == MAX_BANDWIDTH_SELECTOR {
+       let tickSpacing : TickSpacing  =  TickSpacingFromWord(@evm_calldataload(4));
+       ReturnBandwidth(MaxBandwidth(tickSpacing));
+    }
+
+   else if selector == MIN_BANDWIDTH_SELECTOR {
+   	ReturnBandwidth(MinBandwidth());
+   }
+
+   else if selector == UNIFORM_BANDWIDTH_SELECTOR {
+        let tickSpacing : TickSpacing  =  TickSpacingFromWord(@evm_calldataload(36));
+   	ReturnBandwidth(UniformBandwidth(NumberOfActuatorsOnEmsemble(),tickSpacing));   	   	
+   }
+   
+   @evm_return(@malloc_uninit(0),0);
+}

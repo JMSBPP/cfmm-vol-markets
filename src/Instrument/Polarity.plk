@@ -1,6 +1,9 @@
-use custom_utils::numerics::YingYang::YingYang;
+use custom_utils::numerics::YingYang::{YingYang, Ying, Yang};
 use custom_utils::protocol_integrations::PanopticV2Consumer::panoptic;
 use Instrument::Density::Density;
+use Instrument::Instrument::InstrumentId;
+use Instrument::Ensemble::ActuatorsIdx;
+use std::membytes::{membytes, membytes_write, membytes_new};
 
 // (5) isLong            1bit      8bits      : long==1 means liquidity is removed, long==0 -> liquidity is added
 
@@ -26,3 +29,43 @@ const Polarity = fn (X: type) type {
 const PanopticAdditive = fn() Polarity(panoptic) {struct {range: false}};
 const PanopticSubstractive = fn () Polarity(panoptic) {struct {range: true}};
 
+// \(d = -1\): the actuator's density is removed from the pool (long)
+const LongPolarity = fn () Polarity(Density) {
+      let mut resPolarity: Polarity(Density) = @uninit(Polarity(Density));
+      resPolarity = @set_field(resPolarity, "range", Yang());
+      resPolarity
+};
+
+// \(d = +1\): the actuator's density is added to the pool (short)
+const ShortPolarity = fn () Polarity(Density) {
+      let mut resPolarity: Polarity(Density) = @uninit(Polarity(Density));
+      resPolarity = @set_field(resPolarity, "range", Ying());
+      resPolarity
+};
+
+const PolarityValue = fn (d: Polarity(Density)) YingYang { @get_field(d, "range") };
+
+// isLong
+const PolarityPanopticWord = fn (d: Polarity(Density)) u256 { @bool_to_u256(PolarityValue(d) == Yang()) };
+
+const PolarityFromPanopticWord = fn (w: u256) Polarity(Density) {
+      let mut resPolarity: Polarity(Density) = ShortPolarity();
+      if w == 1 { resPolarity = LongPolarity(); }
+      resPolarity
+};
+
+const PolarityOnProtocolInstrumentId =
+      fn (protocol: type, I: InstrumentId, idx: ActuatorsIdx) Polarity(Density) {
+      	 let mut resPolarity: Polarity(Density) = @uninit(Polarity(Density));
+	 if protocol == panoptic {
+	    resPolarity = PolarityFromPanopticWord(@evm_and(@evm_shr(64 +% (idx *% 48) +% 8, I), 1));
+	 }
+	 resPolarity
+};
+
+// ======================== INPUT ==========================================
+const ReturnPolarity = fn (d: Polarity(Density)) never {
+      let retPolarityMemBuff: membytes = membytes_new(32);
+      membytes_write(retPolarityMemBuff, 0, PolarityValue(d));
+      @evm_return(retPolarityMemBuff.ptr, retPolarityMemBuff.length);
+};
