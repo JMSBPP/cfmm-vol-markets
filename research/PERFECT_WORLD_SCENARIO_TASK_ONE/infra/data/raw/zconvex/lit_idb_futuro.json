@@ -1,0 +1,18 @@
+{
+ "request": {
+  "path": "/global/extract/markdown/v1",
+  "body": {
+   "url": "https://publications.iadb.org/publications/spanish/document/El-futuro-del-trabajo-en-America-Latina-y-el-Caribe-Cual-es-el-impacto-de-la-automatizacion-en-el-empleo-y-los",
+   "scope": "main",
+   "include_metadata": true
+  }
+ },
+ "status": 502,
+ "response": {
+  "error": {
+   "type": "upstream_error",
+   "code": "content_upstream",
+   "message": "content is temporarily unavailable right now. This is usually brief, so try the same request again in a few seconds."
+  }
+ }
+}

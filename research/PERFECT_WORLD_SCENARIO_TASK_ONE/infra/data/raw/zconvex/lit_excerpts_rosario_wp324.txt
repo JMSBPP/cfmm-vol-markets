@@ -1,0 +1,65 @@
+--- rosario_wp324.txt lines 180-196 ---
+and industry trends that international indices may overlook, providing a more precise measure of AI
+penetration in the workforce. This approach allows for a nuanced comparison with existing global indices,
+shedding light on the distinct dynamics of AI adoption in emerging economies.
+
+Our analysis of AI exposure in the Colombian labor market reveals that 33.8% of workers have high
+exposure to AI, according to the AI-Col index. This index closely matches international measurements but
+differs in key aspects. In comparison to indices such as Pizzinelli et al. (2023) the AI-Col index reflects a
+balanced distribution between workers with and without higher education (50%-50%), while indices in the
+UK assign greater exposure to non-university workers. Wage differentials further reinforce this pattern,
+with highly exposed workers receiving a 21.8% wage premium, consistent with estimates from advanced
+economies. Oaxaca-Blinder decompositions indicate that this premium is only partially explained by
+observed characteristics, suggesting that AI-related skills are valued in the labor market beyond traditional
+qualifications.
+
+In terms of labor demand, our analysis of over one million job postings reveals that only 2.5% explicitly
+mention AI-related skills, a figure that is lower than in developed economies. In contrast, AI exposure in
+Colombia is primarily associated with applied AI, where the technology complements, rather than
+--- rosario_wp324.txt lines 595-640 ---
+                                log(𝑤𝑖 ) = 𝛼 + 𝜃ℎ𝑖𝑔ℎ 𝑒𝑥𝑝𝑜𝑠𝑢𝑟𝑒𝑖 + 𝑿𝑖 𝛽 + 𝜀𝑖                                  (1)
+
+Where log(𝑤𝑖 ) is the logarithm of wage, ℎ𝑖𝑔ℎ 𝑒𝑥𝑝𝑜𝑠𝑢𝑟𝑒𝑖 is a dummy variable equal to 1 for occupations
+with high exposure to AI and 0 for those with low exposure, 𝑿𝑖 is a set of variables with: age, gender,
+education, informality status, occupational group, and hours worked as well as department (or state) and
+sector fixed effects. In alternative specifications, each index is included in both its continuous and
+quadratic form in the analysis.
+
+
+
+
+                                                                      12
+
+      The results presented in Table 5 reveal a positive correlation between AI exposure and wages. The first
+      two columns corresponding to the model including index level and its quadratic form, respectively, while
+      the third column includes the dummy variable for occupations with high exposure. Estimated coefficients
+      suggest that a 1-point increase in AI exposure is associated with an approximate 13.1% increase in wages
+      in the Felten et al. (2021) index and a 12.7% in the Pizzinelli et al. (2023) index. In contrast, the Webb index
+      (2020) demonstrates a positive effect, albeit of a smaller magnitude (0.3%). The AI-Col index also exhibits
+      a positive relationship with wages, with the estimated coefficient indicating that a 1-point increase in AI
+      exposure is associated with an increase of approximately 23.9% in wages.
+
+      The analysis of AI exposure categories reveals that higher exposure is associated with higher wages, with
+      coefficients ranging from 8.1% to 21.8%. A comparison of these effects across indexes shows that the
+      coefficient of the Pizzinelli et al. (2023) index is approximately half that obtained with the Felten et al.
+      (2021) index (8.1% vs. 17.2%). This outcome aligns with the Pizzinelli et al. (2023) index's methodology,
+      which adjusts for complementarity, signifying those occupations with higher human capital and reduced
+      exposure to AI result in a lower average wage for jobs with high exposure.
+
+      The differences in results between AI-Col and the other indices may highlight the need for measurements
+      adapted to local labor market contexts. In fact, the comparison suggests that international indices may be
+      underestimating the wage premium associated with AI exposure in Colombia. In advanced economies, the
+      wage premium for AI skills is estimated to be between 23% and 25%, according to Bone (2025) and PwC
+      (2024) AI Jobs Barometer. It is noteworthy that while the indices developed in advanced economies are
+      applicable to Colombia, the AI-Col reveals a wage premium comparable to that of these economies.
+
+                                                      Table 5. Effects of AI Exposure on wages
+
+   Variable                 Webb (2020)                       Felten et al (2021)                Pizzinelli et al (2023)                     AI-Col
+                 0.003**       -0.004                  0.131***    0.137***                 0.127**     3.176***                 0.239*      0.598***
+AI Index
+                 (0.001)      (0.003)                   (0.021)     (0.025)                 (0.056)      (0.893)                 (0.131)      (0.138)
+                              0.000**                                0.021                             -0.282***                            -0.073***
+𝐴𝐼 𝐼𝑛𝑑𝑒𝑥 2
+                              (0.000)                               (0.024)                              (0.083)                              (0.019)
+                                            0.111*                              0.172***                              0.081*                             0.218***

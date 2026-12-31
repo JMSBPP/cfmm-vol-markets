@@ -1,0 +1,520 @@
+{
+ "request": {
+  "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-CuentasNalANuales-OfertaUtilizacionPreciosCorrientes-2024p.xlsx",
+  "method": "GET"
+ },
+ "status": 200,
+ "bytes": 5140270,
+ "sha256": "e6304ac993a5950874597ac3f102cb741da78de8f5e5ba2faa59c3d037b6a317",
+ "last_modified": "Fri, 13 Feb 2026 19:45:45 GMT",
+ "access_date": "2026-11-18",
+ "note": "SUT 6-digit CPC utilizacion, GFCF basic prices col 107 (1-idx), miles de millones COP; cuadros 24=2014..44=2024p; no software-originals row; 730200=IP use rights NOT originals; 470200 broad (transmission/TV/video investment)",
+ "panel": {
+  "Año 2014": {
+   "cuadro": 24,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 84
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 3269
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 5061
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 1648
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 256
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 1818
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2015": {
+   "cuadro": 26,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 114
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 2949
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 5761
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 1398
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 324
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 2334
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2016": {
+   "cuadro": 28,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 114
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 2644
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 4820
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 1631
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 308
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 1680
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2017": {
+   "cuadro": 30,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 118
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 2452
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 5386
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 1756
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 328
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 1578
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2018": {
+   "cuadro": 32,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 118
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 2623
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 6224
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 2021
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 345
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 1822
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2019": {
+   "cuadro": 34,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 125
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 3385
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 7555
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 2192
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 380
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 1888
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2020": {
+   "cuadro": 36,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 102
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 3859
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 7541
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 2132
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 375
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 1861
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2021": {
+   "cuadro": 38,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 120
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 4535
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 8701
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 2227
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 414
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 1817
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2022": {
+   "cuadro": 40,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 248
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 5949
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 11363
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 2905
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 419
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 2029
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2023": {
+   "cuadro": 42,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 248
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 3982
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 9376
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 1950
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 422
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 2330
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  },
+  "Año 2024p": {
+   "cuadro": 44,
+   "gfcf_col": 106,
+   "rows": {
+    "450100": {
+     "label": "Máquinas para oficina y contabilidad, y sus partes y accesor",
+     "gfcf_basic": 193
+    },
+    "450200": {
+     "label": "Maquinaria de informática y sus partes, piezas y accesorios",
+     "gfcf_basic": 5731
+    },
+    "470100": {
+     "label": "Válvulas y tubos electrónicos; componentes electrónicos; sus",
+     "gfcf_basic": null
+    },
+    "470200": {
+     "label": "Aparatos transmisores de televisión y radio; televisión, vid",
+     "gfcf_basic": 9200
+    },
+    "470300": {
+     "label": "Radiorreceptores y receptores de televisión; aparatos para l",
+     "gfcf_basic": 2342
+    },
+    "470400": {
+     "label": "Partes y piezas de los productos ( aparatos transmisores de ",
+     "gfcf_basic": null
+    },
+    "470500": {
+     "label": "Discos, cintas, dispositivos de almacenamiento en estado sól",
+     "gfcf_basic": null
+    },
+    "730200": {
+     "label": "Derechos de uso de productos de propiedad intelectual y otro",
+     "gfcf_basic": 451
+    },
+    "810001": {
+     "label": "Servicios de investigación y desarrollo experimental (en cie",
+     "gfcf_basic": 2331
+    },
+    "840006": {
+     "label": "Servicios de descarga de software; servicios de juegos y sof",
+     "gfcf_basic": null
+    }
+   }
+  }
+ }
+}

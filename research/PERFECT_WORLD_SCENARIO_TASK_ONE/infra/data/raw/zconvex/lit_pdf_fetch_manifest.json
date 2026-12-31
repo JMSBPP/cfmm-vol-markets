@@ -1,0 +1,199 @@
+[
+ {
+  "file": "rosario_wp324.pdf",
+  "url": "https://repository.urosario.edu.co/server/api/core/bitstreams/7b71da82-d223-475e-b61e-216bc1db880f/content",
+  "http": 200,
+  "bytes": 1484078,
+  "sha256": "06c2f695d76979c33b86577f2d4cfef94dea973106522dd4578747e713f0b6b4",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "unal_transformacion_digital.pdf",
+  "url": "https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/29c9c562-d779-415a-88ac-d793fa8cef06/content",
+  "http": 200,
+  "bytes": 914675,
+  "sha256": "349fc1aa74618570b8ff10d1f8c6eb4169333659d111f8fa5f14c42684cf216e",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "garcia_suaza_fli2024.pdf",
+  "url": "https://futureoflife.org/wp-content/uploads/2024/02/Garcia-Suaza-et-al.-2024.pdf",
+  "http": 200,
+  "bytes": 1081142,
+  "sha256": "b1e4d9239a961c46ce87d32418e8367e90737f04ff6d35cb4acf9ed5cb3840ba",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "bis_wp1048.pdf",
+  "url": "https://www.bis.org/publ/work1048.pdf",
+  "http": 200,
+  "bytes": 1028835,
+  "sha256": "090cbdca1d565f5b83a3bbada94933cbc2f43acd63855473e380035b3463aa70",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "asocapitales_ia.pdf",
+  "url": "https://www.asocapitales.co/sites/default/files/2026-07/informe-ia-asocapitales_.pdf",
+  "http": 200,
+  "bytes": 483867,
+  "sha256": "c10b1b952476c28d6614da7c818e2b39ab01ee417e609f0a91aad071f509a566",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "acemoglu_ecpol.pdf",
+  "url": "https://prod.economic-policy.org/wp-content/uploads/2024/04/EcPol-2024-016_Proof_hi_Acemoglu.pdf",
+  "http": 200,
+  "bytes": 1142815,
+  "sha256": "bd48b3298a234b5c65cac695e0d9d0d6a82a1bd36fac85a7137d45032c2c0fac",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "ar2020_jpe.pdf",
+  "url": "https://pascual.scripts.mit.edu/research/robots_jobs/robots_and_jobs_jpe.pdf",
+  "http": 200,
+  "bytes": 12019851,
+  "sha256": "f4aa8e3e7a66669206e0e160e940a8408ecc51f6decde8e67b40a9ac6a013bf0",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "ilo_wp96.pdf",
+  "url": "https://www.ilo.org/sites/default/files/2024-07/WP96_web.pdf",
+  "http": 200,
+  "bytes": 2190370,
+  "sha256": "d60a187b699789b6ab7a76afee63d1693286573da1e31e055a48a2a8d8d4cce6",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "ilo_wp140.pdf",
+  "url": "https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
+  "http": 200,
+  "bytes": 4211233,
+  "sha256": "9077761c72aabaa3c7ee70999ec5aa46a6afcf943b5fb01baa971f601d363ee9",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "webb_ai.pdf",
+  "url": "https://www.michaelwebb.co/webb_ai.pdf",
+  "http": 200,
+  "bytes": 1061686,
+  "sha256": "adae7ad9c82bdf8944725d27c78f57308db307e69a600e71696139b604c0a215",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "rml34.pdf",
+  "url": "https://documentacionmintranet.prosperidadsocial.gov.co/2025/Comunicaciones/Boletin/Junio/RML.No34,%20banrep%20teletrabajo.pdf",
+  "http": 200,
+  "bytes": 3307992,
+  "sha256": "c8aa80caa921a565824e3182a5a61d14383042cd945a280d77d9ea4f3c9c3361",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "aei_v3.csv",
+  "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_09_15/data/output/aei_enriched_claude_ai_2025-08-04_to_2025-08-11.csv",
+  "http": 200,
+  "bytes": 26840881,
+  "sha256": "48a2c39f8a98ce7c2ba72767cbe3760fd55ba4a64a193abfecefc76d19852c09",
+  "is_pdf": false,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "asocapitales_ia2.pdf",
+  "url": "https://www.asocapitales.co/sites/default/files/2026-09/inteligencia-artificial-adaptabilidad-y-reconversion-laboral.pdf",
+  "http": 200,
+  "bytes": 26202725,
+  "sha256": "3f9751ac81637b5bbb667eb1203287570b866d8cd8dcc68ac844472dff613615",
+  "is_pdf": true,
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "nber_w28034.pdf",
+  "url": "https://www.nber.org/papers/w28034.pdf",
+  "http": 200,
+  "bytes": 7155,
+  "sha256": "e51b109e30f9358494953b73a732131497ddcb41aacbf31c7b78306bb7d540ec",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "HTML gate, not the paper (NOT-ACCESSIBLE)"
+ },
+ {
+  "file": "acemoglu_w32487.pdf",
+  "url": "https://www.nber.org/papers/w32487.pdf",
+  "http": 200,
+  "bytes": 7155,
+  "sha256": "e51b109e30f9358494953b73a732131497ddcb41aacbf31c7b78306bb7d540ec",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "HTML gate, not the paper (NOT-ACCESSIBLE)"
+ },
+ {
+  "file": "imf_wp23216.pdf",
+  "url": "https://www.imf.org/-/media/Files/Publications/WP/2023/English/wpiea2023216-print-pdf.ashx",
+  "http": 403,
+  "bytes": 479,
+  "sha256": "e009e8fb6f71cb2b33296353387c0c0bd9049fa37e0b089003a61e2dc4a96927",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "Access Denied body; URL embedded in body; Croma extract of lowercase .pdf variant succeeded (lit_imf_pdf_extract)"
+ },
+ {
+  "file": "idb_futuro.html",
+  "url": "https://publications.iadb.org/publications/spanish/document/El-futuro-del-trabajo-en-America-Latina-y-el-Caribe-Cual-es-el-impacto-de-la-automatizacion-en-el-empleo-y-los",
+  "http": 403,
+  "bytes": 5714,
+  "sha256": "a0bd1bb3142edfdaed1c688be32d45cf3856d79614ca1ec61edbe028b6f0c24f",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "Cloudflare challenge (NOT-ACCESSIBLE); /es/ landing extracted via Croma (lit_idb_futuro_es)"
+ },
+ {
+  "file": "idb_futuro.pdf",
+  "url": "https://publications.iadb.org/publications/spanish/document/El-futuro-del-trabajo-en-America-Latina-y-el-Caribe-Cual-es-el-impacto-de-la-automatizacion-en-el-empleo-y-los",
+  "http": 403,
+  "bytes": 5576,
+  "sha256": "ac792e95233c44ef883c0c432ec4d5bf9aea92f421aea5c1db6186e04326ff46",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "Cloudflare challenge from the record PDF endpoint; exact PDF URL not preserved"
+ },
+ {
+  "file": "labourosario_empleo_ia.pdf",
+  "url": "https://www.labourosario.com/_files/ugd/c80f3a_f380e3f2f1f54a619955f62ebc8a1419.pdf",
+  "http": 403,
+  "bytes": 9491,
+  "sha256": "5282572a7c39c1aebf1e1484d6db5d471c77367ecc3bf1a3aab67005ce3cdf13",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "curl 403; Croma extract succeeded (lit_labourosario_croma)"
+ },
+ {
+  "file": "eloundou_abs.html",
+  "url": "https://arxiv.org/abs/2303.10130",
+  "http": 200,
+  "bytes": 44068,
+  "sha256": "4566f4cc0d185a2f40db4ad07498f0e914b17de68c98aa1e54a6e7a8cb2911ff",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "abstract page"
+ },
+ {
+  "file": "ep_acemoglu.html",
+  "url": "https://economic-policy.org/79th-economic-policy-panel/macroecon-of-ai/",
+  "http": 200,
+  "bytes": 129008,
+  "sha256": "deda878062657b134b60b94ac5a17dc145219475b61254c2a7fc3aa875f9afd3",
+  "is_pdf": false,
+  "fetched": "2026-12-10",
+  "note": "landing page linking the published proof PDF"
+ }
+]

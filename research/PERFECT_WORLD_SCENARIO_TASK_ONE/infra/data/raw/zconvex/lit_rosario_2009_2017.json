@@ -1,0 +1,23 @@
+{
+ "request": {
+  "path": "/global/extract/markdown/v1",
+  "body": {
+   "url": "https://doi.org/10.48713/10336_37596",
+   "scope": "main",
+   "include_metadata": true
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "url": "https://doi.org/10.48713/10336_37596",
+   "markdown": "# Automation and the Labor Market: Evidence from Technological Change in Colombia, 2009-2017\n\nMunich Personal RePEc Archive (Ludwig Maximilian University of Munich). Published: 2022-12-16. Report. 0 citations.\n\n## Abstract\n\nEste artículo estudia las diferencias en el mercado laboral por ocupaciones con diferente riesgo de automatización, y como la automatización actual puede inducir a cambios en salarios y empelo. Usando datos de Colombia entre 2009 y 2017, calculamos la desigualdad salarial por riesgo de automatización. Encontramos que el 62% de las personas ocupadas en Colombia están en alto riesgo de automatización. Del mismo modo, encontramos que el 71% de los trabajadores informales están en alto riesgo, mientras que el 56% de los trabajadores formales lo están. El retorno salarial a la educación es el más alto para ocupaciones menos riesgosas. Luego, vimos el efecto de la automatización, medida por la inversión en ICT. En salarios y empleo, la automatización incrementa el empleo, disminuye los salarios y la desigualdad salarial por habilidades. La educación actúa como mecanismo de protección contra nuevas tecnologías de automatización.\n\n## Authors\n\n- Cristian Camilo Moreno Narvaez: h-index 1; 3 citations; corresponding author\n\n## Topics\n\n- Labor market dynamics and wage inequality\n- Digital Economy and Work Transformation\n- Global trade and economics",
+   "metadata": {
+    "title": "Automation and the Labor Market: Evidence from Technological Change in Colombia, 2009-2017",
+    "author": "Cristian Camilo Moreno Narvaez",
+    "published_at": "2022-12-16T00:00:00.000Z",
+    "image": null
+   }
+  }
+ }
+}

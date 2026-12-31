@@ -1,0 +1,415 @@
+{
+ "task": "RESUME#3 practitioner retry (ScraperAPI-guide manual techniques, free/no-login/no-CAPTCHA-solving)",
+ "techniques_applied": [
+  "full coherent UA+header sets (winchrome/macsafari/iphone/redditxhr) incl Accept/Accept-Language/Referer google/Sec-Fetch-*/sec-ch-ua/DNT/Upgrade-Insecure-Requests",
+  "human pacing jitter 3.2-6.0s per host, sequential",
+  "headless Chrome JS fallback (--disable-blink-features=AutomationControlled)",
+  "Wayback CDX slug discovery",
+  "publication-level Substack API",
+  "arctic-shift title=/query= per docs"
+ ],
+ "total_attempts": 35,
+ "platform_verdicts": {
+  "reddit": {
+   "verdict": "NOT-ACCESSIBLE",
+   "evidence": "www/old.reddit search.json 403 (identical 189908B block page) with full browser+XHR header sets; old.reddit 302->login reason=lor2; headless Chrome -> title \"Reddit - Prove your humanity\" (CAPTCHA wall, not solved per ethics)",
+   "attempts": [
+    {
+     "ts": "2026-12-10T16:26:42Z",
+     "url": "https://www.reddit.com/search.json?q=KLEMS+Colombia&limit=10",
+     "hset": "redditxhr",
+     "result": "403 189908 https://www.reddit.com/search.json?q=KLEMS+Colombia&limit=10",
+     "err": "",
+     "out": "r_retry1.json"
+    },
+    {
+     "ts": "2026-12-10T16:26:42Z",
+     "url": "https://old.reddit.com/search.json?q=KLEMS+Colombia&limit=10",
+     "hset": "winchrome",
+     "result": "403 189908 https://old.reddit.com/login/?reason=lor2&dest=https%3A%2F%2Fold.reddit.com%2Fsearch.json%3Fq%3DKLEMS%2BColombia%26limit%3D10",
+     "err": "",
+     "out": "r_retry2.json"
+    },
+    {
+     "ts": "2026-12-10T16:26:46Z",
+     "url": "https://www.reddit.com/r/econometrics/search.json?q=capital+stock&restrict_sr=1&limit=10",
+     "hset": "redditxhr",
+     "result": "403 189908 https://www.reddit.com/r/econometrics/search.json?q=capital+stock&restrict_sr=1&limit=10",
+     "err": "",
+     "out": "r_retry3.json"
+    },
+    {
+     "ts": "2026-12-10T16:27:17Z",
+     "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=inflation&limit=5",
+     "hset": "winchrome",
+     "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=inflation&limit=5",
+     "err": "",
+     "out": "as_sanity.json"
+    },
+    {
+     "ts": "2026-12-10T16:27:31Z",
+     "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=KLEMS&limit=10",
+     "hset": "winchrome",
+     "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=KLEMS&limit=10",
+     "err": "",
+     "out": "as_klems.json"
+    },
+    {
+     "ts": "2026-12-10T16:30:53Z",
+     "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&title=KLEMS&limit=10",
+     "hset": "winchrome",
+     "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&title=KLEMS&limit=10",
+     "err": "",
+     "out": "as_klems2.json"
+    }
+   ]
+  },
+  "x_twitter": {
+   "verdict": "NOT-ACCESSIBLE",
+   "evidence": "nitter.net (original instance) returns 200 announcement page: X Corp cease-and-desist 24 Aug 2026 + 8 Sep 2026 demanding permanent takedown of all Nitter instances; project has no legal counsel, instances shut down. nitter.poast 000 / privacyredirect 403 Gandalf / nitter.space 403 Cloudflare (first sweep). No public X search endpoint accessible.",
+   "nitter_announcement_extract": "UPDATE Oct 10th On 24 August 2026 X&nbsp;Corp. sent cease and desist letters demanding a permanent takedown of Nitter instances and the project's repository. On 8&nbsp;September 2026, they sent another, with the same demands and legal threats. My September 7th update said the project would continue with legal representation in place. That was based on assurances I received and believed, which have since turned out to be untrue. I apologize for the misleading information. Nitter currently has no legal counsel. I'm seeking funding and legal help to fight for the future of Nitter. If you're a lawyer, an organization, or anyone who can help, please get in touch. Any further news will be posted h",
+   "nitter_url": "https://nitter.net/search?q=KLEMS+Colombia"
+  },
+  "linkedin": {
+   "verdict": "NOT-ACCESSIBLE",
+   "evidence": "direct 307 authwall (first sweep); Bing site:linkedin.com/posts KLEMS Colombia full-header retry -> 200 151862B DECOY SERP: 18 b_algo cards all NBA/Chinese zhihu content, 0 linkedin hits (bot-decoy). Google JS shell, DDG challenge (first sweep).",
+   "bing_decoy_sample_titles": [
+    "Free Agency 2026 \u2013 Le march&#233; des transferts NBA - Baske",
+    "Quels matchs NBA seront diffus&#233;s sur Prime Video cette ",
+    "\u60f3\u770bNBA\u5927\u5bb6\u90fd\u7528\u4ec0\u4e48\u5e73\u53f0\u6216\u7f51\u7ad9\uff1f - \u77e5\u4e4e",
+    "NBA\u5b63\u540e\u8d5b\u4e0e\u5e38\u89c4\u8d5b\u7684\u533a\u522b\u662f\u4ec0\u4e48\uff1f - \u77e5\u4e4e",
+    "NBA - Sportforen.de"
+   ]
+  },
+  "substack": {
+   "verdict": "ACCESSIBLE (publication-level) / NOT-FOUND for Colombia K_ai/K",
+   "evidence": "/api/v1/posts?limit=20 -> 200 193739B real JSON; /api/v1/archive?sort=new&limit=20&after=DATE -> 200 (offset & limit=50 rejected 400; search= param IGNORED returns generic list). Free post retrievable: ACX \"The AI Forecasting Agenda\" audience=everyone 21332 chars (not capital-measurement). Paywalled post identified audience=only_paid (np \"Humanity was hitting a wall before AI came\") -> NOT circumvented per ethics. Global search API still empty. No Colombia KLEMS/capital-stock practitioner content found in scanned archives.",
+   "working_endpoints": [
+    "https://<pub>.substack.com/api/v1/posts?limit=20",
+    "https://<pub>.substack.com/api/v1/archive?sort=new&limit=20&after=YYYY-MM-DD",
+    "https://<pub>.substack.com/api/v1/posts/<slug>"
+   ]
+  },
+  "arctic_shift": {
+   "verdict": "NOT-ACCESSIBLE (keyword backend degraded)",
+   "evidence": "/api/posts/search?subreddit=AskEconomics&query=inflation|KLEMS|title=KLEMS -> 422 {\"data\":null,\"error\":\"Timeout. Maybe slow down a bit\"} persistent at 12s+ spacing and after 3min cooldown; ids-only endpoints alive but no keyword discovery. First-sweep n=0 was this soft failure.",
+   "attempts": [
+    {
+     "ts": "2026-12-10T16:27:17Z",
+     "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=inflation&limit=5",
+     "hset": "winchrome",
+     "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=inflation&limit=5",
+     "err": "",
+     "out": "as_sanity.json"
+    },
+    {
+     "ts": "2026-12-10T16:27:31Z",
+     "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=KLEMS&limit=10",
+     "hset": "winchrome",
+     "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=KLEMS&limit=10",
+     "err": "",
+     "out": "as_klems.json"
+    },
+    {
+     "ts": "2026-12-10T16:30:53Z",
+     "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&title=KLEMS&limit=10",
+     "hset": "winchrome",
+     "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&title=KLEMS&limit=10",
+     "err": "",
+     "out": "as_klems2.json"
+    }
+   ]
+  },
+  "search_engines": {
+   "verdict": "NOT-ACCESSIBLE",
+   "evidence": "Bing decoy SERP (see linkedin); DDG html/lite anomaly+challenge; Google gbv=1 JS shell 0 results; Mojeek/searx/Brave captcha/429 (first sweep)."
+  },
+  "wayback_cdx": {
+   "verdict": "ACCESSIBLE (slug discovery) but heavy domain-wide queries timeout",
+   "evidence": "noahpinion.blog/p/* urlkey filter -> 200 4616B 60 rows (worked); astralcodexten.com/p/* broad filter -> 000 timeout 45s; narrow regex retry -> timeout. CDX usable for known-prefix slug discovery, not full-domain keyword scan."
+  }
+ },
+ "attempt_log": [
+  {
+   "ts": "2026-12-10T16:26:42Z",
+   "url": "https://www.reddit.com/search.json?q=KLEMS+Colombia&limit=10",
+   "hset": "redditxhr",
+   "result": "403 189908 https://www.reddit.com/search.json?q=KLEMS+Colombia&limit=10",
+   "err": "",
+   "out": "r_retry1.json"
+  },
+  {
+   "ts": "2026-12-10T16:26:42Z",
+   "url": "https://old.reddit.com/search.json?q=KLEMS+Colombia&limit=10",
+   "hset": "winchrome",
+   "result": "403 189908 https://old.reddit.com/login/?reason=lor2&dest=https%3A%2F%2Fold.reddit.com%2Fsearch.json%3Fq%3DKLEMS%2BColombia%26limit%3D10",
+   "err": "",
+   "out": "r_retry2.json"
+  },
+  {
+   "ts": "2026-12-10T16:26:46Z",
+   "url": "https://www.reddit.com/r/econometrics/search.json?q=capital+stock&restrict_sr=1&limit=10",
+   "hset": "redditxhr",
+   "result": "403 189908 https://www.reddit.com/r/econometrics/search.json?q=capital+stock&restrict_sr=1&limit=10",
+   "err": "",
+   "out": "r_retry3.json"
+  },
+  {
+   "ts": "2026-12-10T16:27:17Z",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=inflation&limit=5",
+   "hset": "winchrome",
+   "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=inflation&limit=5",
+   "err": "",
+   "out": "as_sanity.json"
+  },
+  {
+   "ts": "2026-12-10T16:27:31Z",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=KLEMS&limit=10",
+   "hset": "winchrome",
+   "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&query=KLEMS&limit=10",
+   "err": "",
+   "out": "as_klems.json"
+  },
+  {
+   "ts": "2026-12-10T16:27:31Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=50",
+   "hset": "winchrome",
+   "result": "400 82 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=50",
+   "err": "",
+   "out": "np_archive.json"
+  },
+  {
+   "ts": "2026-12-10T16:27:40Z",
+   "url": "https://noahpinion.substack.com/api/v1/posts?limit=20",
+   "hset": "winchrome",
+   "result": "200 193739 https://noahpinion.substack.com/api/v1/posts?limit=20",
+   "err": "",
+   "out": "np_posts.json"
+  },
+  {
+   "ts": "2026-12-10T16:27:44Z",
+   "url": "https://noahpinion.substack.com/sitemap.xml",
+   "hset": "winchrome",
+   "result": "200 28742 https://www.noahpinion.blog/sitemap.xml",
+   "err": "",
+   "out": "np_sitemap.xml"
+  },
+  {
+   "ts": "2026-12-10T16:28:00Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&search=capital",
+   "hset": "winchrome",
+   "result": "200 17879 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&search=capital",
+   "err": "",
+   "out": "np_s_capital.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:04Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&search=KLEMS",
+   "hset": "winchrome",
+   "result": "200 20321 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&search=KLEMS",
+   "err": "",
+   "out": "np_s_klems.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:05Z",
+   "url": "https://astralcodexten.substack.com/api/v1/archive?sort=new&limit=20&search=AI%20capex",
+   "hset": "winchrome",
+   "result": "200 9798 https://astralcodexten.substack.com/api/v1/archive?sort=new&limit=20&search=AI%20capex",
+   "err": "",
+   "out": "acx_s_capex.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:26Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=20",
+   "hset": "winchrome",
+   "result": "400 85 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=20",
+   "err": "",
+   "out": "np_arch_20.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:31Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=40",
+   "hset": "winchrome",
+   "result": "400 85 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=40",
+   "err": "",
+   "out": "np_arch_40.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:35Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=60",
+   "hset": "winchrome",
+   "result": "400 85 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=60",
+   "err": "",
+   "out": "np_arch_60.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:39Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=80",
+   "hset": "winchrome",
+   "result": "400 85 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=80",
+   "err": "",
+   "out": "np_arch_80.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:44Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=100",
+   "hset": "winchrome",
+   "result": "400 86 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=100",
+   "err": "",
+   "out": "np_arch_100.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:48Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=120",
+   "hset": "winchrome",
+   "result": "400 86 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&offset=120",
+   "err": "",
+   "out": "np_arch_120.json"
+  },
+  {
+   "ts": "2026-12-10T16:28:55Z",
+   "url": "https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&after=2025-01-01",
+   "hset": "winchrome",
+   "result": "200 22160 https://noahpinion.substack.com/api/v1/archive?sort=new&limit=20&after=2025-01-01",
+   "err": "",
+   "out": "np_arch_after.json"
+  },
+  {
+   "ts": "2026-12-10T16:29:47Z",
+   "url": "https://web.archive.org/cdx/search/cdx?url=noahpinion.blog/p/*&filter=urlkey:.*(capital|klems|gpu|capex|compute).*&collapse=urlkey&limit=60&output=json",
+   "hset": "winchrome",
+   "result": "200 4616 https://web.archive.org/cdx/search/cdx?url=noahpinion.blog/p/*&filter=urlkey:.*(capital|klems|gpu|capex|compute).*&collapse=urlkey&limit=60&output=json",
+   "err": "",
+   "out": "cdx_np.json"
+  },
+  {
+   "ts": "2026-12-10T16:30:35Z",
+   "url": "https://web.archive.org/cdx/search/cdx?url=astralcodexten.com/p/*&filter=urlkey:.*(capex|gpu-stock|compute|capital).*&collapse=urlkey&limit=60&output=json",
+   "hset": "winchrome",
+   "result": "000 0 https://web.archive.org/cdx/search/cdx?url=astralcodexten.com/p/*&filter=urlkey:.*(capex|gpu-stock|compute|capital).*&collapse=urlkey&limit=60&output=json",
+   "err": "curl: (28) Operation timed out after 45002 milliseconds with 0 bytes received",
+   "out": "cdx_acx.json"
+  },
+  {
+   "ts": "2026-12-10T16:30:52Z",
+   "url": "https://web.archive.org/cdx/search/cdx?url=noahpinion.blog/p/*&filter=urlkey:.*/p/[^?]*(klems|gpu|capex|compute|capital-stock)[^?]*&collapse=urlkey&limit=40&output=json",
+   "hset": "winchrome",
+   "result": "",
+   "err": "curl: (3) bad range specification in URL position 84:\nhttps://web.archive.org/cdx/search/cdx?url=noahpinion.blog/p/*&filter=urlkey:.*/p/[^?]*(klems|gpu|capex|compute|capital-stock)[^?]*&collapse=urlke",
+   "out": "cdx_np2.json"
+  },
+  {
+   "ts": "2026-12-10T16:30:53Z",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&title=KLEMS&limit=10",
+   "hset": "winchrome",
+   "result": "422 54 https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskEconomics&title=KLEMS&limit=10",
+   "err": "",
+   "out": "as_klems2.json"
+  },
+  {
+   "ts": "2026-12-10T16:30:53Z",
+   "url": "https://noahpinion.substack.com/api/v1/posts/humanity-was-hitting-a-wall-before",
+   "hset": "winchrome",
+   "result": "200 5970 https://noahpinion.substack.com/api/v1/posts/humanity-was-hitting-a-wall-before",
+   "err": "",
+   "out": "np_wall.json"
+  },
+  {
+   "ts": "2026-12-10T16:31:15Z",
+   "url": "https://epoch.ai/data-insights",
+   "hset": "winchrome",
+   "result": "200 33483 https://epoch.ai/data-insights",
+   "err": "",
+   "out": "epoch_di.html"
+  },
+  {
+   "ts": "2026-12-10T16:31:16Z",
+   "url": "https://nitter.net/search?q=KLEMS+Colombia",
+   "hset": "winchrome",
+   "result": "200 4891 https://nitter.net/search?q=KLEMS+Colombia",
+   "err": "",
+   "out": "nitter_net.html"
+  },
+  {
+   "ts": "2026-12-10T16:31:34Z",
+   "url": "https://epoch.ai/data/ai-chip-sales",
+   "hset": "winchrome",
+   "result": "200 29906 https://epoch.ai/data/ai-chip-sales",
+   "err": "",
+   "out": "epoch_chips.html"
+  },
+  {
+   "ts": "2026-12-10T16:31:38Z",
+   "url": "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth",
+   "hset": "winchrome",
+   "result": "200 30181 https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth",
+   "err": "",
+   "out": "epoch_spend.html"
+  },
+  {
+   "ts": "2026-12-10T16:32:00Z",
+   "url": "https://epoch.ai/data/ai_chip_sales_chip_types.csv",
+   "hset": "winchrome",
+   "result": "200 2942 https://epoch.ai/data/ai_chip_sales_chip_types.csv",
+   "err": "",
+   "out": "epoch_chip_types.csv"
+  },
+  {
+   "ts": "2026-12-10T16:32:05Z",
+   "url": "https://epoch.ai/data/ai_chip_sales_organizations.csv",
+   "hset": "winchrome",
+   "result": "200 329 https://epoch.ai/data/ai_chip_sales_organizations.csv",
+   "err": "",
+   "out": "epoch_chip_orgs.csv"
+  },
+  {
+   "ts": "2026-12-10T16:32:10Z",
+   "url": "https://epoch.ai/data/charts/anthropic-openai-compute-spend-growth/anthropic_openai_compute_spend.csv",
+   "hset": "winchrome",
+   "result": "200 994 https://epoch.ai/data/charts/anthropic-openai-compute-spend-growth/anthropic_openai_compute_spend.csv",
+   "err": "",
+   "out": "epoch_spend.csv"
+  },
+  {
+   "ts": "2026-12-10T16:33:17Z",
+   "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv",
+   "hset": "winchrome",
+   "result": "200 9560 https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv",
+   "err": "",
+   "out": "epoch_chip_timeline.csv"
+  },
+  {
+   "ts": "2026-12-10T16:33:49Z",
+   "url": "https://www.bing.com/search?q=site%3Alinkedin.com%2Fposts+KLEMS+Colombia+capital+stock&count=20",
+   "hset": "winchrome",
+   "result": "200 46648 https://www.bing.com/search?q=site%3Alinkedin.com%2Fposts+KLEMS+Colombia+capital+stock&count=20",
+   "err": "",
+   "out": "bing_li.html"
+  },
+  {
+   "ts": "2026-12-10T16:33:51Z",
+   "url": "https://www.semiconductors.org/news/",
+   "hset": "winchrome",
+   "result": "200 17178 https://www.semiconductors.org/news-events/latest-news/",
+   "err": "",
+   "out": "sia_news.html"
+  },
+  {
+   "ts": "2026-12-10T16:34:05Z",
+   "url": "https://astralcodexten.substack.com/api/v1/posts/the-ai-forecasting-agenda",
+   "hset": "winchrome",
+   "result": "200 12861 https://astralcodexten.substack.com/api/v1/posts/the-ai-forecasting-agenda",
+   "err": "",
+   "out": "acx_agenda.json"
+  },
+  {
+   "ts": "2026-12-10T16:34:27Z",
+   "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+   "hset": "winchrome",
+   "result": "200 15380 https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+   "err": "",
+   "out": "sia_oct2026.html"
+  }
+ ],
+ "ethics": "public content only; no login/paywall circumvention; no CAPTCHA solving; no paid signup/ScraperAPI key; no heavy installs (used existing google-chrome-stable headless CLI); <1 req/3s per host jitter; 35 requests total."
+}

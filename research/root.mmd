@@ -1,0 +1,13 @@
+flowchart
+    EconomicStateSpace["$$(j_t, a_t) \, \in \mathcal{X}$$"]
+    StatePrice["$$s_t = \text{MRS}_{U} \, (j_t, a_t)$$"]
+
+    EconomicAgentDecisionPolicy["$$z_t = \pi_z (s_t)$$"]
+    Uncertainty["$$\sigma \, (s_t)$$"]
+    ContingentEconomicLoss["$$\pi (z_t , s_{t + T})$$"]
+    FinancialHedge["$$H_T = \sum_{i} \, \omega_i \, \pi (\sigma\, ;\,  T)$$"]
+    EconomicStateSpace --> StatePrice
+    StatePrice --> EconomicAgentDecisionPolicy
+    Uncertainty --> ContingentEconomicLoss
+    EconomicAgentDecisionPolicy --> ContingentEconomicLoss
+    ContingentEconomicLoss --> FinancialHedge

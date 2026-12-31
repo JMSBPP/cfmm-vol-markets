@@ -1,0 +1,56 @@
+{
+ "request": {
+  "path": "/global/world-bank/indicators-search/v1",
+  "body": {
+   "query": "research and development",
+   "topic": "science_technology",
+   "per_page": 20
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-05T08:02:07.521Z",
+   "query": "research and development",
+   "topic": "science_technology",
+   "total": 3,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 20,
+   "total_pages": 1,
+   "count": 3,
+   "results": [
+    {
+     "indicator_code": "GB.XPD.RSDV.GD.ZS",
+     "indicator": "Research and development expenditure (% of GDP)",
+     "unit": "% of GDP",
+     "topics": [
+      "Science & Technology"
+     ],
+     "source_note": "Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.",
+     "source_organization": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02"
+    },
+    {
+     "indicator_code": "SP.POP.SCIE.RD.P6",
+     "indicator": "Researchers in R&D (per million people)",
+     "unit": "per million people",
+     "topics": [
+      "Science & Technology"
+     ],
+     "source_note": "The number of researchers engaged in Research &Development (R&D), expressed as per million. Researchers are professionals who conduct research and improve or develop concepts, theories, models techniques instrumentation, software of operational methods. R&D covers basic research, applied research, and experimental development.",
+     "source_organization": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02"
+    },
+    {
+     "indicator_code": "SP.POP.TECH.RD.P6",
+     "indicator": "Technicians in R&D (per million people)",
+     "unit": "per million people",
+     "topics": [
+      "Science & Technology"
+     ],
+     "source_note": "The number of technicians participated in Research & Development (R&D), expressed as per million. Technicians and equivalent staff are people who perform scientific and technical tasks involving the application of concepts and operational methods, normally under the supervision of researchers. R&D covers basic research, applied research, and experimental development.",
+     "source_organization": "UNESCO Institute of Statistics (UIS), UN Educational, Scientific and Cultural Organization (UNESCO), uri: http://uis.unesco.org, note: Data as of March 2021, publisher: UNESCO Institute of Statistics (UIS)"
+    }
+   ]
+  }
+ }
+}

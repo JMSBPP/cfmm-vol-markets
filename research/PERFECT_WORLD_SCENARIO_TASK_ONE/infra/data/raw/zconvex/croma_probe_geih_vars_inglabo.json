@@ -1,0 +1,119 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/variables/v1",
+  "body": {
+   "survey": "geih",
+   "module": "employed",
+   "query": "ingreso laboral",
+   "per_page": 40
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-07T12:13:58.182Z",
+   "survey": "geih",
+   "year": null,
+   "module": "employed",
+   "name": null,
+   "query": "ingreso laboral",
+   "total": 8,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 40,
+   "total_pages": 1,
+   "count": 8,
+   "has_more": false,
+   "results": [
+    {
+     "variable_id": "geih:2026:employed:INGLABO",
+     "survey": "geih",
+     "year": 2026,
+     "module": "employed",
+     "name": "INGLABO",
+     "label": "Ingresos laborales",
+     "question": "Ingresos Laborales",
+     "kind": "continuous",
+     "categories": []
+    },
+    {
+     "variable_id": "geih:2026:employed:INGRESO_PRIMERA",
+     "survey": "geih",
+     "year": 2026,
+     "module": "employed",
+     "name": "INGRESO_PRIMERA",
+     "label": "Ingreso laboral monetario mensual de la primera actividad (salario o ganancia neta)",
+     "question": "Calculado por Croma: para asalariados y jornaleros (P6430 1, 2, 3, 7) el salario del mes pasado antes de descuentos (P6500); para independientes (P6430 4, 5, 8) la ganancia neta o los honorarios del mes pasado (P6750), como los informó. Vacío para trabajadores sin remuneración y para quien no informó el monto. Solo la primera actividad; INGLABO suma todas.",
+     "kind": "continuous",
+     "categories": []
+    },
+    {
+     "variable_id": "geih:2025:employed:INGLABO",
+     "survey": "geih",
+     "year": 2025,
+     "module": "employed",
+     "name": "INGLABO",
+     "label": "Ingresos laborales",
+     "question": "Ingresos Laborales",
+     "kind": "continuous",
+     "categories": []
+    },
+    {
+     "variable_id": "geih:2025:employed:INGRESO_PRIMERA",
+     "survey": "geih",
+     "year": 2025,
+     "module": "employed",
+     "name": "INGRESO_PRIMERA",
+     "label": "Ingreso laboral monetario mensual de la primera actividad (salario o ganancia neta)",
+     "question": "Calculado por Croma: para asalariados y jornaleros (P6430 1, 2, 3, 7) el salario del mes pasado antes de descuentos (P6500); para independientes (P6430 4, 5, 8) la ganancia neta o los honorarios del mes pasado (P6750), como los informó. Vacío para trabajadores sin remuneración y para quien no informó el monto. Solo la primera actividad; INGLABO suma todas.",
+     "kind": "continuous",
+     "categories": []
+    },
+    {
+     "variable_id": "geih:2024:employed:INGLABO",
+     "survey": "geih",
+     "year": 2024,
+     "module": "employed",
+     "name": "INGLABO",
+     "label": "Ingresos laborales",
+     "question": "Ingresos Laborales",
+     "kind": "continuous",
+     "categories": []
+    },
+    {
+     "variable_id": "geih:2024:employed:INGRESO_PRIMERA",
+     "survey": "geih",
+     "year": 2024,
+     "module": "employed",
+     "name": "INGRESO_PRIMERA",
+     "label": "Ingreso laboral monetario mensual de la primera actividad (salario o ganancia neta)",
+     "question": "Calculado por Croma: para asalariados y jornaleros (P6430 1, 2, 3, 7) el salario del mes pasado antes de descuentos (P6500); para independientes (P6430 4, 5, 8) la ganancia neta o los honorarios del mes pasado (P6750), como los informó. Vacío para trabajadores sin remuneración y para quien no informó el monto. Solo la primera actividad; INGLABO suma todas.",
+     "kind": "continuous",
+     "categories": []
+    },
+    {
+     "variable_id": "geih:2023:employed:INGLABO",
+     "survey": "geih",
+     "year": 2023,
+     "module": "employed",
+     "name": "INGLABO",
+     "label": "Ingresos laborales",
+     "question": "Ingresos Laborales",
+     "kind": "continuous",
+     "categories": []
+    },
+    {
+     "variable_id": "geih:2023:employed:INGRESO_PRIMERA",
+     "survey": "geih",
+     "year": 2023,
+     "module": "employed",
+     "name": "INGRESO_PRIMERA",
+     "label": "Ingreso laboral monetario mensual de la primera actividad (salario o ganancia neta)",
+     "question": "Calculado por Croma: para asalariados y jornaleros (P6430 1, 2, 3, 7) el salario del mes pasado antes de descuentos (P6500); para independientes (P6430 4, 5, 8) la ganancia neta o los honorarios del mes pasado (P6750), como los informó. Vacío para trabajadores sin remuneración y para quien no informó el monto. Solo la primera actividad; INGLABO suma todas.",
+     "kind": "continuous",
+     "categories": []
+    }
+   ]
+  }
+ }
+}

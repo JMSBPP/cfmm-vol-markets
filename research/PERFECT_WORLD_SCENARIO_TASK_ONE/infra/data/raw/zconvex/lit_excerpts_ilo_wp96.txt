@@ -1,0 +1,26 @@
+--- ilo_wp96.txt lines 96-120 ---
+     Abstract
+
+     This study presents a global analysis of the potential exposure of occupations and tasks to
+     Generative AI, and specifically to Generative Pre-Trained Transformers (GPTs), and the possible
+     implications of such exposure for job quantity and quality. It uses the GPT-4 model to estimate
+     task-level scores of potential exposure and then estimates potential employment effects at the
+     global level as well as by country income group. Despite representing an upper-bound estimate
+     of exposure, we find that only the broad occupation of clerical work is highly exposed to the tech-
+     nology with 24 per cent of clerical tasks considered highly exposed and an additional 58 percent
+     with medium-level exposure. For the other occupational groups, the greatest share of highly ex-
+     posed tasks oscillates between 1 and 4 per cent, and medium exposed tasks do not exceed 25
+     per cent. As a result, the most important impact of the technology is likely to be of augmenting
+     work – automating some tasks within an occupation while leaving time for other duties – as op-
+     posed to fully automating occupations.
+
+     The potential employment effects, whether augmenting or automating, vary widely across coun-
+     try income groups, due to different occupational structures. In low-income countries, only 0.4 per
+     cent of total employment is potentially exposed to automation effects, whereas in high-income
+     countries the share rises to 5.5 percent. The effects are highly gendered, with more than double
+     the share of women potentially affected by automation. The greater impact is from augmenta-
+     tion, which has the potential to affect 10.4 percent of employment in low-income countries and
+     13.4 percent of employment in high-income countries. However, such effects do not consider
+     infrastructure constraints, which will impede the possibility for use in lower-income countries
+     and likely increase the productivity gap.
+

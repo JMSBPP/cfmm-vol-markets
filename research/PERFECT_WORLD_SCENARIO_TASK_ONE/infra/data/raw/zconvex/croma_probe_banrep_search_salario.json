@@ -1,0 +1,97 @@
+{
+ "request": {
+  "path": "/co/banrep/series-search/v1",
+  "body": {
+   "query": "salario",
+   "per_page": 30
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-10T01:37:17.431Z",
+   "query": "salario",
+   "frequency": null,
+   "total": 3,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 30,
+   "total_pages": 1,
+   "count": 3,
+   "results": [
+    {
+     "id": "15416",
+     "name": "Salario mínimo mensual",
+     "description": "Salario mínimo mensual",
+     "category": "Actividad económica, mercado laboral y cuentas financieras",
+     "subcategory": "Salarios",
+     "topic": "Salarios",
+     "frequency": "annual",
+     "unit": "Pesos colombianos",
+     "unit_symbol": "COP",
+     "source": "Ministerio del Trabajo, Presidencia de la República",
+     "produced_by_banrep": false,
+     "geography": "Nacional",
+     "seasonal_adjustment": null,
+     "base_period": null,
+     "prices": "Corrientes",
+     "decimals": 2,
+     "definition": "Se entiende por sueldo y salario la retribución fija u ordinaria que el personal (permanente o contratado directamente por el establecimiento) percibe como pago por los servicios prestados durante el periodo al que se refiere la información, antes de deducir los descuentos por retención en la fuente, seguro social, sindicato, fondo de empleados y similares, etc.\nEn Colombia los salarios de cada sector se determinan mediante la interacción entre oferta y demanda laboral. Sin embargo, existe un salario mínimo que se utiliza como referencia salarial y base para determinar auxilios, pagos mínimos para cotizar a seguridad social y otros. Al final de cada año se instala una Mesa de Concertación Laboral tripartita para acordar el salario mínimo mensual que tendrá vigencia el año inmediatamente siguiente. En esta negociación participa la Comisión Permanente de Concertación de Políticas Salariales y Laborales, conformada por representantes del Gobierno nacional, las centrales de trabajadores y",
+     "methodology_url": "https://www.mintrabajo.gov.co/web/guest/relaciones-laborales/comision-permanente-de-concertacion?inheritRedirect=true",
+     "first_date": "1984-12-31",
+     "last_date": "2026-12-31",
+     "last_load_date": "2026-01-07",
+     "next_load_date": "2027-01-04"
+    },
+    {
+     "id": "15417",
+     "name": "Salario mínimo diario",
+     "description": "Salario mínimo diario",
+     "category": "Actividad económica, mercado laboral y cuentas financieras",
+     "subcategory": "Salarios",
+     "topic": "Salarios",
+     "frequency": "annual",
+     "unit": "Pesos colombianos",
+     "unit_symbol": "COP",
+     "source": "Ministerio del Trabajo, Presidencia de la República",
+     "produced_by_banrep": false,
+     "geography": "Nacional",
+     "seasonal_adjustment": null,
+     "base_period": null,
+     "prices": "Corrientes",
+     "decimals": 2,
+     "definition": "Se entiende por sueldo y salario la retribución fija u ordinaria que el personal (permanente o contratado directamente por el establecimiento) percibe como pago por los servicios prestados durante el periodo al que se refiere la información, antes de deducir los descuentos por retención en la fuente, seguro social, sindicato, fondo de empleados y similares, etc.\nEn Colombia los salarios de cada sector se determinan mediante la interacción entre oferta y demanda laboral. Sin embargo, existe un salario mínimo que se utiliza como referencia salarial y base para determinar auxilios, pagos mínimos para cotizar a seguridad social y otros. Al final de cada año se instala una Mesa de Concertación Laboral tripartita para acordar el salario mínimo mensual que tendrá vigencia el año inmediatamente siguiente. En esta negociación participa la Comisión Permanente de Concertación de Políticas Salariales y Laborales, conformada por representantes del Gobierno nacional, las centrales de trabajadores y",
+     "methodology_url": "https://www.mintrabajo.gov.co/web/guest/relaciones-laborales/comision-permanente-de-concertacion?inheritRedirect=true",
+     "first_date": "1984-12-31",
+     "last_date": "2026-12-31",
+     "last_load_date": "2026-01-07",
+     "next_load_date": "2027-01-04"
+    },
+    {
+     "id": "15418",
+     "name": "Salario mínimo mensual, variación anual",
+     "description": "Salario mínimo mensual, variación anual",
+     "category": "Actividad económica, mercado laboral y cuentas financieras",
+     "subcategory": "Salarios",
+     "topic": "Salarios",
+     "frequency": "annual",
+     "unit": "Variación anual",
+     "unit_symbol": "%",
+     "source": "Ministerio del Trabajo, Presidencia de la República",
+     "produced_by_banrep": false,
+     "geography": "Nacional",
+     "seasonal_adjustment": null,
+     "base_period": null,
+     "prices": null,
+     "decimals": 2,
+     "definition": "Se entiende por sueldo y salario la retribución fija u ordinaria que el personal (permanente o contratado directamente por el establecimiento) percibe como pago por los servicios prestados durante el periodo al que se refiere la información, antes de deducir los descuentos por retención en la fuente, seguro social, sindicato, fondo de empleados y similares, etc.\nEn Colombia los salarios de cada sector se determinan mediante la interacción entre oferta y demanda laboral. Sin embargo, existe un salario mínimo que se utiliza como referencia salarial y base para determinar auxilios, pagos mínimos para cotizar a seguridad social y otros. Al final de cada año se instala una Mesa de Concertación Laboral tripartita para acordar el salario mínimo mensual que tendrá vigencia el año inmediatamente siguiente. En esta negociación participa la Comisión Permanente de Concertación de Políticas Salariales y Laborales, conformada por representantes del Gobierno nacional, las centrales de trabajadores y",
+     "methodology_url": "https://www.mintrabajo.gov.co/web/guest/relaciones-laborales/comision-permanente-de-concertacion?inheritRedirect=true",
+     "first_date": "1984-12-31",
+     "last_date": "2026-12-31",
+     "last_load_date": "2026-01-07",
+     "next_load_date": "2027-01-04"
+    }
+   ]
+  }
+ }
+}

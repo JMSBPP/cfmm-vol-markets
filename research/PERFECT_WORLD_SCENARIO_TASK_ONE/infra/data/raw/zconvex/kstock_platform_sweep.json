@@ -1,0 +1,221 @@
+{
+ "note": "Practitioner-platform sweep for K_ai/K Colombia workarounds. No post/author/citation claimed from any platform; nothing fabricated. All attempts live 2026-11-18/19.",
+ "attempts": [
+  {
+   "platform": "reddit",
+   "url": "https://old.reddit.com/search.json?q=KLEMS+Colombia",
+   "method": "GET",
+   "http_or_status": 302,
+   "body_signature": "redirect to blocked page",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "reddit",
+   "url": "https://www.reddit.com/search.json?q=KLEMS%20Colombia",
+   "method": "GET",
+   "http_or_status": 403,
+   "body_signature": "blocked",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "reddit",
+   "url": "https://api.reddit.com/search?q=KLEMS",
+   "method": "GET",
+   "http_or_status": 403,
+   "body_signature": "blocked",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "reddit",
+   "url": "https://old.reddit.com/r/AskEconomics/search.json?restrict_sr=1&q=capital+stock",
+   "method": "GET",
+   "http_or_status": 403,
+   "body_signature": "blocked",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "reddit",
+   "url": "https://www.reddit.com/r/AskEconomics/search.json?q=capital+stock&restrict_sr=1",
+   "method": "GET (UA academic-research-script/1.0 (capital stock data research), Accept: application/json)",
+   "http_or_status": 403,
+   "body_signature": "HTML body despite json accept; browser UAs Firefox120/Chrome120 also 403",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "pullpush",
+   "url": "https://api.pullpush.io/reddit/search/submission/?q=KLEMS&size=5",
+   "method": "GET x3 (20s/45s/40s timeouts)",
+   "http_or_status": 0,
+   "body_signature": "connection timeout, service down",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "arctic-shift",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/search",
+   "method": "GET no-query",
+   "http_or_status": 200,
+   "body_signature": "real post JSON, API alive",
+   "verdict": "alive"
+  },
+  {
+   "platform": "arctic-shift",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/search?query=KLEMS&subreddit=AskEconomics",
+   "method": "GET",
+   "http_or_status": 400,
+   "body_signature": "'query' query parameter requires one of: author, subreddit; docs: keyword search not supported with very active users or subreddits",
+   "verdict": "broken-for-target"
+  },
+  {
+   "platform": "arctic-shift",
+   "url": "query=KLEMS in AskEconomics/Economics/econometrics/Colombia/datascience; sanity query=inflation in AskEconomics",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "n=0 for ALL incl sanity word",
+   "verdict": "NOT-FOUND"
+  },
+  {
+   "platform": "arctic-shift",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=EconomicHistory&title=capital&limit=5",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "{\"error\":\"Timeout. Maybe slow down a bit\"}; earlier capital-stock query once returned 10 fuzzy irrelevant hits then 0 on retry (not reproducible)",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "arctic-shift",
+   "url": "r/Colombia queries",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "Timeout. Maybe slow down a bit (rate-limited)",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "substack",
+   "url": "https://substack.com/api/v1/post/search?query={KLEMS Colombia|KLEMS|capital stock Colombia|Colombia productivity|ICT capital|inflation}&page=0",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "{\"focused\":[],\"results\":[],...} EMPTY for all queries incl sanity word inflation -> anonymous search API non-functional",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "x-nitter",
+   "url": "https://nitter.poast.org/search?q=KLEMS+Colombia",
+   "method": "GET",
+   "http_or_status": 0,
+   "body_signature": "timeout",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "x-nitter",
+   "url": "https://nitter.privacyredirect.com/search?q=KLEMS",
+   "method": "GET",
+   "http_or_status": 403,
+   "body_signature": "<title>Gandalf - You shall not pass!",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "x-nitter",
+   "url": "https://nitter.space/search?q=KLEMS",
+   "method": "GET",
+   "http_or_status": 403,
+   "body_signature": "<title>Just a moment... (Cloudflare)",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "linkedin",
+   "url": "https://www.linkedin.com/search/results/content/?keywords=KLEMS%20Colombia",
+   "method": "GET Firefox UA",
+   "http_or_status": 307,
+   "body_signature": "redirect to authwall",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "duckduckgo",
+   "url": "https://html.duckduckgo.com/html/?q=KLEMS+Colombia (+lite)",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "15108 B, 0 results, 67x anomaly + 13x challenge; lite 15078 B 0 result-link",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "bing",
+   "url": "https://www.bing.com/search?q=KLEMS+Colombia",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "149992 B, 10 b_algo but unrelated retail/YouTube/Zhihu decoy; re-fetch title correct but 0 b_algo",
+   "verdict": "NOT-ACCESSIBLE (decoy)"
+  },
+  {
+   "platform": "mojeek",
+   "url": "https://www.mojeek.com/search?q=KLEMS+Colombia",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "<title>Captcha",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "searx.be",
+   "url": "https://searx.be/search?q=KLEMS+Colombia",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "Verifying your browser + /antibot/captcha",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "searx.inetol",
+   "url": "https://search.inetol.net/search?q=KLEMS",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "Security check - Substation",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "searx.priv.au",
+   "url": "https://priv.au/search?q=KLEMS",
+   "method": "GET",
+   "http_or_status": 429,
+   "body_signature": "rate limited",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "searx.tiekoetter",
+   "url": "https://searx.tiekoetter.com/search?q=KLEMS",
+   "method": "GET",
+   "http_or_status": 429,
+   "body_signature": "rate limited",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "brave",
+   "url": "https://search.brave.com/search?q=KLEMS+Colombia",
+   "method": "GET",
+   "http_or_status": 429,
+   "body_signature": "rate limited",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "google",
+   "url": "https://www.google.com/search?q=KLEMS+Colombia&gbv=1&num=20 (+CONSENT cookie)",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "JS shell, 0 class=g results",
+   "verdict": "NOT-ACCESSIBLE"
+  },
+  {
+   "platform": "marginalia",
+   "url": "https://search.marginalia.nu/search?query=KLEMS+Colombia (and KLEMS)",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "correct title, 0 result cards (small-web index lacks topic)",
+   "verdict": "NOT-FOUND (on that index)"
+  },
+  {
+   "platform": "socrata-catalog",
+   "url": "https://api.us.socrata.com/api/catalog/v1?domains=www.datos.gov.co&q=importaciones&limit=15",
+   "method": "GET",
+   "http_or_status": 200,
+   "body_signature": "no national monthly imports-by-subpartida dataset (Bogota imports/port traffic/dept-destination only)",
+   "verdict": "NOT-FOUND"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "j_side": {
+  "params": {
+   "mu": 0.033990213283567675,
+   "kappa": 2.0,
+   "theta": 0.02860376779408714,
+   "xi": 0.42281621150689647,
+   "v0": 0.02860376779408714,
+   "x0": 1.0,
+   "diagnostics": {
+    "n_increments": 119,
+    "acf1_var_proxy": 0.12543291352115887,
+    "kappa_unclamped": 24.911810603415393,
+    "xi_unclamped": 1.4583768004486188,
+    "clamped": true,
+    "kappa_xi_assumed": true,
+    "kappa_xi_assumed_rule": "xi=2.5000*sqrt(theta) (scale-aware); kappa=2.0",
+    "kappa_estimated_unused": 12.0,
+    "xi_estimated_unused": 1.4583768004486188
+   },
+   "source": "real-calibrated"
+  },
+  "provenance": {
+   "source": "real-calibrated",
+   "series": "Q14a employee P6500 real PRODUCT wage (GDP deflator 15151/15152)",
+   "notes": [
+    "Q14a employee P6500 (P6430 in {1,2,3}, Cabecera+Resto, fex) real wage, deflator: GDP deflator 15151/15152 (quarterly->monthly interp)",
+    "FULL 120mo REAL SINGLE-SOURCE DANE-direct (Q17 APPROVED tail swap; seam max 0.135% < 1% gate)",
+    "CAVEAT: employee wage excludes ~55% self-employed/informal (Q14a ruling); INGLABO = sensitivity only (pandemic gap 2020-03..07 never interpolated)",
+    "DBL_MAX sentinel 2017-09..12 guarded (|v|>=1e30 -> missing)",
+    "GDP deflator quarterly->monthly interpolation; kappa/xi ASSUMED scale-aware (xi=2.5*sqrt(theta)); mu/theta/v0 data-calibrated"
+   ],
+   "months_used": 120,
+   "window": [
+    "2016-10",
+    "2026-09"
+   ],
+   "deflator": "gdp",
+   "coverage": {
+    "status": "REAL",
+    "n_months": 120,
+    "span": [
+     "2016-10",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [],
+    "kappa_xi": "ASSUMED-scale-aware",
+    "flags": [
+     "gdp_deflator_quarterly_interp",
+     "q14a_employee_p6500",
+     "q17_dane_direct_tail_swap_APPROVED",
+     "excludes_self_employed_informal"
+    ]
+   },
+   "estimand": "Colombia (committed snapshots), Q14a"
+  }
+ },
+ "a_side": {
+  "params": {
+   "mu": 0.33370803986328934,
+   "kappa": 2.0,
+   "theta": 79.93204607519974,
+   "xi": 53.64283417854793,
+   "v0": 79.93204607519974,
+   "x0": 1.0,
+   "diagnostics": {
+    "n_increments": 76,
+    "acf1_var_proxy": 0.3022952671416146,
+    "kappa_unclamped": 14.356212401799732,
+    "xi_unclamped": 48.14163476335693,
+    "clamped": true,
+    "kappa_xi_assumed": true,
+    "xi_assumed_rule": "6.0 * sqrt(theta) (scale-aware)",
+    "kappa_estimated_unused": 12.0,
+    "xi_estimated_unused": 1.5
+   },
+   "source": "real-calibrated"
+  },
+  "provenance": {
+   "source": "real-calibrated",
+   "series": "I_ai/I = SECOP II AI procurement / FBKF (committed, Q5 PRIMARY)",
+   "notes": [
+    "Q5 PRIMARY a2 I_ai/I = SECOP II AI procurement / FBKF (committed)",
+    "77 REAL-flow months (2018-12..2026-09); 43 pre-history true zeros EXCLUDED from log-calibration span; quarterly FBKF denom interp",
+    "43 zero months (26 pre-history secop_prehistory_zero + 17 in-window zero-procurement) are TRUE zeros, EXCLUDED from log-calibration span; increments across excluded months span >1 month (documented gap caveat)",
+    "kappa/xi ASSUMED (interpolation artifact; B's fix; xi = 6*sqrt(theta), scale-aware); mu/theta/v0 from real moments"
+   ],
+   "vol_understatement": true,
+   "months_used": 77,
+   "n_observed_months": 77,
+   "window": [
+    "2018-12",
+    "2026-09"
+   ],
+   "coverage": {
+    "status": "REAL",
+    "n_months": 77,
+    "span": [
+     "2018-12",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [],
+    "excluded_zero_months": [
+     "2016-10",
+     "2016-11",
+     "2016-12",
+     "2017-01",
+     "2017-02",
+     "2017-03",
+     "2017-04",
+     "2017-05",
+     "2017-06",
+     "2017-07",
+     "2017-08",
+     "2017-09",
+     "2017-10",
+     "2017-11",
+     "2017-12",
+     "2018-01",
+     "2018-02",
+     "2018-03",
+     "2018-04",
+     "2018-05",
+     "2018-06",
+     "2018-07",
+     "2018-08",
+     "2018-09",
+     "2018-10",
+     "2018-11",
+     "2019-02",
+     "2019-04",
+     "2019-05",
+     "2019-06",
+     "2019-07",
+     "2019-08",
+     "2019-09",
+     "2019-10",
+     "2019-11",
+     "2019-12",
+     "2020-01",
+     "2020-05",
+     "2021-03",
+     "2022-03",
+     "2026-02",
+     "2026-03",
+     "2026-04"
+    ],
+    "kappa_xi": "ASSUMED-scale-aware",
+    "flags": [
+     "secop_prehistory_zero",
+     "fbkf_quarterly_denom_interp"
+    ]
+   },
+   "raw_record": {
+    "provider": "Q5 PRIMARY a2 I_ai/I = SECOP II AI procurement / FBKF (committed)",
+    "committed_snapshot": true
+   }
+  }
+ },
+ "estimand": "Colombia (committed snapshots, zero network)",
+ "rho_ja": {
+  "value": 0.18261203810250273,
+  "source": "real-calibrated",
+  "n_common_increments": 76
+ },
+ "rho_leverage": -0.5,
+ "rho_ces": -1.0,
+ "rho_ces_note": "literature-calibrated: sigma=0.5 midpoint of 0.4-0.6 (Acemoglu-Restrepo 2018, Oberfield-Raval 2014); not point-identified from prices alone; sensitivity = follow-up",
+ "z_constants": {
+  "c": 4.96882283522335,
+  "s_star": 0.7051469587797142,
+  "b": 0.8,
+  "winsorize_cap_p99_5": 42.445683059734726,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 1440000
+ },
+ "s_normalization": "per-path s_t/s0 (user Q1 ruling 4, 2026-12-10); identity for closed-form (s0=1); RV/corr on as-consumed s",
+ "a_co_exposure": null,
+ "kernel": "joint Heston, log-Euler x / moment-matched CIR v",
+ "N": 1000,
+ "W": 120,
+ "dt": 0.08333333333333333,
+ "seed": 44
+}

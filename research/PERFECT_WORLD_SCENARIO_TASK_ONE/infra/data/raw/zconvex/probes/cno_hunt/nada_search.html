@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html>
+
+<head>    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Catálogo Central de Datos</title>
+<meta name="description" content="El catálogo de datos le permite navegar, buscar y descargar los metadatos de la operación estadística y sus datos."/>
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/bootstrap.min.css">
+    
+
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/style.css?v03212019">
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/custom.css?v03212019">
+
+    <script src="https://microdatos.dane.gov.co/javascript/jquery/jquery.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/popper.min.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/bootstrap.min.js"></script>
+
+<script src="https://microdatos.dane.gov.co/themes/nada/js/script.js"></script>
+<script type="text/javascript" src="https://microdatos.dane.gov.co/javascript/jquery.ba-bbq.js"></script>
+
+<script type="text/javascript">
+    var CI = {'base_url': 'https://microdatos.dane.gov.co/index.php'};
+
+    if (top.frames.length!=0) {
+        top.location=self.document.location;
+    }
+
+    $(document).ready(function()  {
+        /*global ajax error handler */
+        $( document ).ajaxError(function(event, jqxhr, settings, exception) {
+            if(jqxhr.status==401){
+                window.location=CI.base_url+'/auth/login/?destination=catalog/';
+            }
+            else if (jqxhr.status>=500){
+                alert(jqxhr.responseText);
+            }
+        });
+
+    }); //end-document-ready
+
+</script>
+
+
+<script type="text/javascript">var i18n=
+{
+'searching':"Buscando, por favor espere...",
+'loading':"Cargando, por favor espere...",
+'invalid_year_range_selected':"Rango de años seleccionados no válidos.",
+'topic_selected':"tema seleccionado",
+'topics_selected':"temas seleccionados",
+'collection_selected':"colección seleccionada",
+'collections_selected':"colecciones seleccionadas",
+'country_selected':"país seleccionado",
+'countries_selected':"países seleccionados",
+'cancel':"Cancelar",
+'apply_filter':"Aplicar filtro",
+'clear':"Limpiar",
+'js_compare_variables_selected':"variables selected from",
+'js_compare_studies_selected':"studies",
+'js_compare_variable_select_atleast_2':"Select two or more variables to compare",
+'selected':"selected"
+};</script><script type="text/javascript" src="https://microdatos.dane.gov.co/javascript/datacatalog.js?v=122026"></script><script type="text/javascript" src="https://microdatos.dane.gov.co/javascript/jquery.blockui.js?v=122026"></script></head>
+<body>
+
+<!-- site header -->
+<header id="header" class="header shadow-sm">
+      <div class="container-fluid">
+        <div class="row contenedor-header">
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-1">
+            <!-- <img src=https://microdatos.dane.gov.co/themes/nada/images/header/LogoAnda.svg alt="LogoANDA"
+              class="img-fluid logoANDA" /> -->
+              <img src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_colombia_potencia_de_vida.svg alt="">
+          </div>
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-2">
+            <div class="col-box">
+              <a href="#"><img class="log1" src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_anda.svg alt=""></a>
+              <a href="https://www.dane.gov.co/"><img class="log2" src="https://www.dane.gov.co/files/images/logos/logo-dane-blanco.svg" alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header><!-- page body -->
+<div class="container">    
+           
+                          <div class="row">            
+                <div class="col-sm-12">
+                    
+<ul class="share-bar">
+    <li>
+        <a rel="nofollow" title="Compartir en Facebook" href="http://www.facebook.com/sharer.php?u=https://microdatos.dane.gov.co/index.php/catalog/&t=Catálogo Central de Datos&src=sp">
+            <i class="fa fa-facebook fa-lg"></i>
+        </a>
+    </li>
+    <li>
+        <a title="Compartir con LinkedIn" href="http://www.linkedin.com/cws/share?url=https://microdatos.dane.gov.co/index.php/catalog/&title=Catálogo Central de Datos&source=https://microdatos.dane.gov.co/index.php" class="share">
+            <i class="fa fa-linkedin fa-lg"></i>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" title="Share with Gmail" href="#">
+            <i class="fa fa-google fa-lg"></i>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" title="Compartir en Twitter" href="http://twitter.com/share?_=original_referer=https://microdatos.dane.gov.co/index.php/catalog/&text=Catálogo Central de Datos&url=https://microdatos.dane.gov.co/index.php/catalog/">
+            <i class="fa fa-twitter fa-lg"></i>
+        </a>
+    </li>
+</ul>
+                    <!--breadcrumbs -->
+                                                                <ol class="breadcrumb wb-breadcrumb">
+                            	    <div class="breadcrumbs" xmlns:v="http://rdf.data-vocabulary.org/#">
+           <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/" rel="v:url" property="v:title">Página principal</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+        	         	         <a class="active" href="https://microdatos.dane.gov.co/index.php/catalog" rel="v:url" property="v:title">Catálogo Central de Datos</a>
+                        
+       </span>
+               </div>
+                        </ol>
+                                    </div>
+               
+              </div>
+              <div class="row">            
+                <div class="col-lg-12">
+                                     
+                </div>
+              </div>
+              <div class="row">            
+                <div class="col-sm-3">
+                    <div class="col-12">
+    <form name="search_form" id="search_form" method="get" autocomplete = "off">
+        <input type="hidden" id="view" name="view" value="s"/>
+        <input type="hidden" id="ps" name="ps" value="15"/>
+        <input type="hidden" id="page" name="page" value="1"/>
+        <input type="hidden" id="repo" name="repo" value=""/>
+        <input type="hidden" id="repo_ref" name="repo_ref" value=""/>
+        <input type="hidden" id="sid" name="sid" value=""/>
+        <input type="hidden" id="_r" name="_r" value=""/>
+
+        <div class="refine-list filter-container">
+
+
+            <!--<div class="filter-container-heading refine-list">
+                <h3>Refine List</h3>
+            </div>-->
+            
+            
+            <!--keywords filter-->
+            <div class="sidebar-filter wb-ihsn-sidebar-filter filter-box keyword-search">
+    <h6 class="togglable"> <i class="fa fa-search pr-2"></i>Buscar por palabra clave</h6>
+
+    <div id="search-by-keyword" class="search-by-keyword sidebar-filter-entries">
+        <div class="form-group study-search">
+            <!--<label for="formGroupExampleInput">in study description </label>-->
+            <input  maxlength="100" type="text" id="sk" name="sk" value="CNO equivalencias" class="form-control" placeholder="en descripción del estudio">
+        </div>
+        <div class="form-group variable-search">
+            <!--<label for="formGroupExampleInput2">in variable description</label>-->
+            <input maxlength="100"  type="text" id="vk" name="vk" value="" class="form-control" placeholder="en descripción de variables">
+        </div>
+        <button type="submit" id="btnsearch" name="search" value="search" class="btn btn-primary btn-sm wb-btn btn-search">Buscar</button>
+        <span><a href="https://microdatos.dane.gov.co/index.php/catalog/?reset=reset" class="btn btn btn-outline-primary btn-sm wb-btn-outline" id="reset"><i class="fa fa-refresh"></i>Restablecer</a></span>
+    </div>
+</div>
+
+            <!--year filter-->
+                                        
+            <!-- country filter-->
+            
+            <!-- da filter -->
+                        <!-- end da filter -->
+
+                                        
+                                        
+                                                            <div id="filter-by-access" class="sidebar-filter wb-ihsn-sidebar-filter filter-by-year filter-box">
+    <h6 class="togglable"> <i class="fa fa-search pr-2"></i>Filtrar por Año</h6>
+
+    <div class="sidebar-filter-entries">
+        <input type="hidden"/>
+        <p class="mb-0">Mostrar operaciones estadísticas realizadas entre</p>
+        <form>
+            <div class="form-group mb-0">
+                <input type="hidden"/>
+                <select name="from" id="from"  class="form-control">
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020</option>
+<option value="2019">2019</option>
+<option value="2018">2018</option>
+<option value="2017">2017</option>
+<option value="2016">2016</option>
+<option value="2015">2015</option>
+<option value="2014">2014</option>
+<option value="2013">2013</option>
+<option value="2012">2012</option>
+<option value="2011">2011</option>
+<option value="2010">2010</option>
+<option value="2009">2009</option>
+<option value="2008">2008</option>
+<option value="2007">2007</option>
+<option value="2006">2006</option>
+<option value="2005">2005</option>
+<option value="2004">2004</option>
+<option value="2003">2003</option>
+<option value="2002">2002</option>
+<option value="2001">2001</option>
+<option value="2000">2000</option>
+<option value="1999">1999</option>
+<option value="1998">1998</option>
+<option value="1997">1997</option>
+<option value="1996">1996</option>
+<option value="1995">1995</option>
+<option value="1994">1994</option>
+<option value="1993">1993</option>
+<option value="1992">1992</option>
+<option value="1991">1991</option>
+<option value="1990">1990</option>
+<option value="1989">1989</option>
+<option value="1988">1988</option>
+<option value="1987">1987</option>
+<option value="1986">1986</option>
+<option value="1985">1985</option>
+<option value="1984">1984</option>
+<option value="1983">1983</option>
+<option value="1982">1982</option>
+<option value="1981">1981</option>
+<option value="1980">1980</option>
+<option value="1979">1979</option>
+<option value="1978">1978</option>
+<option value="1977">1977</option>
+<option value="1976">1976</option>
+<option value="1975">1975</option>
+<option value="1974">1974</option>
+<option value="1973">1973</option>
+<option value="1972">1972</option>
+<option value="1971">1971</option>
+<option value="1970" selected="selected">1970</option>
+</select>
+            </div>
+            <p class="mb-0">y</p>
+            <div class="form-group">
+                <select name="to" id="to" class="form-control">
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020</option>
+<option value="2019">2019</option>
+<option value="2018">2018</option>
+<option value="2017">2017</option>
+<option value="2016">2016</option>
+<option value="2015">2015</option>
+<option value="2014">2014</option>
+<option value="2013">2013</option>
+<option value="2012">2012</option>
+<option value="2011">2011</option>
+<option value="2010">2010</option>
+<option value="2009">2009</option>
+<option value="2008">2008</option>
+<option value="2007">2007</option>
+<option value="2006">2006</option>
+<option value="2005">2005</option>
+<option value="2004">2004</option>
+<option value="2003">2003</option>
+<option value="2002">2002</option>
+<option value="2001">2001</option>
+<option value="2000">2000</option>
+<option value="1999">1999</option>
+<option value="1998">1998</option>
+<option value="1997">1997</option>
+<option value="1996">1996</option>
+<option value="1995">1995</option>
+<option value="1994">1994</option>
+<option value="1993">1993</option>
+<option value="1992">1992</option>
+<option value="1991">1991</option>
+<option value="1990">1990</option>
+<option value="1989">1989</option>
+<option value="1988">1988</option>
+<option value="1987">1987</option>
+<option value="1986">1986</option>
+<option value="1985">1985</option>
+<option value="1984">1984</option>
+<option value="1983">1983</option>
+<option value="1982">1982</option>
+<option value="1981">1981</option>
+<option value="1980">1980</option>
+<option value="1979">1979</option>
+<option value="1978">1978</option>
+<option value="1977">1977</option>
+<option value="1976">1976</option>
+<option value="1975">1975</option>
+<option value="1974">1974</option>
+<option value="1973">1973</option>
+<option value="1972">1972</option>
+<option value="1971">1971</option>
+<option value="1970">1970</option>
+</select>
+            </div>
+        </form>
+    </div>
+
+</div>
+                                                                                                                                <div id="filter-by-collection" class="sidebar-filter wb-ihsn-sidebar-filter filter-box filter-by-collection">
+    <h6 class="togglable"> <i class="fa fa-filter pr-2"></i>Filtro por Colección</h6>
+    <div class="sidebar-filter-index selected-items-count" data-toggle="tooltip" data-placement="top" title="Tooltip for Help">30</div>
+
+    <div class="sidebar-filter-entries wb-sidebar-filter-collapse collections-container">
+        <div class="form-check any">
+            <label class="form-check-label" for="collection-any" Cualquiera >
+                <input class="form-check-input chk-any" id="collection-any" type="checkbox" checked="checked">
+                <small><strong>Cualquiera</strong></small>
+            </label>
+        </div>
+        <div class="items-container  collection-items ">
+                                                <div class="form-check collection 1 item inactive">
+                        <label class="form-check-label" for="repo-58" 58>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="Cult-Metadatos"
+                                   id="repo-58"
+                                >
+                            <small>Cultura <span>(3)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 2 item inactive">
+                        <label class="form-check-label" for="repo-62" 62>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="Agrop-Metadatos"
+                                   id="repo-62"
+                                >
+                            <small>Agropecuario <span>(11)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 3 item inactive">
+                        <label class="form-check-label" for="repo-52" 52>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="construc-Metadatos"
+                                   id="repo-52"
+                                >
+                            <small>Construcción <span>(20)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 4 item inactive">
+                        <label class="form-check-label" for="repo-36" 36>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="Amb-Microdatos"
+                                   id="repo-36"
+                                >
+                            <small>Ambientales. <span>(2)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 5 item inactive">
+                        <label class="form-check-label" for="repo-35" 35>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="Cult-Microdatos"
+                                   id="repo-35"
+                                >
+                            <small>Cultura. <span>(8)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 6 item inactive">
+                        <label class="form-check-label" for="repo-33" 33>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="CI-Microdatos"
+                                   id="repo-33"
+                                >
+                            <small>Comercio internacional. <span>(13)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 7 item inactive">
+                        <label class="form-check-label" for="repo-54" 54>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="CII-Metadatos"
+                                   id="repo-54"
+                                >
+                            <small>Comercio Interno <span>(1)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 8 item inactive">
+                        <label class="form-check-label" for="repo-63" 63>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="InfoReg-Metadatos"
+                                   id="repo-63"
+                                >
+                            <small>Información regional <span>(6)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 9 item inactive">
+                        <label class="form-check-label" for="repo-37" 37>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="Agrop-Microdatos"
+                                   id="repo-37"
+                                >
+                            <small>Agropecuario. <span>(18)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 10 item inactive">
+                        <label class="form-check-label" for="repo-34" 34>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="CII-Microdatos"
+                                   id="repo-34"
+                                >
+                            <small>Comercio interno. <span>(23)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 11 item inactive">
+                        <label class="form-check-label" for="repo-46" 46>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="DEM-Microdatos"
+                                   id="repo-46"
+                                >
+                            <small>Demografía y población. <span>(37)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 12 item inactive">
+                        <label class="form-check-label" for="repo-59" 59>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="DEM-Metadatos"
+                                   id="repo-59"
+                                >
+                            <small>Demografía y población <span>(3)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 13 item inactive">
+                        <label class="form-check-label" for="repo-39" 39>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="construc-Microdatos"
+                                   id="repo-39"
+                                >
+                            <small>Construcción. <span>(1)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 14 item inactive">
+                        <label class="form-check-label" for="repo-47" 47>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="EDU-Microdatos"
+                                   id="repo-47"
+                                >
+                            <small>Educación. <span>(29)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 15 item inactive">
+                        <label class="form-check-label" for="repo-55" 55>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="Ind-Metadatos"
+                                   id="repo-55"
+                                >
+                            <small>Industria <span>(6)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 16 item inactive">
+                        <label class="form-check-label" for="repo-48" 48>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="GOB-Microdatos"
+                                   id="repo-48"
+                                >
+                            <small>Gobierno. <span>(64)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 17 item inactive">
+                        <label class="form-check-label" for="repo-56" 56>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="PC-Metadatos"
+                                   id="repo-56"
+                                >
+                            <small>Precios y Costos <span>(14)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 18 item inactive">
+                        <label class="form-check-label" for="repo-40" 40>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="Ind-Microdatos"
+                                   id="repo-40"
+                                >
+                            <small>Industria. <span>(24)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 19 item inactive">
+                        <label class="form-check-label" for="repo-60" 60>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="EDU-Metadatos"
+                                   id="repo-60"
+                                >
+                            <small>Educación <span>(3)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 20 item inactive">
+                        <label class="form-check-label" for="repo-38" 38>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="InfoReg-Microdatos"
+                                   id="repo-38"
+                                >
+                            <small>Información regional. <span>(54)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 21 item inactive">
+                        <label class="form-check-label" for="repo-61" 61>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="GOB-Metadatos"
+                                   id="repo-61"
+                                >
+                            <small>Gobierno <span>(6)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 22 item inactive">
+                        <label class="form-check-label" for="repo-49" 49>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="POBCONVID"
+                                   id="repo-49"
+                                >
+                            <small>Pobreza y condiciones de vida. <span>(73)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 23 item inactive">
+                        <label class="form-check-label" for="repo-57" 57>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="SER-Metadatos"
+                                   id="repo-57"
+                                >
+                            <small>Servicios <span>(13)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 24 item inactive">
+                        <label class="form-check-label" for="repo-41" 41>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="MERCLAB-Microdatos"
+                                   id="repo-41"
+                                >
+                            <small>Mercado Laboral. <span>(123)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 25 item inactive">
+                        <label class="form-check-label" for="repo-50" 50>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="SAL-Microdatos"
+                                   id="repo-50"
+                                >
+                            <small>Salud. <span>(13)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 26 item inactive">
+                        <label class="form-check-label" for="repo-42" 42>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="PC-Microdatos"
+                                   id="repo-42"
+                                >
+                            <small>Precios y costos. <span>(5)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 27 item inactive">
+                        <label class="form-check-label" for="repo-51" 51>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="SEGDEF-Microdatos"
+                                   id="repo-51"
+                                >
+                            <small>Seguridad y defensa. <span>(12)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 28 item inactive">
+                        <label class="form-check-label" for="repo-44" 44>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="TECINNO-Microdatos"
+                                   id="repo-44"
+                                >
+                            <small>Tecnología e innovación. <span>(45)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 29 item inactive">
+                        <label class="form-check-label" for="repo-43" 43>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="SER-Microdatos"
+                                   id="repo-43"
+                                >
+                            <small>Servicios. <span>(38)</span></small>
+                        </label>
+                    </div>
+                                    <div class="form-check collection 30 item inactive">
+                        <label class="form-check-label" for="repo-45" 45>
+                            <input class="form-check-input chk chk-collection" type="checkbox" name="collection[]"
+                                   value="TRANS-Metadatos"
+                                   id="repo-45"
+                                >
+                            <small>Transporte <span>(4)</span></small>
+                        </label>
+                    </div>
+                                    </div>
+
+    </div>
+
+</div>
+                            
+        </div>
+    </form>
+</div>
+
+
+<script type="text/javascript">
+//min/max years
+var years = {'from': '2026', 'to': '1970'};
+</script>
+                    
+                </div>
+                <div class="col-sm-9">                   
+                    
+<div class="col-12 col-md-8 col-lg-9 mt-3 catalog-container">
+     
+     <div class="row">
+          <div class="col">
+               <!-- Nav tabs -->
+
+               <ul class="nav nav-tabs wb-nav-tab-space mb-5" role="tablist">
+
+                    <li class="nav-item tab-catalog">
+                         <a class="nav-link active"
+                              href="https://microdatos.dane.gov.co/index.php/catalog/central"
+                              role="presentation">Conjunto de datos</a>
+                    </li>
+                                                            <li class="nav-item tab-about">
+                         <a class="nav-link "
+                              href="https://microdatos.dane.gov.co/index.php/catalog/central/about"
+                              role="presentation">Inicio</a>
+                    </li>
+                                        
+               </ul>
+               <!-- / Nav Tabs -->
+
+               <!-- Tab panes -->
+               <div class="tab-content">
+                    <!-- Datasets Tab -->
+                    <div id="surveys" class="tab-pane active" role="tabpanel">
+
+                         <div id="surveys" >
+<div class="active-filters-container">
+   <div class="row mb-3">
+
+      <div class="col-12 col-md-6 col-lg-8 text-center text-md-left">
+         <div class="search-count">Encontró <b>0</b> operaciones estadísticas de <b>583</b></div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mt-2 mt-md-0 text-center text-md-right">
+         <div class="filter-action-bar">
+            <span>
+                              <a href="https://microdatos.dane.gov.co/index.php/catalog" class="btn btn btn-outline-primary btn-sm">
+                  <i class="fa fa-refresh"></i> Reset search
+               </a>
+                              <a target="_blank"
+                  href="https://microdatos.dane.gov.co/index.php/catalog/export/print?ps=5000&collection[]=&sk=CNO%20equivalencias"
+                  class="btn btn btn-outline-success btn-sm"><i class="fa fa-list"></i></a>
+               <a target="_blank"
+                  href="https://microdatos.dane.gov.co/index.php/catalog/export/csv?ps=5000&collection[]=&sk=CNO%20equivalencias"
+                  class="btn btn btn-outline-success btn-sm"><i class="fa fa-file-excel-o"></i></a>
+            </span>
+         </div>
+      </div>
+   </div>
+
+   <div class="active-filters">
+      
+      
+      
+      
+      
+            <span class="badge badge-default wb-badge-close country remove-filter sk" data-type="sk"
+         data-value="">CNO equivalencias<i class="fa fa-close"></i></span>
+      
+      
+         </div>
+
+</div>
+<div class="nada-search-no-result"><p><strong>Sus criterios de búsqueda no coinciden con ninguna operación estadística del catálogo.</strong></p>
+ <p>Sugerencias:</p>
+ <ul>
+ <li>Asegúrese que todas las palabras están escritas correctamente.</li>
+ <li>Intente con diferentes palabras clave.</li>
+ <li>Intente con palabras clave más generales.</li>
+ <li>Intente buscando en el campo &quot;variable&quot; si ya ha buscado en la descripción del estudio.</li>
+ </ul></div>
+<div><span class="clear-search"><a href="https://microdatos.dane.gov.co/index.php/catalog">Reconfigurar búsqueda</a></span>
+</div>
+</div>
+
+                    </div>
+                    <!-- / Datasets Tab -->
+               </div>
+               <!-- /Tab panes -->
+
+          </div>
+     </div>
+</div>
+
+                </div>
+            </div>
+                       
+
+</div>
+
+<!-- page footer -->
+ <!-- footer -->
+ <div id="footer">
+    <!-- contedores de footer se pueden incluir los que sean necesarios. de debe crear una clase de flexbox para el contenedor principal y a ese elementos los atribuitos que se deseen para su alineacion y posicionamiento la clase creada es content_footerinfo, que esta en custom.css. Esta nueva libreria de flexbox esta inlcuida dentro del header del archivo y puede ser mezclado con boostrap sin problemas-->
+    <div class="container-fluid bg-footer footer-enc content_footerinfo">
+       <div class="content-footer_dane container-fluid row" style="">
+
+          <div class="item-info_dane col-12 col-lg-3">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/call-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>CALL CENTER</h5>
+                <p><strong>Conmutador:</strong> (+57 601) 597 8300 ó (+57 601) 597 8398 / <strong> <br>Línea gratuita de
+                      atención:</strong> 01 8000
+                   912002 </p>
+             </div>
+          </div>
+
+          <!--espacio 2-->
+          <div class="col-12 col-lg-3 item-info_dane">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/clock-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>HORARIO DE ATENCIÓN</h5>
+                <p>Lunes a viernes 8:00 a 17:00</p>
+             </div>
+          </div>
+
+          <!--espacio 3-->
+          <div class="col-12 col-lg-3 item-info_dane" style="border: none;">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/location-icon.png>
+             </div>
+             <div class="text-info_dane">
+                <h5>DIRECCIÓN</h5>
+                <p>Carrera 59 No. 26-70 Interior I - CAN / <strong>Bogotá D.C. - Colombia </strong></p>
+                <p><strong></strong></p>
+             </div>
+          </div>
+
+          <div class="logo-gobierno col-12 col-lg-3">
+             <!-- <img class="pull-right img-fluid hidden-xs mx-auto"
+                src="https://www.dane.gov.co/files/images/nuevaImg/logo-gobierno.png" style="width: 70%; "> -->
+          </div>
+       </div>
+    </div>
+ </div></body>
+
+</html>

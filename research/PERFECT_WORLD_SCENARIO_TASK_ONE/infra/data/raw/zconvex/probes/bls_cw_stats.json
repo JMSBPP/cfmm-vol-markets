@@ -1,0 +1,14 @@
+{
+ "stats": {
+  "n_pairs": 1123,
+  "n_isco_unit_groups": 436,
+  "n_soc_codes": 838,
+  "isco_with_multiple_soc": 283,
+  "soc_with_multiple_isco": 154,
+  "mean_soc_per_isco": 2.576,
+  "max_soc_per_isco": 37,
+  "partial_pairs": 970,
+  "many_to_many_at_4digit": true
+ },
+ "sha256_xls": "0936c78c4ab2cb0b61d7cfe3dcf0f94d943a4e30b11dade1f11676307e2c0aae"
+}

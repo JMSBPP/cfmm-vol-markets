@@ -1,0 +1,464 @@
+  
+<!----  template para módulo de consulta de CUOC  ---->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+   <meta name="description" content="Sistemas de información SEN" />
+   <title>
+      Sistema de clasificaciones | Sistema de Gestión y consulta de clasificaciones
+   </title>
+
+   <link href="/static/libraries/animate/animate.css" rel="stylesheet" type="text/css" />
+   <link href="/static/libraries/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+   <link href="/static/libraries/bootstrapSelect/css/bootstrap-select.min.css" rel="stylesheet"
+      type="text/css" />
+   <link href="/static/libraries/bootstrapToggle/css/bootstrap-toggle.min.css" rel="stylesheet"
+      type="text/css" />
+   <link href="/static/libraries/hover/hover.min.css" rel="stylesheet" type="text/css" />
+   <link href="/static/libraries/datepicker/tempusdominus.min.css" rel="stylesheet" type="text/css" />
+
+   <link rel="shortcut icon" href="https://www.dane.gov.co/templates/beez_20/favicon.ico" />
+   <link rel="shortcut icon" href="/static/images/favicon.png" />
+
+   <!-- Styles Sass -->
+   <link href="/static/stylesLayout/layout.css?v=3" rel="stylesheet" type="text/css" />
+   <link href="/static/stylesLayout/layout.css?v=3" rel="stylesheet" type="text/css" />
+
+   <!-- material Icon -->
+   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+   <script src="/static/js/jquery-3.4.1.min.js"></script>
+   <script src="/static/js/printThis.js"></script>
+
+   <!--tooltips-->
+   <link rel="stylesheet" type="text/css" href="/static/libraries/hint/simple-hint.min.css">
+
+   <!--Introjs -->
+   <script type="text/javascript" src="/static/libraries/introjs/intro.js"></script>
+   <link href="/static/libraries/introjs/assets/css/demo.css" rel="stylesheet" />
+   <link href="/static/libraries/introjs/introjs.css" rel="stylesheet" />
+
+   <!--library introjs -->
+   <script type="text/javascript">
+      var startButton = document.getElementById("startButton");
+      if (startButton) {
+         startButton.onclick = function () {
+            introJs()
+               .setOption("doneLabel", "Salir")
+               .start()
+               .oncomplete(function () {
+                  window.location.href = "";
+               });
+         };
+      }
+   </script>
+   <script src="https://kit.fontawesome.com/459cd70f3d.js" crossorigin="anonymous"></script>
+</head>
+
+<body id="templateBase6">
+   <section>
+      <header id="bkgTop" class="row fixed-top shadow-sm align-items-center">
+         <div class="col-12 col-lg-1 d-flex justify-content-center">
+            <div class="d-none d-lg-block">
+               <a href="/login/inicioSesion"><img class="img-fluid ml-4" src="/static/images/logos/logo_DANE_blanco_2025.png" alt="Logo DANE"
+                   style="width: 12rem !important; max-width: none !important; max-height: 80px; height: auto;" /></a>
+             </div>
+         </div>
+         <div class="col-12 col-lg-8">
+            <div class="d-flex flex-row justify-content-center">
+               <div class="d-block d-lg-none">
+                  <a class="mr-5" href="#" id="menu_on">
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                  </a>
+               </div>
+               <h1 class="text-center title-primary text-uppercase">
+                  sistema de clasificaciones estadísticas
+               </h1>
+            </div>
+         </div>
+         <div class="col-12 col-lg-1 d-none d-lg-block">
+            <a href="/ciiu/menu_clasificaciones" class="btn btn-home hvr-shrink" title="Inicio">
+               <div class="d-flex flex-row align-items-center">
+                  <span class="material-icons mr-2">
+                     home
+                  </span>
+                  Inicio
+               </div>
+            </a>
+         </div>
+         <div class="p-2 bd-highlight">
+            <a href="/static/sistema/manualdeUsuario/Manual_de_usuario_invitados.pdf" class="btn btn-home hvr-shrink" target="_blank" title="Manual de usuario">
+               <div class="d-flex flex-row align-items-center">
+                  <i class="material-icons">perm_identity</i>
+                  <span >
+                     Manual de usuario
+                  </span>
+               </div>
+            </a>
+         </div>
+      </header>
+      <!--- Menú para escritorio-->
+      <article>
+         <div class="d-none d-lg-block">
+            <div class="sidenav">
+               <div class="bkgTitleClasificacion d-flex align-items-center justify-content-center py-2">
+                  <h5 class="text-primary">CUOC 2026</h5>
+               </div>
+               <!-- step_2 -->
+
+               <div class="px-3 py-3">
+                  <p class="m-0 text-primary">
+                     Seleccione el tipo de <br />búsqueda que desea realizar:
+                  </p>
+
+                  <select id="selectSearch" class="mt-3 custom-select" onchange="busqueda_cuoc(this)">
+                     <option value="homeCuoc">----------</option> 
+                     <option value="termino"
+                        title="En este tipo de búsqueda se escribe una o varias palabras claves y el sistema muestra los diferentes códigos relacionados con la búsqueda.">
+                        Término
+                     </option>
+                     <option value="codigo"
+                        title="En este tipo de búsqueda se escribe el código numérico que represente el nivel de la clasificación a consultar.">
+                        Código
+                     </option>
+                     <option value="seccion"
+                        title="Elija la sección que desea consultar, el sistema le mostrará los niveles de la clasificación estadística. ">
+                        Estructura
+                     </option>
+                  </select>
+               </div>
+
+               <!-- Busqueda jerarquica -->
+               <div id="search_Seccion">
+                  <div class="px-3 py-3">
+                     <a href="/cuoc/cuoc_descripcion" type="submit"
+                        class="btn btn-primary btn-block mt-3 hvr-shrink">
+                        <div class="d-flex flex-row align-items-center justify-content-center"><i
+                              class="material-icons mr-1">delete</i>
+                           <span class="ml-2">Borrar búsqueda</span>
+                        </div>
+                     </a>
+                  </div>
+               </div>
+               <!-- Busqueda por termino  -->
+               <div id="search_Termino" style="display: none;">
+                  <div class="px-3 py-3">
+                     <p class="m-0 text-primary">
+                        Para realizar su<br /> búsqueda digite un término
+                     </p>
+                     <form method='POST' action="/cuoc/search_items_cuoc" class="mt-2">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="7lAQYjmx4ma6W0OoWQB1GlRHbKMcU5y5mmVXWWtf1L5IybcbPlrhKTUJc9neVmdb">
+                        <div class="form-group my-0">
+                           <label class="text-primary" for="consultaTermino"></label>
+                           <input type="text" class="form-control" id="consultaTermino" name="consultaTermino"
+                              value="">
+                           <button type="submit" class="btn btn-secondary btn-block mt-3">
+                              <div class="d-flex flex-row align-items-center justify-content-center">
+                                 <span class="material-icons mr-1">
+                                    search
+                                 </span>
+                                 Buscar
+                              </div>
+                           </button>
+                        </div>
+                        <hr>
+                        <button id="clearSearchTer" type="reset"
+                           class="btn btn-primary btn-block hvr-float clearSearch mt-2">
+                           <div class="d-flex flex-row align-items-center justify-content-center">
+                              <i class="material-icons mr-1">delete</i>
+                              <span class="ml-2">Borrar búsqueda</span>
+                           </div>
+                        </button>
+                     </form>
+                  </div>
+               </div>
+               <!-- end  Busqueda por termino  -->
+               <!-- Busqueda por codigo -->
+               <div id="search_Codigo" style="display: none;">
+                  <div class="px-3 py-3">
+                     <p class="m-0 text-primary">
+                        Para realizar su<br />búsqueda digite un código:
+                     </p>
+                     <form method='POST' action="/cuoc/search_items_cuoc" class="mt-2">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="7lAQYjmx4ma6W0OoWQB1GlRHbKMcU5y5mmVXWWtf1L5IybcbPlrhKTUJc9neVmdb">
+                        <div class="form-group my-0">
+                           <label class="text-primary" for="consultaCodigo"></label>
+                           <div class="input-group mb-3">
+                              <input type="text" class="form-control" id="consultaCodigo" name="consultaCodigo"
+                                 value="">
+                              <button type="submit" class="btn btn-block btn-secondary mt-3">
+                                 <div class="d-flex flex-row align-items-center justify-content-center">
+                                    <span class="material-icons mr-1">
+                                       search
+                                    </span>
+                                    Buscar
+                                 </div>
+                              </button>
+                           </div>
+                        </div>
+                        <hr>
+                        <button id="clearSearchTer" type="reset"
+                           class="btn btn-primary btn-block hvr-float clearSearch mt-2">
+                           <div class="d-flex flex-row align-items-center justify-content-center">
+                              <i class="material-icons mr-1">delete</i>
+                              <span class="ml-2">Borrar búsqueda</span>
+                           </div>
+                        </button>
+                     </form>
+                  </div>
+               </div>
+               <!--End Busqueda por codigo-->
+               <br>
+               <div class="px-3 BtnDocs justify-content-center" id="msjbtn">
+                  <p class="m-0 text-primary text-center">
+                     Documentos relacionados:
+                  </p>
+               </div>
+               <div id="formato_mantenimiento" >                
+                  <div id="btnlinkExternos" class="px-3 BtnExterno d-flex justify-content-center">                    
+                     <a href="/media/documentos_descarga/cuoc/Clasificaci%C3%B3n_%C3%9Anica_de_Ocupaciones_para_Colombia_CUOC_2026.pdf" target="_blank" data-hint="CUOC 2026.PDF" class="btn btn-secondary hvr-shrink hint--bounce hint--top hint--rounded hint--t-custom_type_name" style="cursor:pointer;">
+                        <i class="material-icons icono2">menu_book</i>
+                     </a>                                                 
+                     <a href="/media/documentos_descarga/cuoc/CUOC-Estructura-2026.xlsx"  data-hint="ESTRUCTURA CUOC 2026.Xlsx" class="btn btn-secondary hvr-shrink hint--bounce hint--top hint--rounded hint--t-custom_type_name ml-2" style="cursor:pointer;">
+                        <i class="material-icons icono2">table_chart</i>
+                     </a>                                                 
+                     <a href="/media/documentos_descarga/cuoc/CUOC-indice-2026.xlsx"  data-hint="ÍNDICE CUOC 2026.Xlsx" class="btn btn-secondary hvr-shrink hint--bounce hint--top hint--rounded hint--t-custom_type_name ml-2" style="cursor:pointer;">
+                        <i class="material-icons icono2">filter_list</i>
+                     </a>                                                 
+                     <a href="/media/documentos_descarga/cuoc/Anexo_6_Perfiles_Ocupacionales_CUOC_2026_actualizado_APP.xlsx"  data-hint="Perfiles CUOC 2026" class="btn btn-secondary hvr-shrink hint--bounce hint--top hint--rounded hint--t-custom_type_name ml-2" style="cursor:pointer;">
+                        <i class="material-icons icono2">description</i>
+                     </a>                                                 
+                  </div>
+
+                  <div class="px-3 BtnInterno">
+                     <a href="/cuoc/crear_solicitud" data-hint="El formato único de mantenimiento es el medio por el cual se reciben las solicitudes de mejora presentadas por usuarios y proveedores de información ocupacional, como ajuste o inclusión de nueva ocupación." type="submit"
+                        class="btn btn-primary btn-block mt-1 hvr-shrink hint--bounce hint--top hint--large hint--rounded hint--t-custom_type_name">
+                        <div class="d-flex flex-row align-items-center justify-content-center">
+                           <i class="material-icons icono">edit_note</i>
+                           <span class="ml-2">Formato único de mantenimiento</span>
+                        </div>
+                     </a>
+                  </div>
+               </div>
+               <div class="my-2 logoSenInterno">
+                  <img src="/static/images/logos/logoSEnAmplio.png" alt="" class="img-fluid" />
+               </div>
+            </div>
+         </div>
+         <!--- End Menú para escritorio-->
+
+         <!--- Menú para dispositivos Moviles -->
+         <div class="d-block d-lg-none">
+            <nav>
+               <a href="/ciiu/menu_clasificaciones" class="btn btn-home btn-block hvr-shrink my-3"
+                  title="Inicio">
+                  <div class="d-flex flex-row align-items-center justify-content-center">
+                     <span class="material-icons mr-2">
+                        home
+                     </span>
+                     Inicio
+                  </div>
+               </a>
+               <div class="bkgTitleClasificacion d-flex align-items-center justify-content-center py-2">
+                  <h5 class="text-secondaryPurple">Clasificación: CUOC</h5>
+               </div>
+               <!-- step_2 -->
+               <div class="px-3 py-3">
+                  <p class="m-0 text-primary">
+                     Seleccione el tipo de <br />búsqueda que desea realizar:
+                  </p>
+                  <select id="selectSearch" class="mt-3 custom-select" data-width="95%" onchange="busqueda_cuoc(this)">
+                     <option value="homeCuoc">----------</option>
+                     <option value="termino"
+                        title="En este tipo de búsqueda se escribe una o varias palabras claves y el sistema muestra los diferentes códigos relacionados con la búsqueda.">
+                        Término
+                     </option>
+                     <option value="codigo"
+                        title="En este tipo de búsqueda se escribe el código numérico que represente el nivel de la clasificación a consultar.">
+                        Código
+                     </option>
+                     <option value="seccion"
+                        title="Elija la sección que desea consultar, el sistema le mostrará los niveles de la clasificación estadística. ">
+                        Estructura
+                     </option>
+                  </select>
+               </div>
+               <!-- Busqueda jerarquica -->
+               <div id="search_Seccion_movil">
+                  <div class="px-3 py-3">
+                     <a href="/cuoc/cuoc_descripcion" type="submit"
+                        class="btn btn-primary btn-block mt-3 hvr-shrink">
+                        <div class="d-flex flex-row align-items-center justify-content-center"><i
+                              class="material-icons mr-1">delete</i>
+                           <span class="ml-2">Borrar búsqueda</span>
+                        </div>
+                     </a>
+                  </div>
+               </div>
+               <!-- Busqueda por termino  -->
+               <div id="search_Termino_movil" style="display: none;">
+                  <div class="px-3 py-3">
+                     <p class="m-0 text-primary">
+                        Para realizar su<br /> búsqueda digite una ocupación:
+                     </p>
+                     <form method='POST' action="/cuoc/search_items_cuoc" class="mt-3">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="7lAQYjmx4ma6W0OoWQB1GlRHbKMcU5y5mmVXWWtf1L5IybcbPlrhKTUJc9neVmdb">
+                        <div class="form-group my-0">
+                           <label class="text-primary" for="consultaTermino">Término </label>
+                           <div class="input-group mb-3">
+                              <input type="text" class="form-control" id="consultaTermino" name="consultaTermino"
+                                 value="">
+                              <button id="BuscarTer" type="submit" class="btn btn-secondary btn-block mt-3">
+                                 <div class="d-flex flex-row align-items-center justify-content-center">
+                                    <span class="material-icons mr-1">
+                                       search
+                                    </span>
+                                    Buscar
+                                 </div>
+                              </button>
+                           </div>
+                        </div>
+                        <hr>
+                        <button id="clearSearchTer" type="reset"
+                           class="btn btn-primary btn-block hvr-float clearSearch mt-5">
+                           <div class="d-flex flex-row align-items-center justify-content-center">
+                              <i class="material-icons mr-1">delete</i>
+                              <span class="ml-2">Borrar búsqueda</span>
+                           </div>
+                        </button>
+                     </form>
+                  </div>
+               </div>
+               <!-- end  Busqueda por termino  -->
+               <!-- Busqueda por codigo -->
+               <div id="search_Codigo_movil" style="display: none;">
+                  <div class="px-3 py-3">
+                     <p class="m-0 text-primary">
+                        Para realizar su<br />búsqueda digite un código:
+                     </p>
+                     <form method='POST' action="/cuoc/search_items_cuoc" class="mt-3">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="7lAQYjmx4ma6W0OoWQB1GlRHbKMcU5y5mmVXWWtf1L5IybcbPlrhKTUJc9neVmdb">
+                        <div class="form-group my-0">
+                           <label class="text-primary" for="consultaCodigo">Código </label>
+                           <div class="input-group mb-3">
+                              <input type="text" class="form-control" id="consultaCodigo" name="consultaCodigo"
+                                 value="">
+                              <button id="BuscarCod" type="submit" class="btn btn-secondary btn-block mt-3">
+                                 <div class="d-flex flex-row align-items-center justify-content-center">
+                                    <span class="material-icons mr-1">
+                                       search
+                                    </span>
+                                    Buscar
+                                 </div>
+                              </button>
+                           </div>
+                        </div>
+                        <hr>
+                        <button id="clearSearchTer" type="reset"
+                           class="btn btn-primary btn-block hvr-float clearSearch mt-2">
+                           <div class="d-flex flex-row align-items-center justify-content-center">
+                              <i class="material-icons mr-1">delete</i>
+                              <span class="ml-2">Borrar búsqueda</span>
+                           </div>
+                        </button>
+                     </form>
+                  </div>
+               </div>
+               <!--End Busqueda por codigo-->
+
+               <div id="formato_mantenimiento_movil">
+                  <div class="px-3 py-3">
+                     <a href="/cuoc/crear_solicitud" type="submit"
+                        class="btn btn-primary btn-block mt-3 hvr-shrink">
+                        <div class="d-flex flex-row align-items-center justify-content-center"><i
+                              class="material-icons mr-1">edit_note</i>
+                           <span>Formato único de mantenimiento</span>
+                        </div>
+                     </a>
+                  </div>
+               </div>
+               <div class="my-2 logoSenInterno">
+                  <img src="/static/images/logos/logoSEnAmplio.png" alt="" class="img-fluid" />
+               </div>
+            </nav>
+         </div>
+      </article>
+      <section id="content" class="main p-2 p-lg-0">
+         
+
+
+<section id="moduloPrincipalcuoc">
+   <h2 class="title-secondary">Clasificación Única de Ocupaciones para Colombia (CUOC 2026)</h2>
+
+   <p class="mt-3">Es una clasificación de estructura jerárquica piramidal de cinco niveles que permite la clasificación de todo el universo ocupacional. Agrupa ocupaciones por grado de similitud en términos de nivel de competencias y especialización.<br>
+
+
+
+    La CUOC es un referente único para la identificación de ocupaciones, la movilidad laboral, la gestión del talento humano, la intermediación laboral, los estudios y el análisis del mercado laboral, la producción estadística y los componentes del Sistema Nacional de Cualificaciones.</p>
+
+   <div class="mt-4">      
+      <div class="caja">
+         <div class="entrada">
+            <div class="grupo-1">
+             <p><span>Grandes grupos</span>10</p>
+             </div>
+             <div class="grupo-1">
+                 <p><span>Subgrupos principales</span>43</p>
+             </div>
+             <div class="grupo-1">
+                 <p><span>Subgrupos</span>136</p>
+             </div>
+             <div class="grupo-1">
+                 <p><span>Grupos primarios</span>449</p>
+             </div>
+             <div class="grupo-1">
+                 <p><span>Ocupaciones</span>680</p>
+             </div>
+             <div class="grupo-1">
+                 <p><span>Denominaciones</span>14462</p>
+             </div>
+         </div>
+     </div>
+
+
+   </div>
+
+
+
+</section>
+
+
+      </section>
+   </section>
+   <div class="pieVersionEspacio" aria-hidden="true"></div>
+<footer class="pieVersion">
+   <span>Clasificaciones v.1.0.1</span>
+</footer>
+
+</body>
+
+<script src="/static/libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/libraries/bootstrapSelect/js/bootstrap-select.min.js"></script>
+<script src="/static/libraries/bootstrapSelect/js/defaults-es_ES.min.js"></script>
+<script src="/static/libraries/bootstrapToggle/js/bootstrap-toggle.min.js"></script>
+<script src="/static/libraries/datepicker/moment.min.js"></script>
+<script src="/static/libraries/datepicker/es.js"></script>
+<script src="/static/libraries/datepicker/tempusdominus.min.js"></script>
+<script src="/static/js/cuoc_base6.js?v=3"></script>
+
+<!-- Creamos nuestra función -->
+<script type="text/javascript">
+   $(document).ready(function () {
+      $('#menu_on').click(function () { // Al hacer click...
+         $('body').toggleClass('visible_menu'); // Añadimos o eliminamos la clase 'visible_menu' al body
+      })
+   });
+</script>
+
+</html>

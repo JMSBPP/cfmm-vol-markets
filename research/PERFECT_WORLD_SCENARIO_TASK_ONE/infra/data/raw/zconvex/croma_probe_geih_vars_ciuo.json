@@ -1,0 +1,30 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/variables/v1",
+  "body": {
+   "survey": "geih",
+   "module": "employed",
+   "query": "CIUO",
+   "per_page": 40
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-07T12:13:58.182Z",
+   "survey": "geih",
+   "year": null,
+   "module": "employed",
+   "name": null,
+   "query": "CIUO",
+   "total": 0,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 40,
+   "total_pages": 0,
+   "count": 0,
+   "has_more": false,
+   "results": []
+  }
+ }
+}

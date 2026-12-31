@@ -1,0 +1,345 @@
+{
+ "request": {
+  "path": "/co/dane-microdata/files/v1",
+  "body": {
+   "survey": "emicron"
+  }
+ },
+ "status": 200,
+ "response": {
+  "data": {
+   "as_of": "2026-12-10T12:24:48.382Z",
+   "survey": "emicron",
+   "year": null,
+   "total": 23,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 20,
+   "total_pages": 2,
+   "count": 20,
+   "has_more": true,
+   "results": [
+    {
+     "file_id": "24775",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Capital_Social-2025.zip",
+     "modules": [
+      "social_capital"
+     ],
+     "rows": 53624,
+     "bytes": 1625335,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:42:01.967Z"
+    },
+    {
+     "file_id": "24776",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Caracteristicas_Micronegocios-2025.zip",
+     "modules": [
+      "business_characteristics"
+     ],
+     "rows": 53624,
+     "bytes": 2111408,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:42:39.814Z"
+    },
+    {
+     "file_id": "24777",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Costos_Gastos_Activos-2025.zip",
+     "modules": [
+      "costs_expenses_assets"
+     ],
+     "rows": 53624,
+     "bytes": 6105894,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:43:11.959Z"
+    },
+    {
+     "file_id": "24778",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Emprendimiento-2025.zip",
+     "modules": [
+      "entrepreneurship"
+     ],
+     "rows": 53624,
+     "bytes": 2138190,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:43:41.833Z"
+    },
+    {
+     "file_id": "24779",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Identificacion-2025.zip",
+     "modules": [
+      "identification"
+     ],
+     "rows": 53624,
+     "bytes": 3249669,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:41:34.927Z"
+    },
+    {
+     "file_id": "24780",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Inclusion_Financiera-2025.zip",
+     "modules": [
+      "financial_inclusion"
+     ],
+     "rows": 53624,
+     "bytes": 2456414,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:44:06.853Z"
+    },
+    {
+     "file_id": "24782",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Personal_Ocupado-2025.zip",
+     "modules": [
+      "staff"
+     ],
+     "rows": 12336,
+     "bytes": 599694,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:44:38.134Z"
+    },
+    {
+     "file_id": "24781",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Personal_Ocupado_(propietario(a))-2025.zip",
+     "modules": [
+      "owner_staff"
+     ],
+     "rows": 53624,
+     "bytes": 2207152,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:44:31.325Z"
+    },
+    {
+     "file_id": "24783",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Sitio_Ubicacion-2025.zip",
+     "modules": [
+      "site_location"
+     ],
+     "rows": 53624,
+     "bytes": 2155194,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:45:00.671Z"
+    },
+    {
+     "file_id": "24784",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_TIC-2025.zip",
+     "modules": [
+      "ict"
+     ],
+     "rows": 53624,
+     "bytes": 2493259,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:45:30.894Z"
+    },
+    {
+     "file_id": "24785",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2025",
+     "title": "Encuesta de Micronegocios - EMICRON - 2025",
+     "year": 2025,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Ventas_Ingresos-2025.zip",
+     "modules": [
+      "sales_income"
+     ],
+     "rows": 53624,
+     "bytes": 6190733,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/914",
+     "loaded_at": "2026-11-30T04:46:05.804Z"
+    },
+    {
+     "file_id": "24185",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Capital_Social-2024.zip",
+     "modules": [
+      "social_capital"
+     ],
+     "rows": 78501,
+     "bytes": 3260659,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:48:32.031Z"
+    },
+    {
+     "file_id": "24186",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Caracteristicas_Micronegocios-2024.zip",
+     "modules": [
+      "business_characteristics"
+     ],
+     "rows": 78501,
+     "bytes": 2909930,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:49:14.418Z"
+    },
+    {
+     "file_id": "24187",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Costos_Gastos_Activos-2024.zip",
+     "modules": [
+      "costs_expenses_assets"
+     ],
+     "rows": 78501,
+     "bytes": 8306949,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:50:08.857Z"
+    },
+    {
+     "file_id": "24188",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Emprendimiento-2024.zip",
+     "modules": [
+      "entrepreneurship"
+     ],
+     "rows": 78501,
+     "bytes": 2950976,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:50:53.199Z"
+    },
+    {
+     "file_id": "24189",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Identificacion-2024.zip",
+     "modules": [
+      "identification"
+     ],
+     "rows": 78501,
+     "bytes": 4012443,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:47:47.811Z"
+    },
+    {
+     "file_id": "24190",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Inclusion_Financiera-2024.zip",
+     "modules": [
+      "financial_inclusion"
+     ],
+     "rows": 78501,
+     "bytes": 3550143,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:51:36.216Z"
+    },
+    {
+     "file_id": "24192",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Personal_Ocupado-2024.zip",
+     "modules": [
+      "staff"
+     ],
+     "rows": 22101,
+     "bytes": 974497,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:52:38.090Z"
+    },
+    {
+     "file_id": "24191",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Personal_Ocupado_(propietario(a))-2024.zip",
+     "modules": [
+      "owner_staff"
+     ],
+     "rows": 78501,
+     "bytes": 2990631,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:52:21.758Z"
+    },
+    {
+     "file_id": "24193",
+     "survey": "emicron",
+     "study": "DANE-DIMPE-EMICRON-2024",
+     "title": "Encuesta de Micronegocios - EMICRON - 2024",
+     "year": 2024,
+     "period": null,
+     "name": "BDATOS-EMICRON-Modulo_Sitio_Ubicacion-2024.zip",
+     "modules": [
+      "site_location"
+     ],
+     "rows": 78501,
+     "bytes": 2992453,
+     "source_document_url": "https://microdatos.dane.gov.co/index.php/catalog/875",
+     "loaded_at": "2026-11-30T04:53:29.149Z"
+    }
+   ]
+  }
+ }
+}

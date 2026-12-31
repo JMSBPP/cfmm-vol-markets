@@ -1,0 +1,51 @@
+{
+ "headline_corr_varZ_rvS": NaN,
+ "headline_label": "SIMULATION-ONLY (real-data multi-path strategy not gated)",
+ "rv_s_mean": NaN,
+ "rv_s_std": NaN,
+ "var_z_mean": 40.628266791808045,
+ "s_support": [
+  0.0,
+  2063.1729764780766
+ ],
+ "s_mean": 0.081579376830227,
+ "variance_swap": {
+  "fair_strike_K_var": NaN,
+  "payoff_mean": NaN,
+  "payoff_std": NaN,
+  "payoff_skew": NaN,
+  "payoff_q05": NaN,
+  "payoff_q95": NaN,
+  "annualized_RV_mean": NaN
+ },
+ "validation_envelope": {
+  "status": "VIOLATION",
+  "n_common_months": 74,
+  "realized_s": {
+   "rv_available_window": 493.37183599378636,
+   "n_increments": 73,
+   "rv_scaled_to_120mo": 811.0221961541694
+  },
+  "realized_s_range": [
+   0.013004836879433991,
+   286.0219094084781
+  ],
+  "sim_rv_s_range": [
+   NaN,
+   NaN
+  ],
+  "sim_s_range": [
+   0.0,
+   2063.1729764780766
+  ],
+  "rv_contains_realized": [
+   false
+  ],
+  "s_range_contains_realized": [
+   true
+  ],
+  "note": "like-for-like window (first n_common-1 increments), no scaling"
+ },
+ "rho_ja_used": -0.014104106107346076,
+ "rho_ja_shrink": 0.0
+}

@@ -1,0 +1,36 @@
+--- asocapitales_ia.txt lines 76-110 ---
+
+
+
+
+ La medición propia de Asocapitales: complemento al resumen ejecutivo
+ La medición propia. Este informe incorpora la matriz de exposición y complementariedad de Asocapitales, construida sobre
+ la GEIH del DANE (2021–2025) y los registros de graduados de 2024 con los marcos de Felten et al. (2021) y Pizzinelli et al.
+ (2023): el 48,1 % de los ocupados de las 23 principales ciudades y áreas metropolitanas trabaja en ocupaciones con alta
+ exposición a la IA, y el 26,1 % —unos 3,27 millones de personas— está en la categoría de alta exposición y baja
+ complementariedad, la más vulnerable frente al posible desplazamiento. Entre 2021 y 2025 los beneficiados cayeron de
+ 27,5 % a 22,0 % y los vulnerables subieron de 24,5 % a 26,1 %. En educación superior, el 43,5 % de los graduados de 2024
+ de las 32 capitales (199.447 personas) salió a campos de alta exposición y baja complementariedad.
+
+ 48,1%                                              26,1%                                              43,5%
+ de los ocupados de las 23 principales              ≈3,27 millones de personas en la categoría de      de los graduados de 2024 de las 32 capitales
+ ciudades y áreas metropolitanas trabaja en         alta exposición y baja complementariedad, la       (199.447 personas) salió a campos de alta
+ ocupaciones con alta exposición a la IA (GEIH,     más vulnerable (GEIH, 2025).                       exposición y baja complementariedad.
+ 2025).
+
+
+ Elaboración de la Dirección de Estudios de Asocapitales sobre microdatos GEIH del DANE (2021–2025) y registros de graduados de educación
+ superior (2024), con los marcos de Felten et al. (2021) y Pizzinelli et al. (2023). La sección 2.4 de este informe presenta la matriz completa; la 4.2, el
+ análisis de graduados.
+
+
+
+    N O TA M E T O D O L Ó G I C A D E L A M E D I C I Ó N P R O P I A
+
+    La matriz de exposición y complementariedad utiliza la Gran Encuesta Integrada de Hogares (GEIH) del DANE para el
+    período 2021–2025 (23 ciudades y áreas metropolitanas, clasificación DANE) y, para educación superior, los registros
+    de graduados de 2024. Se apoya en los marcos metodológicos de Felten et al. (2021) y Pizzinelli et al. (2023). La
+    exposición a la IA (AIOE) mide cuánto pueden verse alcanzadas o transformadas las tareas de una ocupación por
+    estas tecnologías; la complementariedad (θ) estima si la IA tiene mayor potencial para potenciar el trabajo humano o
+    para sustituir parte de sus funciones. El cruce de ambas dimensiones, partidas por su mediana, define cuatro grupos,
+    de los cuales interesan especialmente dos: las ocupaciones beneficiadas (alta exposición y alta complementariedad,

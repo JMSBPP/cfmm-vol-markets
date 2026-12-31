@@ -1,0 +1,409 @@
+{
+ "experiment": "jensen_gap_v4 \u2014 JG_w ~ RV_w hedge test, path-anchored kinks, no controls",
+ "window_increments": 12,
+ "summary": {
+  "SUPPORT": 7,
+  "NULL": 5,
+  "CONTRADICT": 0,
+  "sim_AGREE": 12,
+  "n_ok": 12
+ },
+ "cells": [
+  {
+   "cell": "firm_profit/ces/j0a0_wage_kail_botz",
+   "n_months": 120,
+   "status": "OK",
+   "kink_real": 6.5129729057262615,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.06407295436447358,
+   "beta": 0.3971441491643017,
+   "beta_boot_5_95": [
+    -0.030612330398230077,
+    0.5176579837336353
+   ],
+   "test_H1_beta_pos": "NULL",
+   "HE_rv": 0.5402822508587204,
+   "HE_rv_boot_5_95": [
+    0.005082421006222618,
+    0.767478001645666
+   ],
+   "HE_levelvar": 0.9692929511683926,
+   "sim_beta_pos_share": 0.838,
+   "sim_HE_rv_med": 0.10916599315139364,
+   "sim_HE_rv_95": [
+    0.00023476448929891754,
+    0.6452982994560816
+   ],
+   "sim_HE_levelvar_med": 0.9805491470837812,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/ces/j0a1_wage_kaik",
+   "n_months": 120,
+   "status": "OK",
+   "kink_real": 0.9160157035754727,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.0020044110271473375,
+   "beta": 0.009862483768005631,
+   "beta_boot_5_95": [
+    0.006339193254379697,
+    0.017891342033375
+   ],
+   "test_H1_beta_pos": "SUPPORT",
+   "HE_rv": 0.35838617327250394,
+   "HE_rv_boot_5_95": [
+    0.14985753607971997,
+    0.6935972125343911
+   ],
+   "HE_levelvar": 0.995540932450411,
+   "sim_beta_pos_share": 0.956,
+   "sim_HE_rv_med": 0.35935994212591943,
+   "sim_HE_rv_95": [
+    0.0031102726471720775,
+    0.8039845608002647
+   ],
+   "sim_HE_levelvar_med": 0.9817284882207051,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/ces/j0a2_wage_iaii",
+   "n_months": 77,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  },
+  {
+   "cell": "firm_profit/ces/j1a0_share_kail",
+   "n_months": 117,
+   "status": "OK",
+   "kink_real": 9.049818979108109,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.060331676923479946,
+   "beta": 0.2121473871351698,
+   "beta_boot_5_95": [
+    0.06274677218281355,
+    0.30708048854986275
+   ],
+   "test_H1_beta_pos": "SUPPORT",
+   "HE_rv": 0.28515618958170547,
+   "HE_rv_boot_5_95": [
+    0.037773995051875064,
+    0.4853357624462323
+   ],
+   "HE_levelvar": 0.9751556237444002,
+   "sim_beta_pos_share": 0.841,
+   "sim_HE_rv_med": 0.14533031160559964,
+   "sim_HE_rv_95": [
+    0.0003644647097684276,
+    0.6786178055379309
+   ],
+   "sim_HE_levelvar_med": 0.9856224829560001,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/ces/j1a1_share_kaik",
+   "n_months": 117,
+   "status": "OK",
+   "kink_real": 1.0825557595089519,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.002645425681119473,
+   "beta": 0.031248124546483173,
+   "beta_boot_5_95": [
+    0.021695038447447454,
+    0.053051736148777416
+   ],
+   "test_H1_beta_pos": "SUPPORT",
+   "HE_rv": 0.5226977991863201,
+   "HE_rv_boot_5_95": [
+    0.23176015131680403,
+    0.7613369689944799
+   ],
+   "HE_levelvar": 0.9748399947351263,
+   "sim_beta_pos_share": 0.984,
+   "sim_HE_rv_med": 0.43507246643065867,
+   "sim_HE_rv_95": [
+    0.010077894276718282,
+    0.8208269892535142
+   ],
+   "sim_HE_levelvar_med": 0.988444732513215,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/ces/j1a2_share_iaii_rd",
+   "n_months": 74,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  },
+  {
+   "cell": "firm_profit/cobb_douglas/j0a0_wage_kail_botz",
+   "n_months": 120,
+   "status": "OK",
+   "kink_real": 2.5520521974218724,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.010605496275067459,
+   "beta": 0.20587036238415804,
+   "beta_boot_5_95": [
+    -0.00966723164502091,
+    0.2800338106078799
+   ],
+   "test_H1_beta_pos": "NULL",
+   "HE_rv": 0.45188627087345673,
+   "HE_rv_boot_5_95": [
+    0.0031053868631462484,
+    0.7457553132355502
+   ],
+   "HE_levelvar": 0.9833844298048009,
+   "sim_beta_pos_share": 0.931,
+   "sim_HE_rv_med": 0.24378765426809584,
+   "sim_HE_rv_95": [
+    0.0014094104257693575,
+    0.7313816361061164
+   ],
+   "sim_HE_levelvar_med": 0.9924966071085419,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/cobb_douglas/j0a1_wage_kaik",
+   "n_months": 120,
+   "status": "OK",
+   "kink_real": 0.9570868790322374,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.0007039898043210792,
+   "beta": 0.014247618121223047,
+   "beta_boot_5_95": [
+    0.010493295160067773,
+    0.021955399550089478
+   ],
+   "test_H1_beta_pos": "SUPPORT",
+   "HE_rv": 0.4229558744858112,
+   "HE_rv_boot_5_95": [
+    0.24933354890850862,
+    0.7421938562263742
+   ],
+   "HE_levelvar": 0.9972810708205777,
+   "sim_beta_pos_share": 0.994,
+   "sim_HE_rv_med": 0.4405242105276891,
+   "sim_HE_rv_95": [
+    0.017905882687981153,
+    0.8135776908025886
+   ],
+   "sim_HE_levelvar_med": 0.9904556369508343,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/cobb_douglas/j0a2_wage_iaii",
+   "n_months": 77,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  },
+  {
+   "cell": "firm_profit/cobb_douglas/j1a0_share_kail",
+   "n_months": 117,
+   "status": "OK",
+   "kink_real": 3.007984525109427,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.009604038212877931,
+   "beta": 0.1494240639611933,
+   "beta_boot_5_95": [
+    0.08170424902166573,
+    0.21128084360682034
+   ],
+   "test_H1_beta_pos": "SUPPORT",
+   "HE_rv": 0.37727865400409594,
+   "HE_rv_boot_5_95": [
+    0.13925466294721003,
+    0.5783118883186298
+   ],
+   "HE_levelvar": 0.99345060507456,
+   "sim_beta_pos_share": 0.936,
+   "sim_HE_rv_med": 0.2377234768203878,
+   "sim_HE_rv_95": [
+    0.0006050299834115768,
+    0.7195079807339732
+   ],
+   "sim_HE_levelvar_med": 0.9931521676454604,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/cobb_douglas/j1a1_share_kaik",
+   "n_months": 117,
+   "status": "OK",
+   "kink_real": 1.0404586588600446,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.000834518611309347,
+   "beta": 0.04683602541887175,
+   "beta_boot_5_95": [
+    0.04092931599704645,
+    0.06134403205593131
+   ],
+   "test_H1_beta_pos": "SUPPORT",
+   "HE_rv": 0.7004921017342003,
+   "HE_rv_boot_5_95": [
+    0.43366047458564516,
+    0.8684450882575476
+   ],
+   "HE_levelvar": 0.9840560420863018,
+   "sim_beta_pos_share": 0.996,
+   "sim_HE_rv_med": 0.46685437422408926,
+   "sim_HE_rv_95": [
+    0.044925139969918135,
+    0.8292119085839069
+   ],
+   "sim_HE_levelvar_med": 0.9935408399575996,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "firm_profit/cobb_douglas/j1a2_share_iaii_rd",
+   "n_months": 74,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  },
+  {
+   "cell": "worker_income/ces/j0a0_unemp_aei",
+   "n_months": 57,
+   "status": "OK",
+   "kink_real": 2.350789157173637,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.06747812566294242,
+   "beta": -0.16735788161443108,
+   "beta_boot_5_95": [
+    -0.2296510504610109,
+    0.0499739960739305
+   ],
+   "test_H1_beta_pos": "NULL",
+   "HE_rv": 0.39516199716355177,
+   "HE_rv_boot_5_95": [
+    0.008347297528361492,
+    0.472433287889482
+   ],
+   "HE_levelvar": 0.037267318374567086,
+   "sim_beta_pos_share": 0.693,
+   "sim_HE_rv_med": 0.1253345801264425,
+   "sim_HE_rv_95": [
+    0.00027365432269419175,
+    0.6397641766978593
+   ],
+   "sim_HE_levelvar_med": 0.10477406529162112,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "worker_income/ces/j0a1_unemp_iaii_botz",
+   "n_months": 77,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  },
+  {
+   "cell": "worker_income/ces/j1a0_wage_aei",
+   "n_months": 57,
+   "status": "OK",
+   "kink_real": 0.8103256967924315,
+   "share_jg_pos": 0.9555555555555556,
+   "jg_mean": 0.004830796389907027,
+   "beta": 0.04636917597671171,
+   "beta_boot_5_95": [
+    0.0015115050113335502,
+    0.14881158548827517
+   ],
+   "test_H1_beta_pos": "SUPPORT",
+   "HE_rv": 0.18807081703884024,
+   "HE_rv_boot_5_95": [
+    0.0032246300954419053,
+    0.42531034075121327
+   ],
+   "HE_levelvar": 7.774004037785224e-05,
+   "sim_beta_pos_share": 0.749,
+   "sim_HE_rv_med": 0.14807094649621805,
+   "sim_HE_rv_95": [
+    0.0008630521669562611,
+    0.7002295311952161
+   ],
+   "sim_HE_levelvar_med": 0.25593832790101767,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "worker_income/ces/j1a1_wage_iaii_rd",
+   "n_months": 77,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  },
+  {
+   "cell": "worker_income/cobb_douglas/j0a0_unemp_aei",
+   "n_months": 57,
+   "status": "OK",
+   "kink_real": 1.533228344759396,
+   "share_jg_pos": 1.0,
+   "jg_mean": 0.02197011729643169,
+   "beta": -0.20314852100694414,
+   "beta_boot_5_95": [
+    -0.2795610149068906,
+    0.0869971673961004
+   ],
+   "test_H1_beta_pos": "NULL",
+   "HE_rv": 0.35312199701482233,
+   "HE_rv_boot_5_95": [
+    0.008981424947838754,
+    0.4579477039532977
+   ],
+   "HE_levelvar": 0.12950290458506128,
+   "sim_beta_pos_share": 0.713,
+   "sim_HE_rv_med": 0.11533508122545069,
+   "sim_HE_rv_95": [
+    0.0003898088530823106,
+    0.620727998415293
+   ],
+   "sim_HE_levelvar_med": 0.14756035187444178,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "worker_income/cobb_douglas/j0a1_unemp_iaii_botz",
+   "n_months": 77,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  },
+  {
+   "cell": "worker_income/cobb_douglas/j1a0_wage_aei",
+   "n_months": 57,
+   "status": "OK",
+   "kink_real": 0.9001809244770916,
+   "share_jg_pos": 0.9555555555555556,
+   "jg_mean": 0.002676524197675794,
+   "beta": 0.09967253234494737,
+   "beta_boot_5_95": [
+    -0.0034053118939914814,
+    0.33687396825601773
+   ],
+   "test_H1_beta_pos": "NULL",
+   "HE_rv": 0.17870293629532247,
+   "HE_rv_boot_5_95": [
+    0.0021527418677953773,
+    0.40713078665885694
+   ],
+   "HE_levelvar": 0.0007837894369566442,
+   "sim_beta_pos_share": 0.728,
+   "sim_HE_rv_med": 0.15035843696539608,
+   "sim_HE_rv_95": [
+    0.00023309994054774278,
+    0.7061085614793382
+   ],
+   "sim_HE_levelvar_med": 0.2748092556100602,
+   "verdict_sim": "AGREE",
+   "n_sim": 1000
+  },
+  {
+   "cell": "worker_income/cobb_douglas/j1a1_wage_iaii_rd",
+   "n_months": 77,
+   "status": "EXCLUDED",
+   "reason": "sim INVALID (Q19a SECOP)"
+  }
+ ]
+}

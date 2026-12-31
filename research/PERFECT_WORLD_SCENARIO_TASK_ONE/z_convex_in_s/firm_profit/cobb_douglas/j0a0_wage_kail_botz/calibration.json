@@ -1,0 +1,164 @@
+{
+ "j_side": {
+  "params": {
+   "mu": 0.033990213283567675,
+   "kappa": 2.0,
+   "theta": 0.02860376779408714,
+   "xi": 0.42281621150689647,
+   "v0": 0.02860376779408714,
+   "x0": 1.0,
+   "diagnostics": {
+    "n_increments": 119,
+    "acf1_var_proxy": 0.12543291352115887,
+    "kappa_unclamped": 24.911810603415393,
+    "xi_unclamped": 1.4583768004486188,
+    "clamped": true,
+    "kappa_xi_assumed": true,
+    "kappa_xi_assumed_rule": "xi=2.5000*sqrt(theta) (scale-aware); kappa=2.0",
+    "kappa_estimated_unused": 12.0,
+    "xi_estimated_unused": 1.4583768004486188
+   },
+   "source": "real-calibrated"
+  },
+  "provenance": {
+   "source": "real-calibrated",
+   "series": "Q14a employee P6500 real PRODUCT wage (GDP deflator 15151/15152)",
+   "notes": [
+    "Q14a employee P6500 (P6430 in {1,2,3}, Cabecera+Resto, fex) real wage, deflator: GDP deflator 15151/15152 (quarterly->monthly interp)",
+    "FULL 120mo REAL SINGLE-SOURCE DANE-direct (Q17 APPROVED tail swap; seam max 0.135% < 1% gate)",
+    "CAVEAT: employee wage excludes ~55% self-employed/informal (Q14a ruling); INGLABO = sensitivity only (pandemic gap 2020-03..07 never interpolated)",
+    "DBL_MAX sentinel 2017-09..12 guarded (|v|>=1e30 -> missing)",
+    "GDP deflator quarterly->monthly interpolation; kappa/xi ASSUMED scale-aware (xi=2.5*sqrt(theta)); mu/theta/v0 data-calibrated"
+   ],
+   "months_used": 120,
+   "window": [
+    "2016-10",
+    "2026-09"
+   ],
+   "deflator": "gdp",
+   "coverage": {
+    "status": "REAL",
+    "n_months": 120,
+    "span": [
+     "2016-10",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [],
+    "kappa_xi": "ASSUMED-scale-aware",
+    "flags": [
+     "gdp_deflator_quarterly_interp",
+     "q14a_employee_p6500",
+     "q17_dane_direct_tail_swap_APPROVED",
+     "excludes_self_employed_informal"
+    ]
+   },
+   "estimand": "Colombia (committed snapshots), Q14a"
+  }
+ },
+ "a_side": {
+  "params": {
+   "mu": 0.11349939411204381,
+   "kappa": 12.0,
+   "theta": 0.06019275087789896,
+   "xi": 1.5,
+   "v0": 0.06019275087789896,
+   "x0": 1.0,
+   "diagnostics": {
+    "n_increments": 119,
+    "acf1_var_proxy": -0.017208905961304262,
+    "kappa_unclamped": 46.94427606513776,
+    "xi_unclamped": 1.8708069192700594,
+    "clamped": true
+   },
+   "source": "real-calibrated"
+  },
+  "provenance": {
+   "source": "real-calibrated",
+   "series": "BOTZ ETF monthly close (committed; tradable AI-capital proxy)",
+   "notes": [
+    "yfinance BOTZ monthly close (committed botz.json)",
+    "Q2 CO-exposure normalization: a_t=(X_t/X_0)*(PIB_real_t/PIB_real_0), Banrep 15152 committed, rebased at 2016-10",
+    "Colombian estimand x US-listed BOTZ \u2014 geo/currency mismatch caveat"
+   ],
+   "vol_understatement": false,
+   "months_used": 120,
+   "n_observed_months": 120,
+   "window": [
+    "2016-10",
+    "2026-09"
+   ],
+   "coverage": {
+    "status": "REAL",
+    "n_months": 120,
+    "span": [
+     "2016-10",
+     "2026-09"
+    ],
+    "excluded_assumed_months": [],
+    "excluded_zero_months": [],
+    "kappa_xi": "real-calibrated",
+    "flags": [
+     "botz_legacy_automation_not_genAI",
+     "geo_currency_mismatch"
+    ]
+   },
+   "raw_record": {
+    "provider": "yfinance BOTZ monthly close (committed botz.json)",
+    "committed_snapshot": true
+   },
+   "co_exposure": {
+    "source": "real-committed",
+    "formula": "a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0)",
+    "pib_series": "Banrep 15152 REAL (committed snapshot, quarterly->monthly inside-interp)",
+    "x_series": "BOTZ ETF monthly close (committed; tradable AI-capital proxy)",
+    "x_base_period": "2016-10",
+    "x_rebase": "window start",
+    "n_common_months": 120,
+    "user_decision": "Q2 2026-12-10: CO-exposure normalization REQUIRED for the international index"
+   },
+   "geo_mismatch_caveat": "GEO + CURRENCY MISMATCH: Colombian j-side x BOTZ (US-listed, USD-denominated global AI/robotics ETF). BOTZ is a tradable AI-capital proxy, NOT a Colombian series; no Colombian AI-capital equivalent exists. NOT deflated by a US deflator for this estimand (US deflator policy retired).",
+   "proxy_validity_caveat": "BOTZ = legacy automation/robotics, NOT generative AI (research_notes/LITERATURE_AI_LABOUR.md: Bonilla BIS WP1048 vacancies -0.35pp/SD; Kugler EER2026; UNAL AIOE wage .181***; Acemoglu TFP<=0.71%/10yr)",
+   "sanity_anchor": {
+    "botz_ann_vol_realized": 0.24752022190092346,
+    "expected_approx": 0.247,
+    "within_30pct": true,
+    "note": "B-provided sanity anchor; flag only, not a certificate"
+   }
+  }
+ },
+ "estimand": "Colombia (committed snapshots, zero network)",
+ "rho_ja": {
+  "value": 0.04892440350416009,
+  "source": "real-calibrated",
+  "n_common_increments": 119
+ },
+ "rho_leverage": -0.5,
+ "rho_ces": null,
+ "rho_ces_note": null,
+ "z_constants": {
+  "c": 4.96882283522335,
+  "s_star": 0.7051469587797142,
+  "b": 0.8,
+  "winsorize_cap_p99_5": 42.445683059734726,
+  "winsorize_policy": "p99.5 cap for constants pooling + grid hi ONLY (user Q1 ruling 4); c=p95 and median invariant to the cap; RV/corr on as-consumed normalized s",
+  "source": "PROVISIONAL pilot by A (testing only \u2014 replace with B's relayed constants for final runs)",
+  "pooling": "stochastic s levels t=1..120 across Z's U-variants and j/a pairs (N=1000 x 120 x runs); deterministic t=0 EXCLUDED (coordinator ruling 2026-12-10)",
+  "n_pooled": 1440000
+ },
+ "s_normalization": "per-path s_t/s0 (user Q1 ruling 4, 2026-12-10); identity for closed-form (s0=1); RV/corr on as-consumed s",
+ "a_co_exposure": {
+  "source": "real-committed",
+  "formula": "a_t = (X_t/X_0) * (PIB_CO_real_t/PIB_CO_real_0)",
+  "pib_series": "Banrep 15152 REAL (committed snapshot, quarterly->monthly inside-interp)",
+  "x_series": "BOTZ ETF monthly close (committed; tradable AI-capital proxy)",
+  "x_base_period": "2016-10",
+  "x_rebase": "window start",
+  "n_common_months": 120,
+  "user_decision": "Q2 2026-12-10: CO-exposure normalization REQUIRED for the international index"
+ },
+ "kernel": "joint Heston, log-Euler x / moment-matched CIR v",
+ "N": 1000,
+ "W": 120,
+ "dt": 0.08333333333333333,
+ "seed": 48
+}

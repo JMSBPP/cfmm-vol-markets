@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html>
+
+<head>    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Colombia - Gran Encuesta Integrada de Hogares - GEIH - 2018</title>
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/bootstrap.min.css">
+    
+
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/style.css?v03212019">
+<link rel="stylesheet" href="https://microdatos.dane.gov.co/themes/nada/css/custom.css?v03212019">
+
+    <script src="https://microdatos.dane.gov.co/javascript/jquery/jquery.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/popper.min.js"></script>
+    <script src="https://microdatos.dane.gov.co/themes/nada/js/bootstrap.min.js"></script>
+
+<script src="https://microdatos.dane.gov.co/themes/nada/js/script.js"></script>
+<script type="text/javascript" src="https://microdatos.dane.gov.co/javascript/jquery.ba-bbq.js"></script>
+
+<script type="text/javascript">
+    var CI = {'base_url': 'https://microdatos.dane.gov.co/index.php'};
+
+    if (top.frames.length!=0) {
+        top.location=self.document.location;
+    }
+
+    $(document).ready(function()  {
+        /*global ajax error handler */
+        $( document ).ajaxError(function(event, jqxhr, settings, exception) {
+            if(jqxhr.status==401){
+                window.location=CI.base_url+'/auth/login/?destination=catalog/';
+            }
+            else if (jqxhr.status>=500){
+                alert(jqxhr.responseText);
+            }
+        });
+
+    }); //end-document-ready
+
+</script>
+
+
+</head>
+<body>
+
+<!-- site header -->
+<header id="header" class="header shadow-sm">
+      <div class="container-fluid">
+        <div class="row contenedor-header">
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-1">
+            <!-- <img src=https://microdatos.dane.gov.co/themes/nada/images/header/LogoAnda.svg alt="LogoANDA"
+              class="img-fluid logoANDA" /> -->
+              <img src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_colombia_potencia_de_vida.svg alt="">
+          </div>
+          <div class="col-xs-12 col-md-6 col-xl-6 p-0 column-2">
+            <div class="col-box">
+              <a href="#"><img class="log1" src=https://microdatos.dane.gov.co/themes/nada/images/header/logo_anda.svg alt=""></a>
+              <a href="https://www.dane.gov.co/"><img class="log2" src="https://www.dane.gov.co/files/images/logos/logo-dane-blanco.svg" alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header><!-- page body -->
+<div class="container-fluid-n">    
+           
+                            <div class="body-content-wrap">
+                    
+                                        <!--breadcrumbs -->
+                    <div class="container">
+                                                                <ol class="breadcrumb wb-breadcrumb">
+                            	    <div class="breadcrumbs" xmlns:v="http://rdf.data-vocabulary.org/#">
+           <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/" rel="v:url" property="v:title">Página principal</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/catalog" rel="v:url" property="v:title">Catálogo Central de Datos</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+                		         <a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos" rel="v:url" property="v:title">MERCLAB-MICRODATOS</a> /
+                        
+       </span>
+                  <span typeof="v:Breadcrumb">
+        	         	         <a class="active" href="https://microdatos.dane.gov.co/index.php/catalog/547" rel="v:url" property="v:title">DANE-DIMPE-GEIH-2018</a>
+                        
+       </span>
+               </div>
+                        </ol>
+                                        </div>
+                    <!-- /breadcrumbs -->
+                                        
+<div class="page-body-full study-metadata-page">
+	<span 
+		id="dataset-metadata-info" 
+		data-repositoryid="MERCLAB-Microdatos"
+		data-id="547"
+		data-idno="DANE-DIMPE-GEIH-2018"
+	></span>
+
+<div class="container-fluid page-header">
+<div class="container">
+
+
+<div class="row">
+			<div class="col-md-2">
+	<div class="collection-thumb-container">
+		<a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos">
+		<img  src="https://microdatos.dane.gov.co/files/images/Mercado_laboral.png" class="mr-3 img-fluid img-thumbnail" alt="MERCLAB-Microdatos" title="Mercado Laboral."/>
+		</a>
+			</div>
+	</div>
+			
+	<div class="col-md-10">
+		<h1 class="mt-0 mb-1" id="dataset-title">Gran Encuesta Integrada de Hogares - GEIH - 2018</h1>
+		<h6 class="sub-title" id="dataset-sub-title"><span id="dataset-country">Colombia</span>, <span id="dataset-year">2018</span>
+		                    
+							<div class="collection badge badge-light"><a href="https://microdatos.dane.gov.co/index.php/catalog/MERCLAB-Microdatos">Mercado Laboral.</a></div>
+			                    
+		
+		</h6>
+					
+
+		<div class="producers mb-3">
+					Dirección de Metodología y Producción Estadística - DIMPE				</div>
+	
+
+		<div class="dataset-footer-bar mt-2">					
+			
+			<span class="mr-3 link-col float-left">
+				<small>
+					Creado el 
+					<strong>October 21, 2019</strong>
+				</small>
+			</span>
+			
+			<span class="mr-3 link-col float-left">
+				<small>
+					Última modificación 
+					<strong>October 21, 2019</strong>
+				</small>
+			</span>
+			
+                        <span class="mr-3 link-col float-left">
+                <small>
+				<i class="fa fa-eye" aria-hidden="true"></i> 
+				Visitas a la página 
+				<strong>902.099</strong>
+			</small>
+            </span>
+			
+			            <span class="mr-3 link-col float-left">
+                <small>
+				<i class="fa fa-eye" aria-hidden="true"></i> 
+				Descargar 
+				<strong>103.345</strong>
+			</small>
+            </span>
+						
+										<span class="mr-3 link-col float-left">
+					<small><a href="https://microdatos.dane.gov.co/index.php/catalog/547/pdf-documentation" title="PDF" >
+					<i class="fa fa-file-pdf-o" aria-hidden="true"> </i> Documentación en PDF					</a> 
+					</small>
+				</span>            
+			
+					
+			
+			<span class="mr-3 link-col  float-left">
+				<small><i class="fa fa-download" aria-hidden="true"> </i> metadata</small>
+									<a href="https://microdatos.dane.gov.co/index.php/metadata/export/547/ddi" title="metadata_in_ddi_xml">
+						<span class="badge badge-primary"> DDI/XML</span>
+					</a>
+				
+				<a href="https://microdatos.dane.gov.co/index.php/metadata/export/547/json" title="metadata_in_json">
+					<span class="badge badge-info">JSON</span>
+				</a>
+			</span>			
+
+		</div>
+
+	</div>
+</div>
+
+
+
+
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs wb-nav-tab-space flex-wrap" role="tablist">
+								<li class="nav-item tab-study_description "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/547/study-description" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Descripción de la operación estadística</a>
+			</li>
+										<li class="nav-item tab-related_materials "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/547/related-materials" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Materiales Relacionados</a>
+			</li>
+										<li class="nav-item tab-data_dictionary "  >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/547/data-dictionary" class="nav-link wb-nav-link wb-text-link " role="tab"  data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">Diccionario de Datos</a>
+			</li>
+										<li class="nav-item nav-item-get-microdata tab-get_microdata" >
+				<a href="https://microdatos.dane.gov.co/index.php/catalog/547/get-microdata" class="nav-link wb-nav-link wb-text-link active" role="tab" data-id="related-materials" title="Related documentation: questionnaires, reports, technical documents, tables">
+					<span class="get-microdata icon-da-direct"></span> Obtener Microdatos				</a>
+			</li>                            
+								
+	<!--review-->
+	</ul>
+<!-- end nav tabs -->
+</div>
+</div>
+
+
+
+<div class="container study-metadata-body-content " >
+
+
+<!-- tabs -->
+<div id="tabs" class="study-metadata ui-tabs ui-widget ui-widget-content ui-corner-all study-tabs" >	
+  
+  <div id="tabs-1" aria-labelledby="ui-id-1" class="ui-tabs-panel ui-widget-content ui-corner-bottom" role="tabpanel" >
+  	
+        <div class="tab-body-no-sidebar-x"><head>
+   <script src='https://www.google.com/recaptcha/api.js'></script>
+</head>
+<style>
+td.caption{
+	text-align:left;width:200px;
+}
+</style>
+<div style="padding-top:20px;overflow:hidden;">
+<h2>Archivos de datos</h2>
+<div class="resources data-files">
+    					
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="9907">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Junio.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.59 MB]"  title="Junio.dta.zip" onclick="mostrarModal('Junio.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/9907 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_9907" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>09-03-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Junio.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.59 MB]"  title="Junio.dta.zip" onclick="mostrarModal('Junio.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/9907 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="9908">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Junio.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.93 MB]"  title="Junio.spss.zip" onclick="mostrarModal('Junio.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/9908 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_9908" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>09-03-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Junio.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.93 MB]"  title="Junio.spss.zip" onclick="mostrarModal('Junio.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/9908 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="9909">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Junio.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.34 MB]"  title="Junio.csv.zip" onclick="mostrarModal('Junio.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/9909 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_9909" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>09-03-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Junio.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.34 MB]"  title="Junio.csv.zip" onclick="mostrarModal('Junio.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/9909 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10015">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Julio.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.84 MB]"  title="Julio.dta.zip" onclick="mostrarModal('Julio.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10015 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10015" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>09-28-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Julio.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.84 MB]"  title="Julio.dta.zip" onclick="mostrarModal('Julio.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10015 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10016">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Julio.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.06 MB]"  title="Julio.spss.zip" onclick="mostrarModal('Julio.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10016 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10016" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>09-28-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Julio.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.06 MB]"  title="Julio.spss.zip" onclick="mostrarModal('Julio.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10016 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10017">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Julio.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.56 MB]"  title="Julio.csv.zip" onclick="mostrarModal('Julio.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10017 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10017" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>09-28-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Julio.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.56 MB]"  title="Julio.csv.zip" onclick="mostrarModal('Julio.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10017 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10102">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Agosto.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.71 MB]"  title="Agosto.csv.zip" onclick="mostrarModal('Agosto.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10102 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10102" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-31-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Agosto.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.71 MB]"  title="Agosto.csv.zip" onclick="mostrarModal('Agosto.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10102 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10103">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Agosto.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.1 MB]"  title="Agosto.dta.zip" onclick="mostrarModal('Agosto.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10103 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10103" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-31-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Agosto.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.1 MB]"  title="Agosto.dta.zip" onclick="mostrarModal('Agosto.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10103 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10104">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Agosto.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.44 MB]"  title="Agosto.spss.zip" onclick="mostrarModal('Agosto.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10104 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10104" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-31-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Agosto.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.44 MB]"  title="Agosto.spss.zip" onclick="mostrarModal('Agosto.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10104 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10114">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Septiembre.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.03 MB]"  title="Septiembre.spss.zip" onclick="mostrarModal('Septiembre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10114 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10114" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>11-28-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Septiembre.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.03 MB]"  title="Septiembre.spss.zip" onclick="mostrarModal('Septiembre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10114 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10115">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Septiembre.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.46 MB]"  title="Septiembre.csv.zip" onclick="mostrarModal('Septiembre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10115 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10115" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>11-28-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Septiembre.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.46 MB]"  title="Septiembre.csv.zip" onclick="mostrarModal('Septiembre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10115 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10116">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Septiembre.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.8 MB]"  title="Septiembre.dta.zip" onclick="mostrarModal('Septiembre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10116 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10116" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>11-28-2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Septiembre.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.8 MB]"  title="Septiembre.dta.zip" onclick="mostrarModal('Septiembre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10116 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10205">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Octubre.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.43 MB]"  title="Octubre.csv.zip" onclick="mostrarModal('Octubre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10205 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10205" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>12/27/2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Octubre.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.43 MB]"  title="Octubre.csv.zip" onclick="mostrarModal('Octubre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10205 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10206">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Octubre.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.16 MB]"  title="Octubre.spss.zip" onclick="mostrarModal('Octubre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10206 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10206" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>12/27/2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Octubre.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.16 MB]"  title="Octubre.spss.zip" onclick="mostrarModal('Octubre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10206 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10207">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Octubre.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.76 MB]"  title="Octubre.dta.zip" onclick="mostrarModal('Octubre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10207 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10207" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>12/27/2018</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Octubre.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.76 MB]"  title="Octubre.dta.zip" onclick="mostrarModal('Octubre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10207 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10341">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Noviembre.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.48 MB]"  title="Noviembre.csv.zip" onclick="mostrarModal('Noviembre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10341 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10341" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>02-01-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Noviembre.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.48 MB]"  title="Noviembre.csv.zip" onclick="mostrarModal('Noviembre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10341 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10342">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Noviembre.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.83 MB]"  title="Noviembre.dta.zip" onclick="mostrarModal('Noviembre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10342 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10342" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>02-01-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Noviembre.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.83 MB]"  title="Noviembre.dta.zip" onclick="mostrarModal('Noviembre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10342 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10343">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Noviembre.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.11 MB]"  title="Noviembre.spss.zip" onclick="mostrarModal('Noviembre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10343 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10343" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>02-01-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Noviembre.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.11 MB]"  title="Noviembre.spss.zip" onclick="mostrarModal('Noviembre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10343 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10443">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Diciembre.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.25 MB]"  title="Diciembre.csv.zip" onclick="mostrarModal('Diciembre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10443 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10443" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>02-28-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Diciembre.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.25 MB]"  title="Diciembre.csv.zip" onclick="mostrarModal('Diciembre.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10443 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10444">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Diciembre.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.51 MB]"  title="Diciembre.dta.zip" onclick="mostrarModal('Diciembre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10444 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10444" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>02-28-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Diciembre.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.51 MB]"  title="Diciembre.dta.zip" onclick="mostrarModal('Diciembre.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10444 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10445">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Diciembre.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.78 MB]"  title="Diciembre.spss.zip" onclick="mostrarModal('Diciembre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10445 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10445" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>02-28-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Diciembre.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.78 MB]"  title="Diciembre.spss.zip" onclick="mostrarModal('Diciembre.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10445 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="10921">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Total_Factor_expasion                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 10.68 MB]"  title="Total_Fact_expansion.zip" onclick="mostrarModal('Total_Fact_expansion.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10921 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_10921" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>04-09-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Total_Fact_expansion.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 10.68 MB]"  title="Total_Fact_expansion.zip" onclick="mostrarModal('Total_Fact_expansion.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/10921 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12198">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Enero.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.3 MB]"  title="Enero.csv.zip" onclick="mostrarModal('Enero.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12198 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12198" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Enero.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.3 MB]"  title="Enero.csv.zip" onclick="mostrarModal('Enero.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12198 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12199">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Enero.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.65 MB]"  title="Enero.dta.zip" onclick="mostrarModal('Enero.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12199 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12199" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Enero.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.65 MB]"  title="Enero.dta.zip" onclick="mostrarModal('Enero.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12199 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12200">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Enero.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.93 MB]"  title="Enero.SPSS.zip" onclick="mostrarModal('Enero.SPSS.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12200 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12200" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Enero.SPSS.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.93 MB]"  title="Enero.SPSS.zip" onclick="mostrarModal('Enero.SPSS.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12200 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12201">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Febrero.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.48 MB]"  title="Febrero.csv.zip" onclick="mostrarModal('Febrero.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12201 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12201" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Febrero.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.48 MB]"  title="Febrero.csv.zip" onclick="mostrarModal('Febrero.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12201 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12202">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Febrero.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.66 MB]"  title="Febrero.dta.zip" onclick="mostrarModal('Febrero.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12202 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12202" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Febrero.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.66 MB]"  title="Febrero.dta.zip" onclick="mostrarModal('Febrero.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12202 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12203">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Febrero.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.08 MB]"  title="Febrero.SPSS.zip" onclick="mostrarModal('Febrero.SPSS.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12203 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12203" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Febrero.SPSS.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.08 MB]"  title="Febrero.SPSS.zip" onclick="mostrarModal('Febrero.SPSS.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12203 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12204">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Marzo.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.51 MB]"  title="Marzo.csv.zip" onclick="mostrarModal('Marzo.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12204 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12204" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Marzo.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.51 MB]"  title="Marzo.csv.zip" onclick="mostrarModal('Marzo.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12204 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12205">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Marzo.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.92 MB]"  title="Marzo.dta.zip" onclick="mostrarModal('Marzo.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12205 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12205" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Marzo.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.92 MB]"  title="Marzo.dta.zip" onclick="mostrarModal('Marzo.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12205 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12206">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Marzo.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.08 MB]"  title="Marzo.sav.zip" onclick="mostrarModal('Marzo.sav.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12206 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12206" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Marzo.sav.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.08 MB]"  title="Marzo.sav.zip" onclick="mostrarModal('Marzo.sav.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12206 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12207">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Abril.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.63 MB]"  title="Abril.csv.zip" onclick="mostrarModal('Abril.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12207 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12207" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Abril.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.63 MB]"  title="Abril.csv.zip" onclick="mostrarModal('Abril.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12207 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12208">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Abril.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.92 MB]"  title="Abril.dta.zip" onclick="mostrarModal('Abril.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12208 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12208" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Abril.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.92 MB]"  title="Abril.dta.zip" onclick="mostrarModal('Abril.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12208 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12209">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					abril.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.28 MB]"  title="Abril.spss.zip" onclick="mostrarModal('Abril.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12209 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12209" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Abril.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.28 MB]"  title="Abril.spss.zip" onclick="mostrarModal('Abril.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12209 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12210">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Mayo.csv                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.79 MB]"  title="Mayo.csv.zip" onclick="mostrarModal('Mayo.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12210 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12210" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Mayo.csv.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 6.79 MB]"  title="Mayo.csv.zip" onclick="mostrarModal('Mayo.csv.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12210 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12211">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Mayo.dta                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.13 MB]"  title="Mayo.dta.zip" onclick="mostrarModal('Mayo.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12211 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12211" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Mayo.dta.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 7.13 MB]"  title="Mayo.dta.zip" onclick="mostrarModal('Mayo.dta.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12211 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="12212">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Mayo.spss                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.45 MB]"  title="Mayo.spss.zip" onclick="mostrarModal('Mayo.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12212 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_12212" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>Dane</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>10-21-2019</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Spanish</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Mayo.spss.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 8.45 MB]"  title="Mayo.spss.zip" onclick="mostrarModal('Mayo.spss.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/12212 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+						
+		<div class="resource alternate" data-file-type="microdata" >
+			<div class="resource-left-col">
+				<span class="resource-info" class="resource-info" 
+					title="Haga clic para ver la información" 
+					alt="Ver más información" 
+					id="20918">
+					<i class="fa fa-plus-square-o icon-expand" aria-hidden="true"></i>
+					<i class="fa fa-minus-square-o icon-collapsed" aria-hidden="true"></i>
+					Fex proyecciones CNPV 2018_2018                                 
+				</span>
+				<div class="resource-right-col float-right">
+										<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 10.88 MB]"  title="Fex proyecciones CNPV 2018_2018.zip" onclick="mostrarModal('Fex proyecciones CNPV 2018_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/20918 ');" ></input>								
+										
+				</div>
+			</div>
+			
+			
+
+			                    
+				<div id="info_20918" class="abstract">
+				
+								
+				<table class="table table-sm wb-table-sm grid-table tbl-resource-info" >
+																																																																																																																																				<tr valign="top">
+								<td  class="caption">Autores</td>
+								<td>DANE</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Fecha</td>
+								<td>02-21-2022</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">País</td>
+								<td>Colombia</td>
+							</tr>
+																																						<tr valign="top">
+								<td  class="caption">Lenguaje</td>
+								<td>Español</td>
+							</tr>
+																																																																																																																																																																																												<tr>
+						<td class="caption">Nombre del archivo</td>
+						<td>Fex proyecciones CNPV 2018_2018.zip</td>
+					</tr>
+										
+										<tr>						
+						<td class="caption">Descargar</td>
+						<td>
+							<input type="image" src="images/page_white_compressed.png" alt="Descargar [ZIP, 10.88 MB]"  title="Fex proyecciones CNPV 2018_2018.zip" onclick="mostrarModal('Fex proyecciones CNPV 2018_2018.zip' , 'https://microdatos.dane.gov.co/index.php/catalog/547/download/20918 ');" ></input>						   
+						</td>
+					</tr> 
+									</table>
+				
+				</div>
+					
+			</div>
+				
+		<div id="modalRecaptcha" name="modalRecaptcha" style="position: fixed; width: Auto; height: Auto; top: 0; left: 0; font-family:Verdana, Arial, Helvetica, sans-serif; font-size: 12px; font-weight: normal; border: #333333 1px solid; background-color: #FAFAFA; color: #000000; display:none;">
+		         <div align="right">
+		         	<input type="button" onClick="ocultarModal()"  value="X" style="margin-top: 5px;margin-right:15px" ></input>
+		         </div>
+		         <br/>
+		       
+		         <div id="divBtn" disabled align="center">
+		             <output id="microDataSelected"></output>
+		             <output id="microDataUrl" style=" display:none;"></output>
+		         </div>
+		       
+		         <div id="recaptcha1" class="g-recaptcha" data-sitekey="6LclxiMeAAAAAJRs1lUTZzl2Kk3dTmnzp1CYh7q5" align="center" style="margin-right: 5px;margin-left:5px" >
+		         
+		         </div>
+		      
+		        <br/>
+		        <br/>	 
+		        
+		        <div align="center">     
+		        	<input id="btoDownload" name="btoDownload" type="button" onclick="download(document.getElementById('microDataUrl').value)" value="Descargar" >
+			    </div>  	
+			        
+			    <br/>
+			        
+			</div>
+
+</div>
+
+<script  >
+
+	    var resource;
+		function mostrarModal(a,b)
+		{
+		    var ventana = document.getElementById('modalRecaptcha');
+		    ventana.style.marginTop = "100px";
+		    ventana.style.left = ((document.body.clientWidth-350) / 2) +  "px";
+		    ventana.style.display = 'block';
+
+		    var microDataSelect=document.getElementById('microDataSelected');
+		    microDataSelect.value=a;
+
+		    var microDataUrl=document.getElementById('microDataUrl');
+
+
+		    microDataUrl.value=b;
+		  
+		   
+		}
+
+		function ocultarModal()
+		{
+		    var ventana = document.getElementById('modalRecaptcha');
+		    ventana.style.display = 'none';
+		    grecaptcha.reset();
+		}
+
+		
+      var verifyCallback = function(response) {
+        alert(response);
+      };
+
+      
+      var widgetId2;
+      var estadoBoton="true";
+      
+      var onloadCallback = function() {
+
+        widgetId2 = grecaptcha.render(document.getElementById('recaptcha1'), {'6LclxiMeAAAAAJRs1lUTZzl2Kk3dTmnzp1CYh7q5' : '6LclxiMeAAAAAKu3k8q4-h3_0uOI14vhVeXFXQgz'});
+
+        var btD = document.getElementById('btoDownload');
+        var response= grecaptcha.getResponse(widgetId2);
+
+        if(response.length == 0){
+        	document.formRecaptcha.btoDownload.disabled=false;
+           }
+
+        else{
+        	document.formRecaptcha.btoDownload.disabled=true;
+            }
+            
+      };
+
+
+      var download = function(resource) {
+      var response= grecaptcha.getResponse(widgetId2);
+      if(response.length == 0){
+    		  alert("No se ha validado el captcha");
+      }
+      else{
+    		grecaptcha.reset();
+    		
+    		window.open(resource,'_blank');
+			
+    		ocultarModal();
+    	   }
+     
+                    
+        };
+      
+    </script>
+
+</div></div>
+      </div>
+</div>
+<!-- end-tabs-->    
+   </div> 
+</div>
+
+
+<!--survey summary resources-->
+<script type="text/javascript">
+	function toggle_resource(element_id){
+		$("#"+element_id).parent(".resource").toggleClass("active");
+		$("#"+element_id).toggle();
+	}
+	
+	$(document).ready(function () { 
+		bind_behaviours();
+		
+		$(".show-datafiles").click(function(){
+			$(".data-files .hidden").removeClass("hidden");
+			$(".show-datafiles").hide();
+			return false;
+		});
+
+	});	
+	
+	function bind_behaviours() {
+		//show variable info by id
+		$(".resource-info").unbind('click');
+		$(".resource-info").click(function(){
+			if($(this).attr("id")!=''){
+				toggle_resource('info_'+$(this).attr("id"));
+			}
+			return false;
+		});			
+	}
+</script>                </div>
+                       
+
+</div>
+
+<!-- page footer -->
+ <!-- footer -->
+ <div id="footer">
+    <!-- contedores de footer se pueden incluir los que sean necesarios. de debe crear una clase de flexbox para el contenedor principal y a ese elementos los atribuitos que se deseen para su alineacion y posicionamiento la clase creada es content_footerinfo, que esta en custom.css. Esta nueva libreria de flexbox esta inlcuida dentro del header del archivo y puede ser mezclado con boostrap sin problemas-->
+    <div class="container-fluid bg-footer footer-enc content_footerinfo">
+       <div class="content-footer_dane container-fluid row" style="">
+
+          <div class="item-info_dane col-12 col-lg-3">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/call-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>CALL CENTER</h5>
+                <p><strong>Conmutador:</strong> (+57 601) 597 8300 ó (+57 601) 597 8398 / <strong> <br>Línea gratuita de
+                      atención:</strong> 01 8000
+                   912002 </p>
+             </div>
+          </div>
+
+          <!--espacio 2-->
+          <div class="col-12 col-lg-3 item-info_dane">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/clock-icon.png> </div>
+             <div class="text-info_dane">
+                <h5>HORARIO DE ATENCIÓN</h5>
+                <p>Lunes a viernes 8:00 a 17:00</p>
+             </div>
+          </div>
+
+          <!--espacio 3-->
+          <div class="col-12 col-lg-3 item-info_dane" style="border: none;">
+             <div class="icon-position"> <img src=https://microdatos.dane.gov.co/themes/nada/images/location-icon.png>
+             </div>
+             <div class="text-info_dane">
+                <h5>DIRECCIÓN</h5>
+                <p>Carrera 59 No. 26-70 Interior I - CAN / <strong>Bogotá D.C. - Colombia </strong></p>
+                <p><strong></strong></p>
+             </div>
+          </div>
+
+          <div class="logo-gobierno col-12 col-lg-3">
+             <!-- <img class="pull-right img-fluid hidden-xs mx-auto"
+                src="https://www.dane.gov.co/files/images/nuevaImg/logo-gobierno.png" style="width: 70%; "> -->
+          </div>
+       </div>
+    </div>
+ </div></body>
+
+</html>
